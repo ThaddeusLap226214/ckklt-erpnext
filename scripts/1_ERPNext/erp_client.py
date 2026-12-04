@@ -5,6 +5,7 @@ Tất cả hàm đều in ra việc mình làm để người dùng theo dõi đ
 """
 
 import json
+import os
 import sys
 import urllib.error
 import urllib.parse
@@ -24,7 +25,12 @@ class LoiERP(Exception):
 
 
 class ERPNext:
-    def __init__(self, url="http://localhost:8080", user="Administrator", password="admin"):
+    def __init__(self, url=None, user="Administrator", password=None):
+        # Địa chỉ và mật khẩu lấy từ biến môi trường (setup.ps1 đặt từ dev/.env); không ghi mật khẩu vào mã
+        url = url or os.environ.get("ERP_URL", "http://localhost:8100")
+        password = password or os.environ.get("ERP_PASSWORD")
+        if not password:
+            raise SystemExit("Thiếu biến môi trường ERP_PASSWORD (mật khẩu Administrator, lấy từ dev/.env)")
         self.url = url.rstrip("/")
         self.opener = urllib.request.build_opener(
             urllib.request.HTTPCookieProcessor(CookieJar())

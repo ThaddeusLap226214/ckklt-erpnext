@@ -23,9 +23,11 @@ Những điều dưới đây áp dụng cho **mọi phiên làm việc**, khôn
    bản clone từ GitHub của Frappe, **chỉ để đọc hiểu**. Mọi mở rộng (cuối kỳ) phải nằm trong
    custom app riêng tạo bằng `bench new-app`, móc vào qua `hooks.py`, Custom Field, Client/Server
    Script. Sửa core là mất hết khi cập nhật — và là câu giảng viên hay hỏi nhất.
-2. **Git: không `commit`, `push`, `reset`, `rebase`.** Từ 2026-09-22 Claude được tự chạy
-   `git clone`, `git fetch`, `git switch --detach <tag>` trên các bản clone chỉ-để-đọc trong
-   `repo/` (erpnext, frappe, frappe_docker) — những lệnh này không tạo lịch sử mới.
+2. **Git (sửa 04/12/2026):** thư mục `Project` là repo nhóm `github.com/ThaddeusLap226214/ckklt-erpnext`
+   (công khai đọc, chỉ người được mời mới sửa). Làm trên nhánh `feat/...`, vào `main` qua Pull Request;
+   commit nguyên khối theo Conventional Commits; không `push --force`, `reset --hard`, `rebase` trên nhánh chung.
+   Các bản clone trong `repo/` (erpnext, frappe, frappe_docker, hrms) **vẫn chỉ đọc**: chỉ `clone`, `fetch`,
+   `switch --detach <tag>`; `repo/` không đưa lên repo nhóm.
 3. **Không chạy lệnh có thể mất dữ liệu:** `docker compose down -v` (cờ `-v` xóa luôn volume —
    nơi chứa database), xóa container/volume, `bench --site ... reinstall`, `bench drop-site`.
    Cần làm thì dừng lại, giải thích hậu quả, người dùng quyết định.

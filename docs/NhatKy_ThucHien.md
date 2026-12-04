@@ -105,3 +105,21 @@ Ký hiệu nơi thao tác:
 | 1 | `[Docker]` | Sao lưu site `frontend` kèm tệp | `bench --site frontend backup --with-files` → `docker cp` | `Project/saoluu/2026-11-16_site-frontend/`: CSDL `.sql.gz` (976 KiB, `gzip -t` OK), 2 file `.tar` tệp, `site_config_backup.json` (**có mật khẩu CSDL — không chép ra ngoài**) |
 | 2 | `[Docker]` | Xóa toàn bộ container + volume | `docker compose -f pwd.yml down -v` | Mất site `frontend` (dữ liệu 27/09: 10 Item, 3 BOM, đơn 100 tủ). Image giữ nguyên. **Khôi phục:** tạo site mới rồi `bench --site <site> restore <file .sql.gz> --with-public-files … --with-private-files …` |
 | 3 | `[Docker]` | Bật lại, **không** chạy dịch vụ `create-site` | `docker compose -f pwd.yml up -d backend configurator db frontend queue-long queue-short redis-queue redis-cache scheduler websocket` | Bench `/home/frappe/frappe-bench`: `apps/` = `erpnext`, `frappe`; `sites/` **chưa có site nào** |
+
+## 04/12/2026 — Môi trường dev + dữ liệu nền
+
+| # | Nơi | Thao tác | Lệnh / API | Thay đổi gì → dữ liệu ở đâu |
+|---|---|---|---|---|
+| 1 | `[Git]` | Tạo nhánh | `git switch -c feat/mvp-moi-truong` (từ `main`) | Nhánh mới; không đụng `main` |
+| 2 | `[Docker]` | Bật Docker Desktop, kéo image | `docker pull frappe/bench:latest mariadb:11.8 redis:alpine` | Python 3.14.10, Node 24.23, bench 5.31.1 trong image. Bộ `pwd.yml` cũ (cổng 8080) **không đụng** (người điều phối đã `stop`) |
+| 3 | `[Docker]` | Dựng stack dev | `docker compose up -d` (trong `dev/`) | 4 container `ckklt-dev-*`; volume `ckklt-dev_bench-data`, `ckklt-dev_mariadb-data`; cổng 8100 / 9100; giới hạn RAM: bench 4 GB, MariaDB 1 GB, Redis 128 MB x2 |
+| 4 | `[Container]` | Dựng bench | `bench init --frappe-branch v16.35.0`, `bench get-app --branch v16.35.0 erpnext` | `/home/frappe/bench-vol/frappe-bench` (trong volume): Frappe và ERPNext cùng 16.35.0 |
+| 5 | `[Container]` | Tạo app | `bench new-app ckklt --no-git` → chép vào bind mount, thay bằng symlink, `pip install -e` | Mã ở `Project/apps/ckklt/` (không `.git` lồng); lần đầu `cp -a` lỗi quyền trên bind mount Windows → sửa script dùng `cp -r` (không giữ thời gian), chuyển tay lần này |
+| 6 | `[Container]` | Tạo site, cài app | `bench new-site ckklt.localhost`, `install-app erpnext`, `install-app ckklt`, `set-config developer_mode 1`, `bench use` | Site `ckklt.localhost` trong volume bench-data; CSDL trong volume mariadb-data |
+| 7 | `[API]` | Setup Wizard | `chay_setup_wizard.py` → `setup_complete` | Company "Cơ khí Kim loại tấm" (CKKLT, VND, Vietnam, năm tài chính 2026) |
+| 8 | `[API]` | Nạp dữ liệu nền lần 1 | `nap_du_lieu.py` | Dừng ở Workstation đầu tiên có ca 2: `OverlapError` (khung 16:30 liền kề) → đã tạo UOM, Item Group, Warehouse, Item, Holiday List, Workstation Operating Component, Workstation "Cắt thủy lực" |
+| 9 | `[API]` | Sửa khung giờ và chạy lại | `nap_du_lieu.py` (idempotent) | Đủ: 22 Item, 10 Workstation (có Workstation Cost), 11 Operation, 3 BOM (đã Submit), 7 Item Price (Price List "Niêm yết"), 3 Customer Group lẻ/đại lý/dự án, 3 Customer, 4 Supplier |
+| 10 | `[API]` | Kiểm BOM (chỉ đọc) | `kiem_tra_bom.py` | 100 tủ 6N → 600 CANH-01; thép 22,573 kg/tủ; total_cost 6N = 1.487.544 đ |
+| 11 | `[Container]` | Thử xuất fixtures | `bench --site ckklt.localhost export-fixtures --app ckklt` | Tạo 9 file trống trong `apps/ckklt/ckklt/fixtures/` (chưa có cấu hình nghiệp vụ để xuất) |
+
+Khôi phục: dữ liệu chỉ nằm trong 2 volume Docker; chưa có bản sao lưu (site mới, nạp lại được bằng `setup.ps1` / `nap_du_lieu.py`). Không dùng `down -v`.

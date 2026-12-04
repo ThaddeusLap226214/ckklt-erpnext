@@ -1,0 +1,55 @@
+# Môi trường phát triển CKKLT: Frappe + ERPNext v16.35.0 + app riêng ckklt.
+# Cách làm theo frappe_docker (docs/05-development), thêm: cổng riêng (không 8080), bench nằm trong volume Docker,
+# chỉ thư mục app (Project/apps/ckklt) là bind mount để sửa code trực tiếp từ Windows.
+name: ckklt-dev
+
+services:
+  mariadb:
+    image: docker.io/mariadb:11.8
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_AUTO_UPGRADE: 1
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    mem_limit: 1g
+    restart: unless-stopped
+
+  redis-cache:
+    image: docker.io/redis:alpine
+    mem_limit: 128m
+    restart: unless-stopped
+
+  redis-queue:
+    image: docker.io/redis:alpine
+    mem_limit: 128m
+    restart: unless-stopped
+
+  frappe:
+    image: docker.io/frappe/bench:latest
+    command: ["bash", "/home/frappe/dev-scripts/khoi-dong.sh"]
+    environment:
+      - SHELL=/bin/bash
+      - SITE_NAME=${SITE_NAME}
+    working_dir: /home/frappe/bench-vol
+    ports:
+      - "${WEB_PORT}:8000"
+      - "${SOCKETIO_PORT}:9000"
+    volumes:
+      - bench-data:/home/frappe/bench-vol
+      - ../apps/ckklt:/home/frappe/ckklt-src
+      - ./container:/home/frappe/dev-scripts:ro
+    depends_on:
+      - mariadb
+      - redis-cache
+      - redis-queue
+    mem_limit: 4g
+    cpus: 3
+    restart: unless-stopped
+
+volumes:
+  mariadb-data:
+  bench-data:

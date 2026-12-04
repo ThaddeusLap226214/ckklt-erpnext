@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="490" viewBox="0 0 360 490" font-family="Arial,Helvetica,sans-serif">
+<defs><pattern id="diam" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M4 1 L7 4 L4 7 L1 4 Z" fill="#444"/></pattern></defs>
+<rect width="360" height="490" fill="#fff"/>
+<text x="70" y="26" font-size="17" font-weight="bold">LOCKER-1T - Tủ 1 khoang thấp</text>
+<text x="70" y="46" font-size="12" fill="#444">Thép SPCC 0,6 mm, hàn liền, sơn tĩnh điện ghi sáng</text>
+<rect x="70" y="70" width="90.0" height="355.5" fill="#f2f4f6" stroke="#222" stroke-width="2"/>
+<rect x="73.0" y="425.5" width="9.0" height="4.5" fill="#444"/>
+<rect x="148.0" y="425.5" width="9.0" height="4.5" fill="#444"/>
+<rect x="74.5" y="70.78" width="81.0" height="354.0" fill="#dfe6ec" stroke="#222" stroke-width="1.5"/>
+<rect x="73.6" y="85.18" width="3.8" height="7.199999999999999" fill="#777"/>
+<rect x="73.6" y="244.18" width="3.8" height="7.199999999999999" fill="#777"/>
+<rect x="73.6" y="403.17999999999995" width="3.8" height="7.199999999999999" fill="#777"/>
+<rect x="137.5" y="208.48" width="10.6" height="24.599999999999998" rx="3" fill="#e8742a" stroke="#222"/>
+<rect x="146.5" y="235.78" width="4.2" height="5.3999999999999995" fill="#777"/>
+<line x1="77.5" y1="262.0" x2="152.5" y2="262.0" stroke="#1a5fb4" stroke-width="2" stroke-dasharray="5,3"/>
+<line x1="77.5" y1="115.0" x2="152.5" y2="115.0" stroke="#b4401a" stroke-width="3" stroke-dasharray="2,4"/>
+<line x1="70" y1="60" x2="160.0" y2="60" stroke="#c00" stroke-width="1.5"/>
+<line x1="70" y1="56" x2="70" y2="64" stroke="#c00"/><line x1="160.0" y1="56" x2="160.0" y2="64" stroke="#c00"/>
+<text x="115.0" y="55" font-size="12" fill="#c00" text-anchor="middle">W = 300 mm</text>
+<line x1="176.0" y1="70" x2="176.0" y2="430.0" stroke="#c00" stroke-width="1.5"/>
+<line x1="172.0" y1="70" x2="180.0" y2="70" stroke="#c00"/><line x1="172.0" y1="430.0" x2="180.0" y2="430.0" stroke="#c00"/>
+<text x="190.0" y="250.0" font-size="12" fill="#c00" transform="rotate(90 190.0 250.0)" text-anchor="middle">H = 1200 mm</text>
+<text x="210.0" y="84" font-size="11" fill="#333">1 cánh ~ 270 x 1180 (Giả định)</text>
+<text x="210.0" y="100" font-size="11" fill="#333">1 đợt cố định (xanh) +</text>
+<text x="210.0" y="116" font-size="11" fill="#333">1 thanh treo (nâu), nét đứt</text>
+<text x="70" y="460" font-size="12" fill="#333">Mặt trước, tỉ lệ 1:3,3. Sâu D = 600 mm (không thấy ở mặt trước).</text>
+<text x="70" y="478" font-size="11" fill="#777">Sơ đồ nhóm tự vẽ. Cam: khóa + núm; xám: bản lề, tai khóa; nét đứt: bên trong.</text>
+</svg>

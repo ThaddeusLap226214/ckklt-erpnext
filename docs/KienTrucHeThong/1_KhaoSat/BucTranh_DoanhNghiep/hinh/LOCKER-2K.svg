@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="383" height="679" viewBox="0 0 383 679" font-family="Arial,Helvetica,sans-serif">
+<defs><pattern id="diam" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M4 1 L7 4 L4 7 L1 4 Z" fill="#444"/></pattern></defs>
+<rect width="383" height="679" fill="#fff"/>
+<text x="70" y="26" font-size="17" font-weight="bold">LOCKER-2K - Tủ quần áo 2 khoang</text>
+<text x="70" y="46" font-size="12" fill="#444">Thép SPCC 0,6 mm, hàn liền, sơn tĩnh điện ghi sáng</text>
+<rect x="70" y="70" width="113.39999999999999" height="544.5" fill="#f2f4f6" stroke="#222" stroke-width="2"/>
+<rect x="73.0" y="614.5" width="9.0" height="4.5" fill="#444"/>
+<rect x="171.39999999999998" y="614.5" width="9.0" height="4.5" fill="#444"/>
+<rect x="74.2" y="70.84" width="105.0" height="270.9" fill="#dfe6ec" stroke="#222" stroke-width="1.5"/>
+<rect x="73.3" y="85.24" width="3.8" height="7.199999999999999" fill="#777"/>
+<rect x="73.3" y="202.69" width="3.8" height="7.199999999999999" fill="#777"/>
+<rect x="73.3" y="320.14" width="3.8" height="7.199999999999999" fill="#777"/>
+<rect x="161.2" y="193.54" width="10.6" height="24.599999999999998" rx="3" fill="#e8742a" stroke="#222"/>
+<rect x="170.2" y="220.84" width="4.2" height="5.3999999999999995" fill="#777"/>
+<rect x="74.2" y="343.0" width="105.0" height="270.9" fill="#dfe6ec" stroke="#222" stroke-width="1.5"/>
+<rect x="73.3" y="357.40000000000003" width="3.8" height="7.199999999999999" fill="#777"/>
+<rect x="73.3" y="474.84999999999997" width="3.8" height="7.199999999999999" fill="#777"/>
+<rect x="73.3" y="592.3" width="3.8" height="7.199999999999999" fill="#777"/>
+<rect x="161.2" y="465.7" width="10.6" height="24.599999999999998" rx="3" fill="#e8742a" stroke="#222"/>
+<rect x="170.2" y="493.0" width="4.2" height="5.3999999999999995" fill="#777"/>
+<line x1="77.2" y1="103.0" x2="176.2" y2="103.0" stroke="#b4401a" stroke-width="3" stroke-dasharray="2,4"/>
+<line x1="77.2" y1="196.0" x2="176.2" y2="196.0" stroke="#1a5fb4" stroke-width="2" stroke-dasharray="5,3"/>
+<line x1="77.2" y1="373.0" x2="176.2" y2="373.0" stroke="#b4401a" stroke-width="3" stroke-dasharray="2,4"/>
+<line x1="77.2" y1="469.0" x2="176.2" y2="469.0" stroke="#1a5fb4" stroke-width="2" stroke-dasharray="5,3"/>
+<line x1="70" y1="60" x2="183.39999999999998" y2="60" stroke="#c00" stroke-width="1.5"/>
+<line x1="70" y1="56" x2="70" y2="64" stroke="#c00"/><line x1="183.39999999999998" y1="56" x2="183.39999999999998" y2="64" stroke="#c00"/>
+<text x="126.69999999999999" y="55" font-size="12" fill="#c00" text-anchor="middle">W = 378 mm</text>
+<line x1="199.39999999999998" y1="70" x2="199.39999999999998" y2="619.0" stroke="#c00" stroke-width="1.5"/>
+<line x1="195.39999999999998" y1="70" x2="203.39999999999998" y2="70" stroke="#c00"/><line x1="195.39999999999998" y1="619.0" x2="203.39999999999998" y2="619.0" stroke="#c00"/>
+<text x="213.39999999999998" y="344.5" font-size="12" fill="#c00" transform="rotate(90 213.39999999999998 344.5)" text-anchor="middle">H = 1830 mm</text>
+<text x="233.39999999999998" y="84" font-size="11" fill="#333">2 cánh 350 x 903</text>
+<text x="233.39999999999998" y="100" font-size="11" fill="#333">mỗi khoang: 1 đợt (xanh) +</text>
+<text x="233.39999999999998" y="116" font-size="11" fill="#333">1 suốt treo áo (nâu), nét đứt</text>
+<text x="70" y="649" font-size="12" fill="#333">Mặt trước, tỉ lệ 1:3,3. Sâu D = 457 mm (không thấy ở mặt trước).</text>
+<text x="70" y="667" font-size="11" fill="#777">Sơ đồ nhóm tự vẽ. Cam: khóa + núm; xám: bản lề, tai khóa; nét đứt: bên trong.</text>
+</svg>

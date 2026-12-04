@@ -1,0 +1,107 @@
+# Nhật ký thực hiện — Claude thao tác, người dùng theo dõi
+
+Mỗi mục ghi theo đúng thứ tự thời gian: **làm gì → lệnh / API nào → thay đổi gì → dữ liệu nằm ở đâu**.
+Đọc từ trên xuống là thấy toàn bộ trình tự dựng hệ thống và luồng dữ liệu.
+
+Ký hiệu nơi thao tác:
+- `[Windows]` — chạy trên máy Windows (PowerShell)
+- `[Docker]` — lệnh điều khiển container
+- `[Container]` — lệnh chạy **bên trong** một container (qua `docker compose exec`)
+- `[API]` — gọi giao diện lập trình REST của ERPNext tại `http://localhost:8080`
+- `[Git]` — thao tác trên bản clone chỉ-để-đọc trong `repo/`
+
+---
+
+## GIAI ĐOẠN A — Dựng hệ thống
+
+### Buổi 1 — 22/09/2026
+
+| # | Nơi | Làm gì | Lệnh / thao tác | Kết quả / dữ liệu nằm ở đâu |
+|---|---|---|---|---|
+| 1 | `[Windows]` | Kiểm tra Docker có chưa | `Get-Command docker`, kiểm tra `C:\Program Files\Docker` | Chưa có Docker. Có `winget` (trình cài phần mềm dòng lệnh của Windows) |
+| 2 | `[Windows]` | Cài Docker Desktop | `winget install -e --id Docker.DockerDesktop --accept-package-agreements --accept-source-agreements` | winget tìm ra bản **4.91.0**, bắt đầu tải bộ cài 628 MB qua Delivery Optimization (dịch vụ tải của Windows) |
+| 3 | `[Git]` | Clone bộ cấu hình Docker của Frappe | `git clone --depth 1 https://github.com/frappe/frappe_docker.git` (trong `repo/`) | Thư mục mới `repo/frappe_docker`, commit `c74f28d` (17/09/2026). File `pwd.yml` dùng 3 image: `frappe/erpnext:v16.35.0`, `mariadb:11.8`, `redis:6.2-alpine` |
+| 4 | `[Git]` | Chuyển mã nguồn ERPNext về đúng phiên bản sẽ cài | `git fetch --depth 1 origin tag v16.35.0` → `git switch --detach v16.35.0` (trong `repo/erpnext`) | `git describe --tags` = `v16.35.0`. **Phát hiện:** bản này **không có** thư mục `services/` và `scheduling/` như nhánh `develop` |
+| 5 | — | Tra lại vị trí hàm lõi trên v16.35.0 | `grep` trong `erpnext/manufacturing/doctype/` | Toàn bộ logic nằm ở file `.py` chính của DocType (ví dụ `get_items_for_material_requests()` ở `production_plan.py` dòng 1745). Hàm kiểm tra năng lực ở `work_order.py` → `prepare_data_for_job_card()` — **cùng logic** với `develop` |
+| 6 | — | Cập nhật bài trình bày | Sửa mục 4.5 và 5 của `docs/TrinhBay_DeTai3.md` | Bảng ánh xạ ghi theo v16.35.0, có số dòng |
+| 7 | `[Internet]` | Tìm dữ liệu thật cho xưởng | Tra cứu web | Sản phẩm tham chiếu **Hòa Phát TU986**, giá thép, khóa, dây hàn, sơn, điện, lương, lịch nghỉ lễ 2026 → ghi vào `docs/NguonDuLieu_MasterData.md` |
+| 8 | `[Windows]` | Kiểm tra tiến độ tải Docker | `Get-DeliveryOptimizationStatus` | Sau 6 phút mới tải 70 / 628 MB (~0,2 MB/giây) |
+| 9 | `[Windows]` | Đo tốc độ mạng bằng cách tải thẳng | `curl` tải thử 20 giây | Chỉ 1,4 MB / 20 giây → **mạng chậm là nguyên nhân**, không phải do winget |
+| 10 | `[Windows]` | **Dừng** tiến trình cài theo yêu cầu người dùng | Dừng tác vụ `winget` | Docker **chưa cài**. Dừng để hộp thoại quyền quản trị (UAC) không bật lên khi không có người ở máy |
+
+**Dừng tại:** bước ① Giai đoạn A (cài Docker). Lần sau: cần mạng nhanh hơn, hoặc chọn phương án khác (xem `CLAUDE.md` mục 9).
+
+### Buổi 2 — 27/09/2026
+
+| # | Nơi | Làm gì | Lệnh / thao tác | Kết quả / dữ liệu nằm ở đâu |
+|---|---|---|---|---|
+| 11 | `[Windows]` | Cài lại Docker Desktop (mạng đã nhanh hơn) | `winget install -e --id Docker.DockerDesktop` | Cài xong bản **4.91.0**. Tài khoản Windows đã nằm sẵn trong nhóm `docker-users` nên không phải đăng xuất |
+| 12 | `[Windows]` | Khởi động Docker Desktop | `Start-Process "...\Docker Desktop.exe"` | Lần gọi đầu không lên; gọi lại thì chạy (PID 2056). Động cơ Docker (Docker Engine) sẵn sàng, bản **29.8.0** |
+| 13 | `[Docker]` | Dựng ERPNext lần 1 | `docker compose -f pwd.yml up -d` | **Lỗi**: `docker-credential-desktop not found` — Git Bash chưa có thư mục `resources\bin` của Docker trong biến PATH |
+| 14 | `[Docker]` | Dựng lại sau khi bổ sung PATH | `export PATH=$PATH:"/c/Program Files/Docker/Docker/resources/bin"` rồi chạy lại | Kéo về 3 image: `frappe/erpnext:v16.35.0` (4,1 GB), `mariadb:11.8` (458 MB), `redis:6.2-alpine` (41,7 MB) |
+| 15 | `[Docker]` | Kiểm tra container | `docker compose -f pwd.yml ps` | 10 container **Up** + `create-site` đang tạo site. `db` đã `healthy` |
+| 16 | — | Viết script nạp dữ liệu | Tạo `scripts/` | `erp_client.py` (gọi REST API), `du_lieu_xuong.py` (số liệu nền), `chay_setup_wizard.py`, `nap_du_lieu.py`, `chay_mrp.py` |
+| 17 | — | Đối chiếu tên trường với mã nguồn v16.35.0 | Đọc các file `.json` của DocType | Workstation dùng `hour_rate` + bảng con `working_hours`; BOM Item bắt buộc `item_code`, `qty`, `uom`, `rate`; BOM Operation bắt buộc `operation`, `time_in_mins` |
+| 18 | — | Tra tên hàm các nút bấm của Production Plan | Đọc `production_plan.js` | Nút gọi hàm của chính tài liệu: `get_items`, `get_sub_assembly_items`, `make_material_request`, `make_work_order` → script gọi lại đúng các hàm này qua `run_doc_method` |
+
+### Buổi 2 (tiếp) — 27/09/2026: nạp dữ liệu và chạy MRP
+
+| # | Nơi | Làm gì | Lệnh / API | Kết quả / dữ liệu nằm ở đâu |
+|---|---|---|---|---|
+| 19 | `[Docker]` | Tạo site và cài app | container `create-site` | Site `frontend`, cài `frappe` rồi `erpnext` 16.35.0. Dữ liệu nằm trong volume Docker (MariaDB) |
+| 20 | `[API]` | Thiết lập ban đầu | `frappe.desk.page.setup_wizard.setup_wizard.setup_complete` | Công ty CKKLT, năm tài chính 2026, hệ thống tài khoản → bảng `tabCompany`, `tabFiscal Year`, `tabAccount` |
+| 21 | `[API]` | Nạp dữ liệu nền | `scripts/1_ERPNext/nap_du_lieu.py` | 4 UOM, 3 nhóm vật tư, 5 kho, 10 Item, lịch nghỉ 2026, 7 Workstation, 7 Operation, 3 BOM, 4 NCC, 1 khách → các bảng `tabItem`, `tabWarehouse`, `tabBOM`… |
+| 22 | `[API]` | Kiểm tra nổ định mức | đọc `BOM-LOCKER-6N-001` | 1 tủ = 24,36 kg thép + 12 bản lề + 6 khóa (bảng `tabBOM Explosion Item`) — khớp tính tay |
+| 23 | `[API]` | Đơn bán hàng 100 tủ | `POST /api/resource/Sales Order` | `SAL-ORD-2026-00001` |
+| 24 | `[API]` | Kế hoạch sản xuất | `run_doc_method` → `get_sub_assembly_items`, `get_items_for_material_requests` | `MFG-PP-2026-00003`: 100 thân + 600 cánh; 8 dòng vật tư cần mua |
+| 25 | — | **Phát hiện 1** | — | Hàm của nút bấm chỉ sửa tài liệu trong bộ nhớ, trả về ở khóa `docs`; phải tự lưu lại như khi bấm Save |
+| 26 | `[API]` | Mua hàng | `scripts/1_ERPNext/mua_hang.py` | 1 Material Request → 4 Purchase Order (theo NCC) → 4 Purchase Receipt → tồn kho thép **2.436 kg** (bảng `tabBin`, `tabStock Ledger Entry`) |
+| 27 | `[API]` | Lệnh sản xuất | `make_work_order` + đặt kho WIP | 3 Work Order; 9 Job Card **tự sinh kèm lịch máy** (bảng `tabJob Card`) |
+| 28 | — | **Phát hiện 2** | lỗi `OverlapError` | Không cho hai phiếu công đoạn chồng giờ trên cùng trạm máy → ràng buộc năng lực ở mức dữ liệu |
+| 29 | — | **Phát hiện 3** | lỗi chi phí 10,3 tỷ | `bom.py get_additional_costs` nhân tổng chi phí thực tế với số lượng → thổi gấp `qty` lần. Đã sửa về chi phí kế hoạch/đơn vị × số lượng |
+| 30 | `[API]` | Hoàn thành sản xuất | `scripts/1_ERPNext/hoan_thanh_san_xuat.py` | 6 Stock Entry: 600 cánh (58,685 tr) → 100 thân (54,253 tr) → **100 tủ trong kho thành phẩm, 133.771.666 đ** = 1.337.717 đ/tủ |
+
+**Đã xong Giai đoạn A → D của kế hoạch.** Báo cáo đầy đủ: `docs/BAO-CAO-ChayHeThong-27-09.md`.
+
+
+---
+
+## GIAI ĐOẠN KIẾN TRÚC — thao tác trên file và script (không chạm ERPNext, không chạm DB)
+
+### 27/10/2026 — chạy lại mô hình, gom bản cũ
+
+| # | Nơi | Làm gì | Lệnh | Thay đổi gì → nằm ở đâu |
+|---|---|---|---|---|
+| 1 | `[Windows]` | Sao lưu trước khi sửa | `cp mo_hinh_quy_mo.py ketqua/kq_*.md` | Bản cũ ở `scripts/2_MoHinh_DoanhNghiep/_cu/truoc_bo_IT_27-10/` (khôi phục: chép ngược lại) |
+| 2 | `[Windows]` | Bỏ IT thuê ngoài, thêm chữ ký số | sửa hằng `QUAN_LY` trong `mo_hinh_quy_mo.py` | Chi quản lý 7,06 → 4,24 tr/tháng |
+| 3 | `[Windows]` | Chạy lại 4 script mô hình | `python -X utf8 <script>.py > ketqua/<kq>.md` (chạy trong `scripts/2_MoHinh_DoanhNghiep/`) | Thoát mã 0; lãi sau thuế 70,7 → **73,0**, tiền dư 95,0 → **97,4** tr/tháng; chi phí chuyển đổi 885.910 → 883.740 đ/tủ |
+| 4 | `[Windows]` | Thay số cũ trong file hiện hành | script tạm thay chuỗi, in `MISS` nếu không khớp (0 MISS), xóa sau khi chạy | Bức tranh, SanPham_ChiTiet, NguonThamKhao, NguonLuc, kịch bản tháng 11 (báo cáo tháng), BAO-CAO-1b |
+| 5 | `[Windows]` | Gom bản cũ về một chỗ | `mv` | `docs/KienTrucHeThong/_cu/` gồm `1_HienTrang_truoc-26-10/`, `2_YeuCau_06-20-10/`, `3_KienTruc_06-20-10/`, `9_BaoCao_06-20-10/` (không xóa file nào) |
+| 6 | `[Windows]` | Sửa đường dẫn tới file đã chuyển | script tạm thay chuỗi, rồi kiểm mọi liên kết `.md` | 0 liên kết hỏng trong file hiện hành; `scripts/3_VeHinh`, `scripts/4_Slide` còn trỏ đường dẫn cũ (ghi ở `scripts/README.md`) |
+| 7 | `[Windows]` | Viết lại ghi chú cá nhân | sao lưu rồi viết lại `CLAUDE.local.md` (270 → ~110 dòng) | Bản đầy đủ cũ: `docs/_cu/CLAUDE-local_lich-su_den-27-10.md` |
+
+### 27/10/2026 — Bước 3 kiến trúc tổng thể: kiểm chứng + vẽ sơ đồ bản 1
+
+| # | Nơi | Thao tác | Lệnh | Kết quả |
+|---|---|---|---|---|
+| 1 | `[Windows]` | Tải mã nguồn Frappe HR **chỉ để đọc** (như `repo/erpnext`, `repo/frappe`) | `git clone --depth 1 --branch version-16 https://github.com/frappe/hrms.git repo/hrms` | Commit 5c72c06 (22/10/2026). Không sửa gì; xóa thư mục là gỡ |
+| 2 | `[Windows]` | Kiểm ERPNext, Frappe HR, Frappe (đọc file) | `ls`, `grep`, đọc `.json` DocType | Kết quả: `docs/KienTrucHeThong/3_KienTruc/KienTruc_TongThe.md` mục 5.2 |
+| 3 | `[Windows]` | Vẽ sơ đồ tổng thể bản 1 | `python -X utf8 ve_sodo_tongthe.py` (trong `scripts/3_VeHinh/`; ảnh PNG chụp bằng Edge chạy ẩn) | `docs/KienTrucHeThong/3_KienTruc/hinh/SoDo_TongThe.{svg,drawio,png}` |
+
+## 13/11/2026 — Kiểm repo và ERPNext đang chạy có bị tùy biến không (chỉ đọc, không ghi DB)
+
+| # | Nơi | Thao tác | Lệnh | Kết quả |
+|---|---|---|---|---|
+| 1 | `[Git]` | Kiểm 4 repo có bị sửa | `git status --short --ignored`, `git ls-files -v` (cờ skip/assume), `git describe` | `erpnext` v16.35.0, `hrms` v16.52.0, `frappe`, `frappe_docker`: **0 file sửa**, 0 cờ ẩn |
+| 2 | `[Docker]` | Bật lại ERPNext | Mở Docker Desktop → `docker compose -f pwd.yml up -d` | Site `frontend` chạy; app cài: `frappe 16.35.0`, `erpnext 16.35.0` (**chưa cài Frappe HR**) |
+| 3 | `[Docker]` | Đếm tùy biến trong CSDL (chỉ `SELECT`) | `bench --site frontend mariadb` | Custom Field 12 · Property Setter 181 · DocType tự tạo 0 · Server/Client Script 0 · Workflow 0 · Custom DocPerm 0 · báo cáo tự tạo 0 |
+| 4 | `[Docker]` | Xem nguồn gốc 12 Custom Field + 181 Property Setter | `SELECT … creation, owner, is_system_generated` | Tất cả tạo **27/09 15:08–15:09** (lúc cài app) và **16:40** (lúc Setup Wizard tạo Company); Property Setter đều `is_system_generated = 1` → **do hệ thống sinh, không ai cấu hình tay** |
+| 5 | `[Docker]` | So mã `apps/erpnext` trong container với `repo/erpnext` | `md5sum` trong container → `scripts/1_ERPNext/so_ma_container_voi_repo.py` | 4.407 file trùng tên: **0 file khác nội dung**; 40 file chỉ có trong container = JS đã đóng gói (`public/dist`, `public/banking/assets`) — sinh khi build image |
+
+## 16/11/2026 — Sao lưu và xóa site `frontend` (dựng 27/09) để tự tay dựng lại từ đầu (Lập quyết)
+
+| # | Nơi | Thao tác | Lệnh | Kết quả / cách khôi phục |
+|---|---|---|---|---|
+| 1 | `[Docker]` | Sao lưu site `frontend` kèm tệp | `bench --site frontend backup --with-files` → `docker cp` | `Project/saoluu/2026-11-16_site-frontend/`: CSDL `.sql.gz` (976 KiB, `gzip -t` OK), 2 file `.tar` tệp, `site_config_backup.json` (**có mật khẩu CSDL — không chép ra ngoài**) |
+| 2 | `[Docker]` | Xóa toàn bộ container + volume | `docker compose -f pwd.yml down -v` | Mất site `frontend` (dữ liệu 27/09: 10 Item, 3 BOM, đơn 100 tủ). Image giữ nguyên. **Khôi phục:** tạo site mới rồi `bench --site <site> restore <file .sql.gz> --with-public-files … --with-private-files …` |
+| 3 | `[Docker]` | Bật lại, **không** chạy dịch vụ `create-site` | `docker compose -f pwd.yml up -d backend configurator db frontend queue-long queue-short redis-queue redis-cache scheduler websocket` | Bench `/home/frappe/frappe-bench`: `apps/` = `erpnext`, `frappe`; `sites/` **chưa có site nào** |

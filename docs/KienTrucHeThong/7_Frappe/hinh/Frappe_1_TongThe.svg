@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1075" viewBox="0 0 1600 1075">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1600" height="1075" fill="#f8fafc"/>
+<text x="800.0" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#111827" text-anchor="middle">Sơ đồ 1 — Tổng thể Frappe: một bộ cài, nhiều đơn vị dùng (vẽ lại theo cách hiểu, 10/11/2026)</text>
+<rect x="30" y="70" width="1190" height="100" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="42" y="94" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2937">Giao diện người dùng<tspan font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#4b5563" dx="8">trình duyệt web</tspan></text>
+<text x="1208" y="92" font-family="Segoe UI, Arial, sans-serif" font-style="italic" fill="#94a3b8" font-size="12" text-anchor="end">khối gom</text>
+<rect x="30" y="210" width="300" height="400" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="42" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2937">Cấu hình &amp; môi trường<tspan font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#4b5563" dx="8"></tspan></text>
+<text x="318" y="232" font-family="Segoe UI, Arial, sans-serif" font-style="italic" fill="#94a3b8" font-size="12" text-anchor="end">khối gom</text>
+<rect x="360" y="210" width="900" height="400" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="372" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2937">Nhiều khách thuê (Multi-Tenant)<tspan font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#4b5563" dx="8">mã dùng chung · dữ liệu tách riêng từng site</tspan></text>
+<text x="1248" y="232" font-family="Segoe UI, Arial, sans-serif" font-style="italic" fill="#94a3b8" font-size="12" text-anchor="end">khối gom</text>
+<rect x="375" y="255" width="495" height="335" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+<text x="387" y="279" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#1f2937">bench-instance-1<tspan font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#4b5563" dx="8"></tspan></text>
+<text x="858" y="277" font-family="Consolas, monospace" fill="#4338ca" font-size="12" text-anchor="end">frappe-bench/</text>
+<rect x="385" y="295" width="130" height="285" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8"/>
+<text x="397" y="319" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#1f2937">apps/<tspan font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#4b5563" dx="8">mã</tspan></text>
+<rect x="560" y="295" width="300" height="285" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8"/>
+<text x="572" y="319" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#1f2937">sites/<tspan font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#4b5563" dx="8">dữ liệu</tspan></text>
+<rect x="885" y="255" width="360" height="335" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+<text x="897" y="279" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#1f2937">bench-instance-2<tspan font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#4b5563" dx="8"></tspan></text>
+<text x="1233" y="277" font-family="Consolas, monospace" fill="#4338ca" font-size="12" text-anchor="end">frappe-bench/</text>
+<rect x="895" y="295" width="130" height="285" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8"/>
+<text x="907" y="319" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#1f2937">apps/<tspan font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#4b5563" dx="8">mã</tspan></text>
+<rect x="1070" y="295" width="150" height="285" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8"/>
+<text x="1082" y="319" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#1f2937">sites/<tspan font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#4b5563" dx="8">dữ liệu</tspan></text>
+<rect x="1310" y="210" width="260" height="400" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="1322" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2937">Lập lịch &amp; việc nền<tspan font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#4b5563" dx="8"></tspan></text>
+<text x="1558" y="232" font-family="Segoe UI, Arial, sans-serif" font-style="italic" fill="#94a3b8" font-size="12" text-anchor="end">khối gom</text>
+<rect x="360" y="690" width="900" height="70" rx="6" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="1248" y="712" font-family="Consolas, monospace" fill="#4338ca" font-size="12" text-anchor="end">bench</text>
+<rect x="30" y="800" width="1540" height="92" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="42" y="824" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2937">Dịch vụ nền<tspan font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#4b5563" dx="8">bench cấu hình</tspan></text>
+<text x="1558" y="822" font-family="Segoe UI, Arial, sans-serif" font-style="italic" fill="#94a3b8" font-size="12" text-anchor="end">khối gom</text>
+<rect x="30" y="915" width="1540" height="72" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="42" y="939" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2937">Nền máy chủ<tspan font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#4b5563" dx="8"></tspan></text>
+<text x="1558" y="937" font-family="Segoe UI, Arial, sans-serif" font-style="italic" fill="#94a3b8" font-size="12" text-anchor="end">khối gom</text>
+<polyline points="1220,120 1310,120" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<polyline points="510,435 560,435" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="1020,435 1070,435" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="1440,170 1440,210" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<polyline points="810,170 810,210" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="330,410 360,410" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="1260,410 1310,410" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="360,725 180,725 180,610" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<polyline points="450,690 450,610" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<polyline points="800,690 800,610" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<polyline points="1260,725 1440,725 1440,610" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<polyline points="490,760 490,800" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<polyline points="1020,925 1020,760" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<rect x="50" y="100" width="370" height="58" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="235.0" y="125.2" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">Desk</text><text x="235.0" y="142.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">giao diện làm việc nội bộ: biểu mẫu, danh sách, báo cáo</text>
+<rect x="440" y="100" width="370" height="58" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="625.0" y="125.2" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">Website</text><text x="625.0" y="142.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">trang công khai, cổng cho khách</text>
+<rect x="830" y="100" width="370" height="58" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="1015.0" y="125.2" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">API</text><text x="1015.0" y="142.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">phần mềm khác gọi vào lấy / ghi dữ liệu</text>
+<rect x="1310" y="70" width="260" height="100" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="1440.0" y="107.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">Hàng đợi việc nền</text><text x="1440.0" y="125.4" font-family="Consolas, monospace" font-size="13" fill="#1f2937" text-anchor="middle">redis-queue</text><text x="1440.0" y="142.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">ảnh gốc: Request Queue</text>
+<rect x="50" y="255" width="260" height="70" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="180.0" y="286.2" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">common_site_config.json</text><text x="180.0" y="303.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">chung cho mọi site</text>
+<rect x="50" y="341" width="260" height="70" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="180.0" y="372.2" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">site_config.json</text><text x="180.0" y="389.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">riêng từng site: dùng CSDL nào…</text>
+<rect x="50" y="427" width="260" height="70" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="180.0" y="458.2" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">config/</text><text x="180.0" y="475.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">cấu hình Redis, nginx, giám sát tiến trình</text>
+<rect x="50" y="513" width="260" height="70" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="180.0" y="544.2" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">env/</text><text x="180.0" y="561.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">Python riêng của bench: thư viện, Gunicorn</text>
+<rect x="390" y="330" width="120" height="60" rx="4" fill="#fde2e1" stroke="#d93025" stroke-width="1.6"/>
+<text x="450.0" y="356.2" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">frappe</text><text x="450.0" y="373.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">khung nền · bắt buộc</text>
+<rect x="390" y="400" width="120" height="60" rx="4" fill="#ece4fb" stroke="#7c4dff" stroke-width="1.6"/>
+<text x="450.0" y="418.1" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">erpnext</text><text x="450.0" y="435.1" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">nghiệp vụ</text><text x="450.0" y="451.3" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">doanh nghiệp</text>
+<rect x="390" y="470" width="120" height="60" rx="4" fill="#dcecfd" stroke="#1e88e5" stroke-width="1.6"/>
+<text x="450.0" y="496.2" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">app tự viết</text><text x="450.0" y="513.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">xây trên Frappe</text>
+<rect x="390" y="540" width="120" height="36" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="450.0" y="553.6" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">một bản mã,</text><text x="450.0" y="569.8" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">mọi site dùng chung</text>
+<rect x="565" y="330" width="130" height="108" rx="4" fill="#fdf0d5" stroke="#c9971c" stroke-width="1.6"/>
+<text x="630.0" y="361.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">site A</text><text x="630.0" y="379.4" font-family="Consolas, monospace" font-size="13" fill="#1f2937" text-anchor="middle">congty-a.vn</text><text x="630.0" y="396.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">CSDL riêng · tệp riêng</text>
+<rect x="575" y="416" width="14" height="14" fill="#d93025"/>
+<rect x="595" y="416" width="14" height="14" fill="#7c4dff"/>
+<rect x="715" y="330" width="130" height="108" rx="4" fill="#fdf0d5" stroke="#c9971c" stroke-width="1.6"/>
+<text x="780.0" y="361.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">site B</text><text x="780.0" y="379.4" font-family="Consolas, monospace" font-size="13" fill="#1f2937" text-anchor="middle">congty-b.vn</text><text x="780.0" y="396.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">CSDL riêng · tệp riêng</text>
+<rect x="725" y="416" width="14" height="14" fill="#d93025"/>
+<rect x="745" y="416" width="14" height="14" fill="#7c4dff"/>
+<rect x="765" y="416" width="14" height="14" fill="#1e88e5"/>
+<rect x="565" y="452" width="130" height="108" rx="4" fill="#fdf0d5" stroke="#c9971c" stroke-width="1.6"/>
+<text x="630.0" y="483.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">site C</text><text x="630.0" y="501.4" font-family="Consolas, monospace" font-size="13" fill="#1f2937" text-anchor="middle">congty-c.vn</text><text x="630.0" y="518.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">CSDL riêng · tệp riêng</text>
+<rect x="575" y="538" width="14" height="14" fill="#d93025"/>
+<rect x="595" y="538" width="14" height="14" fill="#1e88e5"/>
+<rect x="715" y="452" width="130" height="108" rx="4" fill="#fdf0d5" stroke="#c9971c" stroke-width="1.6"/>
+<text x="780.0" y="483.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">site D</text><text x="780.0" y="501.4" font-family="Consolas, monospace" font-size="13" fill="#1f2937" text-anchor="middle">congty-d.vn</text><text x="780.0" y="518.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">CSDL riêng · tệp riêng</text>
+<rect x="725" y="538" width="14" height="14" fill="#d93025"/>
+<rect x="900" y="330" width="120" height="60" rx="4" fill="#fde2e1" stroke="#d93025" stroke-width="1.6"/>
+<text x="960.0" y="356.2" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">frappe</text><text x="960.0" y="373.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">khung nền · bắt buộc</text>
+<rect x="900" y="400" width="120" height="60" rx="4" fill="#dcecfd" stroke="#1e88e5" stroke-width="1.6"/>
+<text x="960.0" y="426.2" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">app tự viết</text><text x="960.0" y="443.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">xây trên Frappe</text>
+<rect x="900" y="470" width="120" height="36" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="960.0" y="483.6" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">một bản mã,</text><text x="960.0" y="499.8" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">mọi site dùng chung</text>
+<rect x="1075" y="330" width="130" height="108" rx="4" fill="#fdf0d5" stroke="#c9971c" stroke-width="1.6"/>
+<text x="1140.0" y="361.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">site E</text><text x="1140.0" y="379.4" font-family="Consolas, monospace" font-size="13" fill="#1f2937" text-anchor="middle">congty-e.vn</text><text x="1140.0" y="396.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">CSDL riêng · tệp riêng</text>
+<rect x="1085" y="416" width="14" height="14" fill="#d93025"/>
+<rect x="1105" y="416" width="14" height="14" fill="#1e88e5"/>
+<rect x="1075" y="452" width="130" height="108" rx="4" fill="#fdf0d5" stroke="#c9971c" stroke-width="1.6"/>
+<text x="1140.0" y="483.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">site F</text><text x="1140.0" y="501.4" font-family="Consolas, monospace" font-size="13" fill="#1f2937" text-anchor="middle">congty-f.vn</text><text x="1140.0" y="518.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">CSDL riêng · tệp riêng</text>
+<rect x="1085" y="538" width="14" height="14" fill="#d93025"/>
+<rect x="1330" y="255" width="220" height="80" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="1440.0" y="283.1" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">scheduler</text><text x="1440.0" y="300.1" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">đến giờ → đặt việc</text><text x="1440.0" y="316.3" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">vào hàng đợi</text>
+<rect x="1330" y="350" width="220" height="80" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="1440.0" y="378.1" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">worker</text><text x="1440.0" y="395.1" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">lấy việc ra chạy</text><text x="1440.0" y="411.3" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">hàng default · short · long</text>
+<rect x="1330" y="445" width="220" height="150" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+
+<rect x="1352" y="462" width="22" height="22" rx="4" fill="#fdf0d5" stroke="#c9971c" stroke-width="1.6"/>
+
+<rect x="1382" y="462" width="22" height="22" rx="4" fill="#fdf0d5" stroke="#c9971c" stroke-width="1.6"/>
+
+<rect x="1412" y="462" width="22" height="22" rx="4" fill="#fde2e1" stroke="#d93025" stroke-width="1.6"/>
+
+<rect x="1442" y="462" width="22" height="22" rx="4" fill="#fdf0d5" stroke="#c9971c" stroke-width="1.6"/>
+
+<rect x="1472" y="462" width="22" height="22" rx="4" fill="#ece4fb" stroke="#7c4dff" stroke-width="1.6"/>
+
+<rect x="1502" y="462" width="22" height="22" rx="4" fill="#fdf0d5" stroke="#c9971c" stroke-width="1.6"/>
+
+<rect x="1352" y="492" width="22" height="22" rx="4" fill="#dcecfd" stroke="#1e88e5" stroke-width="1.6"/>
+
+<rect x="1382" y="492" width="22" height="22" rx="4" fill="#fdf0d5" stroke="#c9971c" stroke-width="1.6"/>
+
+<rect x="1412" y="492" width="22" height="22" rx="4" fill="#fdf0d5" stroke="#c9971c" stroke-width="1.6"/>
+
+<rect x="1442" y="492" width="22" height="22" rx="4" fill="#fde2e1" stroke="#d93025" stroke-width="1.6"/>
+
+<rect x="1472" y="492" width="22" height="22" rx="4" fill="#fdf0d5" stroke="#c9971c" stroke-width="1.6"/>
+
+<rect x="1502" y="492" width="22" height="22" rx="4" fill="#fdf0d5" stroke="#c9971c" stroke-width="1.6"/>
+
+<text x="1440.0" y="555.6" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">mỗi việc gắn với một site</text><text x="1440.0" y="571.8" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">(màu theo site / app)</text>
+<text x="810.0" y="721.2" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">bench — công cụ quản trị bằng dòng lệnh</text><text x="810.0" y="738.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">dựng bộ cài · thêm / bớt app, site · bật lịch · khởi động, cập nhật</text>
+<rect x="240" y="830" width="235" height="52" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="357.5" y="852.2" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">MariaDB</text><text x="357.5" y="869.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">lưu bền · mỗi site một CSDL</text>
+<rect x="505" y="830" width="235" height="52" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="622.5" y="852.2" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">Redis</text><text x="622.5" y="869.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">lưu tạm: bộ đệm · hàng đợi</text>
+<rect x="770" y="830" width="235" height="52" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="887.5" y="852.2" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">nginx</text><text x="887.5" y="869.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">cổng vào: chia yêu cầu, chuyển tên miền</text>
+<rect x="1035" y="830" width="235" height="52" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="1152.5" y="852.2" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">wkhtmltopdf / Chrome</text><text x="1152.5" y="869.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">gọi khi in: biểu mẫu → PDF</text>
+<rect x="1300" y="830" width="235" height="52" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="1417.5" y="852.2" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">fail2ban</text><text x="1417.5" y="869.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">chặn dò mật khẩu (tùy chọn)</text>
+<rect x="200" y="925" width="640" height="52" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="520.0" y="946.6" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">Chạy suốt khi hệ thống phục vụ</text><text x="520.0" y="964.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2937" text-anchor="middle">hệ điều hành (Linux / macOS)  ·  Python  ·  Node.js</text>
+<rect x="870" y="925" width="610" height="52" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="1175.0" y="946.6" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">Chỉ dùng lúc cài đặt, cập nhật</text><text x="1175.0" y="964.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2937" text-anchor="middle">Git  ·  uv / pip  ·  Yarn</text>
+<rect x="1216.1" y="99.0" width="97.8" height="18" fill="#f8fafc"/>
+<text x="1265.0" y="111.7" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">gửi việc nặng</text>
+<rect x="505.9" y="414.0" width="58.2" height="18" fill="#f8fafc"/>
+<text x="535.0" y="426.7" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">cài vào</text>
+<rect x="1015.9" y="414.0" width="58.2" height="18" fill="#f8fafc"/>
+<text x="1045.0" y="426.7" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">cài vào</text>
+<rect x="1387.8" y="181.0" width="104.4" height="18" fill="#f8fafc"/>
+<text x="1440.0" y="193.7" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">đặt / lấy việc</text>
+<rect x="632.4" y="181.0" width="355.2" height="18" fill="#f8fafc"/>
+<text x="810.0" y="193.7" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">yêu cầu (qua nginx) → Frappe chọn site theo tên miền</text>
+<rect x="127.8" y="646.0" width="104.4" height="18" fill="#f8fafc"/>
+<text x="180.0" y="658.7" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">setup · config</text>
+<rect x="351.6" y="633.0" width="196.8" height="34" fill="#f8fafc"/>
+<text x="450.0" y="645.6" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">app: get-app · new-app</text><text x="450.0" y="661.8" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">(un)install-app · remove-app</text>
+<rect x="675.2" y="641.0" width="249.6" height="18" fill="#f8fafc"/>
+<text x="800.0" y="653.7" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">site: new-site · drop-site · migrate</text>
+<rect x="1335.0" y="633.0" width="210.0" height="34" fill="#f8fafc"/>
+<text x="1440.0" y="645.6" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">enable-scheduler</text><text x="1440.0" y="661.8" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">show-pending-jobs · purge-jobs</text>
+<rect x="503.0" y="771.0" width="144.0" height="18" fill="#f8fafc"/>
+<text x="575.0" y="783.7" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">setup: viết cấu hình</text>
+<rect x="1036.6" y="771.0" width="196.8" height="18" fill="#f8fafc"/>
+<text x="1135.0" y="783.7" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5563" text-anchor="middle">uv tool install frappe-bench</text>
+<rect x="40" y="1005" width="16" height="16" fill="#c9971c"/>
+<text x="64" y="1018" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1f2937">site — dữ liệu một đơn vị</text>
+<rect x="279.0" y="1005" width="16" height="16" fill="#d93025"/>
+<text x="303.0" y="1018" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1f2937">frappe</text>
+<rect x="377.4" y="1005" width="16" height="16" fill="#7c4dff"/>
+<text x="401.4" y="1018" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1f2937">erpnext</text>
+<rect x="483.2" y="1005" width="16" height="16" fill="#1e88e5"/>
+<text x="507.2" y="1018" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1f2937">app tự viết</text>
+<rect x="40" y="1037" width="34" height="18" fill="#fff" stroke="#334155" stroke-width="1.8"/>
+<text x="82" y="1051" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1f2937">khối có thật (tên thật viết <tspan font-family="Consolas, monospace" fill="#4338ca">đơn cách</tspan>)</text>
+<rect x="370" y="1037" width="34" height="18" fill="#fff" stroke="#64748b" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="412" y="1051" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1f2937">khối gom — gộp cho dễ hình dung, hệ thống không có thứ mang tên này</text>
+<line x1="930" y1="1046" x2="970" y2="1046" stroke="#475569" stroke-width="1.6"/>
+<text x="978" y="1051" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1f2937">luồng khi chạy</text>
+<line x1="1100" y1="1046" x2="1140" y2="1046" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1148" y="1051" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1f2937">lệnh quản trị của bench</text>
+</svg>

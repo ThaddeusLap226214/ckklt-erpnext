@@ -1,0 +1,28 @@
+# Bản clone mã nguồn Frappe/ERPNext chỉ để đọc — mỗi người tự clone
+repo/
+
+# Sao lưu CSDL, dữ liệu site
+saoluu/
+*.sql
+*.sql.gz
+
+# Ghi chú cá nhân
+CLAUDE.local.md
+
+# Bản cũ (nặng, chỉ giữ ở máy Lập)
+_cu/
+
+# Bí mật
+.env
+*.env
+site_config.json
+
+# Python, editor
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+~$*
+
+# Sách có bản quyền, không liên quan đồ án
+docs/Tài liệu môn học/Software Project Management*.pdf

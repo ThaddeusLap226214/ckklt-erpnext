@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="780" viewBox="0 0 1600 780">
+<rect width="1600" height="780" fill="#f5f5f5"/>
+<text x="800.0" y="37.2" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#111827" text-anchor="middle"><tspan x="800.0" dy="0.0" font-weight="700" font-size="27">Kiến trúc tổng thể — Hệ thống thông tin xưởng tủ locker CKKLT (bản 2, 27/10/2026)</tspan></text>
+<rect x="30" y="60" width="1540" height="80" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<text x="44" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#111827">Tầng 1 — Người dùng</text>
+<rect x="35.0" y="105" width="12" height="12" rx="2" fill="#9ca3af"/>
+<text x="53.0" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#111827">Khách · nhà cung cấp</text>
+<rect x="219.6" y="105" width="12" height="12" rx="2" fill="#9ca3af"/>
+<text x="237.6" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#111827">PC văn phòng (11 máy) · điện thoại</text>
+<rect x="986.4" y="105" width="12" height="12" rx="2" fill="#9ca3af"/>
+<text x="1004.4" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#111827">Máy tính bảng ở xưởng</text>
+<rect x="1305.4" y="105" width="12" height="12" rx="2" fill="#9ca3af"/>
+<text x="1323.4" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#111827">Nhóm kỹ sư CNTT (duy trì từ xa)</text>
+<rect x="30" y="640" width="1540" height="80" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<text x="44" y="664" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#111827">Tầng 3 — Hạ tầng</text>
+<rect x="76.0" y="685" width="12" height="12" rx="2" fill="#ca8a04"/>
+<text x="94.0" y="696" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#111827">Frappe Cloud (≈ PaaS): ERPNext · Frappe HR · app tự xây · CSDL, kho tệp · dịch vụ nền</text>
+<rect x="708.4" y="685" width="12" height="12" rx="2" fill="#ca8a04"/>
+<text x="726.4" y="696" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#111827">SaaS: meInvoice, AI, email</text>
+<rect x="944.6" y="685" width="12" height="12" rx="2" fill="#ca8a04"/>
+<text x="962.6" y="696" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#111827">Tại chỗ: cáp quang + 4G · wifi xưởng (mới) · PC chấm công · PC kế toán chạy MISA SME</text>
+<rect x="30" y="280" width="175" height="105" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+<text x="40" y="307" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1e40af">Frappe HR<tspan font-size="12" font-weight="400" fill="#6b7280" dx="8"></tspan></text>
+<rect x="230" y="170" width="560" height="330" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+<text x="240" y="197" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1e40af">ERPNext<tspan font-size="12" font-weight="400" fill="#6b7280" dx="8">các khối nghiệp vụ · một CSDL chung</tspan></text>
+<polyline points="117,140 117,170" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="330,140 330,170" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="1010,140 1010,158 510,158 510,170" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="1145,140 1145,170" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="205,220 230,220" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="117,398 117,385" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="205,480 217,480 217,345 205,345" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="790,320 820,320" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="790,440 820,440" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="980,215 1040,215" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="1040,300 1010,300 1010,245 980,245" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="980,330 1040,330" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="980,440 1040,440" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="1250,200 1360,200" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="1250,315 1305,315 1305,250 1360,250" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="1250,410 1360,410" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="1465,450 1465,462" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="510,500 510,535" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="135,535 1455,535" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="135,535 135,555" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="355,535 355,555" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="575,535 575,555" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="795,535 795,555" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="1015,535 1015,555" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="1235,535 1235,555" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="1455,535 1455,555" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+<rect x="30" y="170" width="175" height="95" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="30" y="170" width="6" height="95" fill="#16a34a"/>
+<text x="120.5" y="197.7" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#166534" text-anchor="middle"><tspan x="120.5" dy="0.0" font-weight="700">Kênh khách · NCC</tspan><tspan x="120.5" dy="15.6">trang quảng cáo trên</tspan><tspan x="120.5" dy="15.6">mạng xã hội · Zalo</tspan><tspan x="120.5" dy="15.6">KD, kế toán ghi lại</tspan></text>
+<rect x="38" y="316" width="160" height="62" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="38" y="316" width="6" height="62" fill="#2563eb"/>
+<text x="121.0" y="335.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1e40af" text-anchor="middle"><tspan x="121.0" dy="0.0" font-weight="700">K6 · Nhân sự – lương</tspan><tspan x="121.0" dy="15.6">chấm công · phép · tăng ca</tspan><tspan x="121.0" dy="15.6">nghỉ việc (nhắc hạn)</tspan></text>
+<rect x="30" y="398" width="175" height="50" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="30" y="398" width="6" height="50" fill="#ea580c"/>
+<text x="120.5" y="418.8" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9a3412" text-anchor="middle"><tspan x="120.5" dy="0.0" font-weight="700">K6 · Trần tăng ca</tspan><tspan x="120.5" dy="15.6">40 giờ/tháng · 200 giờ/năm</tspan></text>
+<rect x="30" y="460" width="175" height="40" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="30" y="460" width="6" height="40" fill="#16a34a"/>
+<text x="120.5" y="475.8" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#166534" text-anchor="middle"><tspan x="120.5" dy="0.0" font-weight="700">Máy chấm công</tspan><tspan x="120.5" dy="15.6">đẩy giờ vào/ra</tspan></text>
+<rect x="238" y="212" width="176" height="90" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="238" y="212" width="6" height="90" fill="#2563eb"/>
+<text x="329.0" y="244.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e40af" text-anchor="middle"><tspan x="329.0" dy="0.0" font-weight="700">K1 · Bán hàng &amp;</tspan><tspan x="329.0" dy="16.9">công nợ khách</tspan><tspan x="329.0" dy="16.9">báo giá · đơn · công nợ</tspan></text>
+<rect x="422" y="212" width="176" height="90" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="422" y="212" width="6" height="90" fill="#2563eb"/>
+<text x="513.0" y="244.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e40af" text-anchor="middle"><tspan x="513.0" dy="0.0" font-weight="700">K2 · Kế hoạch &amp;</tspan><tspan x="513.0" dy="16.9">sản xuất</tspan><tspan x="513.0" dy="16.9">kế hoạch tuần · sản lượng</tspan></text>
+<rect x="606" y="212" width="176" height="90" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="606" y="212" width="6" height="90" fill="#2563eb"/>
+<text x="697.0" y="244.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e40af" text-anchor="middle"><tspan x="697.0" dy="0.0" font-weight="700">K3 · Kho &amp;</tspan><tspan x="697.0" dy="16.9">giao hàng</tspan><tspan x="697.0" dy="16.9">tồn · lĩnh · chuyến xe</tspan></text>
+<rect x="238" y="310" width="176" height="90" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="238" y="310" width="6" height="90" fill="#2563eb"/>
+<text x="329.0" y="342.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e40af" text-anchor="middle"><tspan x="329.0" dy="0.0" font-weight="700">K4 · Mua hàng &amp;</tspan><tspan x="329.0" dy="16.9">công nợ NCC</tspan><tspan x="329.0" dy="16.9">đơn mua · hóa đơn mua</tspan></text>
+<rect x="422" y="310" width="176" height="90" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="422" y="310" width="6" height="90" fill="#2563eb"/>
+<text x="513.0" y="342.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e40af" text-anchor="middle"><tspan x="513.0" dy="0.0" font-weight="700">K5 · Máy &amp;</tspan><tspan x="513.0" dy="16.9">bảo trì</tspan><tspan x="513.0" dy="16.9">năng lực · sửa · giờ dừng</tspan></text>
+<rect x="606" y="310" width="176" height="90" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="606" y="310" width="6" height="90" fill="#2563eb"/>
+<text x="697.0" y="342.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e40af" text-anchor="middle"><tspan x="697.0" dy="0.0" font-weight="700">K7 · Sản phẩm,</tspan><tspan x="697.0" dy="16.9">giá thành, lãi</tspan><tspan x="697.0" dy="16.9">định mức · giá · lãi thực</tspan></text>
+<rect x="238" y="408" width="544" height="84" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="238" y="408" width="6" height="84" fill="#2563eb"/>
+<text x="513.0" y="445.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e40af" text-anchor="middle"><tspan x="513.0" dy="0.0" font-weight="700">K8 · Báo cáo</tspan><tspan x="513.0" dy="16.9">công nợ tuần · tháng · quý (đọc từ mọi khối)</tspan></text>
+<rect x="1040" y="170" width="210" height="90" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="1040" y="170" width="6" height="90" fill="#ea580c"/>
+<text x="1148.0" y="202.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#9a3412" text-anchor="middle"><tspan x="1148.0" dy="0.0" font-weight="700">K10 · Chatbot hỏi – đáp</tspan><tspan x="1148.0" dy="16.9">tìm đoạn → lọc quyền → AI</tspan><tspan x="1148.0" dy="16.9">trả lời kèm nguồn</tspan></text>
+<rect x="1040" y="275" width="210" height="80" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="1040" y="275" width="6" height="80" fill="#ea580c"/>
+<text x="1148.0" y="302.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#9a3412" text-anchor="middle"><tspan x="1148.0" dy="0.0" font-weight="700">K10 · Xử lý tài liệu (RAG)</tspan><tspan x="1148.0" dy="16.9">đọc tệp → tách đoạn</tspan><tspan x="1148.0" dy="16.9">→ vector</tspan></text>
+<rect x="1040" y="380" width="210" height="120" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="1040" y="380" width="6" height="120" fill="#ea580c"/>
+<text x="1148.0" y="418.6" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#9a3412" text-anchor="middle"><tspan x="1148.0" dy="0.0" font-weight="700">K9 · Đồng bộ kế toán</tspan><tspan x="1148.0" dy="16.9">đẩy: phiếu nhập/xuất,</tspan><tspan x="1148.0" dy="16.9">hóa đơn, bảng lương</tspan><tspan x="1148.0" dy="16.9">nhận: số hóa đơn, tiền về</tspan></text>
+<rect x="1360" y="170" width="210" height="110" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="1360" y="170" width="6" height="110" fill="#16a34a"/>
+<text x="1468.0" y="210.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#166534" text-anchor="middle"><tspan x="1468.0" dy="0.0" font-weight="700" font-size="18">Dịch vụ AI</tspan><tspan x="1468.0" dy="19.5">mô hình ngôn ngữ</tspan><tspan x="1468.0" dy="19.5">tính vector</tspan></text>
+<rect x="1360" y="340" width="210" height="110" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="1360" y="340" width="6" height="110" fill="#16a34a"/>
+<text x="1468.0" y="373.6" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#166534" text-anchor="middle"><tspan x="1468.0" dy="0.0" font-weight="700">MISA SME → meInvoice</tspan><tspan x="1468.0" dy="16.9">sổ sách · thuế</tspan><tspan x="1468.0" dy="16.9">hóa đơn điện tử</tspan><tspan x="1468.0" dy="16.9">(bản chính theo luật)</tspan></text>
+<rect x="1360" y="462" width="210" height="38" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="1360" y="462" width="6" height="38" fill="#16a34a"/>
+<text x="1468.0" y="476.8" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#166534" text-anchor="middle"><tspan x="1468.0" dy="0.0" font-weight="700">Ngân hàng điện tử</tspan><tspan x="1468.0" dy="15.6">kế toán ghi vào MISA</tspan></text>
+<rect x="40" y="555" width="190" height="56" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="40" y="555" width="6" height="56" fill="#2563eb"/>
+<text x="138.0" y="578.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e40af" text-anchor="middle"><tspan x="138.0" dy="0.0" font-weight="700">Đăng nhập &amp;</tspan><tspan x="138.0" dy="16.9">phân quyền</tspan></text>
+<rect x="260" y="555" width="190" height="56" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="260" y="555" width="6" height="56" fill="#2563eb"/>
+<text x="358.0" y="578.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e40af" text-anchor="middle"><tspan x="358.0" dy="0.0" font-weight="700">Thông báo –</tspan><tspan x="358.0" dy="16.9">nhắc hạn</tspan></text>
+<rect x="480" y="555" width="190" height="56" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="480" y="555" width="6" height="56" fill="#2563eb"/>
+<text x="578.0" y="578.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e40af" text-anchor="middle"><tspan x="578.0" dy="0.0" font-weight="700">Hàng đợi</tspan><tspan x="578.0" dy="16.9">việc chạy nền</tspan></text>
+<rect x="700" y="555" width="190" height="56" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="700" y="555" width="6" height="56" fill="#2563eb"/>
+<text x="798.0" y="578.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e40af" text-anchor="middle"><tspan x="798.0" dy="0.0" font-weight="700">Nhật ký</tspan><tspan x="798.0" dy="16.9">thao tác</tspan></text>
+<rect x="920" y="555" width="190" height="56" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="920" y="555" width="6" height="56" fill="#2563eb"/>
+<text x="1018.0" y="578.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e40af" text-anchor="middle"><tspan x="1018.0" dy="0.0" font-weight="700">Sao lưu</tspan><tspan x="1018.0" dy="16.9">hằng ngày</tspan></text>
+<rect x="1140" y="555" width="190" height="56" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="1140" y="555" width="6" height="56" fill="#2563eb"/>
+<text x="1238.0" y="578.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1e40af" text-anchor="middle"><tspan x="1238.0" dy="0.0" font-weight="700">Giám sát →</tspan><tspan x="1238.0" dy="16.9">báo nhóm kỹ sư</tspan></text>
+<rect x="1360" y="555" width="190" height="56" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+<rect x="1360" y="555" width="6" height="56" fill="#16a34a"/>
+<text x="1458.0" y="586.9" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#166534" text-anchor="middle"><tspan x="1458.0" dy="0.0" font-weight="700">Email</tspan></text>
+<path d="M820,180 v80 a80.0,10 0 0 0 160,0 v-80" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<ellipse cx="900.0" cy="180" rx="80.0" ry="10" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+<text x="900.0" y="210.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9a3412" text-anchor="middle"><tspan x="900.0" dy="0.0" font-weight="700">Kho vector</tspan><tspan x="900.0" dy="15.6">lưu: đoạn tài liệu,</tspan><tspan x="900.0" dy="15.6">vector, nguồn</tspan><tspan x="900.0" dy="15.6">đặt: trong CSDL chung</tspan></text>
+<path d="M820,295 v80 a80.0,10 0 0 0 160,0 v-80" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<ellipse cx="900.0" cy="295" rx="80.0" ry="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<text x="900.0" y="325.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1e40af" text-anchor="middle"><tspan x="900.0" dy="0.0" font-weight="700">Kho tệp</tspan><tspan x="900.0" dy="15.6">lưu: bản vẽ, CNC, quy trình,</tspan><tspan x="900.0" dy="15.6">giấy tờ đã ký</tspan><tspan x="900.0" dy="15.6">đặt: Frappe Cloud</tspan></text>
+<path d="M820,410 v80 a80.0,10 0 0 0 160,0 v-80" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<ellipse cx="900.0" cy="410" rx="80.0" ry="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<text x="900.0" y="440.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1e40af" text-anchor="middle"><tspan x="900.0" dy="0.0" font-weight="700">CSDL chung</tspan><tspan x="900.0" dy="15.6">lưu: danh mục, kế hoạch,</tspan><tspan x="900.0" dy="15.6">chứng từ, số tự tính</tspan><tspan x="900.0" dy="15.6">đặt: Frappe Cloud</tspan></text>
+<rect x="65.8" y="146" width="102.4" height="18" fill="#f5f5f5"/>
+<text x="117" y="159" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#374151" text-anchor="middle">nhắn tin · gọi</text>
+<rect x="275.5" y="146" width="109.0" height="18" fill="#f5f5f5"/>
+<text x="330" y="159" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#374151" text-anchor="middle">trình duyệt web</text>
+<rect x="708.8" y="149" width="102.4" height="18" fill="#f5f5f5"/>
+<text x="760" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#374151" text-anchor="middle">sản lượng ngày</text>
+<rect x="1074.0" y="146" width="142.0" height="18" fill="#f5f5f5"/>
+<text x="1145" y="159" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#374151" text-anchor="middle">tra tài liệu tại máy</text>
+<rect x="978.6" y="206" width="62.8" height="18" fill="#f5f5f5"/>
+<text x="1010" y="219" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#374151" text-anchor="middle">tìm đoạn</text>
+<rect x="995.1" y="263" width="29.8" height="18" fill="#f5f5f5"/>
+<text x="1010" y="276" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#374151" text-anchor="middle">ghi</text>
+<rect x="981.9" y="321" width="56.2" height="18" fill="#f5f5f5"/>
+<text x="1010" y="334" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#374151" text-anchor="middle">đọc tệp</text>
+<rect x="978.6" y="431" width="62.8" height="18" fill="#f5f5f5"/>
+<text x="1010" y="444" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#374151" text-anchor="middle">chứng từ</text>
+<rect x="1243.9" y="191" width="122.2" height="18" fill="#f5f5f5"/>
+<text x="1305" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#374151" text-anchor="middle">đoạn đã lọc quyền</text>
+<rect x="1263.7" y="276" width="82.6" height="18" fill="#f5f5f5"/>
+<text x="1305" y="289" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#374151" text-anchor="middle">tính vector</text>
+<rect x="1260.4" y="401" width="89.2" height="18" fill="#f5f5f5"/>
+<text x="1305" y="414" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#374151" text-anchor="middle">file Excel ⇄</text>
+<rect x="40" y="742" width="16" height="16" fill="#9ca3af"/>
+<text x="64" y="755" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#111827">Người dùng</text>
+<rect x="172.0" y="742" width="16" height="16" fill="#2563eb"/>
+<text x="196.0" y="755" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#111827">Có sẵn: ERPNext / Frappe HR</text>
+<rect x="429.8" y="742" width="16" height="16" fill="#ea580c"/>
+<text x="453.8" y="755" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#111827">Tự xây (app riêng, không sửa mã gốc)</text>
+<rect x="754.2" y="742" width="16" height="16" fill="#16a34a"/>
+<text x="778.2" y="755" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#111827">Bên ngoài</text>
+<rect x="878.8000000000001" y="742" width="16" height="16" fill="#ca8a04"/>
+<text x="902.8000000000001" y="755" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#111827">Hạ tầng</text>
+</svg>

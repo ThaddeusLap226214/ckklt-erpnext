@@ -1,10 +1,10 @@
-import hashlib
+﻿import hashlib
 import os
 import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
 # Đầu vào: md5_container_erpnext_13-11.txt = md5sum các file .py/.json/.js của apps/erpnext trong container backend
-REPO = r'D:\N4-HK1\Cơ sở Hệ thống thông tin\Project\repo\erpnext'
+REPO = r'D:\N4-HK1\Cơ sở Hệ thống thông tin\ma-nguon-doc\erpnext'
 c = {}
 for line in open('md5_container_erpnext_13-11.txt', encoding='utf-8'):
     h, p = line.rstrip('\n').split('  ', 1)

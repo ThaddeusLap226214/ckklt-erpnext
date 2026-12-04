@@ -25,7 +25,7 @@ Vì sao đồ án có phần này: đề tài bắt buộc; lý do thật của 
 
 ## 2. Lý thuyết cần nắm — đọc giáo trình, không cần đọc thêm
 
-Giáo trình HTTTDN (TS. Trịnh Công Duy), `docs/Tài liệu môn học/GiaoTrinh_HTTTDN.pdf`, **mục 10.4, tr. 63–65**. Trích nguyên văn các ý dùng trong bài:
+Giáo trình HTTTDN (TS. Trịnh Công Duy) — file PDF lớp phát (không đưa lên repo công khai; xin Lập nếu chưa có), **mục 10.4, tr. 63–65**. Trích nguyên văn các ý dùng trong bài:
 
 - 10.4.2 — hai giai đoạn: *"nạp dữ liệu (ingestion) chạy định kỳ hoặc khi tài liệu thay đổi, và truy vấn (query) chạy mỗi khi có câu hỏi"*.
   Nạp gồm 4 bước: thu nạp (kèm *"siêu dữ liệu như phòng ban, ngày ban hành, quyền truy cập"*) → chia đoạn (*"vài trăm token"*) → tạo embedding → lưu vào CSDL vector.

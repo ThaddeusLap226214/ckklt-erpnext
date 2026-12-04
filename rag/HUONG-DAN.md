@@ -1,142 +1,152 @@
-# Hướng dẫn phần K10 — Trợ lý tra cứu tài liệu xưởng (RAG)
+# Hướng dẫn xây dựng phân hệ tra cứu tài liệu xưởng (K10 — RAG)
 
-Người làm: **Kim, Tuấn Anh** · Người ráp vào ERPNext: Lập (+ Claude) · Soạn 04/12/2026 · **Nộp sản phẩm: 12/12/2026**
+## 1. Mục tiêu và phạm vi
 
-> RAG (Retrieval-Augmented Generation — sinh câu trả lời có tăng cường truy hồi): trước khi mô hình ngôn ngữ lớn (LLM) trả lời,
-> hệ thống tìm các đoạn tài liệu liên quan nhất, đưa vào câu lệnh, và bắt mô hình **chỉ trả lời dựa trên đó**.
+Phân hệ cho phép người lao động tại xưởng đặt câu hỏi bằng ngôn ngữ tự nhiên (gõ hoặc nói) và nhận câu trả lời ngắn,
+**dựa hoàn toàn trên tài liệu của xưởng**, **kèm trích dẫn nguồn** (tên tài liệu, trang), và **chỉ từ những tài liệu mà tài khoản người hỏi được phép xem**.
 
----
+Ví dụ: *"Hàn MIG cần trang bị bảo hộ gì?"* → câu trả lời + nguồn `ATLD_Han_QCVN-03-2011.pdf`, trang tương ứng.
 
-## 1. Làm cái gì — trong một câu
-
-Thợ đứng máy hỏi (gõ hoặc nói) *"Hàn MIG thép 0,6 mm cần đồ bảo hộ gì?"* → hệ thống trả lời ngắn **kèm nguồn**
-(`ATLD_Han_QCVN-03-2011.pdf`, trang …) và **chỉ dùng tài liệu mà tài khoản đó được xem**.
-
-| Có làm | Không làm (ghi vào "Hướng phát triển" nếu muốn nói) |
+| Trong phạm vi | Ngoài phạm vi |
 |---|---|
-| Tra tài liệu: quy trình vận hành (SOP), an toàn (QCVN), hóa chất (MSDS), bản vẽ, thông số máy | Hỏi số liệu ERPNext ("đơn nào trễ?") — đó là truy vấn dữ liệu có cấu trúc, không phải RAG |
-| Trả lời có trích nguồn; không có trong tài liệu thì nói "không tìm thấy" | Tự trả lời khách hàng qua Zalo/Facebook |
-| Lọc tài liệu theo vai trò người hỏi | AI Agent tự tạo chứng từ |
-| Bộ **30 câu hỏi** kiểm định + bảng chấm điểm | |
-| (Nếu kịp) hỏi bằng giọng nói | |
+| Tra cứu quy trình thao tác (SOP), quy chuẩn an toàn, phiếu an toàn hóa chất, hướng dẫn sử dụng máy, bản vẽ | Truy vấn số liệu giao dịch ERPNext (tồn kho, tiến độ đơn) — đây là truy vấn dữ liệu có cấu trúc, không phải RAG |
+| Trả lời có trích dẫn; nói rõ "không tìm thấy" khi tài liệu không có thông tin | Trả lời khách hàng; AI Agent tự tạo chứng từ |
+| Lọc tài liệu theo vai trò người dùng | |
+| Bộ 30 câu hỏi kiểm định và bảng đánh giá | |
 
-Vì sao đồ án có phần này: đề tài bắt buộc; lý do thật của xưởng là **giữ tri thức cho thợ mới + an toàn** (vấn đề N5 "thông tin nằm trong đầu một người"
-— `docs/KienTrucHeThong/3_KienTruc/KienTruc_TongThe.md` mục 1).
+## 2. Cơ sở lý thuyết
 
-## 2. Lý thuyết cần nắm — đọc giáo trình, không cần đọc thêm
+Giáo trình *Hệ thống thông tin doanh nghiệp* (TS. Trịnh Công Duy), mục 10.4, tr. 63–65:
 
-Giáo trình HTTTDN (TS. Trịnh Công Duy) — file PDF lớp phát (không đưa lên repo công khai; xin Lập nếu chưa có), **mục 10.4, tr. 63–65**. Trích nguyên văn các ý dùng trong bài:
+- RAG (Retrieval-Augmented Generation — sinh câu trả lời có tăng cường truy hồi): trước khi mô hình ngôn ngữ lớn (LLM) trả lời,
+  hệ thống *"tự động tìm các đoạn tài liệu liên quan nhất, đưa vào ngữ cảnh và yêu cầu mô hình chỉ trả lời dựa trên đó"* (10.4.1).
+- Hai giai đoạn: *"nạp dữ liệu (ingestion) chạy định kỳ hoặc khi tài liệu thay đổi, và truy vấn (query) chạy mỗi khi có câu hỏi"* (10.4.2).
+  Nạp gồm: thu nạp kèm siêu dữ liệu → chia đoạn (*"vài trăm token"*) → tạo embedding (vector biểu diễn ngữ nghĩa) → lưu trữ có chỉ mục.
+- Truy vấn: câu hỏi *"được chuyển thành vector bằng chính mô hình embedding đã dùng khi nạp"* → tìm k đoạn gần nghĩa nhất → ghép vào prompt → LLM sinh câu trả lời kèm trích dẫn (10.4.3).
+- Ràng buộc *"chỉ trả lời theo tài liệu"* trong system prompt (chỉ dẫn hệ thống) là *"chốt chặn quan trọng chống hallucination"* (10.4.4).
+- Đánh giá trên bộ câu hỏi kiểm định theo ba tiêu chí: *"độ chính xác câu trả lời"*, *"tính có căn cứ (groundedness)"*, *"chất lượng truy hồi"* (10.4.5).
 
-- 10.4.2 — hai giai đoạn: *"nạp dữ liệu (ingestion) chạy định kỳ hoặc khi tài liệu thay đổi, và truy vấn (query) chạy mỗi khi có câu hỏi"*.
-  Nạp gồm 4 bước: thu nạp (kèm *"siêu dữ liệu như phòng ban, ngày ban hành, quyền truy cập"*) → chia đoạn (*"vài trăm token"*) → tạo embedding → lưu vào CSDL vector.
-- 10.4.3 — câu hỏi *"được chuyển thành vector bằng chính mô hình embedding đã dùng khi nạp"* → tìm k đoạn gần nghĩa nhất → ghép vào prompt → LLM sinh câu trả lời *"kèm trích dẫn nguồn"*.
-- 10.4.4 — system prompt (chỉ dẫn hệ thống): ràng buộc *"chỉ trả lời theo tài liệu"* là *"chốt chặn quan trọng chống hallucination"*.
-- 10.4.5 — đánh giá trên bộ câu hỏi kiểm định với 3 tiêu chí: *"độ chính xác câu trả lời"*, *"tính có căn cứ (groundedness)"*, *"chất lượng truy hồi"*.
-
-Thầy hỏi phần này sẽ hỏi đúng các ý trên → mỗi bạn phải tự nói lại được luồng nạp và luồng hỏi, chỉ vào file code tương ứng.
-
-## 3. Kiến trúc đã chốt (đừng đổi nếu không báo Lập)
+## 3. Kiến trúc
 
 ```
-GIAI ĐOẠN NẠP (chạy khi thêm/sửa tài liệu)
-TaiLieu_MRP_Locker/**  ──đọc PDF/ảnh──▶ tách đoạn ──▶ embedding ──▶ kho đoạn (văn bản + vector + nguồn + vai trò được xem)
-
-GIAI ĐOẠN HỎI (mỗi câu hỏi)
-câu hỏi + vai trò người hỏi ──▶ embedding câu hỏi ──▶ lọc đoạn theo vai trò ──▶ lấy k đoạn gần nhất
-        ──▶ prompt (system prompt + đoạn + câu hỏi) ──▶ LLM ──▶ { trả lời, nguồn[] }
+NẠP (khi thêm / sửa tài liệu)
+  TaiLieu_MRP_Locker/**  →  trích văn bản theo trang  →  chia đoạn  →  embedding  →  kho đoạn
+                                                                          (văn bản · vector · nguồn · trang · vai trò được xem)
+TRUY VẤN (mỗi câu hỏi)
+  câu hỏi + vai trò người hỏi  →  embedding câu hỏi  →  lọc đoạn theo vai trò  →  k đoạn gần nhất (cosine)
+                               →  prompt = system prompt + các đoạn + câu hỏi  →  LLM  →  { trả lời, nguồn[] }
 ```
 
-- **Kho vector:** không dựng CSDL vector riêng. Tài liệu xưởng ít (vài trăm đoạn) → lưu vector dạng thường, tìm bằng tính cosine trong Python
-  (quyết định kiến trúc 27/10, `KienTruc_TongThe.md` mục 5.2 dòng 5 — vì Frappe Cloud chạy MariaDB 10.6 chưa có kiểu vector, và để giữ chi phí thấp).
-  Giai đoạn A lưu ra file JSON; giai đoạn B chuyển vào bảng của ERPNext (DocType).
-- **Phân quyền:** mỗi tài liệu có danh sách vai trò được xem. Lọc **trước** khi tìm đoạn, không lọc sau khi LLM đã đọc.
-- **Thư viện:** giữ nhẹ (thuần Python + `numpy` + thư viện đọc PDF + SDK của nhà cung cấp AI). **Tránh LangChain/LlamaIndex** — giai đoạn B phải cài
-  vào môi trường Python của ERPNext, thư viện nặng dễ xung đột phiên bản.
-- **Nhà cung cấp AI (embedding + LLM):** hai bạn tự chọn một, ghi lý do vào `rag/QUYET-DINH.md` theo 3 tiêu chí: hiểu tiếng Việt · có gói miễn phí / chi phí thấp đủ cho demo ·
-  gọi bằng API Python đơn giản. **Khóa API chỉ để trong file `.env`, không commit** (repo công khai).
+Ba quyết định thiết kế (căn cứ: `docs/KienTrucHeThong/3_KienTruc/KienTruc_TongThe.md` mục 5.1–5.2):
 
-## 4. Việc cần làm
+1. **Không dùng CSDL vector riêng.** Kho tài liệu của xưởng nhỏ (cỡ vài trăm đoạn); vector lưu như dữ liệu thường và tính độ tương đồng cosine bằng Python.
+   Lý do: MariaDB bản đang phổ biến trên dịch vụ lưu trữ Frappe chưa có kiểu vector, và ràng buộc chi phí của doanh nghiệp. Giai đoạn phát triển lưu kho đoạn ra file JSON; khi tích hợp, chuyển vào DocType của ERPNext.
+2. **Lọc phân quyền trước khi truy hồi**, không lọc sau khi LLM đã đọc đoạn văn.
+3. **Thư viện tối thiểu** (Python chuẩn, `numpy`, thư viện đọc PDF/DOCX, SDK của nhà cung cấp AI). Không dùng LangChain/LlamaIndex: mã cuối cùng chạy trong môi trường Python của ERPNext, phụ thuộc nặng dễ xung đột phiên bản.
 
-### Giai đoạn A — chạy độc lập, KHÔNG cần ERPNext (Kim + Tuấn Anh)
+## 4. Yêu cầu về tài liệu
 
-| # | Việc | Ai (đề xuất — hai bạn tự đổi) | Xong khi |
+### 4.1. Danh mục tài liệu cần có
+
+Xưởng có 10 khâu: cắt, đột CNC, chấn CNC, hàn điểm, hàn MIG, mài, tẩy dầu – phosphat, sơn tĩnh điện, sấy, lắp ráp – đóng gói
+(danh sách máy và kiểu máy: `docs/KienTrucHeThong/1_KhaoSat/BucTranh_DoanhNghiep/NguonLuc_ChiTiet.md` mục 1 và 2.1).
+
+| Loại | Mã loại trong tên file | Yêu cầu tối thiểu | Nguồn hợp lệ |
 |---|---|---|---|
-| A1 | **Gom tài liệu** vào `TaiLieu_MRP_Locker/` (hiện mới có 3 QCVN + 1 bản vẽ). Cần thêm: SOP cho 7 công đoạn (đột CNC, chấn CNC, hàn MIG, mài, tẩy dầu/phosphat, sơn tĩnh điện + sấy, lắp ráp) · manual/thông số máy · MSDS sơn bột, hóa chất phosphat | Kim | Mỗi công đoạn có ≥ 1 SOP; có ≥ 2 MSDS; tên file đúng quy ước (dưới) |
-| A2 | **Danh mục tài liệu** `rag/danh_muc_tai_lieu.csv`: tên file · loại · công đoạn/máy · vai trò được xem · ngày ban hành · nguồn | Kim | Mọi file trong `TaiLieu_MRP_Locker/` (trừ `07_MasterData`, `08_BaoCao`) có một dòng |
-| A3 | **Nạp:** `rag/rag_core/nap.py` đọc danh mục + file → tách đoạn (vài trăm token, giữ số trang) → embedding → `rag/du_lieu/kho_doan.json` | Tuấn Anh | Chạy một lệnh ra file JSON; in được số đoạn theo từng tài liệu |
-| A4 | **Hỏi:** `rag/rag_core/hoi.py` hàm `tra_loi(...)` (chữ ký ở mục 5) + system prompt | Tuấn Anh | Chạy dòng lệnh `python -m rag_core.hoi "câu hỏi" --vai-tro "Tho Han"` ra câu trả lời có nguồn |
-| A5 | **Bộ 30 câu hỏi kiểm định** `rag/danh_gia/bo_cau_hoi.csv`: câu hỏi · đáp án chuẩn · tài liệu + trang chứa đáp án · vai trò hỏi. Gồm cả câu **không có trong tài liệu** (phải trả "không tìm thấy") và câu **hỏi tài liệu không được xem** (phải không lộ) | Kim | 30 dòng, mỗi dòng có nguồn kiểm được |
-| A6 | **Chấm điểm** `rag/danh_gia/cham.py` → bảng 3 tiêu chí (mục 2) cho 30 câu, ghi `rag/danh_gia/KET-QUA.md` | Cả hai | Có bảng điểm + 3–5 câu sai và vì sao sai |
+| Quy chuẩn an toàn lao động | `ATLD` | Mỗi mối nguy chính có ít nhất một văn bản: hàn điện, thiết bị nâng (cầu trục), máy cắt – đột – chấn (kẹp, ép), mài, hóa chất bể tẩy – phosphat, sơn tĩnh điện (bụi, cháy nổ), lò sấy dùng gas | Bản PDF chính thức của QCVN / TCVN / văn bản pháp luật, tải từ cổng văn bản nhà nước hoặc cơ quan ban hành; ghi đúng số hiệu, cơ quan, năm |
+| Phiếu an toàn hóa chất | `SDS` | Mỗi hóa chất dùng trong xưởng: chất tẩy dầu, dung dịch phosphat, bột sơn tĩnh điện | SDS của nhà sản xuất / nhà phân phối, đủ 16 mục theo cấu trúc GHS (Hệ thống hài hòa toàn cầu về phân loại và ghi nhãn hóa chất) |
+| Hướng dẫn sử dụng máy | `Manual` | Máy chính: đột CNC, chấn CNC, máy cắt thủy lực, máy hàn MIG | Tài liệu của hãng cho đúng kiểu máy; không có thì dùng kiểu máy tương đương và ghi rõ "tương đương" trong danh mục |
+| Quy trình thao tác chuẩn | `SOP` | Ít nhất một SOP cho mỗi khâu (10 SOP) | Nhóm tự soạn (xem 4.3) |
+| Bản vẽ, thông số sản phẩm | `BanVe`, `ThongSo` | Bản vẽ và thông số các mẫu tủ | Tài liệu thiết kế của dự án (`TaiLieu_MRP_Locker/02_SanPham/`) |
 
-**Quy ước tên file tài liệu** (tên file thành siêu dữ liệu khi nạp): `[Loại]_[Máy hoặc công đoạn]_[Tên ngắn].[đuôi]`
-— ví dụ `ATLD_Han_QCVN-03-2011.pdf`, `SOP_ChanGap_CaiDatGocChan.docx`, `Manual_MayDotCNC_Durma.pdf`.
+### 4.2. Yêu cầu chung cho mọi tài liệu
 
-**Quy tắc tài liệu (bắt buộc, `CLAUDE.md` của dự án mục quy tắc cứng 4):**
-- QCVN, manual máy, MSDS phải là **bản gốc tải về**, có số hiệu và ngày ban hành. Không tự viết lại rồi gọi là tài liệu gốc.
-- SOP nhóm tự soạn được, nhưng **cuối mỗi SOP ghi rõ tham chiếu** (manual nào, QCVN mục nào). Số liệu máy (tốc độ, nhiệt độ sấy…) phải dẫn nguồn.
-- Thư mục `TaiLieu_MRP_Locker/` chỉ chứa tài liệu của xưởng — ghi chú, kế hoạch để ở `rag/`.
+- **Xác thực nguồn:** văn bản pháp quy, SDS, manual phải là **bản gốc tải về**, không tự viết lại nội dung rồi gọi là tài liệu gốc. Mỗi tài liệu có dòng trong danh mục ghi rõ nguồn (đường dẫn URL hoặc cơ quan phát hành) và ngày ban hành / phiên bản.
+- **Hiệu lực:** kiểm văn bản pháp quy còn hiệu lực hay đã bị thay thế; nếu đã bị thay thế, dùng văn bản thay thế.
+- **Định dạng đọc được:** PDF có lớp văn bản (chọn và sao chép được chữ) hoặc DOCX. PDF dạng ảnh quét cần nhận dạng ký tự (OCR) trước khi nạp, và phải kiểm lại kết quả nhận dạng.
+- **Ngôn ngữ:** ưu tiên tiếng Việt. Manual tiếng Anh được chấp nhận; ghi ngôn ngữ trong danh mục và chọn mô hình embedding hỗ trợ đa ngôn ngữ.
+- **Quyền phân phối:** repo ở chế độ công khai. Chỉ đưa vào repo tài liệu được phép phân phối công khai (văn bản pháp luật, SDS công bố công khai, tài liệu tự soạn). Tài liệu có bản quyền hoặc không rõ quyền (nhiều manual của hãng) **lưu ngoài repo**, danh mục chỉ ghi nguồn tải.
+- **Đặt tên:** `[Loại]_[Khâu hoặc máy]_[Tên ngắn].[đuôi]`, không dấu, không khoảng trắng — ví dụ `ATLD_Han_QCVN-03-2011.pdf`, `SDS_SonTinhDien_<TênSảnPhẩm>.pdf`, `SOP_Chan_CaiDatGocChan.docx`, `Manual_DotCNC_Yawei-HPE.pdf`. Tên file được dùng làm siêu dữ liệu khi nạp.
+- **Vị trí:** `TaiLieu_MRP_Locker/` theo thư mục con hiện có (`02_SanPham`, `03_MayMoc`, `04_AnToan`, `05_HoaChat`, `06_SOP`). Thư mục này chỉ chứa tài liệu của xưởng; ghi chú, danh mục, mã nguồn đặt trong `rag/`.
 
-### Giai đoạn B — ráp vào ERPNext (Lập + Claude, hai bạn hỗ trợ)
+### 4.3. Yêu cầu riêng cho SOP tự soạn
 
-| # | Việc | Xong khi |
-|---|---|---|
-| B1 | DocType "Tài liệu xưởng" (tệp, loại, gắn mẫu tủ `Item` / trạm `Workstation` / công đoạn `Operation`, vai trò được xem) + DocType "Đoạn tài liệu" (văn bản, vector, trang) trong app `ckklt` | Tạo tài liệu trên giao diện ERPNext được |
-| B2 | API `ckklt.api.hoi_dap(cau_hoi)` — lấy vai trò người đang đăng nhập → gọi `tra_loi(...)` của giai đoạn A | Gọi API trả JSON có nguồn |
-| B3 | Trang chat trên máy tính bảng (Frappe Page) | Thợ đăng nhập, hỏi, thấy câu trả lời + nguồn bấm mở được tệp |
-| B4 | (Nếu kịp) giọng nói: thử Web Speech API của trình duyệt (nói → chữ, chữ → nói) | Hỏi bằng giọng nói tiếng Việt được trên máy demo |
+Mỗi SOP gồm các mục: mục đích · phạm vi áp dụng · người thực hiện · thiết bị, vật tư · các bước thao tác (đánh số) · thông số vận hành ·
+an toàn và trang bị bảo hộ · kiểm tra chất lượng đầu ra · xử lý sự cố thường gặp · **tài liệu tham chiếu**.
 
-Vì giai đoạn A viết đúng chữ ký ở mục 5, B chỉ cần **gọi lại**, không phải viết lại.
+- Mọi thông số kỹ thuật (lực chấn, dòng hàn, nhiệt độ và thời gian sấy, nồng độ bể…) phải dẫn tới manual, SDS hoặc quy chuẩn cụ thể (tên tài liệu, mục / trang).
+  Thông số không tìm được nguồn thì ghi rõ "giả định" kèm căn cứ.
+- Đầu SOP ghi "Tài liệu nội bộ do nhóm soạn", phiên bản và ngày soạn.
+- Mỗi SOP chỉ cho một khâu; câu văn ngắn, mỗi bước một hành động — đây là đơn vị nội dung được chia đoạn và trích dẫn.
 
-## 5. Chữ ký hàm — "cửa nối" giữa giai đoạn A và B
+### 4.4. Danh mục tài liệu (siêu dữ liệu)
+
+File `rag/danh_muc_tai_lieu.csv`, mỗi tài liệu một dòng:
+
+| Cột | Ví dụ |
+|---|---|
+| `ten_file` | `ATLD_Han_QCVN-03-2011.pdf` |
+| `loai` | ATLD / SDS / Manual / SOP / BanVe / ThongSo |
+| `khau` | Han / Chan / Dot / … / Chung |
+| `tieu_de` | Tên đầy đủ trên trang bìa |
+| `so_hieu`, `ngay_ban_hanh` | Số hiệu văn bản; ngày ban hành hoặc phiên bản |
+| `nguon` | URL hoặc nơi phát hành; "nội bộ" với SOP |
+| `ngon_ngu` | vi / en |
+| `vai_tro_duoc_xem` | Danh sách vai trò, ví dụ `Tat ca` cho tài liệu an toàn; `Ky thuat;Quan doc;Tho Chan` cho bản vẽ, chương trình CNC |
+| `trong_repo` | co / khong (tài liệu không được phân phối công khai) |
+
+## 5. Chuỗi công việc
+
+Mỗi bước có đầu ra kiểm chứng được; bước sau dùng đầu ra của bước trước. Bước 2–3 (tài liệu) và bước 1, 4–8 (mã nguồn) chạy song song được:
+các bước mã nguồn dùng trước 3 văn bản QCVN đang có trong `TaiLieu_MRP_Locker/04_AnToan/`.
+
+| # | Việc | Đầu vào | Hoàn thành khi |
+|---|---|---|---|
+| 1 | **Chuẩn bị môi trường và chọn dịch vụ AI.** Tạo `rag/` theo cấu trúc mục 7; chọn một nhà cung cấp cho embedding và LLM theo ba tiêu chí: hỗ trợ tiếng Việt · chi phí / gói miễn phí đủ cho thử nghiệm · gọi được bằng Python. Ghi lựa chọn và lý do vào `rag/QUYET-DINH.md`. Khóa API đặt trong `rag/.env` | — | Gọi thử embedding một câu tiếng Việt và nhận vector |
+| 2 | **Thu thập tài liệu** theo mục 4.1–4.3 | Danh sách máy, khâu | Đủ mức tối thiểu ở bảng 4.1 |
+| 3 | **Lập danh mục** `rag/danh_muc_tai_lieu.csv` (mục 4.4) | Tài liệu bước 2 | Mỗi tài liệu có đúng một dòng, đủ cột |
+| 4 | **Trích văn bản** (`rag_core/trich.py`): đọc PDF / DOCX → danh sách (trang, văn bản); phát hiện trang không có chữ (ảnh quét) | Tài liệu + danh mục | In được số trang và số ký tự từng tài liệu; liệt kê trang rỗng |
+| 5 | **Chia đoạn** (`rag_core/chia_doan.py`): đoạn vài trăm token, không cắt giữa câu, có chồng lấn ngắn giữa hai đoạn liền kề, giữ số trang | Văn bản bước 4 | Thống kê số đoạn, độ dài trung bình; đọc ngẫu nhiên 5 đoạn thấy trọn ý |
+| 6 | **Tạo embedding và lưu kho đoạn** (`rag_core/nap.py`): ghi `rag/du_lieu/kho_doan.json`, mỗi đoạn có các khóa ở mục 6 | Đoạn bước 5 + danh mục | Một lệnh chạy lại được toàn bộ giai đoạn nạp; số vector = số đoạn |
+| 7 | **Truy hồi** (`rag_core/truy_hoi.py`): embedding câu hỏi → lọc đoạn theo vai trò → k đoạn có cosine cao nhất | Kho đoạn | Với 5 câu hỏi thử, đoạn đúng nằm trong k kết quả; vai trò không được xem thì không có đoạn của tài liệu đó |
+| 8 | **Sinh câu trả lời** (`rag_core/hoi.py`, hàm `tra_loi`): system prompt yêu cầu chỉ dùng đoạn được cung cấp, trích nguồn, trả "không tìm thấy" khi thiếu thông tin | Kết quả truy hồi | Chạy dòng lệnh `python -m rag_core.hoi "<câu hỏi>" --vai-tro "<vai trò>"` ra câu trả lời có nguồn |
+| 9 | **Bộ câu hỏi kiểm định** `rag/danh_gia/bo_cau_hoi.csv`: 30 câu, trải đều các loại tài liệu; mỗi câu có đáp án chuẩn, tài liệu + trang chứa đáp án, vai trò hỏi. Gồm cả câu **không có trong tài liệu** và câu **hỏi tài liệu ngoài quyền** | Tài liệu + danh mục | 30 dòng, mỗi đáp án đối chiếu được với trang nguồn |
+| 10 | **Đánh giá** (`rag/danh_gia/cham.py`): chấm 30 câu theo ba tiêu chí ở mục 2; phân tích câu sai (lỗi truy hồi hay lỗi sinh); điều chỉnh kích thước đoạn, k, system prompt rồi chấm lại | Bước 8 + 9 | `rag/danh_gia/KET-QUA.md`: bảng điểm trước / sau điều chỉnh, phân tích các câu sai |
+| 11 | **Tích hợp ERPNext** (trong app `apps/ckklt`): DocType *Tài liệu xưởng* (tệp, loại, khâu, liên kết mẫu tủ `Item` / trạm `Workstation` / công đoạn `Operation`, vai trò được xem) và *Đoạn tài liệu* (văn bản, vector, trang); hàm API `@frappe.whitelist` nhận câu hỏi, lấy vai trò của người dùng đang đăng nhập, gọi `tra_loi`; trang hỏi – đáp cho máy tính bảng | Mã bước 4–8 | Đăng nhập bằng tài khoản thợ, hỏi trên giao diện ERPNext, thấy câu trả lời và mở được tệp nguồn |
+| 12 | *(Tùy chọn)* **Giọng nói**: chuyển giọng nói thành văn bản và đọc câu trả lời (ví dụ Web Speech API của trình duyệt) | Bước 11 | Hỏi bằng giọng nói tiếng Việt trên máy demo |
+
+## 6. Giao diện hàm (điểm nối giữa mã RAG và ERPNext)
 
 ```python
 def tra_loi(cau_hoi: str, vai_tro: list[str], k: int = 5) -> dict:
-    """Trả về:
-    {
-      "tra_loi": "…",                      # tiếng Việt, ngắn
-      "khong_tim_thay": False,             # True nếu tài liệu không có thông tin
-      "nguon": [ {"tai_lieu": "ATLD_Han_QCVN-03-2011.pdf", "trang": 5, "trich": "…"} ]
-    }
-    """
+    # trả về:
+    # {
+    #   "tra_loi": str,
+    #   "khong_tim_thay": bool,
+    #   "nguon": [{"tai_lieu": str, "trang": int, "trich": str}, ...]
+    # }
 ```
 
-`nap.py` ghi mỗi đoạn tối thiểu: `id`, `tai_lieu`, `trang`, `van_ban`, `vector`, `vai_tro_duoc_xem`, `cong_doan`.
-Giữ đúng các khóa này thì giai đoạn B chép thẳng vào DocType.
+Mỗi đoạn trong kho có tối thiểu các khóa: `id`, `tai_lieu`, `trang`, `van_ban`, `vector`, `vai_tro_duoc_xem`, `khau`.
+Giữ nguyên giao diện này thì bước 11 chỉ cần gọi lại hàm, không viết lại logic.
 
-## 6. Mốc đề xuất (Lập chốt lại với hai bạn)
+## 7. Cấu trúc thư mục `rag/`
 
-| Ngày | Mốc |
-|---|---|
-| 06/12 | A1 ≥ 50% tài liệu · chọn xong nhà cung cấp AI · A3 nạp chạy với 3 QCVN đang có |
-| 08/12 | A1, A2, A4 xong · hỏi dòng lệnh được |
-| 09/12 | A5, A6 xong (30 câu + bảng điểm) → bàn giao cho giai đoạn B |
-| 10–11/12 | B1–B3 ráp vào ERPNext, chạy thử demo; B4 nếu kịp |
-| 12/12 | Nộp |
-
-Kẹt quá nửa ngày ở một chỗ → báo nhóm ngay, đừng ôm.
-
-## 7. Làm với Git
-
-```bash
-git clone https://github.com/ThaddeusLap226214/ckklt-erpnext.git
-cd ckklt-erpnext
-git switch -c feat/rag-<tên-việc>        # ví dụ feat/rag-nap-tai-lieu
-# … làm, rồi:
-git add rag/ TaiLieu_MRP_Locker/
-git commit -m "feat(rag): nạp và tách đoạn tài liệu QCVN"
-git push -u origin feat/rag-<tên-việc>   # rồi mở Pull Request vào main trên GitHub
+```
+rag/
+├── HUONG-DAN.md            tài liệu này
+├── QUYET-DINH.md           dịch vụ AI đã chọn, tham số (kích thước đoạn, k) và lý do
+├── danh_muc_tai_lieu.csv   siêu dữ liệu tài liệu (mục 4.4)
+├── requirements.txt
+├── .env.example            mẫu biến môi trường (khóa API để trống)
+├── rag_core/               trich.py · chia_doan.py · nap.py · truy_hoi.py · hoi.py
+├── danh_gia/               bo_cau_hoi.csv · cham.py · KET-QUA.md
+└── du_lieu/                kho_doan.json (sinh ra khi nạp — không commit)
 ```
 
-- Commit mỗi lần xong **một việc trọn** (A1, A3…), message theo dạng `loại(phạm vi): mô tả` (`feat`, `fix`, `docs`).
-- **Không commit** `.env`, khóa API, `rag/du_lieu/` (thêm vào `.gitignore` nếu sinh ra file lớn).
-- Môi trường ERPNext chạy trên máy: xem `dev/README.md` (đang dựng). Giai đoạn A **không cần** nó.
+## 8. Quy ước làm việc với Git
 
-## 8. Khi bảo vệ — mỗi bạn phải nói được
-
-Thầy hỏi từng người về phần mình. Với K10, chuẩn bị 5 câu:
-
-1. K10 đóng vai trò gì trong hệ thống: nhận gì từ khối nào (tài liệu, mẫu tủ, trạm máy, vai trò người dùng), đưa gì cho ai (thợ tại máy).
-2. Vì sao chọn cách này: RAG thay vì tinh chỉnh mô hình (10.4.1); không dựng CSDL vector riêng (mục 3); nhà cung cấp AI đã chọn.
-3. Demo một câu hỏi: dữ liệu đi qua file nào, hàm nào.
-4. Phân quyền chặn ở bước nào; chứng minh bằng câu hỏi trong bộ 30 câu.
-5. Thêm một SOP mới thì làm gì (chép file → thêm dòng danh mục → chạy nạp lại); đổi nhà cung cấp AI thì sửa ở đâu.
+- Mỗi việc một nhánh `feat/rag-<việc>` (ví dụ `feat/rag-chia-doan`), mở Pull Request vào `main`.
+- Commit theo dạng `loại(phạm vi): mô tả`, ví dụ `feat(rag): chia đoạn có chồng lấn, giữ số trang`.
+- Không commit `rag/.env`, khóa API, `rag/du_lieu/`, tài liệu không được phân phối công khai.
+- Bước 1–10 không cần chạy ERPNext. Bước 11 cần môi trường ở `dev/README.md`.

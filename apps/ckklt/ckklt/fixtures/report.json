@@ -39,5 +39,52 @@
   ],
   "snapshot_report": 0,
   "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": null,
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-04 11:23:58.380196",
+  "module": "CKKLT",
+  "name": "Lãi đơn",
+  "prepared_report": 0,
+  "query": "SELECT\n  t.don AS `Đơn bán:Link/Sales Order:150`,\n  t.du_an AS `Dự án:Link/Project:110`,\n  t.khach AS `Khách hàng:Data:210`,\n  t.doanh_thu AS `Doanh thu (chưa thuế):Currency:140`,\n  t.vat_tu AS `Vật tư:Currency:130`,\n  t.chuyen_doi AS `Chuyển đổi tại xưởng:Currency:140`,\n  t.cp_don AS `Chi phí đơn (xe, cước, tăng ca):Currency:150`,\n  t.cp_chung AS `Phụ phí ngoài SX và công suất:Currency:150`,\n  t.lai_du_kien AS `Lãi dự kiến (báo giá):Currency:140`,\n  t.doanh_thu - t.vat_tu - t.chuyen_doi - t.cp_don - t.cp_chung AS `Lãi thực:Currency:130`,\n  t.doanh_thu - t.vat_tu - t.chuyen_doi - t.cp_don - t.cp_chung - t.lai_du_kien AS `Chênh (thực - dự kiến):Currency:150`,\n  ROUND((t.doanh_thu - t.vat_tu - t.chuyen_doi - t.cp_don - t.cp_chung) * 100 / NULLIF(t.doanh_thu, 0), 2) AS `Lãi thực (phần trăm):Percent:110`,\n  t.lai_gop_erpnext AS `Lãi gộp ERPNext (Project):Currency:150`\nFROM (\n  SELECT\n    p.sales_order AS don,\n    p.name AS du_an,\n    p.customer AS khach,\n    p.total_billed_amount AS doanh_thu,\n    p.total_consumed_material_cost - (\n      SELECT IFNULL(SUM(lc.base_amount), 0) FROM `tabStock Entry` se\n      JOIN `tabLanded Cost Taxes and Charges` lc ON lc.parent = se.name\n      WHERE se.docstatus = 1 AND se.project = p.name AND se.purpose = 'Manufacture') AS vat_tu,\n    (SELECT IFNULL(SUM(lc.base_amount), 0) FROM `tabStock Entry` se\n      JOIN `tabLanded Cost Taxes and Charges` lc ON lc.parent = se.name\n      WHERE se.docstatus = 1 AND se.project = p.name AND se.purpose = 'Manufacture') AS chuyen_doi,\n    p.total_purchase_cost + p.total_costing_amount AS cp_don,\n    (SELECT IFNULL(SUM(sii.qty * (IFNULL(i.ckklt_phu_phi_ngoai_sx, 0) + IFNULL(i.ckklt_phu_phi_cong_suat, 0))), 0)\n      FROM `tabSales Invoice` si\n      JOIN `tabSales Invoice Item` sii ON sii.parent = si.name\n      JOIN `tabItem` i ON i.name = sii.item_code\n      WHERE si.docstatus = 1 AND si.project = p.name) AS cp_chung,\n    (SELECT q.ckklt_lai_du_kien FROM `tabQuotation` q\n      WHERE q.name = (SELECT soi.prevdoc_docname FROM `tabSales Order Item` soi\n                      WHERE soi.parent = p.sales_order AND soi.prevdoc_docname IS NOT NULL LIMIT 1)) AS lai_du_kien,\n    p.gross_margin AS lai_gop_erpnext\n  FROM `tabProject` p\n  WHERE p.sales_order IS NOT NULL AND p.sales_order != ''\n) t\nORDER BY t.don",
+  "ref_doctype": "Project",
+  "reference_report": null,
+  "report_name": "Lãi đơn",
+  "report_script": null,
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Sales Manager"
+   },
+   {
+    "role": "Projects Manager"
+   },
+   {
+    "role": "CKKLT Kế toán giá thành"
+   },
+   {
+    "role": "System Manager"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
  }
 ]

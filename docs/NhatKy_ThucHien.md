@@ -123,3 +123,25 @@ Ký hiệu nơi thao tác:
 | 11 | `[Container]` | Thử xuất fixtures | `bench --site ckklt.localhost export-fixtures --app ckklt` | Tạo 9 file trống trong `apps/ckklt/ckklt/fixtures/` (chưa có cấu hình nghiệp vụ để xuất) |
 
 Khôi phục: dữ liệu chỉ nằm trong 2 volume Docker; chưa có bản sao lưu (site mới, nạp lại được bằng `setup.ps1` / `nap_du_lieu.py`). Không dùng `down -v`.
+
+## 04/12/2026 (buổi chiều; yêu cầu ghi mục 05/12 nhưng ngày máy là 04/12) — Cấu hình và chạy luồng MVP "đơn gấp 100 tủ 6N"
+
+Nhánh `feat/mvp-luong-don-gap`. Mọi lệnh API chạy từ `scripts/1_ERPNext/` với `ERP_URL=http://localhost:8100`, `ERP_PASSWORD` (Administrator), `CKKLT_USER_PASSWORD` (user mẫu) lấy từ `dev/.env`.
+
+| # | Nơi | Thao tác | Lệnh / API | Thay đổi gì → dữ liệu ở đâu |
+|---|---|---|---|---|
+| 1 | `[Docker]` | Bật container | `dev\bat.ps1` | 4 container `ckklt-dev-*` chạy; ping `200` |
+| 2 | `[Git]` | Tạo nhánh | `git checkout -b feat/mvp-luong-don-gap` (từ `main`) | Nhánh mới |
+| 3 | `[Windows]` | Thêm mật khẩu user mẫu | Thêm dòng `USER_MAU_PASSWORD` (ngẫu nhiên) vào `dev/.env` | Chỉ ở `dev/.env` (không commit) |
+| 4 | `[Windows]` | Viết mã app | Tạo `apps/ckklt/ckklt/{gia_thanh,bao_gia,kho,san_xuat}.py`, `public/js/quotation.js`, sửa `hooks.py` | `doc_events` Quotation/Item/BOM/Stock Entry/Work Order, `doctype_js`, `scheduler_events`; bind mount nên container thấy ngay; kiểm `bench console` → `frappe.get_hooks('doc_events')` |
+| 5 | `[API]` | Cấu hình | `python -X utf8 cau_hinh_ckklt.py` | 22 Custom Field (Item 6, Quotation 14, Sales Invoice 2) · Role `CKKLT Kế toán giá thành` · 3 Pricing Rule (PRLE-0001…0003) + `default_price_list` 3 Customer Group · mẫu thuế `CKKLT VAT 10% - CKKLT` · Item `PHU-PHI-DON-GAP`, `DV-XE-THUE`, `DV-CUOC-THEP` · Supplier "Hãng xe thuê (mẫu)" · Activity Type "Tăng ca xưởng" (100.000 đ/giờ, Giả định) · Workflow `CKKLT Duyệt báo giá đơn gấp` (3 trạng thái, 4 hành động) · 5 User mẫu · 2 Report (Xuất Excel cho MISA, Lãi đơn). Lần chạy sau thêm: kho mặc định trên Company; tài khoản `Expenses Included In Valuation` cho 6 Workstation Operating Component |
+| 6 | `[API]` | Giá thành đầy đủ | `python -X utf8 cap_nhat_gia_thanh.py` | `Item LOCKER-6N`: `ckklt_phu_phi_ngoai_sx` = 248.357, `ckklt_phu_phi_cong_suat` = 203.629 → `ckklt_gia_thanh_day_du` = 1.939.530 (BOM 1.487.544) |
+| 7 | `[API]` | Thử tạo Quotation bằng REST | `POST /api/resource/Quotation` | Rate = 0 (REST không điền giá) → xóa nháp `SAL-QTN-2026-00001` (thử), đổi script gọi `get_item_details` trước. Số báo giá `…00001` được dùng lại cho báo giá thật ở bước 9 |
+| 8 | `[API]` | Chạy luồng lần 1 | `python -X utf8 chay_luong_mvp.py` | Lỗi lần lượt: thiếu kho dở dang trên Company; Production Plan chưa có `mr_items` (cần gọi `get_items_for_material_requests`); PO phải mang `project`; ánh xạ nhà cung cấp theo nhóm vật tư; lần chạy đầu của bước sản xuất ra giá trị tủ 7,5 triệu vì script cũ kéo dài giờ Job Card theo giờ đồng hồ và ghi chi phí máy sai (xem BAO-CAO-LuongMVP.md mục "Lỗi gặp") |
+| 9 | `[API]` | Hủy chứng từ của lần chạy lỗi | `python -X utf8 don_dep_mvp.py` | Hủy (docstatus 2) và xóa được Job Card; **không xóa được** Stock Entry, Work Order, Purchase Receipt/Order, Material Request, Production Plan, Sales Order, Sales Invoice, Delivery Note, Payment Entry, Purchase Invoice vì còn liên kết với GL Entry / Stock Ledger Entry → vẫn nằm trong danh sách ở trạng thái **Cancelled** (SAL-ORD-…00001, MFG-PP-…00001, MFG-WO-…00003–00005, MAT-STE-…00001–00006, MAT-DN-…00001, ACC-SINV-…00001, ACC-PAY-…00001, ACC-PINV-…00001, PUR-ORD-…00001–00004, MAT-PRE-…00001–00004, MAT-MR-…00001). Tồn kho về 0 (kiểm `Bin`) |
+| 10 | `[API]` | Chạy luồng lần 2 (đúng) | `python -X utf8 chay_luong_mvp.py` | Báo giá `SAL-QTN-2026-00001` (đơn gấp, đã duyệt) và `SAL-QTN-2026-00002` (đơn thường, đối chứng) · `PROJ-0001` · `SAL-ORD-2026-00002` · `MFG-PP-2026-00002` · `MAT-MR-2026-00002` · `PUR-ORD-2026-00005…00008` · `MAT-PRE-2026-00005…00008` · `MFG-WO-2026-00006` (6N), `…00007` (THAN-01), `…00008` (CANH-01) · 13 Job Card · `MAT-DN-2026-00002` · `ACC-SINV-2026-00002` · `ACC-PAY-2026-00002` · `ACC-PINV-2026-00002` (xe thuê 6,5 tr) · `TS-2026-00001` (tăng ca 41 giờ). Chạy lại lần 3 với cùng `_trang_thai_mvp.json`: mọi bước báo "đã có", không tạo thêm (kiểm idempotent) |
+| 11 | `[API]` | Kiểm báo cáo bằng user thật | `frappe.desk.query_report.run` với `ketoan@` và `giamdoc@` | Cả hai chạy được `Lãi đơn`; `ketoan@` chạy được báo cáo MISA (2 dòng) |
+| 12 | `[Container]` | Xuất fixtures | `bench --site ckklt.localhost export-fixtures --app ckklt` | `custom_field.json` 22, `workflow.json` 1, `workflow_state.json` 3, `workflow_action_master.json` 4, `role.json` 1, `report.json` 2 (báo cáo chuẩn trong app: không có) |
+| 13 | `[Git]` | Commit | 6 commit trên nhánh (xem `git log`) | Đẩy lên `origin/feat/mvp-luong-don-gap` |
+
+Khôi phục: dữ liệu nằm trong 2 volume Docker (chưa sao lưu). Muốn làm lại đơn: `don_dep_mvp.py` hủy chứng từ (giữ báo giá + `PROJ-0001`) rồi `chay_luong_mvp.py`; muốn đơn mới hoàn toàn: `chay_luong_mvp.py --moi`. Không dùng `down -v`.

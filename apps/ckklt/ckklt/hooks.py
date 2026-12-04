@@ -275,5 +275,22 @@ fixtures = [
 	{"dt": "Notification", "filters": [["module", "=", "CKKLT"]]},
 	{"dt": "Role", "filters": [["name", "like", "CKKLT%"]]},
 	{"dt": "Custom DocPerm"},  # không có trường module; site chỉ chứa phân quyền do nhóm tự thêm
-	{"dt": "Report", "filters": [["module", "=", "CKKLT"]]},
+	{"dt": "Report", "filters": [["module", "=", "CKKLT"], ["is_standard", "=", "No"]]},  # báo cáo chuẩn nằm thẳng trong app (ckklt/ckklt/report)
 ]
+
+
+# Mở rộng ERPNext không sửa mã gốc (đọc docs/03-anh-xa-doctype.md)
+doctype_js = {"Quotation": "public/js/quotation.js"}
+
+doc_events = {
+	"Quotation": {"validate": "ckklt.bao_gia.tinh_lai_du_kien"},
+	"Item": {"validate": "ckklt.gia_thanh.cap_nhat_tu_item"},
+	"BOM": {
+		"on_submit": "ckklt.gia_thanh.cap_nhat_tu_bom",
+		"on_update_after_submit": "ckklt.gia_thanh.cap_nhat_tu_bom",
+	},
+	"Stock Entry": {"validate": "ckklt.kho.bo_du_an_dong_ban_thanh_pham"},
+	"Work Order": {"validate": "ckklt.san_xuat.gan_du_an_cho_lenh"},
+}
+
+scheduler_events = {"daily": ["ckklt.gia_thanh.cap_nhat_tat_ca"]}

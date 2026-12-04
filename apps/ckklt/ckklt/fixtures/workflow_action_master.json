@@ -1,1 +1,30 @@
-[]
+[
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-04 11:17:45.458406",
+  "name": "CKKLT Gửi giám đốc duyệt",
+  "workflow_action_name": "CKKLT Gửi giám đốc duyệt"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-04 11:17:45.502600",
+  "name": "CKKLT Duyệt (đơn thường)",
+  "workflow_action_name": "CKKLT Duyệt (đơn thường)"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-04 11:17:45.567643",
+  "name": "CKKLT Giám đốc duyệt",
+  "workflow_action_name": "CKKLT Giám đốc duyệt"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-04 11:17:45.619213",
+  "name": "CKKLT Trả lại kinh doanh",
+  "workflow_action_name": "CKKLT Trả lại kinh doanh"
+ }
+]

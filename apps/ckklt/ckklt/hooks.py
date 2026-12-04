@@ -144,7 +144,10 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
+# doctype_js = {"Quotation": "public/js/quotation.js"}
+
+doc_events = {
+	"Quotation": {"validate": "ckklt.bao_gia.tinh_lai_du_kien"},
 # 	"*": {
 # 		"on_update": "method",
 # 		"on_cancel": "method",
@@ -280,7 +283,10 @@ fixtures = [
 
 
 # Mở rộng ERPNext không sửa mã gốc (đọc docs/03-anh-xa-doctype.md)
+doctype_js = {"Quotation": "public/js/quotation.js"}
+
 doc_events = {
+	"Quotation": {"validate": "ckklt.bao_gia.tinh_lai_du_kien"},
 	"Item": {"validate": "ckklt.gia_thanh.cap_nhat_tu_item"},
 	"BOM": {
 		"on_submit": "ckklt.gia_thanh.cap_nhat_tu_bom",

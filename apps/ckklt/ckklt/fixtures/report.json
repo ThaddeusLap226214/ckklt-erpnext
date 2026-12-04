@@ -1,1 +1,43 @@
-[]
+[
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": null,
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-04 11:17:46.682828",
+  "module": "CKKLT",
+  "name": "CKKLT Xuất Excel cho MISA - Hóa đơn bán",
+  "prepared_report": 0,
+  "query": "SELECT\n  si.posting_date AS `Ngày:Date:95`,\n  si.name AS `Hóa đơn bán (nội bộ):Link/Sales Invoice:150`,\n  IFNULL(si.ckklt_so_hoa_don_misa, '') AS `Số hóa đơn MISA:Data:120`,\n  si.ckklt_ngay_hoa_don_misa AS `Ngày hóa đơn MISA:Date:110`,\n  sii.delivery_note AS `Phiếu giao:Link/Delivery Note:150`,\n  dn.posting_date AS `Ngày giao:Date:95`,\n  si.customer_name AS `Khách hàng:Data:220`,\n  IFNULL(si.tax_id, '') AS `Mã số thuế:Data:110`,\n  sii.item_code AS `Mã hàng:Link/Item:120`,\n  sii.item_name AS `Tên hàng:Data:220`,\n  sii.qty AS `SL:Float:70`,\n  sii.uom AS `ĐVT:Data:60`,\n  sii.rate AS `Đơn giá:Currency:120`,\n  sii.net_amount AS `Thành tiền:Currency:130`,\n  ROUND(si.total_taxes_and_charges * sii.net_amount / NULLIF(si.net_total, 0)) AS `Thuế GTGT:Currency:120`\nFROM `tabSales Invoice` si\nJOIN `tabSales Invoice Item` sii ON sii.parent = si.name\nLEFT JOIN `tabDelivery Note` dn ON dn.name = sii.delivery_note\nWHERE si.docstatus = 1\nORDER BY si.posting_date DESC, si.name, sii.idx",
+  "ref_doctype": "Sales Invoice",
+  "reference_report": null,
+  "report_name": "CKKLT Xuất Excel cho MISA - Hóa đơn bán",
+  "report_script": null,
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "CKKLT Kế toán giá thành"
+   },
+   {
+    "role": "System Manager"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ }
+]

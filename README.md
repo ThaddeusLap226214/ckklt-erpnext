@@ -42,7 +42,7 @@ Bật / tắt, lỗi hay gặp: [dev/README.md](dev/README.md).
 | Nghiệp vụ → DocType → cấu hình → đổi nghiệp vụ thì sửa ở đâu | [docs/03-anh-xa-doctype.md](docs/03-anh-xa-doctype.md) |
 | Kịch bản bấm demo ~10 phút | [docs/KICH-BAN-DEMO.md](docs/KICH-BAN-DEMO.md) |
 | Từng thao tác đã chạy trên ERPNext | [docs/NhatKy_ThucHien.md](docs/NhatKy_ThucHien.md) |
-| Phần RAG (Kim, Tuấn Anh) | [rag/HUONG-DAN.md](rag/HUONG-DAN.md) |
+| Phân hệ tra cứu tài liệu (K10 — RAG) | [rag/HUONG-DAN.md](rag/HUONG-DAN.md) |
 | Script nạp dữ liệu, mô hình số liệu, vẽ sơ đồ | [scripts/README.md](scripts/README.md) |
 | Quy tắc chung của nhóm | [CLAUDE.md](CLAUDE.md) |
 

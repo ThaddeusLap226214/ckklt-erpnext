@@ -37,3 +37,4 @@ apps/*/ckklt/public/dist/
 *.egg-info/
 node_modules/
 .pytest_cache/
+scripts/1_ERPNext/_trang_thai_mvp.json

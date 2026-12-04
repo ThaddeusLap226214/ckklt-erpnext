@@ -38,6 +38,9 @@ Bật / tắt, lỗi hay gặp: [dev/README.md](dev/README.md).
 | Doanh nghiệp, vấn đề, nhu cầu, kiến trúc 10 khối | [docs/KienTrucHeThong/README.md](docs/KienTrucHeThong/README.md) |
 | Thiết kế một module: nghiệp vụ → tin học hóa → DocType | [docs/KienTrucHeThong/6_Module/](docs/KienTrucHeThong/6_Module/) |
 | Dữ liệu nền đã nạp, giá thành 6N đo được | [docs/BAO-CAO-MoiTruong-DuLieuNen-04-12.md](docs/BAO-CAO-MoiTruong-DuLieuNen-04-12.md) |
+| Luồng MVP đơn gấp 100 tủ 6N: kết quả, số lãi dự kiến / thực | [docs/BAO-CAO-LuongMVP.md](docs/BAO-CAO-LuongMVP.md) |
+| Nghiệp vụ → DocType → cấu hình → đổi nghiệp vụ thì sửa ở đâu | [docs/03-anh-xa-doctype.md](docs/03-anh-xa-doctype.md) |
+| Kịch bản bấm demo ~10 phút | [docs/KICH-BAN-DEMO.md](docs/KICH-BAN-DEMO.md) |
 | Từng thao tác đã chạy trên ERPNext | [docs/NhatKy_ThucHien.md](docs/NhatKy_ThucHien.md) |
 | Phần RAG (Kim, Tuấn Anh) | [rag/HUONG-DAN.md](rag/HUONG-DAN.md) |
 | Script nạp dữ liệu, mô hình số liệu, vẽ sơ đồ | [scripts/README.md](scripts/README.md) |

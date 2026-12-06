@@ -1,0 +1,21 @@
+{
+ "creation": "2026-12-04 13:30:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-12-04 13:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "CKKLT",
+ "name": "tra-cuu-tai-lieu",
+ "owner": "Administrator",
+ "page_name": "tra-cuu-tai-lieu",
+ "roles": [
+  {
+   "role": "All"
+  }
+ ],
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Tra cứu tài liệu xưởng (RAG)"
+}

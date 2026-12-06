@@ -38,3 +38,7 @@ apps/*/ckklt/public/dist/
 node_modules/
 .pytest_cache/
 scripts/1_ERPNext/_trang_thai_mvp.json
+
+# Dữ liệu sinh ra khi nạp RAG (không commit)
+rag/du_lieu/kho_doan.json
+rag/.env

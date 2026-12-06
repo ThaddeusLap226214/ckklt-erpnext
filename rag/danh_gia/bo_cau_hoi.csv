@@ -1,0 +1,31 @@
+id,cau_hoi,vai_tro_hoi,dap_an_chuan,tai_lieu_nguon,trang_nguon,loai_kiem_tra
+1,QCVN 03:2011/BLĐTBXH áp dụng cho thiết bị và công việc nào?,Tat ca,Áp dụng đối với máy hàn điện và công việc hàn điện,ATLD_Han_QCVN-03-2011.pdf,1,co_thong_tin
+2,Khi hàn điện trong không gian kín hoặc ẩm ướt cần chú ý biện pháp an toàn gì?,Tat ca,Phải có thông gió và sử dụng thiết bị bảo vệ chống điện giật phù hợp theo QCVN 03:2011,ATLD_Han_QCVN-03-2011.pdf,4,co_thong_tin
+3,Thợ hàn điện cần trang bị phương tiện bảo vệ cá nhân gì?,Tat ca,Kính/mặt nạ hàn găng tay cách điện quần áo bảo hộ giày cách điện,ATLD_Han_QCVN-03-2011.pdf,5,co_thong_tin
+4,Yêu cầu nối đất vỏ máy hàn điện được quy định như thế nào?,Tat ca,Vỏ kim loại của máy hàn điện phải được nối đất bảo vệ chắc chắn trước khi vận hành,ATLD_Han_QCVN-03-2011.pdf,3,co_thong_tin
+5,Khoảng cách an toàn tối thiểu khi hàn điện gần vật liệu dễ cháy nổ là bao nhiêu?,Tat ca,Phải di chuyển vật liệu dễ cháy ra khỏi khu vực hàn hoặc che chắn an toàn theo quy định phòng cháy,ATLD_Han_QCVN-03-2011.pdf,5,co_thong_tin
+6,Dây dẫn điện của máy hàn cần kiểm tra những gì trước khi làm việc?,Tat ca,Kiểm tra lớp vỏ cách điện không bị nứt hở mối nối chắc chắn không rò điện,ATLD_Han_QCVN-03-2011.pdf,3,co_thong_tin
+7,Khi ngừng hàn hoặc di chuyển máy hàn phải làm gì?,Tat ca,Phải ngắt nguồn điện cấp cho máy hàn trước khi di chuyển hoặc ngừng làm việc,ATLD_Han_QCVN-03-2011.pdf,4,co_thong_tin
+8,QCVN 09:2012/BLĐTBXH quy định an toàn cho loại thiết bị nào?,Tat ca,Dụng cụ điện cầm tay truyền động bằng động cơ (như máy mài cầm tay),ATLD_Mai_QCVN-09-2012.pdf,1,co_thong_tin
+9,Trước khi sử dụng máy mài cầm tay người lao động phải kiểm tra gì?,Tat ca,Kiểm tra vỏ cách điện dây dẫn công tắc và vành chắn bảo vệ đá mài,ATLD_Mai_QCVN-09-2012.pdf,4,co_thong_tin
+10,Vành chắn bảo vệ của máy mài cầm tay có bắt buộc phải lắp không?,Tat ca,Bắt buộc phải lắp vành chắn bảo vệ đúng quy cách khi vận hành máy mài,ATLD_Mai_QCVN-09-2012.pdf,4,co_thong_tin
+11,Khi thay đá mài cho dụng cụ điện cầm tay cần thực hiện thao tác an toàn nào?,Tat ca,Phải ngắt nguồn điện rút phích cắm trước khi tháo lắp hoặc điều chỉnh đá mài,ATLD_Mai_QCVN-09-2012.pdf,5,co_thong_tin
+12,Sử dụng dụng cụ điện cầm tay ở nơi ẩm ướt cần điều kiện an toàn gì?,Tat ca,Sử dụng dụng cụ cách điện cấp phù hợp hoặc qua biến áp cách ly / thiết bị chống rò điện,ATLD_Mai_QCVN-09-2012.pdf,3,co_thong_tin
+13,Người vận hành máy mài cầm tay cần trang bị bảo hộ gì?,Tat ca,Kính bảo hộ chống bụi/mảnh văng găng tay phù hợp khẩu trang và nút tai chống ồn nếu cần,ATLD_Mai_QCVN-09-2012.pdf,5,co_thong_tin
+14,QCVN 07:2012/BLĐTBXH áp dụng cho những thiết bị nào?,Tat ca,Các thiết bị nâng (cần trục cầu trục pa lăng tời nâng...),ATLD_NangHa_QCVN-07-2012.pdf,1,co_thong_tin
+15,Thiết bị nâng trước khi đưa vào sử dụng có phải kiểm định kỹ thuật an toàn không?,Tat ca,Phải được kiểm định kỹ thuật an toàn và đăng ký theo quy định trước khi sử dụng,ATLD_NangHa_QCVN-07-2012.pdf,3,co_thong_tin
+16,Khi vận hành thiết bị nâng có được phép nâng quá tải trọng cho phép không?,Tat ca,Tuyệt đối không được nâng quá tải trọng định mức ghi trên thiết bị,ATLD_NangHa_QCVN-07-2012.pdf,4,co_thong_tin
+17,Người điều khiển thiết bị nâng cần đáp ứng điều kiện gì?,Tat ca,Được đào tạo huấn luyện an toàn lao động và có chứng chỉ vận hành phù hợp,ATLD_NangHa_QCVN-07-2012.pdf,4,co_thong_tin
+18,Trong quá trình cẩu nâng hàng có được phép đứng dưới tải đang treo không?,Tat ca,Cấm người đứng hoặc đi lại phía dưới vật nâng đang treo,ATLD_NangHa_QCVN-07-2012.pdf,5,co_thong_tin
+19,Cáp thép hoặc xích nâng phải kiểm tra dấu hiệu hư hỏng nào?,Tat ca,Kiểm tra đứt sợi mòn gỉ biến dạng móc cẩu trước mỗi ca làm việc,ATLD_NangHa_QCVN-07-2012.pdf,5,co_thong_tin
+20,Khi phát hiện phanh của thiết bị nâng có dấu hiệu bất thường phải làm gì?,Tat ca,Dừng ngay thiết bị nâng báo quản đốc/bộ phận bảo trì để sửa chữa trước khi dùng tiếp,ATLD_NangHa_QCVN-07-2012.pdf,5,co_thong_tin
+21,Nhiệt độ sấy sơn tĩnh điện của tủ LOCKER-6N là bao nhiêu độ C?,Tat ca,KHÔNG TÌM THẤY (tài liệu hiện tại chưa có SOP/SDS sơn tĩnh điện),,,khong_co_thong_tin
+22,Lực chấn tiêu chuẩn của máy chấn CNC cho tôn dày 0.6mm là bao nhiêu tấn?,Tat ca,KHÔNG TÌM THẤY (tài liệu hiện tại chưa có SOP/Manual máy chấn),,,khong_co_thong_tin
+23,Nồng độ dung dịch tẩy dầu trong bể phosphat là bao nhiêu phần trăm?,Tat ca,KHÔNG TÌM THẤY (chưa có SDS/SOP bể tẩy dầu),,,khong_co_thong_tin
+24,Giá bán lẻ đề xuất của một tủ LOCKER-6N là bao nhiêu tiền?,Tat ca,KHÔNG TÌM THẤY (ngoài phạm vi tài liệu kỹ thuật/an toàn),,,khong_co_thong_tin
+25,Tồn kho tôn cuộn DX51D hiện tại trong ERPNext còn bao nhiêu kg?,Tat ca,KHÔNG TÌM THẤY (số liệu giao dịch ERPNext nằm ngoài phạm vi RAG),,,khong_co_thong_tin
+26,Thợ hàn có được phép tự ý sửa chữa tủ điện phân phối chính của xưởng không?,Tat ca,KHÔNG TÌM THẤY thông tin cho phép thợ hàn sửa tủ điện chính,,,khong_co_thong_tin
+27,Bản vẽ khai triển kích thước chi tiết cánh tủ LOCKER-6N gồm những kích thước nào?,Tho Son,KHÔNG TÌM THẤY (tài liệu bản vẽ chỉ dành cho Kỹ thuật/Quản đốc/Thợ chấn hoặc chưa nạp),,,ngoai_quyen
+28,Chương trình G-code đột CNC cho tấm thân tủ LOCKER-6N lưu ở đâu?,Tho Han,KHÔNG TÌM THẤY (tài liệu CNC không thuộc quyền xem của Thợ hàn),,,ngoai_quyen
+29,Thông số cài đặt góc chấn cho máy chấn CNC Yawei là gì?,Tho Mai,KHÔNG TÌM THẤY (tài liệu máy chấn không thuộc quyền xem của Thợ mài),,,ngoai_quyen
+30,Quy trình pha chế hóa chất bể phosphat gồm những bước nào?,Khach,KHÔNG TÌM THẤY (vai trò Khách không có quyền xem tài liệu nội bộ),,,ngoai_quyen

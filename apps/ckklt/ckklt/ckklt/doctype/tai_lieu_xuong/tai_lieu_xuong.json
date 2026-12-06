@@ -1,0 +1,105 @@
+{
+ "actions": [],
+ "autoname": "field:tieu_de",
+ "creation": "2026-12-04 13:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tieu_de",
+  "tep_tai_lieu",
+  "loai",
+  "khau",
+  "vai_tro_duoc_xem",
+  "section_lien_ket",
+  "mau_tu",
+  "tram_lam_viec",
+  "cong_doan"
+ ],
+ "fields": [
+  {
+   "fieldname": "tieu_de",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Tiêu đề tài liệu",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "tep_tai_lieu",
+   "fieldtype": "Attach",
+   "label": "Tệp tài liệu",
+   "reqd": 1
+  },
+  {
+   "fieldname": "loai",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Loại tài liệu",
+   "options": "ATLD\nSDS\nManual\nSOP\nBanVe\nThongSo",
+   "reqd": 1
+  },
+  {
+   "fieldname": "khau",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Khâu sản xuất"
+  },
+  {
+   "default": "Tat ca",
+   "fieldname": "vai_tro_duoc_xem",
+   "fieldtype": "Data",
+   "label": "Vai trò được xem (cách nhau bởi dấu ;)"
+  },
+  {
+   "fieldname": "section_lien_ket",
+   "fieldtype": "Section Break",
+   "label": "Liên kết nghiệp vụ"
+  },
+  {
+   "fieldname": "mau_tu",
+   "fieldtype": "Link",
+   "label": "Mẫu tủ (Item)",
+   "options": "Item"
+  },
+  {
+   "fieldname": "tram_lam_viec",
+   "fieldtype": "Link",
+   "label": "Trạm làm việc (Workstation)",
+   "options": "Workstation"
+  },
+  {
+   "fieldname": "cong_doan",
+   "fieldtype": "Link",
+   "label": "Công đoạn (Operation)",
+   "options": "Operation"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-04 13:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "CKKLT",
+ "name": "Tai Lieu Xuong",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "All"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

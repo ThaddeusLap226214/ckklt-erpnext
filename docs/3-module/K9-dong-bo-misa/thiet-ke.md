@@ -19,9 +19,8 @@ Quyết định Lập 23/11 (H4): **không kết nối tự động** — xuất
 | Nhận | K4 Mua | Hóa đơn mua |
 | Nhận | K6 Nhân sự | Bảng lương |
 | Giao | K1 Bán hàng | Số + ngày hóa đơn điện tử |
-| Giao | K4 Mua | Đã trả NCC |
 | Giao | K5, K7 | Chi phí chung (khấu hao, điện, thuê, quản lý) cho giá thành, lãi thực |
-| Giao | K8 Báo cáo | Chi phí chung, đã trả NCC theo MISA (báo cáo tháng, quý) |
+| Giao | K8 Báo cáo | Chi phí chung theo MISA (báo cáo tháng, quý) |
 
 ## 1. ① Phân rã
 
@@ -30,7 +29,7 @@ Quyết định Lập 23/11 (H4): **không kết nối tự động** — xuất
 | C1 | Xuất tổng hợp xuất vật tư tháng sang MISA | Kế toán | KHO7 | 3.1 | File Excel đúng mẫu nhập khẩu MISA, một lần / tháng |
 | C2 | Phát hành hóa đơn điện tử ở MISA, chép số về | Kế toán | BH7 | 3.2 | Hóa đơn bán trong hệ thống có số + ngày hóa đơn điện tử |
 | C3 | Xuất bảng lương sang MISA | Kế toán | NS8 | 3.1 | Bảng lương nhập MISA không gõ lại |
-| C4 | Xuất hóa đơn mua sang MISA, nhận lại đã trả | Kế toán | MUA4, MUA6 | 3.2 | Hóa đơn mua ở MISA; trạng thái đã trả về hệ thống |
+| C4 | Xuất hóa đơn mua sang MISA | Kế toán | MUA4 | 3.2 | Hóa đơn mua nhập MISA không gõ lại (đã trả ghi ở K4.C6 — sửa 09/12) |
 | C5 | Nhận chi phí chung, sổ sách từ MISA | Kế toán | KT2, KT4, KT5, KT6, KT7, KT8, KT9 | 2.3 | Chi phí chung kỳ (khấu hao, điện, thuê, chi nhỏ) vào hệ thống cho giá thành, lãi |
 
 ## 2. ② Quy trình nghiệp vụ

@@ -105,3 +105,35 @@ Khối đã phân rã: K1, K2, K3, K4, K5, K6, K7, K8, K9, K10 · chưa: — · 
 
 | DocType | Việc con |
 |---|---|
+| `Bin` | K2.C1 |
+| `Comment` | K2.C5 |
+| `Custom DocPerm` | K1.C11, K1.C7 |
+| `Custom Field` | K1.C11 |
+| `Customer` | K1.C1, K1.C7 |
+| `Customer Group` | K1.C3 |
+| `Delivery Note` | K1.C6, K1.C7, K1.C8 |
+| `Downtime Entry` | K2.C5 |
+| `Job Card` | K2.C3, K2.C4, K2.C5, K2.C7 |
+| `Manufacturing Settings` | K2.C2, K2.C7 |
+| `Notification` | K1.C11, K1.C6, K2.C1 |
+| `Operation` | K2.C3, K2.C7 |
+| `Payment Entry` | K1.C9 |
+| `Payment Entry Reference` | K1.C9 |
+| `Payment Terms Template` | K1.C1 |
+| `Pricing Rule` | K1.C3 |
+| `Process Statement Of Accounts` | K1.C10 |
+| `Production Plan` | K2.C1, K2.C2 |
+| `Production Plan Item` | K2.C1 |
+| `Project` | K1.C5, K2.C2 |
+| `Property Setter` | K1.C8 |
+| `Quotation` | K1.C2, K1.C3, K1.C4 |
+| `Report` | K2.C1, K2.C3, K2.C4, K2.C5 |
+| `Sales Invoice` | K1.C8, K1.C9 |
+| `Sales Order` | K1.C5, K1.C7, K1.C9 |
+| `Sales Taxes and Charges Template` | K1.C3 |
+| `Stock Entry` | K2.C4, K2.C6, K2.C7 |
+| `Stock Reservation Entry` | K1.C5 |
+| `Stock Settings` | K1.C5 |
+| `Warranty Claim` | K1.C11, K2.C7 |
+| `Work Order` | K2.C2, K2.C6 |
+| `Workflow` | K1.C4, K1.C6, K1.C7 |

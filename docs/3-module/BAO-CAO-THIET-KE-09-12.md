@@ -30,7 +30,7 @@ Nhánh `docs/sap-xep-va-thiet-ke-module`, **chỉ commit ở máy, chưa push** 
 |---|---|
 | Lập 09/12 | Làm đủ 10 khối, quan trọng trước · việc con sát thực tế, demo được · phiếu công đoạn chỉ ghi số lượng (chỉnh phút theo giờ thật → hướng phát triển) · làm xong rồi trình một lần |
 | Claude quyết (chờ Lập xem lại nếu muốn) | Bỏ CRM, Quality, Maintenance, Subcontracting · giám đốc duyệt báo giá chỉ đơn gấp · lẻ giá niêm yết, −4% khi ≥ 5 tủ (G52) · lãi thực = giá vốn xuất kho (`Gross Profit`) + chi phí riêng đơn (xe thuê, tăng ca, làm lại / bảo hành theo đơn) · thép mua, lệnh, phiếu lĩnh không gắn dự án · tiền chở thép nằm trong giá thép · phí xe công ty trong chi phí chung · không tự xây giữ chỗ hàng chưa làm · `Asset` chỉ để bảo trì (không khấu hao) |
-| **Chờ Lập** | Lãi thực có trừ "công suất chưa dùng" (203.629 đ/tủ) không — trái H1-C điểm 5 (`3-module/K7-san-pham-gia-thanh-lai/thiet-ke.md` mục 6 cuối) |
+| Lập 09/12 (sau giải thích) | **Giữ** trừ "công suất chưa dùng" 203.629 đ/tủ trong lãi thực — là chi phí giờ máy rảnh ở các trạm không nút thắt, xảy ra mọi tháng; khác H1-C điểm 5 (tháng bán dưới năng lực). Phản biện hiểu nhầm (K7 mục 6 cuối) |
 
 ## Phải đổi so với MVP 04/12 khi triển khai (gom từ các khối)
 
@@ -39,7 +39,7 @@ Workflow xuất hàng trên `Delivery Note`, duyệt đơn mua, duyệt nhà cun
 
 ## Việc tiếp theo
 
-1. Lập xem 1 câu chờ quyết (công suất chưa dùng) — và cho phép push + mở PR (chỉ tài liệu, không đổi ERPNext).
+1. ✅ Lập quyết công suất chưa dùng, cho push + PR (09/12). PR #3 RAG: Lập duyệt / merge — bổ sung tài liệu, sửa tên vai trò, quyền đọc ở PR sau của nhóm.
 2. **Chat mới cho triển khai** (Lập 09/12): sao lưu site → sửa MVP theo bảng trên → dựng từng khối theo thứ tự K1 → K2 → K4 → K3 → K7 → K9 → K5 → K8 → K6 (cài `hrms` trước) → K10 khi PR #3 vào `main` → nghiệm thu bằng giao diện theo mục 5 từng khối.
 3. Cần báo nhóm (Lập): PR #3 RAG chờ duyệt từ 06/12 · quyền đọc "All" trên 2 DocType tài liệu (K10 mục 6).
 

@@ -1,0 +1,72 @@
+{
+ "ton_dau": "MAT-STE-2026-00038",
+ "don_khach_le": "SAL-ORD-2026-00019",
+ "don_3": "SAL-ORD-2026-00020",
+ "don_2": "SAL-ORD-2026-00021",
+ "mig_nen": {
+  "tai": 11930.9
+ },
+ "tu_thieu_truoc": {
+  "kha_dung": 22.0,
+  "thieu": 58.0
+ },
+ "kh_lam_san_t48": "MFG-PP-2026-00037",
+ "kh_don2_t47": "MFG-PP-2026-00038",
+ "kh_don2_t48": "MFG-PP-2026-00039",
+ "lenh_don2_t47": {
+  "MFG-WO-2026-00036": [
+   63.0,
+   "2026-11-16 08:00:00"
+  ],
+  "MFG-WO-2026-00037": [
+   63.0,
+   "2026-11-16 08:00:00"
+  ],
+  "MFG-WO-2026-00038": [
+   126.0,
+   "2026-11-16 08:00:00"
+  ]
+ },
+ "mig_truoc": {
+  "kha_dung": 13716.0,
+  "da_chua": 10958.000000000002
+ },
+ "kh_lam_san_t47_huy": "MFG-PP-2026-00036",
+ "kh_lam_san_t47": "MFG-PP-2026-00040",
+ "kh_lam_san_t47_sau": "MFG-PP-2026-00040",
+ "kh_bo_sung_t47": "MFG-PP-2026-00041",
+ "kh_don3_18": "MFG-PP-2026-00042",
+ "da_xong": [
+  "kb1",
+  "kb2",
+  "kb3"
+ ],
+ "kh_lam_san_t45": "MFG-PP-2026-00043",
+ "lenh_t45": {
+  "LOCKER-6N": "MFG-WO-2026-00039",
+  "THAN-01": "MFG-WO-2026-00040",
+  "CANH-01": "MFG-WO-2026-00041"
+ },
+ "nhap_nvl": "MAT-STE-2026-00039",
+ "phieu_linh": {
+  "THAN-01": "MAT-STE-2026-00040",
+  "CANH-01": "MAT-STE-2026-00041",
+  "tu": "MAT-STE-2026-00044"
+ },
+ "nhap_THAN-01": "MAT-STE-2026-00042",
+ "nhap_CANH-01": "MAT-STE-2026-00043",
+ "nhap_tu": "MAT-STE-2026-00045",
+ "the_sua": "PO-JOB00808",
+ "xuat_bot": "MAT-STE-2026-00046",
+ "ngay_hom_nay": "2026-12-09",
+ "kh_hom_nay": "MFG-PP-2026-00044",
+ "lenh_hom_nay": [
+  "MFG-WO-2026-00042",
+  "MFG-WO-2026-00043",
+  "MFG-WO-2026-00044"
+ ],
+ "downtime_chan": [
+  "DT-00001",
+  "DT-00002"
+ ]
+}

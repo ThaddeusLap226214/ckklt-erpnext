@@ -1,0 +1,435 @@
+{
+ "KB-1": {
+  "Thông báo khi nộp kế hoạch: KD, thủ kho, kế toán đều nhận": {
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "MFG-PP-2026-00036",
+   "khop": true,
+   "ghi_chu": "Notification Log của giamdoc@ckklt.local, ketoan@ckklt.local, kho@ckklt.local, kinhdoanh@ckklt.local, quandoc@ckklt.local"
+  },
+  "Khả dụng tới 01/12": {
+   "mong_doi": 22,
+   "may_ra": 22.0,
+   "chung_tu": "MFG-PP-2026-00036",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Tủ thiếu": {
+   "mong_doi": 58,
+   "may_ra": 58.0,
+   "chung_tu": "SAL-ORD-2026-00020",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Kinh doanh (Sales User) xem được báo cáo, cùng số": {
+   "mong_doi": 58,
+   "may_ra": 58.0,
+   "chung_tu": "user kinhdoanh",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Khả dụng MIG 12 ngày (2 tuần): 12 × (3 × 391 − 30)": {
+   "mong_doi": 13716,
+   "may_ra": 13716.0,
+   "chung_tu": "Workstation Hàn MIG",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Tải MIG do kịch bản trước dồn (phút, tính tay từ phút từng mẫu; trừ tải nền đã có trên site)": {
+   "mong_doi": 10958.0,
+   "may_ra": 10958.0,
+   "chung_tu": "Job Card + Production Plan Item",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Tổng 5 mẫu hai tuần không đổi: +40 6N, −40 bốn mẫu": {
+   "mong_doi": 498,
+   "may_ra": 498,
+   "chung_tu": "tính tay",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Tải MIG tăng do dồn (phút)": {
+   "mong_doi": 216.9,
+   "may_ra": 216.9,
+   "chung_tu": "Báo cáo năng lực trước / sau",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Trống MIG giảm đúng bằng tải tăng (phút)": {
+   "mong_doi": 216.9,
+   "may_ra": 216.9,
+   "chung_tu": "Báo cáo năng lực",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Trống MIG hai tuần sau dồn vẫn dương (khả dụng − tải kịch bản)": {
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "2,541 phút (18.5%)",
+   "khop": true,
+   "ghi_chu": "Số tay 880 phút (6,4%) dùng tải 92% gộp bình quân 20 phút/tủ; máy cộng phút từng mẫu nên tải thấp hơn (xem trien-khai.md)"
+  },
+  "Dồn làm sẵn 6N (tuần 47 +20, tuần 48 +20)": {
+   "mong_doi": 40,
+   "may_ra": 40,
+   "chung_tu": "tính tay",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Còn thiếu sau dồn": {
+   "mong_doi": 18,
+   "may_ra": 18.0,
+   "chung_tu": "SAL-ORD-2026-00020",
+   "khop": true,
+   "ghi_chu": "bán thường 92 + 110 (tuần 48, vì kế hoạch tuần 48 đã có)"
+  },
+  "Tồn bốn mẫu sau dồn / bán ngày = 3,3 ngày": {
+   "mong_doi": 3.3,
+   "may_ra": 3.3,
+   "chung_tu": "Bin + tính tay",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Giờ tăng ca cần (hàn MIG, 18 tủ 6N)": {
+   "mong_doi": 2.47,
+   "may_ra": 2.47,
+   "chung_tu": "Báo cáo năng lực",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Ca 4 giờ đủ: năng lực 4 giờ × 7,29 tủ/giờ ≥ 18": {
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "tính tay",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Nhu cầu thép 58 tủ (kg)": {
+   "mong_doi": 1309.3,
+   "may_ra": 1309.2,
+   "chung_tu": "get_items_for_material_requests",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Đơn 2 không vỡ: lệnh 2K tuần 47 giữ nguyên số lượng, ngày": {
+   "mong_doi": {
+    "MFG-WO-2026-00036": [
+     63.0,
+     "2026-11-16 08:00:00"
+    ],
+    "MFG-WO-2026-00037": [
+     63.0,
+     "2026-11-16 08:00:00"
+    ],
+    "MFG-WO-2026-00038": [
+     126.0,
+     "2026-11-16 08:00:00"
+    ]
+   },
+   "may_ra": {
+    "MFG-WO-2026-00036": [
+     63.0,
+     "2026-11-16 08:00:00"
+    ],
+    "MFG-WO-2026-00037": [
+     63.0,
+     "2026-11-16 08:00:00"
+    ],
+    "MFG-WO-2026-00038": [
+     126.0,
+     "2026-11-16 08:00:00"
+    ]
+   },
+   "chung_tu": "MFG-PP-2026-00038",
+   "khop": true,
+   "ghi_chu": ""
+  }
+ },
+ "KB-2": {
+  "Số lô 6N của lệnh 110: 6 thẻ × 18 + 1 thẻ × 2 mỗi công đoạn": {
+   "mong_doi": [
+    2,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18
+   ],
+   "may_ra": [
+    2.0,
+    18.0,
+    18.0,
+    18.0,
+    18.0,
+    18.0,
+    18.0
+   ],
+   "chung_tu": "MFG-WO-2026-00039",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Thép lĩnh cho lô 18 tủ (kg) = 18 × 22,573": {
+   "mong_doi": 406.3,
+   "may_ra": 406.3,
+   "chung_tu": "phiếu lĩnh theo lệnh",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Phôi lĩnh cả ngày 52,5 tủ (kg): thiết kế 52,5 × 22,2 = 1.165,5; BOM 22,573": {
+   "mong_doi": 1165.5,
+   "may_ra": 1185.1,
+   "chung_tu": "tính từ BOM",
+   "khop": false,
+   "ghi_chu": "Lệch do thiết kế dùng 22,2 kg/tủ; BOM nạp 22,573 kg/tủ (G7) — không phải lỗi dựng"
+  },
+  "Cuối ca 1 nhập 8: total_completed_qty = 8": {
+   "mong_doi": 8,
+   "may_ra": 8.0,
+   "chung_tu": "PO-JOB00752",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Hệ quả ERPNext: số còn lại tự thành hao hụt tạm (process_loss_qty)": {
+   "mong_doi": 10,
+   "may_ra": 10.0,
+   "chung_tu": "PO-JOB00752",
+   "khop": true,
+   "ghi_chu": "Bản ghi nháp cuối ca 1 hiện 'hao hụt 10'; sẽ về 0 khi ca 2 nhập đủ"
+  },
+  "Ca 2 nhập thêm 10 → Đột cả ngày 18, Submit được": {
+   "mong_doi": 18,
+   "may_ra": 18.0,
+   "chung_tu": "PO-JOB00752",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "process_loss về 0 sau khi đủ": {
+   "mong_doi": 0,
+   "may_ra": 0.0,
+   "chung_tu": "PO-JOB00752",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Thử nhập kho 19 khi mới xong 18 → báo lỗi": {
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "erpnext.stock.doctype.stock_entry.stock_entry.OperationsNotCompleteError: Row #1: Operation <strong>Tẩy dầu phosphat</strong> is not completed for <strong>19.0<",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Nhập kho 6N theo lệnh: Bin tăng đúng 18": {
+   "mong_doi": 18,
+   "may_ra": 18.0,
+   "chung_tu": "MAT-STE-2026-00045",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Lệnh tủ: produced_qty = 18": {
+   "mong_doi": 18,
+   "may_ra": 18.0,
+   "chung_tu": "MFG-WO-2026-00039",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Giá nhập kho 6N = giá thành BOM (vật tư + giờ trạm theo định mức)": {
+   "mong_doi": 1487544,
+   "may_ra": 1487545,
+   "chung_tu": "MAT-STE-2026-00045",
+   "khop": true,
+   "ghi_chu": "Job Card không ghi giờ; ERPNext cộng chi phí giờ trạm theo định mức (một dòng 'Operating Cost as per Work Order / BOM')"
+  }
+ },
+ "A6": {
+  "Dừng lệnh thân 6N: status = Stopped": {
+   "mong_doi": "Stopped",
+   "may_ra": "Stopped",
+   "chung_tu": "MFG-WO-2026-00040",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Báo cáo năng lực bỏ phần còn lại của lệnh đã dừng: giảm 92 tủ × 21 phút MIG = 1.932": {
+   "mong_doi": 1932,
+   "may_ra": 1932.0,
+   "chung_tu": "MFG-WO-2026-00040",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Lệnh đã dừng: tổ trưởng không nộp được Job Card lô sau": {
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "frappe.exceptions.ValidationError: You can't make any changes to Job Card since Work Order is closed.",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Mở lại lệnh: về In Process": {
+   "mong_doi": "In Process",
+   "may_ra": "In Process",
+   "chung_tu": "MFG-WO-2026-00040",
+   "khop": true,
+   "ghi_chu": ""
+  }
+ },
+ "KB-3": {
+  "Job Card sửa nộp được (is_corrective_job_card = 1, 14 tủ)": {
+   "mong_doi": [
+    1,
+    14,
+    1
+   ],
+   "may_ra": [
+    1,
+    14.0,
+    1
+   ],
+   "chung_tu": "PO-JOB00808",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Bột sơn bù: 14 × 1,2 (kg)": {
+   "mong_doi": 16.8,
+   "may_ra": 16.8,
+   "chung_tu": "MAT-STE-2026-00046",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Vật tư làm lại: 16,8 kg × 70.000 đ": {
+   "mong_doi": 1176000,
+   "may_ra": 1176000,
+   "chung_tu": "MAT-STE-2026-00046",
+   "khop": true,
+   "ghi_chu": "Đây là chi phí của kỳ (làm sẵn, không gắn đơn) — K7 mục 6 sửa 09/12"
+  },
+  "Phiếu xuất làm lại không gắn dự án (hàng làm sẵn)": {
+   "mong_doi": null,
+   "may_ra": null,
+   "chung_tu": "MAT-STE-2026-00046",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Tồn 6N không tăng thêm (không lập lệnh mới)": {
+   "mong_doi": 39.0,
+   "may_ra": 39.0,
+   "chung_tu": "Bin 6N Kho thử",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Công làm lại không cộng vào giá tồn (add_corrective_operation_cost… tắt)": {
+   "mong_doi": 0,
+   "may_ra": 0.0,
+   "chung_tu": "MFG-WO-2026-00039",
+   "khop": true,
+   "ghi_chu": ""
+  }
+ },
+ "C3-C5-A4": {
+  "Việc ngày hôm nay hiện đúng các Job Card xếp lịch hôm nay": {
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "6 thẻ hôm nay, báo cáo hiện 24 dòng",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Giao ca hiện việc dở kèm ghi chú của tổ trưởng": {
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "PO-JOB00813",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "C2.3: quản đốc dời planned_start_date lệnh tủ sau khi đã nộp": {
+   "mong_doi": "2026-12-10 08:00:00",
+   "may_ra": "2026-12-10 08:00:00",
+   "chung_tu": "MFG-WO-2026-00042",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "C2.4 Manufacturing Settings: lập lịch 30 ngày, không tăng ca tự xếp, không bắt giờ Job Card": {
+   "mong_doi": [
+    0,
+    30,
+    0,
+    0
+   ],
+   "may_ra": [
+    0,
+    30,
+    0,
+    0
+   ],
+   "chung_tu": "Manufacturing Settings",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "C1.1 Quản đốc chạy được 'Sales Analytics' (số bán theo mẫu, theo tuần)": {
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "báo cáo có sẵn",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Tổ trưởng KHÔNG tạo được Production Plan": {
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "frappe.exceptions.PermissionError",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Tổ trưởng KHÔNG tạo được Work Order": {
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "frappe.exceptions.PermissionError",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Tổ trưởng KHÔNG ghi được Downtime Entry (chỉ quản đốc — K5 M3)": {
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "frappe.exceptions.PermissionError",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Tổ trưởng KHÔNG tạo được phiếu kho": {
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "frappe.exceptions.PermissionError",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Thẻ Chấn (công đoạn trước chưa xong): ERPNext chặn mọi sửa, kể cả đổi trạm": {
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "erpnext.manufacturing.doctype.job_card.job_card.OperationSequenceError: Job Card <strong>P",
+   "khop": true,
+   "ghi_chu": "Đổi trạm / người chỉ làm được ở thẻ có công đoạn trước đã xong — lệch so với thiết kế C3.3"
+  },
+  "C3.3 Quản đốc đổi trạm của thẻ đầu chuỗi (nháp) được, rồi trả lại": {
+   "mong_doi": [
+    "Đột CNC",
+    "Cắt thủy lực"
+   ],
+   "may_ra": [
+    "Đột CNC",
+    "Cắt thủy lực"
+   ],
+   "chung_tu": "PO-JOB00813",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Hai Downtime Entry 12–13/11 (470 + 210 phút, số của K5) hiện ở cột 'Dừng máy' tuần 46": {
+   "mong_doi": 680,
+   "may_ra": 680,
+   "chung_tu": "DT-00001, DT-00002",
+   "khop": true,
+   "ghi_chu": ""
+  },
+  "Dừng máy trừ vào Trống: Trống = Khả dụng − Đã xếp − Chưa lệnh − 680": {
+   "mong_doi": 10294,
+   "may_ra": 10294,
+   "chung_tu": "báo cáo năng lực",
+   "khop": true,
+   "ghi_chu": ""
+  }
+ }
+}

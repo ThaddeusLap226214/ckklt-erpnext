@@ -407,3 +407,4 @@ Sau bước 4: báo cáo Accounts Receivable lọc Đại lý E cho dư nợ **9
   - Đ7 (hook tự tạo `Project` khi chốt đơn dự án / gấp): đồng ý, xác nhận lại khi rà K7 (lãi thực).
 
 **Hướng phát triển** (không làm trong đợt này): tự tính phạt trễ từ hai trường K14 · tự tính hạn bảo hành · chặn Submit đơn dự án khi chưa đính kèm hợp đồng · tự chặn xuất theo cọc · khóa quyền sửa hạn mức chỉ giám đốc · nhắc đến hạn thu 70% bằng `Notification` "Days Before" · nhắc nợ đại lý (`Dunning`) · tự xét "đơn gấp" khi K2 có báo cáo phần trống.
+  - (từ K3 M4, 09/12) K1.C1: khách đại lý / dự án giao tận nơi phải có **địa chỉ giao** (`Address`) — `Delivery Stop` bắt buộc địa chỉ.

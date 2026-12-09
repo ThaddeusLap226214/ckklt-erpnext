@@ -2,20 +2,7 @@
 
 Khối đã phân rã: K1, K2, K3, K4, K5, K6, K7, K8, K9, K10 · chưa: — · giấy tờ 73 · yêu cầu con 14 · DocType trong mã nguồn 985
 
-**Kết quả: 5 lỗi, 2 cảnh báo.**
-
-## Lỗi
-
-- K7.C1: mục ② thiếu dòng 'Neo:' ngày kịch bản hoặc nhãn Demo / Trình bày
-- K7.C2: mục ② thiếu dòng 'Neo:' ngày kịch bản hoặc nhãn Demo / Trình bày
-- K7.C3: mục ② thiếu dòng 'Neo:' ngày kịch bản hoặc nhãn Demo / Trình bày
-- K7.C4: mục ② thiếu dòng 'Neo:' ngày kịch bản hoặc nhãn Demo / Trình bày
-- K7.C5: mục ② thiếu dòng 'Neo:' ngày kịch bản hoặc nhãn Demo / Trình bày
-
-## Cảnh báo
-
-- Chỗ nối: K5 ghi 'Nhận' với K4, nhưng K4 không ghi 'Giao' với K5 (mục 0)
-- Chỗ nối: K8 ghi 'Nhận' với K3, nhưng K3 không ghi 'Giao' với K8 (mục 0)
+**Kết quả: 0 lỗi, 0 cảnh báo.**
 
 ## 1. Giấy tờ → việc con
 
@@ -57,7 +44,7 @@ Khối đã phân rã: K1, K2, K3, K4, K5, K6, K7, K8, K9, K10 · chưa: — · 
 | MUA3 | K3.C2 |
 | MUA4 | K4.C5, K9.C4 |
 | MUA5 | K4.C5 |
-| MUA6 | K4.C6, K9.C4 |
+| MUA6 | K4.C6 |
 | MUA7 | K4.C6 |
 | ND1 | K1.C1 |
 | ND2 | K4.C1 |
@@ -118,35 +105,66 @@ Khối đã phân rã: K1, K2, K3, K4, K5, K6, K7, K8, K9, K10 · chưa: — · 
 
 | DocType | Việc con |
 |---|---|
-| `Bin` | K2.C1 |
+| `Accounts Settings` | K4.C5 |
+| `Activity Type` | K7.C5 |
+| `BOM` | K7.C1, K7.C2 |
+| `BOM Explosion Item` | K7.C1 |
+| `BOM Item` | K7.C1 |
+| `BOM Operation` | K7.C1 |
+| `BOM Update Tool` | K7.C2 |
+| `Bin` | K2.C1, K3.C5, K3.C6 |
+| `Buying Settings` | K4.C4 |
 | `Comment` | K2.C5 |
-| `Custom DocPerm` | K1.C11, K1.C7 |
-| `Custom Field` | K1.C11 |
+| `Custom DocPerm` | K1.C11, K1.C7, K3.C7, K7.C1 |
+| `Custom Field` | K1.C11, K3.C1, K3.C10, K3.C8, K7.C1 |
 | `Customer` | K1.C1, K1.C7 |
-| `Customer Group` | K1.C3 |
-| `Delivery Note` | K1.C6, K1.C7, K1.C8 |
+| `Customer Group` | K1.C3, K7.C3 |
+| `Delivery Note` | K1.C6, K1.C7, K1.C8, K3.C9, K7.C5 |
+| `Delivery Stop` | K3.C8 |
+| `Delivery Trip` | K3.C10, K3.C8, K3.C9 |
 | `Downtime Entry` | K2.C5 |
+| `Driver` | K3.C8 |
+| `Item` | K3.C1, K3.C2, K7.C1, K7.C2 |
+| `Item Default` | K3.C1 |
+| `Item Price` | K4.C3, K7.C3 |
 | `Job Card` | K2.C3, K2.C4, K2.C5, K2.C7 |
 | `Manufacturing Settings` | K2.C2, K2.C7 |
-| `Notification` | K1.C11, K1.C6, K2.C1 |
+| `Material Request` | K4.C2 |
+| `Notification` | K1.C11, K1.C6, K2.C1, K3.C3, K4.C4, K7.C1 |
 | `Operation` | K2.C3, K2.C7 |
-| `Payment Entry` | K1.C9 |
-| `Payment Entry Reference` | K1.C9 |
-| `Payment Terms Template` | K1.C1 |
-| `Pricing Rule` | K1.C3 |
+| `Payment Entry` | K1.C9, K4.C6 |
+| `Payment Entry Reference` | K1.C9, K4.C6 |
+| `Payment Terms Template` | K1.C1, K4.C1 |
+| `Price List` | K7.C3 |
+| `Pricing Rule` | K1.C3, K7.C3 |
+| `Print Format` | K3.C2, K3.C7, K3.C9, K4.C5 |
 | `Process Statement Of Accounts` | K1.C10 |
-| `Production Plan` | K2.C1, K2.C2 |
+| `Production Plan` | K2.C1, K2.C2, K4.C2 |
 | `Production Plan Item` | K2.C1 |
-| `Project` | K1.C5, K2.C2 |
-| `Property Setter` | K1.C8 |
-| `Quotation` | K1.C2, K1.C3, K1.C4 |
-| `Report` | K2.C1, K2.C3, K2.C4, K2.C5 |
-| `Sales Invoice` | K1.C8, K1.C9 |
-| `Sales Order` | K1.C5, K1.C7, K1.C9 |
+| `Project` | K1.C5, K2.C2, K7.C5 |
+| `Property Setter` | K1.C8, K4.C3 |
+| `Purchase Invoice` | K3.C10, K4.C5, K4.C6 |
+| `Purchase Invoice Item` | K7.C5 |
+| `Purchase Order` | K4.C3, K4.C4, K4.C5 |
+| `Purchase Receipt` | K3.C2, K3.C3, K4.C5 |
+| `Purchase Taxes and Charges Template` | K4.C3 |
+| `Quality Inspection` | K3.C3 |
+| `Quotation` | K1.C2, K1.C3, K1.C4, K7.C3, K7.C4 |
+| `Report` | K2.C1, K2.C3, K2.C4, K2.C5, K3.C10, K3.C6, K3.C8, K7.C2, K7.C3, K7.C5 |
+| `Sales Invoice` | K1.C8, K1.C9, K7.C5 |
+| `Sales Order` | K1.C5, K1.C7, K1.C9, K7.C5 |
 | `Sales Taxes and Charges Template` | K1.C3 |
-| `Stock Entry` | K2.C4, K2.C6, K2.C7 |
-| `Stock Reservation Entry` | K1.C5 |
-| `Stock Settings` | K1.C5 |
+| `Stock Entry` | K2.C4, K2.C6, K2.C7, K3.C4, K3.C5, K4.C2, K7.C5 |
+| `Stock Reconciliation` | K3.C7 |
+| `Stock Reservation Entry` | K1.C5, K3.C6 |
+| `Stock Settings` | K1.C5, K3.C3, K3.C6, K4.C5 |
+| `Supplier` | K4.C1, K4.C5 |
+| `Timesheet` | K7.C5 |
+| `UOM Conversion Detail` | K3.C1 |
+| `Vehicle` | K3.C8 |
+| `Warehouse` | K3.C1 |
 | `Warranty Claim` | K1.C11, K2.C7 |
-| `Work Order` | K2.C2, K2.C6 |
-| `Workflow` | K1.C4, K1.C6, K1.C7 |
+| `Work Order` | K2.C2, K2.C6, K3.C4, K3.C5 |
+| `Workflow` | K1.C4, K1.C6, K1.C7, K3.C7, K3.C9, K4.C1, K4.C4, K7.C4 |
+| `Workstation` | K7.C2 |
+| `Workstation Cost` | K7.C2 |

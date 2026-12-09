@@ -119,12 +119,12 @@ Khối đã phân rã: K1, K2, K3, K4, K5, K6, K7, K8, K9, K10 · chưa: — · 
 | `Custom Field` | K1.C11, K3.C1, K3.C10, K3.C8, K7.C1 |
 | `Customer` | K1.C1, K1.C7 |
 | `Customer Group` | K1.C3, K7.C3 |
-| `Delivery Note` | K1.C6, K1.C7, K1.C8, K3.C9, K7.C5 |
+| `Delivery Note` | K1.C6, K1.C7, K1.C8, K3.C9, K7.C5, K9.C2 |
 | `Delivery Stop` | K3.C8 |
 | `Delivery Trip` | K3.C10, K3.C8, K3.C9 |
 | `Downtime Entry` | K2.C5 |
 | `Driver` | K3.C8 |
-| `Item` | K3.C1, K3.C2, K7.C1, K7.C2 |
+| `Item` | K3.C1, K3.C2, K7.C1, K7.C2, K9.C1 |
 | `Item Default` | K3.C1 |
 | `Item Price` | K4.C3, K7.C3 |
 | `Job Card` | K2.C3, K2.C4, K2.C5, K2.C7 |
@@ -143,18 +143,21 @@ Khối đã phân rã: K1, K2, K3, K4, K5, K6, K7, K8, K9, K10 · chưa: — · 
 | `Production Plan Item` | K2.C1 |
 | `Project` | K1.C5, K2.C2, K7.C5 |
 | `Property Setter` | K1.C8, K4.C3 |
-| `Purchase Invoice` | K3.C10, K4.C5, K4.C6 |
-| `Purchase Invoice Item` | K7.C5 |
+| `Purchase Invoice` | K3.C10, K4.C5, K4.C6, K9.C4 |
+| `Purchase Invoice Item` | K7.C5, K9.C4 |
 | `Purchase Order` | K4.C3, K4.C4, K4.C5 |
 | `Purchase Receipt` | K3.C2, K3.C3, K4.C5 |
 | `Purchase Taxes and Charges Template` | K4.C3 |
 | `Quality Inspection` | K3.C3 |
 | `Quotation` | K1.C2, K1.C3, K1.C4, K7.C3, K7.C4 |
 | `Report` | K2.C1, K2.C3, K2.C4, K2.C5, K3.C10, K3.C6, K3.C8, K7.C2, K7.C3, K7.C5 |
-| `Sales Invoice` | K1.C8, K1.C9, K7.C5 |
+| `Salary Slip` | K9.C3 |
+| `Sales Invoice` | K1.C8, K1.C9, K7.C5, K9.C2 |
+| `Sales Invoice Item` | K9.C2 |
 | `Sales Order` | K1.C5, K1.C7, K1.C9, K7.C5 |
 | `Sales Taxes and Charges Template` | K1.C3 |
-| `Stock Entry` | K2.C4, K2.C6, K2.C7, K3.C4, K3.C5, K4.C2, K7.C5 |
+| `Stock Entry` | K2.C4, K2.C6, K2.C7, K3.C4, K3.C5, K4.C2, K7.C5, K9.C1 |
+| `Stock Entry Detail` | K9.C1 |
 | `Stock Reconciliation` | K3.C7 |
 | `Stock Reservation Entry` | K1.C5, K3.C6 |
 | `Stock Settings` | K1.C5, K3.C3, K3.C6, K4.C5 |
@@ -166,5 +169,5 @@ Khối đã phân rã: K1, K2, K3, K4, K5, K6, K7, K8, K9, K10 · chưa: — · 
 | `Warranty Claim` | K1.C11, K2.C7 |
 | `Work Order` | K2.C2, K2.C6, K3.C4, K3.C5 |
 | `Workflow` | K1.C4, K1.C6, K1.C7, K3.C7, K3.C9, K4.C1, K4.C4, K7.C4 |
-| `Workstation` | K7.C2 |
-| `Workstation Cost` | K7.C2 |
+| `Workstation` | K7.C2, K9.C5 |
+| `Workstation Cost` | K7.C2, K9.C5 |

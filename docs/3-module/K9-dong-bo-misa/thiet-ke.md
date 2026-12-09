@@ -3,7 +3,8 @@
 | Bước | Trạng thái |
 |---|---|
 | ① Phân rã | Claude làm 09/12 — **chờ Lập duyệt** |
-| Fit-gap thô · tiêu chí chấp nhận · ③ · triển khai · nghiệm thu | chưa làm (khối hỗ trợ: không có ② nghiệp vụ riêng) |
+| ③ · ④ · tiêu chí chấp nhận | Agent đề xuất 09/12 — **chờ Claude rà** |
+| Triển khai · nghiệm thu | chưa làm (khối hỗ trợ: không có ② nghiệp vụ riêng) |
 
 Nguồn: `../../2-kien-truc-tong-the/KienTruc_TongThe.md` mục 3.1, 3.3 (khâu Kế toán), mục 4 (dòng K9) · `../../1-ho-so-doanh-nghiep/BoChungTu/BoChungTu.md` mục 2.4, 2.5, 2.7 · `NhuCau.md` (2.3, 3.1, 3.2).
 
@@ -38,17 +39,57 @@ Không có quy trình nghiệp vụ mới (kế toán vẫn làm sổ sách ở 
 
 ## 3. ③ Tin học hóa + fit-gap tinh
 
-(chưa làm)
+Đi đúng luồng có sẵn của ERPNext: **Report → Menu → Export → Excel** (không viết màn hình mới). MISA SME 2026 "Nhập khẩu từ Excel" (`helpsme.misa.vn/2026/kb/html_10050000`, **Nguồn thật** đọc 09/12): nhập được Bán hàng / Hóa đơn bán hàng, Mua hàng (qua/không qua kho), Nhập kho, Xuất kho, Chứng từ NVK (bút toán); **mỗi loại chứng từ một file mẫu riêng**, chứng từ **chỉ Thêm mới** (nhập sai phải xóa rồi nhập lại), chứng từ nhập xong ở trạng thái **chưa ghi sổ**, không có trường Tham chiếu. Trang **không liệt kê bảng lương** → C3 xuất theo dạng Chứng từ NVK (**Giả định**, xem mục 6).
+`E/` = `ma-nguon-doc/erpnext/erpnext/` (v16.35.0); `H/` = `ma-nguon-doc/hrms/hrms/`. Cột MISA ↔ cột Excel: **Giả định** đến khi tải file mẫu thật từ MISA (không tải được từ trang trợ giúp).
+Chống xuất trùng: mỗi chứng từ nguồn có ô `ckklt_da_xuat_misa` (Date, chỉ đọc khi đã có giá trị); báo cáo mặc định chỉ lấy dòng ô này trống; kế toán bấm xuất, nhập MISA xong thì điền ngày vào ô (một thao tác hàng loạt `Set value`/`Bulk Update` ở danh sách).
+
+| Việc con | # | Bước trên hệ thống | DocType | Trường / kiểm tra | Trạng thái / duyệt | Vai trò | Mức |
+|---|---|---|---|---|---|---|---|
+| C1 | 1 | Kế toán mở báo cáo **Xuất vật tư tháng** (KHO7), chọn tháng | `Stock Entry`, `Stock Entry Detail`, `Item` | Lọc `posting_date` trong tháng, `docstatus` = 1, `stock_entry_type` ∈ {Material Transfer for Manufacture, Material Issue}, `ckklt_da_xuat_misa` trống. Cột xuất: ngày (`posting_date`), số phiếu (mã chứng từ), mã MISA (`Item.ckklt_ma_misa` — K3.C1.2), tên vật tư, ĐVT (`uom`), SL (`qty`), đơn giá (`basic_rate`), thành tiền (`amount`), mã đơn (`project`) ↔ cột mẫu "Xuất kho" của MISA. Gộp theo vật tư nếu kế toán chọn "tổng hợp" (KHO7 là bảng tổng, "÷ 25" bột sơn theo thùng) [mới] | — | Accounts User | Code |
+| C1 | 2 | Export Excel, nhập MISA (Tệp → Nhập khẩu từ Excel → Xuất kho); điền ngày xuất vào ô đánh dấu | `Stock Entry` | `ckklt_da_xuat_misa` (Date) [mới]; Custom Field trên `Stock Entry` | Submitted (không đổi) | Accounts User | Thêm trường |
+| C2 | 1 | Kế toán mở báo cáo **Hóa đơn bán chờ phát hành** (đã dựng, bổ sung bộ lọc kỳ + ô đánh dấu) | `Sales Invoice`, `Sales Invoice Item`, `Delivery Note` | Lọc `posting_date`, `docstatus` = 1, `ckklt_so_hoa_don_misa` trống. Cột: ngày, số hóa đơn nội bộ, khách (`customer_name`), MST (`tax_id`), phiếu giao (`delivery_note`), mã hàng (`item_code`), ĐVT (`uom`), SL, đơn giá, thành tiền, thuế GTGT chia theo tỷ lệ thành tiền dòng ↔ mẫu "Hóa đơn bán hàng" [đã dựng 04/12: `CKKLT Xuất Excel cho MISA - Hóa đơn bán`; thêm lọc kỳ: mới] | — | Accounts User | Cấu hình |
+| C2 | 2 | Nhập MISA, phát hành hóa đơn điện tử; **chép số + ngày hóa đơn về** hóa đơn bán | `Sales Invoice` | `ckklt_so_hoa_don_misa`, `ckklt_ngay_hoa_don_misa` — sửa được sau Submit [đã dựng 04/12]. Kiểm: số trống thì báo cáo lần sau vẫn liệt kê (nhắc việc, không cần ô đánh dấu riêng) | Submitted | Accounts User | Thêm trường |
+| C3 | 1 | Báo cáo **Bảng lương tháng**, chọn kỳ | `Salary Slip` | Lọc `start_date` trong tháng, `docstatus` = 1, `ckklt_da_xuat_misa` trống. Cột: nhân viên (`employee_name`), lương gộp (`gross_pay`), khấu trừ (`total_deduction`), thực lĩnh (`net_pay`) ↔ dòng Nợ/Có tài khoản lương của **Chứng từ NVK** (**Giả định**: MISA không có mẫu nhập bảng lương riêng). Khung số liệu `Salary Slip` theo `H/payroll/doctype/salary_slip/salary_slip.json`; K6 chốt cách tính [mới, chờ K6] | — | Accounts Manager | Code |
+| C3 | 2 | Export, nhập MISA; điền ngày đã xuất | `Salary Slip` | `ckklt_da_xuat_misa` (Date) [mới] | Submitted | Accounts Manager | Thêm trường |
+| C4 | 1 | Báo cáo **Hóa đơn mua chờ nhập MISA**, chọn kỳ | `Purchase Invoice`, `Purchase Invoice Item` | Lọc `posting_date`, `docstatus` = 1, `ckklt_da_xuat_misa` trống. Cột: ngày hóa đơn NCC (`bill_date`), số hóa đơn NCC (`bill_no`), NCC (`supplier_name`, `tax_id`), mã MISA, SL, đơn giá, thành tiền, thuế ↔ mẫu "Mua hàng (qua kho)" [mới] | — | Accounts User | Code |
+| C4 | 2 | Export, nhập MISA; điền ngày đã xuất. **Không** nhận "đã trả" về (K4.C6 ghi `Payment Entry` ngay trong ERPNext) | `Purchase Invoice` | `ckklt_da_xuat_misa` (Date) [mới] | Submitted | Accounts User | Thêm trường |
+| C5 | 1 | Đầu quý, kế toán xem chi phí chung trong MISA (khấu hao, điện, thuê, chi nhỏ), **nhập số vào bảng chi phí giờ của trạm** — cùng thao tác K5.C2, không thêm màn hình | `Workstation`, `Workstation Cost` | Bảng `workstation_costs`: `operating_component` (Khấu hao / Điện / Thuê), `operating_cost`; `Workstation.hour_rate` ← tổng (`E/manufacturing/doctype/workstation/workstation.json:70`). Chọn cách này vì K7 đã đọc giá giờ từ trạm; `Journal Entry` thêm bước mà K7 không đọc. Chi phí **ngoài sản xuất** và **công suất chưa dùng** (K7.C2.4) nhập ở `Item.ckklt_phu_phi_ngoai_sx`, `ckklt_phu_phi_cong_suat` [đã dựng 04/12] | Lưu thường | Accounts Manager | Có sẵn |
+| C5 | 2 | Số chi phí chung theo tháng/quý cho K8 báo cáo: không nhập thêm; K8 đọc từ chi phí giờ trạm | `Workstation` | Không thêm trường; chuẩn đối chiếu = chi phí chuẩn, **không phải chi phí thật của tháng** (K7 mục 3) | — | Accounts User | Có sẵn |
+
+Số trường mới (Custom Field): **1 tên, 3 DocType** — `ckklt_da_xuat_misa` trên `Stock Entry`, `Salary Slip`, `Purchase Invoice` [mới]; `Sales Invoice` đã có 2 trường MISA. Báo cáo: 1 đã dựng + 3 mới (xuất vật tư tháng, bảng lương, hóa đơn mua), cùng mẫu SQL Query Report.
 
 ## 4. ④ Luồng chứng từ
 
-(chưa làm)
+```
+K3 [Stock Entry: lĩnh/xuất bù] ──┐
+K1 [Sales Invoice]     ──────────┤  Báo cáo (lọc kỳ, ô "đã xuất" trống)
+K4 [Purchase Invoice]  ──────────┤  ──▶ Export Excel ──▶ [PC kế toán] MISA: Nhập khẩu từ Excel
+K6 [Salary Slip]       ──────────┘        (mỗi loại 1 file mẫu)          (chưa ghi sổ → kế toán duyệt, ghi sổ)
+                                                                              │
+   ◀── điền "ngày đã xuất" (Stock Entry, Purchase Invoice, Salary Slip) ◀─────┤
+   ◀── chép số + ngày hóa đơn điện tử ──▶ [Sales Invoice] (K1)  ◀── MISA phát hành hóa đơn
+MISA (khấu hao, điện, thuê, chi nhỏ) ──đầu quý, nhập tay──▶ [Workstation.workstation_costs] (K5.C2) ──▶ K7 giá thành, lãi · K8 báo cáo
+```
+
+Chỗ nối: K1 Giao Hóa đơn bán ↔ K9 Nhận; K3 Giao phiếu nhập/xuất ↔ K9 Nhận; K4 Giao hóa đơn mua ↔ K9 Nhận; K6 Giao bảng lương ↔ K9 Nhận; K9 Giao số hóa đơn ↔ K1 Nhận; K9 Giao chi phí chung ↔ K5, K7 Nhận. Vai trò: Accounts User làm C1, C2, C4; Accounts Manager làm C3, C5 (số lương nhạy cảm). Một chiều dữ liệu duy nhất ngược về ERPNext là số hóa đơn điện tử (chép tay) và số chi phí chung (nhập tay).
 
 ## 5. Tiêu chí chấp nhận
 
-(chưa làm)
+**Kịch bản A — cuối tháng (⑧): xuất vật tư tháng 11.** Đầu vào: các `Stock Entry` đã Submit tháng 11 (Đơn 1 `00001768` và các đơn khác). Làm: mở báo cáo xuất vật tư tháng, kỳ 01–30/11. Mong đợi: (1) tổng thành tiền cột xuất = tổng `amount` các phiếu lĩnh/xuất bù tháng 11 (đối chiếu tay với KHO7, **kiểm tay**); (2) mỗi vật tư có mã MISA, không có dòng trống mã; (3) Export Excel mở được, đủ cột mẫu "Xuất kho"; (4) sau điền `ckklt_da_xuat_misa`, mở lại báo cáo cùng kỳ: 0 dòng (chống trùng). Nhãn: số liệu tháng 11 lấy từ **Nguồn thật** `BoChungTu.md` KHO7; kỳ vọng tổng = **tính tay khi dựng**.
+
+**Kịch bản B — hóa đơn bán Đơn 1 `00001768`.** Đầu vào: `Sales Invoice` của Đơn 1 đã Submit. Làm: mở báo cáo hóa đơn bán chờ phát hành, kỳ chứa ngày hóa đơn; Export; (giả lập MISA phát hành) điền `ckklt_so_hoa_don_misa`, `ckklt_ngay_hoa_don_misa` trên hóa đơn đã Submit. Mong đợi: (1) báo cáo ra đủ dòng hàng + dòng phụ phí (nếu có), thuế GTGT tổng khớp `total_taxes_and_charges` của hóa đơn (MVP đo thật 04/12: 20.070.000 + 2.408.400 cho hóa đơn mẫu, `BAO-CAO-LuongMVP.md` dòng 30); (2) lưu được số/ngày sau Submit; (3) báo cáo lần sau không còn hóa đơn này. **Trình bày** (không demo): C3 bảng lương, C5 đầu quý.
 
 ## 6. Chỗ hở, Claude quyết
 
 - Còn **Giả định**: MISA SME nhập khẩu được hóa đơn bán, phiếu kho, bảng lương từ Excel (`KienTruc_TongThe.md` mục 5.1 dòng K9 "chưa kiểm") — kiểm nguồn ở bước ③.
 - Claude quyết (09/12): KT4, KT7, KT8, KT9 giữ hẳn ở MISA — K9.C5 chỉ nhận về **số chi phí** cần cho giá thành, lãi; không chép sổ sách.
+
+### Agent đề xuất (09/12) — chờ Claude rà
+
+- **Giả định G-K9-1:** mẫu cột MISA (Xuất kho, Hóa đơn bán hàng, Mua hàng qua kho, NVK) chưa có file mẫu thật; cột Excel ở ③ đặt theo tên trường thường gặp, phải đối chiếu khi kế toán tải mẫu từ MISA ("Chọn tệp nguồn" có nút tải mẫu — chưa xác nhận trong trang trợ giúp).
+- **Giả định G-K9-2:** bảng lương xuất dạng Chứng từ NVK vì trang MISA không liệt kê nhập khẩu bảng lương. Mâu thuẫn nhẹ với K9 ① C3 ("Bảng lương nhập MISA không gõ lại"): vẫn đạt nếu NVK nhập được; nếu không, hạ C3 thành "Trình bày, kế toán gõ tổng tháng".
+- **Lưu ý MISA:** chứng từ chỉ Thêm mới, nhập từ Excel không có trường Tham chiếu và ở trạng thái chưa ghi sổ → ô `ckklt_da_xuat_misa` là cách duy nhất để không nhập trùng; xóa-nhập lại khi sai là việc ở MISA.
+- **Chỗ nối cần K5 xác nhận:** C5 dùng `Workstation.workstation_costs` (K5.C2) — K5 ③ chưa viết; nếu K5 chọn chỗ khác thì sửa dòng C5.1.
+- **Nhãn số liệu:** mọi số ở mục 5 là Nguồn thật (MVP 04/12 hoặc BoChungTu) hoặc "tính tay khi dựng"; không có số tự ước lượng mới.
+- **Claude rà 09/12:** đồng ý cả bộ (ô `ckklt_da_xuat_misa` chống xuất trùng; chi phí chung vào `workstation_costs` cùng K5.C2; bảng lương qua chứng từ nghiệp vụ khác NVK là **Giả định** — không được thì C3 hạ xuống Trình bày).
+  - Thêm (từ K3 M7): chênh lệch kiểm kê cuối tháng (`Stock Reconciliation` đã duyệt) xuất kèm file Xuất / Nhập kho tháng để kế toán nhập MISA — thay cột MISA của biên bản KHO5.

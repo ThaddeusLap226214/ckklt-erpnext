@@ -1,8 +1,8 @@
 # K7 — Sản phẩm, giá thành & lãi đơn: từ nghiệp vụ đến DocType (bản 1, 09/11/2026)
 
 Khối đầu tiên làm theo trình tự thầy gợi ý: ① → ② → ③ → ④ → ⑤ (khung lý thuyết: `../0_KienThucNen/QuyTrinhNghiepVu_TinHocHoa_Module.md`).
-Đầu vào: `../3_KienTruc/KienTruc_TongThe.md` mục 4 (dòng K7) và 5.1 · `../2_YeuCau/NhuCau.md` (yêu cầu 2.1, 2.3) ·
-`../1_KhaoSat/BoChungTu/` (ND3, BH2, KT6, chỗ vướng V1, V7) · `../1_KhaoSat/BucTranh_DoanhNghiep/SanPham_ChiTiet.md`.
+Đầu vào: `../../2-kien-truc-tong-the/KienTruc_TongThe.md` mục 4 (dòng K7) và 5.1 · `../../1-ho-so-doanh-nghiep/NhuCau.md` (yêu cầu 2.1, 2.3) ·
+`../../1-ho-so-doanh-nghiep/BoChungTu/` (ND3, BH2, KT6, chỗ vướng V1, V7) · `../../1-ho-so-doanh-nghiep/BucTranh_DoanhNghiep/SanPham_ChiTiet.md`.
 Tên DocType và trường ở bước ⑤ **đã đối chiếu mã nguồn** `repo/erpnext` tag v16.35.0, `repo/frappe` nhánh develop (09/11/2026).
 Số liệu ví dụ đều là **Giả định** của mô hình doanh nghiệp (nhãn Gn ở `NguonThamKhao.md`), không phải số đo thật.
 
@@ -31,16 +31,18 @@ và trạm (`Workstation`); lệnh sản xuất, báo giá, đơn bán đều tr
 
 Chia theo nguyên tắc file lý thuyết mục 3: dừng khi mỗi chức năng là **một việc, một vai trò làm, ra một kết quả rõ**.
 
-| Mã | Chức năng con | Ai làm (vai trò chính) | Kết quả rõ | Khi nào |
-|---|---|---|---|---|
-| C1 | **Giữ định mức 7 mẫu có sẵn** (nạp một lần, sửa nhỏ) | Kỹ thuật sửa, quản đốc chốt | Mẫu tủ có định mức vật tư + công đoạn đã chốt, có phiên bản | Nạp ban đầu · đổi phụ kiện, đổi hao hụt, sửa sai |
-| C2 | **Tính giá thành chuẩn** | Kế toán (giám đốc xem) | Giá thành chuẩn/tủ từng mẫu | Định mức đổi · giá thép đổi · chi phí chung đổi (đầu quý) |
-| C3 | **Đặt giá bán theo kênh** | Giám đốc | Bảng giá niêm yết + mức giảm từng kênh | Đầu năm, khi giá thành đổi nhiều, khi đối thủ đổi giá |
-| C4 | **Tính lãi dự kiến, phụ phí đơn lớn/gấp** | Kinh doanh lập, giám đốc duyệt | Lãi dự kiến + phụ phí hòa vốn + phụ phí chọn, gắn vào báo giá | Mỗi yêu cầu đơn lớn/gấp (1–2/tuần) — yêu cầu 2.1 |
-| C5 | **Tính lãi thực từng đơn** | Kế toán (giám đốc đọc) | Lãi thực so lãi dự kiến | Sau nghiệm thu đơn lớn/gấp; họp tháng — yêu cầu 2.3 |
+Bảng đổi sang khung chung 09/12 (thêm cột giấy tờ, yêu cầu con; "Ai làm" chỉ giữ vai trò làm — người duyệt ghi ở ②). Nội dung 5 việc con giữ nguyên như Lập duyệt 09/11.
+
+| Mã | Việc con | Ai làm | Giấy tờ | Yêu cầu con | Kết quả rõ | Khi nào |
+|---|---|---|---|---|---|---|
+| C1 | **Giữ định mức 7 mẫu có sẵn** (nạp một lần, sửa nhỏ; quản đốc chốt) | Kỹ thuật | ND3 | 5.1, 3.1 | Mẫu tủ có định mức vật tư + công đoạn đã chốt, có phiên bản | Nạp ban đầu · đổi phụ kiện, đổi hao hụt, sửa sai |
+| C2 | **Tính giá thành chuẩn** (giám đốc xem) | Kế toán | KT6 | 2.1 | Giá thành chuẩn/tủ từng mẫu | Định mức đổi · giá thép đổi · chi phí chung đổi (đầu quý) |
+| C3 | **Đặt giá bán theo kênh** | Giám đốc | — | 2.1 | Bảng giá niêm yết + mức giảm từng kênh | Đầu năm, khi giá thành đổi nhiều, khi đối thủ đổi giá |
+| C4 | **Tính lãi dự kiến, phụ phí đơn lớn/gấp** (giám đốc duyệt ở K1.C4) | Kinh doanh | BH2 | 2.1 | Lãi dự kiến + phụ phí hòa vốn + phụ phí chọn, gắn vào báo giá | Mỗi yêu cầu đơn lớn/gấp (1–2/tuần) |
+| C5 | **Tính lãi thực từng đơn** (giám đốc đọc) | Kế toán | — | 2.3 | Lãi thực so lãi dự kiến | Sau nghiệm thu đơn lớn/gấp; họp tháng |
 
 **Phạm vi (Lập 09/11):** chỉ 7 mẫu đã có số liệu trong giả định doanh nghiệp. Thiết kế mẫu mới, sản phẩm khác (thông số, mẫu thử, kiểm thử, tính phôi)
-thuộc **hướng phát triển** (`../2_YeuCau/NhuCau.md` H2; slide 27/10 "tính phôi cho sản phẩm mới — để sau").
+thuộc **hướng phát triển** (`../../1-ho-so-doanh-nghiep/NhuCau.md` H2; slide 27/10 "tính phôi cho sản phẩm mới — để sau").
 
 Kiểm phép thử: C2 và C3 tách vì **khác người, khác kết quả** (chi phí ≠ giá bán; kế toán ≠ giám đốc). C4 và C5 tách vì khác thời điểm (trước nhận / sau giao) và khác người.
 Đơn thường (đơn lẻ, đại lý, đơn dự án hạn ≥ 3 tuần) **không qua C4** — báo giá theo bảng C3 là đủ (hiện trạng "Ổn", BoChungTu mục 4).

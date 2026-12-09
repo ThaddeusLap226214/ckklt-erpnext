@@ -1,7 +1,7 @@
 """K3 — cấu hình / dữ liệu KHÔNG vào fixtures: dựng lại được từ site sạch (chạy lại an toàn).
 
 Làm: Stock Settings (cho lập phiếu kiểm nghiệm sau khi đã nhập; chặn xuất âm) · quy đổi bột sơn thùng = 25 kg (Giả định) ·
-xe công ty (2,5 chuyến/ngày, 24 tủ/chuyến; G20, G21), xe thuê chung · 2 lái xe mẫu · vai trò Quality Manager cho quản đốc.
+xe công ty (2,5 chuyến/ngày, 24 tủ/chuyến; G20, G21), xe thuê chung · 2 lái xe mẫu · vai trò: quản đốc + Quality Manager, kinh doanh bỏ Stock User.
 Chạy sau k3_cau_hinh.py và k4_du_lieu.py:
     python -X utf8 scripts/1_ERPNext/trien_khai/k3_du_lieu.py
 """
@@ -43,13 +43,17 @@ def xe_va_lai_xe(erp):
             erp.tao("Driver", {"doctype": "Driver", "full_name": ten, "status": "Active"}, khoa="-")
 
 
-def vai_tro_quan_doc(erp):
-    ten = "quandoc@ckklt.local"
-    co = [r["role"] for r in erp.lay("User", ten)["roles"]]
-    if "Quality Manager" not in co:
-        erp.cap_nhat("User", ten, {"roles": [{"role": r} for r in co + ["Quality Manager"]]})
-    else:
-        print(f"[API] User {ten} đã có Quality Manager")
+def vai_tro(erp):
+    """Quản đốc + Quality Manager (chỉ vai trò này tạo / nộp phiếu kiểm nghiệm). Kinh doanh bỏ Stock User: vai trò này có quyền Submit
+    phiếu giao nên KD tự ghi xuất được, trái Workflow xuất hàng của K1 (thiết kế K3 M8). Sales User vẫn đọc Bin, Stock Reservation Entry."""
+    for u, them, bo in [("quandoc", ["Quality Manager"], []), ("kinhdoanh", [], ["Stock User"])]:
+        ten = f"{u}@ckklt.local"
+        co = [r["role"] for r in erp.lay("User", ten)["roles"]]
+        moi = [r for r in co if r not in bo] + [r for r in them if r not in co]
+        if moi != co:
+            erp.cap_nhat("User", ten, {"roles": [{"role": r} for r in moi]})
+        else:
+            print(f"[API] User {ten} đã đủ vai trò")
 
 
 def main():
@@ -57,7 +61,7 @@ def main():
     cai_dat(erp)
     quy_doi_bot_son(erp)
     xe_va_lai_xe(erp)
-    vai_tro_quan_doc(erp)
+    vai_tro(erp)
 
 
 if __name__ == "__main__":

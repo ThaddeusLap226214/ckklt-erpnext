@@ -1,0 +1,496 @@
+[
+ {
+  "kb": "KB-1",
+  "muc": "Số Delivery Trip nháp lập trước ngày giao",
+  "mong_doi": 5,
+  "may_ra": 5,
+  "chung_tu": "MAT-DT-2026-00001, MAT-DT-2026-00002, MAT-DT-2026-00003, MAT-DT-2026-00006, MAT-DT-2026-00005",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "Báo cáo 11/11 (xe công ty): số chuyến · số tủ · còn trống · tình trạng",
+  "mong_doi": [
+   3,
+   72,
+   -0.5,
+   "Vượt"
+  ],
+  "may_ra": [
+   3,
+   72.0,
+   -0.5,
+   "Vượt"
+  ],
+  "chung_tu": "CKKLT Xe còn trống",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "Báo cáo 12/11: số chuyến · số tủ · còn trống · tình trạng",
+  "mong_doi": [
+   2,
+   28,
+   0.5,
+   "Còn trống"
+  ],
+  "may_ra": [
+   2,
+   28.0,
+   0.5,
+   "Còn trống"
+  ],
+  "chung_tu": "CKKLT Xe còn trống",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "Hai ngày 11–12/11: 5 chuyến so với 2 × 2,5 = 5,0 → trống",
+  "mong_doi": 0.0,
+  "may_ra": 0.0,
+  "chung_tu": "CKKLT Xe còn trống",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "Sales User (kinhdoanh@) mở được báo cáo xe còn trống",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "CKKLT Xe còn trống",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "Kinh doanh tự Submit phiếu giao (qua REST) bị chặn — Workflow là cửa duy nhất với Sales User",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "MAT-DN-2026-00010",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "Submit chuyến khi phiếu giao còn nháp bị chặn ('should not be in draft state')",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "MAT-DN-2026-00012",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "Thủ kho (kho@) ghi xuất phiếu 72 tủ: trạng thái Workflow, docstatus",
+  "mong_doi": [
+   "CKKLT Đã ghi xuất",
+   1
+  ],
+  "may_ra": [
+   "CKKLT Đã ghi xuất",
+   1
+  ],
+  "chung_tu": "MAT-DN-2026-00008",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "Tồn 6N kho thử sau ghi xuất 11/11 (98 − 72; đọc từ dòng sổ kho của phiếu)",
+  "mong_doi": 26,
+  "may_ra": 26.0,
+  "chung_tu": "MAT-DN-2026-00008",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "3 chuyến 11/11: trạng thái",
+  "mong_doi": [
+   "Completed",
+   "Completed",
+   "Completed"
+  ],
+  "may_ra": [
+   "Completed",
+   "Completed",
+   "Completed"
+  ],
+  "chung_tu": "MAT-DT-2026-00001, MAT-DT-2026-00002, MAT-DT-2026-00003",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "Biên bản đính kèm vào phiếu giao 11/11",
+  "mong_doi": 3,
+  "may_ra": 3,
+  "chung_tu": "MAT-DN-2026-00008",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "Máy ghi chuyến và lái xe ngược lên phiếu giao (chuyến nào là chuyến Submit sau cùng, A1)",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "MAT-DN-2026-00008",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "Tồn 6N đầu 12/11 sau 3 tủ nhập trong ngày (kịch bản 29)",
+  "mong_doi": 29,
+  "may_ra": 29.0,
+  "chung_tu": "MAT-STE-2026-00053",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "Tồn 6N sau ghi xuất 12/11 (29 − 28)",
+  "mong_doi": 1,
+  "may_ra": 1.0,
+  "chung_tu": "MAT-DN-2026-00010",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "2 chuyến 12/11: trạng thái",
+  "mong_doi": [
+   "Completed",
+   "Completed"
+  ],
+  "may_ra": [
+   "Completed",
+   "Completed"
+  ],
+  "chung_tu": "MAT-DT-2026-00006, MAT-DT-2026-00005",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "Phiếu giao Đơn 1: 72 + 28",
+  "mong_doi": 100,
+  "may_ra": 100.0,
+  "chung_tu": "MAT-DN-2026-00008, MAT-DN-2026-00010",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "Chuyến Đơn 1: 24 + 24 + 24 + 24 + 4",
+  "mong_doi": 100,
+  "may_ra": 100,
+  "chung_tu": "MAT-DT-2026-00001, MAT-DT-2026-00002, MAT-DT-2026-00003, MAT-DT-2026-00006, MAT-DT-2026-00005",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "Sales Order Đơn 1: per_delivered",
+  "mong_doi": 100,
+  "may_ra": 100.0,
+  "chung_tu": "SAL-ORD-2026-00024",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "2 chuyến xe thuê (24 + 8): trạng thái",
+  "mong_doi": [
+   "Completed",
+   "Completed"
+  ],
+  "may_ra": [
+   "Completed",
+   "Completed"
+  ],
+  "chung_tu": "MAT-DT-2026-00007, MAT-DT-2026-00008",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "Số tủ trên 2 chuyến xe thuê",
+  "mong_doi": 32,
+  "may_ra": 32,
+  "chung_tu": "MAT-DT-2026-00007, MAT-DT-2026-00008",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "Hóa đơn xe thuê HD-X-0231: 2 chuyến × 3.000.000",
+  "mong_doi": 6000000,
+  "may_ra": 6000000.0,
+  "chung_tu": "ACC-PINV-2026-00005",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "Hóa đơn xe thuê gắn dự án Đơn 3",
+  "mong_doi": "PROJ-0002",
+  "may_ra": "PROJ-0002",
+  "chung_tu": "ACC-PINV-2026-00005",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "Báo cáo 'Chuyến xe theo đơn' (ketoan@): 2 chuyến → dự án, tổng tủ, hóa đơn",
+  "mong_doi": [
+   "PROJ-0002",
+   32,
+   "ACC-PINV-2026-00005"
+  ],
+  "may_ra": [
+   "PROJ-0002",
+   32,
+   "ACC-PINV-2026-00005"
+  ],
+  "chung_tu": "CKKLT Chuyến xe theo đơn",
+  "khop": true
+ },
+ {
+  "kb": "KB-1",
+  "muc": "Giao dồn 30/11–04/12 (tính tay): nhu cầu − xe công ty",
+  "mong_doi": 2.1,
+  "may_ra": 2.1,
+  "chung_tu": "tính tay",
+  "khop": true
+ },
+ {
+  "kb": "KB-2",
+  "muc": "Đơn thép (thay K4): thành tiền 5.695 × 22.900",
+  "mong_doi": 130415500,
+  "may_ra": 130415500.0,
+  "chung_tu": "DH-26-1209-04",
+  "khop": true
+ },
+ {
+  "kb": "KB-2",
+  "muc": "Nhận 5.800 kg (> 5.695 × 1,01 = 5.751,95) bị chặn",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "DH-26-1209-04",
+  "khop": true
+ },
+ {
+  "kb": "KB-2",
+  "muc": "Nhận 5.702 kg (≤ 5.751,95): Submit được, giá trị 5.702 × 22.900",
+  "mong_doi": 130575800,
+  "may_ra": 130575800.0,
+  "chung_tu": "MAT-PRE-2026-00011",
+  "khop": true
+ },
+ {
+  "kb": "KB-2",
+  "muc": "Tồn thép kho NVL tăng đúng (đo lúc chạy lần đầu)",
+  "mong_doi": 5702,
+  "may_ra": 5702.0,
+  "chung_tu": "MAT-PRE-2026-00011",
+  "khop": true
+ },
+ {
+  "kb": "KB-2",
+  "muc": "Thủ kho không tạo được phiếu kiểm nghiệm (chỉ Quality Manager)",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "MAT-PRE-2026-00011",
+  "khop": true
+ },
+ {
+  "kb": "KB-2",
+  "muc": "Phiếu kiểm nghiệm thép (lập sau khi phiếu nhập đã Submit): trạng thái, gắn phiếu nhập",
+  "mong_doi": [
+   "Accepted",
+   "MAT-PRE-2026-00011",
+   1
+  ],
+  "may_ra": [
+   "Accepted",
+   "MAT-PRE-2026-00011",
+   1
+  ],
+  "chung_tu": "MAT-QA-2026-00001",
+  "khop": true
+ },
+ {
+  "kb": "KB-2",
+  "muc": "Phiếu kiểm nghiệm khóa: Rejected, sample_size 45",
+  "mong_doi": [
+   "Rejected",
+   45
+  ],
+  "may_ra": [
+   "Rejected",
+   45.0
+  ],
+  "chung_tu": "MAT-QA-2026-00002",
+  "khop": true
+ },
+ {
+  "kb": "KB-2",
+  "muc": "Kế toán kiêm mua hàng nhận thông báo khóa không đạt",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "MAT-QA-2026-00002",
+  "khop": true
+ },
+ {
+  "kb": "KB-2",
+  "muc": "Trả hàng 5 khóa: tồn giảm",
+  "mong_doi": -5,
+  "may_ra": -5.0,
+  "chung_tu": "MAT-PRE-2026-00013",
+  "khop": true
+ },
+ {
+  "kb": "KB-2",
+  "muc": "Phiếu nhập đổi 5 khóa: tồn tăng",
+  "mong_doi": 5,
+  "may_ra": 5.0,
+  "chung_tu": "MAT-PRE-2026-00014",
+  "khop": true
+ },
+ {
+  "kb": "KB-2",
+  "muc": "Giá trị sổ kho: trả 5 khóa ra −225.000 (5 × 45.000), nhập đổi vào +225.000",
+  "mong_doi": [
+   -225000,
+   225000
+  ],
+  "may_ra": [
+   -225000.0,
+   225000.0
+  ],
+  "chung_tu": "MAT-PRE-2026-00013, MAT-PRE-2026-00014",
+  "khop": true
+ },
+ {
+  "kb": "KB-2",
+  "muc": "Sau đổi hàng: tồn thay đổi 0 và giá trị thay đổi 0",
+  "mong_doi": [
+   0,
+   0
+  ],
+  "may_ra": [
+   0.0,
+   0.0
+  ],
+  "chung_tu": "MAT-PRE-2026-00013",
+  "khop": true
+ },
+ {
+  "kb": "KB-2",
+  "muc": "Mẫu 01-VT ra đủ tiêu đề, NCC, 5.702",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "MAT-PRE-2026-00011",
+  "khop": true
+ },
+ {
+  "kb": "KB-2",
+  "muc": "Mã MISA trùng giữa hai vật tư bị chặn (thủ kho nhập, Item Manager)",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "NVL-KHOA, NVL-BANLE",
+  "khop": true
+ },
+ {
+  "kb": "KB-3",
+  "muc": "Thép: chênh lệch (kg)",
+  "mong_doi": -87,
+  "may_ra": -87.0,
+  "chung_tu": "MAT-RECO-2026-00001",
+  "khop": true
+ },
+ {
+  "kb": "KB-3",
+  "muc": "Bột sơn: chênh lệch (kg) = −0,5 thùng × 25",
+  "mong_doi": -12.5,
+  "may_ra": -12.5,
+  "chung_tu": "MAT-RECO-2026-00001",
+  "khop": true
+ },
+ {
+  "kb": "KB-3",
+  "muc": "Thành phẩm: tổng chênh lệch (6V −1, 1T −1)",
+  "mong_doi": -2,
+  "may_ra": -2.0,
+  "chung_tu": "MAT-RECO-2026-00001",
+  "khop": true
+ },
+ {
+  "kb": "KB-3",
+  "muc": "Thành phẩm: 6V và 1T",
+  "mong_doi": [
+   -1,
+   -1
+  ],
+  "may_ra": [
+   -1.0,
+   -1.0
+  ],
+  "chung_tu": "MAT-RECO-2026-00001",
+  "khop": true
+ },
+ {
+  "kb": "KB-3",
+  "muc": "Dòng không lệch (6N, 4N, 3N, 2K) máy bỏ khỏi phiếu: số dòng còn lại (thép, bột sơn, 6V, 1T)",
+  "mong_doi": 4,
+  "may_ra": 4,
+  "chung_tu": "MAT-RECO-2026-00001",
+  "khop": true
+ },
+ {
+  "kb": "KB-3",
+  "muc": "Giá trị vật tư lệch (minh họa): −87 × 22.900 − 12,5 × 70.000",
+  "mong_doi": -2867300,
+  "may_ra": -2867300.0,
+  "chung_tu": "MAT-RECO-2026-00001",
+  "khop": true
+ },
+ {
+  "kb": "KB-3",
+  "muc": "Thủ kho tự Submit phiếu kiểm kê (qua REST) bị chặn",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "MAT-RECO-2026-00001",
+  "khop": true
+ },
+ {
+  "kb": "KB-3",
+  "muc": "Trước giám đốc duyệt: tồn thép trong máy vẫn 9.412 (đo lúc chạy lần đầu)",
+  "mong_doi": 9412,
+  "may_ra": 9412.0,
+  "chung_tu": "MAT-RECO-2026-00001",
+  "khop": true
+ },
+ {
+  "kb": "KB-3",
+  "muc": "Sau giám đốc duyệt (Submit): tồn thép = số đếm 9.325",
+  "mong_doi": 9325,
+  "may_ra": 9325.0,
+  "chung_tu": "MAT-RECO-2026-00001",
+  "khop": true
+ },
+ {
+  "kb": "KB-3",
+  "muc": "Sau duyệt: tồn bột sơn 337,5 kg; thành phẩm 6V 13, 1T 7",
+  "mong_doi": [
+   337.5,
+   13,
+   7
+  ],
+  "may_ra": [
+   337.5,
+   13.0,
+   7.0
+  ],
+  "chung_tu": "MAT-RECO-2026-00001",
+  "khop": true
+ },
+ {
+  "kb": "KB-3",
+  "muc": "Mẫu 05-VT ra đủ tiêu đề và số đếm thép 9,325",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "MAT-RECO-2026-00001",
+  "khop": true
+ },
+ {
+  "kb": "KB-3",
+  "muc": "Mẫu 02-VT ra đủ tiêu đề và khách",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "MAT-DN-2026-00008",
+  "khop": true
+ }
+]

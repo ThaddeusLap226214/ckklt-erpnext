@@ -87,7 +87,7 @@ MAU_IN = {
         than="""<table>
 <tr><th>Mặt hàng</th><th>Kho</th><th>Số sổ</th><th>Số đếm</th><th>Chênh lệch</th></tr>
 {% for d in doc.items %}
-<tr><td>{{ d.item_name or d.item_code }}</td><td>{{ d.warehouse }}</td><td style="text-align:right">{{ "{:,.2f}".format(d.current_qty or 0) }}</td><td style="text-align:right">{{ "{:,.2f}".format(d.qty or 0) }}</td><td style="text-align:right">{{ "{:,.2f}".format(d.quantity_difference or 0) }}</td></tr>
+<tr><td>{{ d.item_name or d.item_code }}</td><td>{{ d.warehouse }}</td><td style="text-align:right">{{ "{:,.2f}".format(d.current_qty or 0) }}</td><td style="text-align:right">{{ "{:,.2f}".format(d.qty or 0) }}</td><td style="text-align:right">{{ d.quantity_difference }}</td></tr>
 {% endfor %}
 </table>""",
         ky="<td>Thủ kho</td><td>Kế toán chứng kiến</td><td>Quản đốc xác nhận dở dang</td><td>Giám đốc</td>"),
@@ -138,6 +138,11 @@ def main():
     workflow(erp, "CKKLT Kiểm kê", "Stock Reconciliation", TRANG_THAI_KK, HANH_DONG_KK)
     print("\n=== C7.2 Quyền: thủ kho tạo, sửa phiếu kiểm kê, không Submit ===")
     quyen(erp, "Stock Reconciliation", "Stock User", ["read", "create", "write"])
+    print("\n=== C8.3 Thủ kho lập chuyến xe: Delivery Trip ghi lại phiếu giao, máy dựng địa chỉ giao → cần đọc Address ===")
+    dat_quyen(erp, "Address", "Stock User", ["read"], 1)
+    print("\n=== C8.4, C10.4 Kinh doanh (K1.C3.3) và kế toán đọc chuyến xe để chạy 2 báo cáo xe ===")
+    for vai_tro in ("Sales User", "Accounts User"):
+        dat_quyen(erp, "Delivery Trip", vai_tro, ["read", "report"], 1)
     print("\n=== C9.3 Workflow xuất hàng là cửa duy nhất: Sales User không có quyền Submit phiếu giao ===")
     dat_quyen(erp, "Delivery Note", "Sales User", ["submit"], 0)
     print("\n=== C3.3 Notification: kiểm nghiệm không đạt → kế toán kiêm mua hàng ===")
@@ -148,6 +153,8 @@ def main():
     for (ten, doctype), html in MAU_IN.items():
         erp.tao("Print Format", {"doctype": "Print Format", "name": ten, "doc_type": doctype, "module": MODULE,
                                  "print_format_type": "Jinja", "custom_format": 1, "standard": "No", "html": html}, khoa=ten)
+        if erp.lay("Print Format", ten)["html"] != html:
+            erp.cap_nhat("Print Format", ten, {"html": html})
     print("\n=== C8.4, C10.4 Query Report ===")
     bao_cao(erp, "CKKLT Xe còn trống", SQL_XE_TRONG, ["Stock User", "Sales User", "Delivery User", "Fleet Manager"])
     bao_cao(erp, "CKKLT Chuyến xe theo đơn", SQL_CHUYEN_THEO_DON, ["Accounts User", "Stock User", "Delivery User", "Fleet Manager"])

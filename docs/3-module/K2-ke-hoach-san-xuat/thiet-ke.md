@@ -24,7 +24,7 @@ Biến đơn và mức làm sẵn thành kế hoạch tuần, lệnh, việc ng�
 | Giao | K4 Mua | Nhu cầu vật tư theo kế hoạch |
 | Giao | K7 Giá thành | Làm lại, giờ thực theo đơn (lãi thực) |
 | Giao | K8 Báo cáo | Sản lượng so kế hoạch, hàng lỗi |
-| Giao | K6 Nhân sự | Đề nghị tăng ca theo kế hoạch (quản đốc lập ở K6.C5); sổ giao ca (xác nhận quên quét) |
+| Giao | K6 Nhân sự | Đề nghị tăng ca theo kế hoạch (quản đốc lập ở K6.C5) |
 
 ## 1. ① Phân rã
 

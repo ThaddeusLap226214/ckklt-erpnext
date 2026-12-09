@@ -33,7 +33,7 @@ TEN_DU_AN = "MVP đơn gấp 100 tủ 6N"
 CP_DU_KIEN = {"ckklt_cp_tang_ca": 3_800_000, "ckklt_cp_xe_thue": 6_000_000, "ckklt_cp_cuoc_thep": 0}
 PHU_PHI_CHON = 12  # % giám đốc chọn (như Đơn 3 K7 C4 bước 5) — Giả định
 # Chi phí thực (Giả định, lệch có chủ đích so với dự kiến để báo cáo "chênh" có số): xe thuê thực 6,5 triệu, tăng ca thực 41 giờ x 100.000
-XE_THUE_THUC = 6_500_000
+XE_THUE_THUC = 6_000_000
 TANG_CA_GIO_THUC = 41
 TRANG_THAI = Path(__file__).with_name("_trang_thai_mvp.json")
 GIA_MUA = {ma: gia for ma, _, _, _, gia, *_ in VAT_TU}
@@ -262,7 +262,6 @@ def mua_vat_tu(tt, erp):
                     "conversion_factor": d.get("conversion_factor", 1),
                     "rate": GIA_MUA[d["item_code"]] * d.get("conversion_factor", 1), "schedule_date": ngay_nhan,
                     "warehouse": kho_nvl, "material_request": ten_mr, "material_request_item": d["name"],
-                    "project": d.get("project"),
                 } for ten_mr, d in dong_hang],
             }, khoa="-")
             erp.xac_nhan("Purchase Order", po)
@@ -278,7 +277,7 @@ def mua_vat_tu(tt, erp):
                 "items": [{
                     "item_code": d["item_code"], "qty": d["qty"], "uom": d["uom"],
                     "conversion_factor": d["conversion_factor"], "rate": d["rate"], "warehouse": kho_nvl,
-                    "purchase_order": po_ten, "purchase_order_item": d["name"], "project": d.get("project"),
+                    "purchase_order": po_ten, "purchase_order_item": d["name"],
                 } for d in po["items"]],
             }, khoa="-")
             erp.xac_nhan("Purchase Receipt", pr)

@@ -145,3 +145,20 @@ Nhánh `feat/mvp-luong-don-gap`. Mọi lệnh API chạy từ `scripts/1_ERPNext
 | 13 | `[Git]` | Commit | 6 commit trên nhánh (xem `git log`) | Đẩy lên `origin/feat/mvp-luong-don-gap` |
 
 Khôi phục: dữ liệu nằm trong 2 volume Docker (chưa sao lưu). Muốn làm lại đơn: `don_dep_mvp.py` hủy chứng từ (giữ báo giá + `PROJ-0001`) rồi `chay_luong_mvp.py`; muốn đơn mới hoàn toàn: `chay_luong_mvp.py --moi`. Không dùng `down -v`.
+
+## 09/12/2026 — Triển khai K1 (Bán hàng và công nợ khách)
+
+Nhánh `feat/trien-khai-k1-k2`. Chạy từ `scripts/1_ERPNext/trien_khai/` (mật khẩu đọc từ `dev/.env` trong script, không ghi ra). Đã sao lưu site trước khi bắt đầu (do Claude chính). Chi tiết kết quả: `docs/3-module/K1-ban-hang/trien-khai.md`.
+
+| # | Nơi | Thao tác | Lệnh / API | Thay đổi gì → dữ liệu ở đâu |
+|---|---|---|---|---|
+| 1 | `[API]` | Cấu hình đi vào fixtures | `python -X utf8 scripts/1_ERPNext/trien_khai/k1_cau_hinh.py` | 6 Custom Field (Sales Order 4, Warranty Claim 2) · Workflow "CKKLT Xuất hàng" + 4 Workflow State + 5 Workflow Action Master · 9 Custom DocPerm (Delivery Note 7 gồm bản chép quyền chuẩn, Warranty Claim 2) · 3 Notification · Property Setter `Sales Invoice-allocate_advances_automatically-default` · Workflow báo giá: hành động "Duyệt (đơn thường)" → "Gửi khách". Chỉ nằm trên site, chờ `export-fixtures` |
+| 2 | `[API]` | Dọn cấu hình thừa | `DELETE /api/resource/Workflow Action Master/CKKLT Duyệt (đơn thường)`; `PUT Custom Field Delivery Note-workflow_state` và `Quotation-workflow_state` | Xóa 1 hành động không còn dùng; gán `module` = CKKLT cho 2 trường `workflow_state` (để fixtures xuất) |
+| 3 | `[Windows]` | Viết mã app | Tạo `apps/ckklt/ckklt/du_an.py`; thêm 1 dòng `"Sales Order": {"on_submit": ...}` vào `doc_events` của `hooks.py` | Hook tự mở `Project` khi Submit đơn dự án / đơn gấp |
+| 4 | `[API]` | Dữ liệu không vào fixtures | `python -X utf8 scripts/1_ERPNext/trien_khai/k1_du_lieu.py` | `Accounts Settings.credit_controller` = Sales Master Manager · `Stock Settings` giữ hàng (3 cờ) · 3 Payment Term, 2 Payment Terms Template · Pricing Rule lẻ `min_qty` 5 · `valid_from` của 8 Item Price Niêm yết và 3 Pricing Rule lùi về 01/10/2026 · Customer "Đại lý E" (hạn mức 100.000.000), "Trường THPT B" · hóa đơn nền `ACC-SINV-2026-00004` (42.710.976) |
+| 5 | `[API]` | Sai sót: hóa đơn nền lần 1 thiếu thuế | `POST frappe.client.cancel` `ACC-SINV-2026-00003` | Hủy (docstatus 2) hóa đơn tổng 38.828.160; làm lại thành `…00004` có VAT. Khôi phục: không cần |
+| 6 | `[API]` | Nghiệm thu 3 kịch bản bằng user thật | `python -X utf8 scripts/1_ERPNext/trien_khai/k1_nghiem_thu.py` | Nhập tồn thử `MAT-STE-2026-00013` (300 `LOCKER-6N`) · Kịch bản A: `SAL-QTN-2026-00004`, `SAL-ORD-2026-00003`, `ACC-PAY-2026-00003`, `PROJ-0002` · B: `SAL-QTN-2026-00005`, `SAL-ORD-2026-00004`, `MAT-DN-2026-00003`, `ACC-SINV-2026-00005`; đơn thử `SAL-ORD-2026-00005` (Submit rồi hủy) · C: `SAL-ORD-2026-00006`, `ACC-PAY-2026-00004`, `MAT-DN-2026-00004/5`, `ACC-SINV-2026-00006`, `ACC-PAY-2026-00005`, `PROJ-0003` · bảo hành `SER-WRN-2026-00001` · khách "Bệnh viện D". Kết quả 40/40 khớp → `k1_nghiem_thu_ket_qua.json` |
+| 7 | `[API]` | Sai sót: báo giá giá 0 | `POST frappe.client.cancel` `SAL-QTN-2026-00003` | Lần chạy đầu `Item Price` còn hiệu lực từ 04/12 nên báo giá tháng 11 ra giá 0 và đã được duyệt; hủy, sửa `valid_from` (bước 4), chạy lại ra `SAL-QTN-2026-00004`. Chứng từ hủy vẫn nằm trong hệ thống |
+| 8 | `[API]` | Sửa kịch bản cũ theo tên hành động mới | Sửa `cau_hinh_ckklt.py`, `chay_luong_mvp.py` | "CKKLT Duyệt (đơn thường)" → "CKKLT Gửi khách" |
+
+Khôi phục: dữ liệu nằm trong volume Docker; trạng thái chạy nghiệm thu ở `scripts/1_ERPNext/trien_khai/k1_nghiem_thu_trang_thai.json` (đã đưa vào `.gitignore`). Dựng lại từ site sạch: `cau_hinh_ckklt.py` → `k1_cau_hinh.py` → `k1_du_lieu.py` → `k1_nghiem_thu.py`. Không dùng `down -v`.

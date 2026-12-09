@@ -56,7 +56,7 @@ Cách ra giá (đã chốt): **giá niêm yết CKKLT ≈ 94,4% giá niêm yết
 | Lỗ/khe thoáng | 6 khe ngang 60×5 mm, bước 10 mm ở nửa trên cánh | Có lỗ thông hơi: Nguồn [1]; cỡ khe: Giả định G27 |
 | Chân | 4 chân cao su có vít M6 | Nguồn [1] (chân cao su); M6: Giả định G27 |
 | Thép · màu | SPCC 0,6 mm; ghi sáng | Nguồn [1] |
-| Chi tiết thép / tủ | 16 chi tiết, 65 nếp chấn, thép tinh 21,84 kg, thép mua 22,57 kg | Giả định G7 + phép tính (bóc chi tiết nhóm tự làm: 21,84 kg × 1,02 hao hụt ≈ 22,57 kg) |
+| Chi tiết thép / tủ | 16 chi tiết, 65 nếp chấn, thép tinh 21,84 kg, thép mua 22,57 kg | Giả định G7 + phép tính (bóc chi tiết nhóm tự làm: phôi 22,13 kg × 1,02 hao hụt ≈ 22,57 kg; 21,84 kg là thép tinh sau khi trừ lỗ, góc — sửa 09/12, xem `DinhMuc_CongDoan_7Mau.md` mục 1) |
 
 **Dùng ở đâu, ai mua, mua thế nào** (toàn mục là **Giả định G28** suy từ công năng, không có số liệu thị trường)
 - Học sinh, sinh viên cất cặp, đồ cá nhân (trường học, ký túc xá); nhân viên ca ở siêu thị, trung tâm thương mại, bệnh viện; khách gửi đồ.

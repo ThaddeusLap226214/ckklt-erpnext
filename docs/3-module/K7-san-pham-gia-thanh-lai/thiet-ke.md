@@ -90,7 +90,7 @@ C1 Định mức ──định mức vật tư, phút/công đoạn──▶ C2 
 
 | # | Ai | Làm gì | Vào | Ra | Quy tắc / ngoại lệ |
 |---|---|---|---|---|---|
-| 1 | Kỹ thuật | Lần đầu: ghi định mức 3 cấp (tủ → cụm → chi tiết → phôi) của 7 mẫu từ bản vẽ, bảng bóc chi tiết có sẵn | Bản vẽ, Excel định mức hiện có | Định mức 7 mẫu | 6N: 16 chi tiết, thép tinh 21,84 kg × 1,02 hao hụt ≈ 22,57 kg; 12 bản lề, 6 khóa (G7) |
+| 1 | Kỹ thuật | Lần đầu: ghi định mức 3 cấp (tủ → cụm → chi tiết → phôi) của 7 mẫu từ bản vẽ, bảng bóc chi tiết có sẵn | Bản vẽ, Excel định mức hiện có | Định mức 7 mẫu | 6N: 16 chi tiết, phôi 22,13 kg × 1,02 hao hụt ≈ 22,57 kg (sửa 09/12); 12 bản lề, 6 khóa (G7) |
 | 2 | Kỹ thuật | Ghi công đoạn từng mẫu (cắt, đột, chấn, hàn, sơn, lắp) | Bản vẽ, máy | Bảng công đoạn | **Chưa bấm giờ thật** — phút 6N là giả định (đột 16 · chấn 24 · MIG 21…, G6); mẫu khác theo hệ số quy đổi |
 | 3 | Kỹ thuật | Khi cần sửa nhỏ (đổi loại khóa, nhà cung cấp phụ kiện, tỷ lệ hao hụt, sửa sai): ghi bản sửa | Lý do sửa | Bản định mức mới (nháp) | **Không sửa bản cũ** — bản cũ giữ cho đơn đang làm dở |
 | 4 | Quản đốc | Kiểm bản sửa với tủ thực tế, chốt | Bản nháp | Chốt / trả lại | Sai thì về bước 3 |

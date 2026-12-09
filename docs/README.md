@@ -9,6 +9,7 @@ Mọi file ở đây là bản đang dùng. Bản cũ không nằm trong repo.
 |---|---|
 | Doanh nghiệp là ai, quy mô, tiền, chỗ vướng | `1-ho-so-doanh-nghiep/BucTranh_DoanhNghiep/BucTranh_DoanhNghiep.md` |
 | 7 mẫu tủ (cấu tạo, định mức, giá, lãi, hình) | `1-ho-so-doanh-nghiep/BucTranh_DoanhNghiep/SanPham_ChiTiet.md` (+ `hinh/`) |
+| Định mức vật tư (BOM 3 cấp) + phút 7 công đoạn cho đủ 7 mẫu (bổ sung 09/12, giả định G33–G51) | `1-ho-so-doanh-nghiep/BucTranh_DoanhNghiep/DinhMuc_CongDoan_7Mau.md` |
 | Người, máy, lương, chi phí | `1-ho-so-doanh-nghiep/BucTranh_DoanhNghiep/NguonLuc_ChiTiet.md` |
 | Một con số lấy từ đâu (Nguồn [n] / Giả định Gn) | `1-ho-so-doanh-nghiep/BucTranh_DoanhNghiep/NguonThamKhao.md` |
 | 73 giấy tờ: ai lập, chuyển cho ai, trường dữ liệu, kịch bản tháng 11 | `1-ho-so-doanh-nghiep/MucLuc_TaiLieu_ChungTu.md` · `1-ho-so-doanh-nghiep/BoChungTu/` |

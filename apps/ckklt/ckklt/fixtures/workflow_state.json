@@ -39,15 +39,6 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2026-12-09 15:34:21.317422",
-  "name": "CKKLT Chờ kế toán xác nhận",
-  "style": "Primary",
-  "workflow_state_name": "CKKLT Chờ kế toán xác nhận"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
   "modified": "2026-12-09 15:34:21.361153",
   "name": "CKKLT Đã xác nhận xuất",
   "style": "Info",
@@ -57,9 +48,117 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
+  "modified": "2026-12-09 20:20:01.937686",
+  "name": "CKKLT NCC nháp",
+  "style": "Warning",
+  "workflow_state_name": "CKKLT NCC nháp"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-09 20:20:02.024250",
+  "name": "CKKLT NCC đã duyệt",
+  "style": "Success",
+  "workflow_state_name": "CKKLT NCC đã duyệt"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-09 20:20:02.572005",
+  "name": "CKKLT Đơn mua đã hủy",
+  "style": "Danger",
+  "workflow_state_name": "CKKLT Đơn mua đã hủy"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-09 20:33:17.774590",
+  "name": "CKKLT Kiểm kê nháp",
+  "style": "Warning",
+  "workflow_state_name": "CKKLT Kiểm kê nháp"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-09 20:33:17.802401",
+  "name": "CKKLT Kiểm kê chờ giám đốc xử lý",
+  "style": "Primary",
+  "workflow_state_name": "CKKLT Kiểm kê chờ giám đốc xử lý"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-09 20:33:17.820761",
+  "name": "CKKLT Kiểm kê đã điều chỉnh",
+  "style": "Success",
+  "workflow_state_name": "CKKLT Kiểm kê đã điều chỉnh"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-09 20:33:17.840653",
+  "name": "CKKLT Kiểm kê đã hủy",
+  "style": "Danger",
+  "workflow_state_name": "CKKLT Kiểm kê đã hủy"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-09 15:34:21.317422",
+  "name": "CKKLT Chờ kế toán xác nhận",
+  "style": "Primary",
+  "workflow_state_name": "CKKLT Chờ kế toán xác nhận"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
   "modified": "2026-12-09 15:34:21.399879",
   "name": "CKKLT Đã ghi xuất",
   "style": "Success",
   "workflow_state_name": "CKKLT Đã ghi xuất"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-09 20:20:01.992056",
+  "name": "CKKLT NCC chờ giám đốc duyệt",
+  "style": "Primary",
+  "workflow_state_name": "CKKLT NCC chờ giám đốc duyệt"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-09 20:20:02.448579",
+  "name": "CKKLT Đơn mua nháp",
+  "style": "Warning",
+  "workflow_state_name": "CKKLT Đơn mua nháp"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-09 20:20:02.478710",
+  "name": "CKKLT Đơn mua chờ giám đốc duyệt",
+  "style": "Primary",
+  "workflow_state_name": "CKKLT Đơn mua chờ giám đốc duyệt"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-09 20:20:02.528964",
+  "name": "CKKLT Đơn mua đã duyệt",
+  "style": "Success",
+  "workflow_state_name": "CKKLT Đơn mua đã duyệt"
  }
 ]

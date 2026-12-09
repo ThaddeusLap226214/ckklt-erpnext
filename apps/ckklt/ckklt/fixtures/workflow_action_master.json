@@ -61,5 +61,82 @@
   "modified": "2026-12-09 15:34:23.560457",
   "name": "CKKLT Gửi khách",
   "workflow_action_name": "CKKLT Gửi khách"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 20:20:02.088855",
+  "name": "CKKLT Trả lại NCC",
+  "workflow_action_name": "CKKLT Trả lại NCC"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 20:20:02.120297",
+  "name": "CKKLT Duyệt NCC mới",
+  "workflow_action_name": "CKKLT Duyệt NCC mới"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 20:20:02.644603",
+  "name": "CKKLT Duyệt đơn mua",
+  "workflow_action_name": "CKKLT Duyệt đơn mua"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 20:20:02.717956",
+  "name": "CKKLT Trả lại đơn mua",
+  "workflow_action_name": "CKKLT Trả lại đơn mua"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 20:33:17.871887",
+  "name": "CKKLT Trả lại kiểm kê",
+  "workflow_action_name": "CKKLT Trả lại kiểm kê"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 20:33:17.906449",
+  "name": "CKKLT Hủy kiểm kê",
+  "workflow_action_name": "CKKLT Hủy kiểm kê"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 20:33:17.934542",
+  "name": "CKKLT Gửi giám đốc xử lý chênh lệch",
+  "workflow_action_name": "CKKLT Gửi giám đốc xử lý chênh lệch"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 20:33:17.956347",
+  "name": "CKKLT Điều chỉnh tồn theo số đếm",
+  "workflow_action_name": "CKKLT Điều chỉnh tồn theo số đếm"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 20:20:02.049380",
+  "name": "CKKLT Gửi giám đốc duyệt NCC",
+  "workflow_action_name": "CKKLT Gửi giám đốc duyệt NCC"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 20:20:02.623241",
+  "name": "CKKLT Gửi giám đốc duyệt đơn mua",
+  "workflow_action_name": "CKKLT Gửi giám đốc duyệt đơn mua"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 20:20:02.684648",
+  "name": "CKKLT Hủy đơn mua",
+  "workflow_action_name": "CKKLT Hủy đơn mua"
  }
 ]

@@ -18,7 +18,7 @@ Mọi số trong kịch bản là **Giả định** của mô hình doanh nghi�
 
 **Chỗ còn nghi**
 1. Chưa bấm trên giao diện (form) mà chỉ chạy REST bằng user mẫu. Quyền và logic server được kiểm thật; các hiệu ứng riêng của form (tự điền giá, đổi ngày hóa đơn thì tính lại hạn thanh toán, nút hiện/ẩn theo trạng thái) chưa chụp. Danh sách màn hình Lập cần tự bấm ở mục 4.
-2. Bước thủ kho "Ghi xuất kho" do Administrator thay (thay K3.C9). Chưa kiểm user `kho@` bấm được (vai trò `Stock User` có trong transition, thiết kế đúng nhưng chưa chạy).
+2. Bước thủ kho "Ghi xuất kho" do Administrator thay (thay K3.C9). **Cập nhật 09/12 tối:** K3 đã chạy lại bước này bằng `kho@` (Đơn 1, 72 + 28 tủ) — xem `../K3-kho-giao-hang/trien-khai.md`. K3 cũng tắt `submit` của Sales User trên `Delivery Note` và bỏ `Stock User` khỏi `kinhdoanh@` (Workflow không phải cửa duy nhất); chạy lại `k1_nghiem_thu.py` vẫn 40/40.
 3. Nhánh "Giám đốc duyệt xuất ngoại lệ" (giao trước cọc) và "Chưa đủ điều kiện, trả kinh doanh" đã khai trong Workflow, chưa chạy thử vì cả ba kịch bản đều đủ điều kiện.
 4. Máy chỉ kiểm hạn mức lúc Submit đơn (Đ4); đã đo đúng chỗ này. Lúc xuất hàng không kiểm lại, kế toán xem tay.
 5. Thông báo gửi nền (vài giây sau thao tác), người nhận theo vai trò `Stock User`/`Accounts User` nên cả 5 user mẫu đều nhận (user mẫu nào cũng có `Stock User`); chưa thu hẹp.

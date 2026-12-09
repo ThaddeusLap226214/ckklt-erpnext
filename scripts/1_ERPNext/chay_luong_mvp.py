@@ -156,7 +156,7 @@ def bao_gia_don_thuong(tt, kd):
             print("    !! KHÔNG ĐẠT: đơn thường vẫn gửi được lên giám đốc")
         except LoiERP:
             print("    ĐẠT: đơn thường không có bước 'Gửi giám đốc duyệt' (condition chặn)")
-        ap_dung_workflow(kd, "Quotation", q["name"], "CKKLT Duyệt (đơn thường)")
+        ap_dung_workflow(kd, "Quotation", q["name"], "CKKLT Gửi khách")
         q = kd.lay("Quotation", q["name"])
     print(f"    {q['name']} · '{q['workflow_state']}' · tổng trước thuế {q['net_total']:,.0f} (khách lẻ giảm 4%)")
 

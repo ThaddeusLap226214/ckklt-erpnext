@@ -135,7 +135,7 @@ def tao_workflow(erp):
     ten_wf = "CKKLT Duyệt báo giá đơn gấp"
     for s, kieu in [("CKKLT Nháp", "Warning"), ("CKKLT Chờ GĐ duyệt", "Primary"), ("CKKLT Đã duyệt", "Success")]:
         erp.tao("Workflow State", {"doctype": "Workflow State", "workflow_state_name": s, "style": kieu}, khoa=s)
-    for a in ["CKKLT Gửi giám đốc duyệt", "CKKLT Duyệt (đơn thường)", "CKKLT Giám đốc duyệt", "CKKLT Trả lại kinh doanh"]:
+    for a in ["CKKLT Gửi giám đốc duyệt", "CKKLT Gửi khách", "CKKLT Giám đốc duyệt", "CKKLT Trả lại kinh doanh"]:
         erp.tao("Workflow Action Master", {"doctype": "Workflow Action Master", "workflow_action_name": a}, khoa=a)
     erp.tao("Workflow", {
         "doctype": "Workflow", "workflow_name": ten_wf, "document_type": "Quotation", "is_active": 1,
@@ -148,7 +148,7 @@ def tao_workflow(erp):
         "transitions": [
             {"state": "CKKLT Nháp", "action": "CKKLT Gửi giám đốc duyệt", "next_state": "CKKLT Chờ GĐ duyệt",
              "allowed": "Sales User", "allow_self_approval": 1, "condition": "doc.ckklt_don_gap == 1"},
-            {"state": "CKKLT Nháp", "action": "CKKLT Duyệt (đơn thường)", "next_state": "CKKLT Đã duyệt",
+            {"state": "CKKLT Nháp", "action": "CKKLT Gửi khách", "next_state": "CKKLT Đã duyệt",
              "allowed": "Sales User", "allow_self_approval": 1, "condition": "not doc.ckklt_don_gap"},
             {"state": "CKKLT Chờ GĐ duyệt", "action": "CKKLT Giám đốc duyệt", "next_state": "CKKLT Đã duyệt",
              "allowed": "Sales Manager", "allow_self_approval": 1},

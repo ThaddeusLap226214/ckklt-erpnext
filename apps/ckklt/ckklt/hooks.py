@@ -284,6 +284,7 @@ doctype_js = {"Quotation": "public/js/quotation.js"}
 
 doc_events = {
 	"Quotation": {"validate": "ckklt.bao_gia.tinh_lai_du_kien"},
+	"Sales Order": {"on_submit": "ckklt.du_an.tu_tao_project"},
 	"Item": {"validate": "ckklt.gia_thanh.cap_nhat_tu_item"},
 	"BOM": {
 		"on_submit": "ckklt.gia_thanh.cap_nhat_tu_bom",

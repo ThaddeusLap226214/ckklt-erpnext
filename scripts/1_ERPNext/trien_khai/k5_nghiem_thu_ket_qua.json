@@ -1,0 +1,480 @@
+{
+ "ket_qua": [
+  {
+   "kb": "A1",
+   "muc": "Số Asset đã Submit (M01–M15; bàn lắp M16–M19 không dựng — Đ1)",
+   "mong_doi": 15,
+   "may_ra": 15,
+   "chung_tu": "Asset",
+   "khop": true
+  },
+  {
+   "kb": "A1",
+   "muc": "Tổng nguyên giá 15 máy (đ) = 6.603,4 tr − 4 bàn lắp 60 tr (NguonLuc mục 2.1)",
+   "mong_doi": 6543400000,
+   "may_ra": 6543400000.0,
+   "chung_tu": "Asset",
+   "khop": true
+  },
+  {
+   "kb": "A1",
+   "muc": "Số Asset bật khấu hao",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "Asset",
+   "khop": true
+  },
+  {
+   "kb": "A1",
+   "muc": "Số Asset chưa gắn trạm (ckklt_tram rỗng)",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "Asset",
+   "khop": true
+  },
+  {
+   "kb": "A1",
+   "muc": "MC-CH30-02: trạm · nguyên giá",
+   "mong_doi": "Chấn CNC · 450000000",
+   "may_ra": "Chấn CNC · 450000000",
+   "chung_tu": "ACC-ASS-2026-00006",
+   "khop": true
+  },
+  {
+   "kb": "A1",
+   "muc": "Bút toán sổ cái do Asset (Submit 15 máy)",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "GL Entry",
+   "khop": true
+  },
+  {
+   "kb": "A2",
+   "muc": "Số bản Asset Maintenance (một máy một bản)",
+   "mong_doi": 5,
+   "may_ra": 5,
+   "chung_tu": "Asset Maintenance",
+   "khop": true
+  },
+  {
+   "kb": "A2",
+   "muc": "Việc tự giao cho bảo trì 1 (ToDo mở)",
+   "mong_doi": 5,
+   "may_ra": 5,
+   "chung_tu": "ToDo",
+   "khop": true
+  },
+  {
+   "kb": "A2",
+   "muc": "baotri1@ tự thấy 5 việc ở trang của mình",
+   "mong_doi": 5,
+   "may_ra": 5,
+   "chung_tu": "ToDo",
+   "khop": true
+  },
+  {
+   "kb": "A2",
+   "muc": "baotri1@ đọc được Asset (Custom DocPerm Manufacturing User)",
+   "mong_doi": "MC-CH30-02",
+   "may_ra": "MC-CH30-02",
+   "chung_tu": "ACC-ASS-2026-00006",
+   "khop": true
+  },
+  {
+   "kb": "A3",
+   "muc": "Số log hạn 07/11 đã Completed + Submit (5 máy × 1)",
+   "mong_doi": 5,
+   "may_ra": 5,
+   "chung_tu": "Asset Maintenance Log",
+   "khop": true
+  },
+  {
+   "kb": "A3",
+   "muc": "Log Completed đã Submit trong hệ thống",
+   "mong_doi": 5,
+   "may_ra": 5,
+   "chung_tu": "Asset Maintenance Log",
+   "khop": true
+  },
+  {
+   "kb": "A3",
+   "muc": "MC-CH30-02: nhật ký ghi 'kêu nhẹ khi gập nếp dài'",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "ACC-AML-2026-00005",
+   "khop": true
+  },
+  {
+   "kb": "A4",
+   "muc": "Hạn kế tiếp = 07/11 + 7 ngày (asset_maintenance_log.py update_maintenance_task)",
+   "mong_doi": "2026-11-14",
+   "may_ra": "2026-11-14",
+   "chung_tu": "ACC-ASS-2026-00006",
+   "khop": true
+  },
+  {
+   "kb": "A4",
+   "muc": "Lần hoàn thành gần nhất ghi vào lịch",
+   "mong_doi": "2026-11-07",
+   "may_ra": "2026-11-07",
+   "chung_tu": "ACC-ASS-2026-00006",
+   "khop": true
+  },
+  {
+   "kb": "A4",
+   "muc": "Log mới sinh tự động: số lượng · hạn",
+   "mong_doi": [
+    1,
+    "2026-11-14"
+   ],
+   "may_ra": [
+    1,
+    "2026-11-14"
+   ],
+   "chung_tu": "Asset Maintenance Log",
+   "khop": true
+  },
+  {
+   "kb": "A4",
+   "muc": "Log hạn 14/11, hôm nay 09/12/2026: trạng thái",
+   "mong_doi": "Overdue",
+   "may_ra": "Overdue",
+   "chung_tu": "ACC-AML-2026-00010",
+   "khop": true
+  },
+  {
+   "kb": "A4",
+   "muc": "Số thứ Bảy Quý IV (03/10 → 26/12/2026): tính trên lịch",
+   "mong_doi": 13,
+   "may_ra": 13,
+   "chung_tu": "lịch",
+   "khop": true
+  },
+  {
+   "kb": "A4",
+   "muc": "5 máy × 13 thứ Bảy (tính tay)",
+   "mong_doi": 65,
+   "may_ra": 65,
+   "chung_tu": "lịch",
+   "khop": true
+  },
+  {
+   "kb": "A4",
+   "muc": "Báo cáo 'CKKLT Bảo trì định kỳ theo máy': số máy · mỗi máy đã làm / quá hạn / hạn chờ",
+   "mong_doi": [
+    5,
+    "1/1/2026-11-14"
+   ],
+   "may_ra": [
+    5,
+    "1/1/2026-11-14"
+   ],
+   "chung_tu": "CKKLT Bảo trì định kỳ theo máy",
+   "khop": true
+  },
+  {
+   "kb": "A5",
+   "muc": "Asset Submit không gắn hóa đơn mua: bút toán Asset trong sổ cái",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "GL Entry",
+   "khop": true
+  },
+  {
+   "kb": "B1",
+   "muc": "Yêu cầu sửa nháp: docstatus · trạng thái",
+   "mong_doi": "0 · Pending",
+   "may_ra": "0 · Pending",
+   "chung_tu": "ACC-ASR-2026-00001",
+   "khop": true
+  },
+  {
+   "kb": "B1",
+   "muc": "MC-CH30-02 tự chuyển trạng thái khi có yêu cầu sửa đang chờ",
+   "mong_doi": "Out of Order",
+   "may_ra": "Out of Order",
+   "chung_tu": "ACC-ASS-2026-00006",
+   "khop": true
+  },
+  {
+   "kb": "B1",
+   "muc": "baotri1@ tự thấy việc giao (ToDo Asset Repair)",
+   "mong_doi": 1,
+   "may_ra": 1,
+   "chung_tu": "ACC-ASR-2026-00001",
+   "khop": true
+  },
+  {
+   "kb": "B2",
+   "muc": "Hóa đơn: tổng tiền · đã Submit",
+   "mong_doi": "3200000 · 1",
+   "may_ra": "3200000 · 1",
+   "chung_tu": "ACC-PINV-2026-00010",
+   "khop": true
+  },
+  {
+   "kb": "B2",
+   "muc": "Dòng hàng không phải hàng kho (is_stock_item = 0)",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "DV-PHU-TUNG-MAY",
+   "khop": true
+  },
+  {
+   "kb": "B3",
+   "muc": "baotri1@ (Manufacturing User) KHÔNG chọn được hóa đơn mua: thiếu quyền đọc Purchase Invoice (validate của Asset Repair)",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "ACC-ASR-2026-00001",
+   "khop": true
+  },
+  {
+   "kb": "B3",
+   "muc": "Tiền sửa tổng các dòng hóa đơn (repair_cost)",
+   "mong_doi": 3200000,
+   "may_ra": 3200000.0,
+   "chung_tu": "ACC-ASR-2026-00001",
+   "khop": true
+  },
+  {
+   "kb": "B3",
+   "muc": "Tổng chi phí sửa (total_repair_cost) = hóa đơn + phụ tùng kho (0)",
+   "mong_doi": 3200000,
+   "may_ra": 3200000.0,
+   "chung_tu": "ACC-ASR-2026-00001",
+   "khop": true
+  },
+  {
+   "kb": "B4",
+   "muc": "Số dòng Downtime Entry trạm Chấn 12–13/11 (K2 đã dựng; K5 nhận lại, không ghi thêm để K2 không trừ hai lần)",
+   "mong_doi": 2,
+   "may_ra": 2,
+   "chung_tu": "Downtime Entry",
+   "khop": true
+  },
+  {
+   "kb": "B4",
+   "muc": "Phút mất 12/11 (22:00 − 14:10 = 7 giờ 50)",
+   "mong_doi": 470,
+   "may_ra": 469.99998,
+   "chung_tu": "DT-00001",
+   "khop": true
+  },
+  {
+   "kb": "B4",
+   "muc": "Phút mất 13/11 (11:00 − 07:30 = 3 giờ 30)",
+   "mong_doi": 210,
+   "may_ra": 210.0,
+   "chung_tu": "DT-00002",
+   "khop": true
+  },
+  {
+   "kb": "B4",
+   "muc": "Σ Downtime Entry",
+   "mong_doi": 680,
+   "may_ra": 679.99998,
+   "chung_tu": "Downtime Entry",
+   "khop": true
+  },
+  {
+   "kb": "B4",
+   "muc": "Đối chiếu: thời gian liền 1.250 phút − đêm 22:00 → 07:30 (570 phút)",
+   "mong_doi": 680,
+   "may_ra": 680.0,
+   "chung_tu": "tính tay",
+   "khop": true
+  },
+  {
+   "kb": "B4",
+   "muc": "Lý do dừng · remark mang mã máy và số yêu cầu sửa",
+   "mong_doi": [
+    true,
+    true
+   ],
+   "may_ra": [
+    true,
+    true
+   ],
+   "chung_tu": "Downtime Entry",
+   "khop": true
+  },
+  {
+   "kb": "B5",
+   "muc": "Giờ dừng liền (ô downtime) 12/11 14:10 → 13/11 11:00 = 20 giờ 50 phút",
+   "mong_doi": 20.83,
+   "may_ra": 20.83,
+   "chung_tu": "ACC-ASR-2026-00001",
+   "khop": true
+  },
+  {
+   "kb": "B5",
+   "muc": "MC-CH30-02: máy trả trạng thái sau khi sửa xong",
+   "mong_doi": "Submitted",
+   "may_ra": "Submitted",
+   "chung_tu": "ACC-ASS-2026-00006",
+   "khop": true
+  },
+  {
+   "kb": "B5",
+   "muc": "Yêu cầu sửa: docstatus · trạng thái · vốn hóa",
+   "mong_doi": "1 · Completed · 0",
+   "may_ra": "1 · Completed · 0",
+   "chung_tu": "ACC-ASR-2026-00001",
+   "khop": true
+  },
+  {
+   "kb": "B5",
+   "muc": "Giờ dừng liền hiện trên yêu cầu sửa",
+   "mong_doi": 20.83,
+   "may_ra": 20.83,
+   "chung_tu": "ACC-ASR-2026-00001",
+   "khop": true
+  },
+  {
+   "kb": "B5",
+   "muc": "Bút toán sổ cái từ Asset Repair (không vốn hóa)",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "GL Entry",
+   "khop": true
+  },
+  {
+   "kb": "B5",
+   "muc": "Nguyên giá máy không đổi sau sửa (total_asset_cost)",
+   "mong_doi": 450000000,
+   "may_ra": 450000000.0,
+   "chung_tu": "ACC-ASS-2026-00006",
+   "khop": true
+  },
+  {
+   "kb": "B5",
+   "muc": "Đối chiếu tạm ứng: 3.500.000 − tiền sửa = hoàn ứng",
+   "mong_doi": 300000,
+   "may_ra": 300000.0,
+   "chung_tu": "tính tay",
+   "khop": true
+  },
+  {
+   "kb": "B6",
+   "muc": "Khả dụng tuần 46 = 6 ngày × 3 máy × 654 phút (giờ hiệu dụng Workstation, K2 A5)",
+   "mong_doi": 11772,
+   "may_ra": 11772.0,
+   "chung_tu": "báo cáo năng lực",
+   "khop": true
+  },
+  {
+   "kb": "B6",
+   "muc": "Cột Dừng máy = Σ Downtime Entry",
+   "mong_doi": 680,
+   "may_ra": 679.99998,
+   "chung_tu": "báo cáo năng lực",
+   "khop": true
+  },
+  {
+   "kb": "B6",
+   "muc": "Trống = Khả dụng − Đã xếp − Chưa lệnh − Dừng máy",
+   "mong_doi": 10294,
+   "may_ra": 10294,
+   "chung_tu": "báo cáo năng lực",
+   "khop": true
+  },
+  {
+   "kb": "B6",
+   "muc": "Khả dụng còn lại sau trừ dừng máy (phút-máy)",
+   "mong_doi": 11092,
+   "may_ra": 11092,
+   "chung_tu": "tính tay",
+   "khop": true
+  },
+  {
+   "kb": "B6",
+   "muc": "Năng lực trạm Chấn giảm (%) = 680 ÷ khả dụng",
+   "mong_doi": 5.78,
+   "may_ra": 5.78,
+   "chung_tu": "tính tay",
+   "khop": true
+  },
+  {
+   "kb": "B6",
+   "muc": "Quy ra tủ 6N ở chấn (24 phút/tủ, G6): năng lực mất",
+   "mong_doi": 28.3,
+   "may_ra": 28.3,
+   "chung_tu": "tính tay",
+   "khop": true
+  },
+  {
+   "kb": "B7",
+   "muc": "Dòng của yêu cầu sửa: máy · trạm · dừng liền · tổng chi phí",
+   "mong_doi": "ACC-ASS-2026-00006 · Chấn CNC · 20.83 Hrs · 3200000",
+   "may_ra": "ACC-ASS-2026-00006 · Chấn CNC · 20.83 Hrs · 3200000",
+   "chung_tu": "CKKLT Sửa chữa theo máy",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "ketoan@ (Accounts Manager) sửa được Workstation",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "Chấn CNC",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "kinhdoanh@ KHÔNG sửa được Workstation",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "Chấn CNC",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "quandoc@ lập yêu cầu sửa (owner); baotri1@ ghi được việc đã làm + giờ giao máy (B3)",
+   "mong_doi": [
+    true,
+    true
+   ],
+   "may_ra": [
+    true,
+    true
+   ],
+   "chung_tu": "ACC-ASR-2026-00001",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Người nộp yêu cầu sửa (có hóa đơn) là ketoan@ (Accounts User có quyền submit + đọc Purchase Invoice)",
+   "mong_doi": "ketoan@ckklt.local",
+   "may_ra": "ketoan@ckklt.local",
+   "chung_tu": "ACC-ASR-2026-00001",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "kinhdoanh@ KHÔNG tạo được yêu cầu sửa",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "Asset Repair",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "10 Workstation: giờ hiệu dụng, chi phí giờ, số máy không đổi so lúc bắt đầu nghiệm thu K5",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "Workstation",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Chi phí giờ Chấn CNC (K7 giá thành dựa vào)",
+   "mong_doi": 171305,
+   "may_ra": 171305.0,
+   "chung_tu": "Chấn CNC",
+   "khop": true
+  }
+ ],
+ "ghi_chu": [
+  "A4: 13 và 65 chỉ là phép đếm lịch. ERPNext chỉ giữ MỘT log chờ làm mỗi lần (làm xong kỳ trước mới sinh kỳ sau), nên '13/13' chỉ đo được khi cuối quý thật sự đã hoàn thành đủ; chưa đo máy trọn quý",
+  "B6: số thiết kế cũ 15.660 và 4,34% dùng giờ treo tường 14,5 giờ; giờ hiệu dụng đã nạp (654 phút/ngày) cho 11,772 và 5.78% (thiết kế mục 6 đã dặn tính lại). Còn lại: 680 phút là phút treo tường (14:10 → 22:00 và 07:30 → 11:00) trừ vào năng lực hiệu dụng — lệch nhẹ về cách tính, kết luận (giảm vài %) không đổi; xem trien-khai.md L3"
+ ]
+}

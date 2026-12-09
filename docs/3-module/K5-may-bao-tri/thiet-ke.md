@@ -4,7 +4,7 @@
 |---|---|
 | ① Phân rã | Bản nháp 22/11 (4 việc con) → Claude làm lại 09/12 theo khung chung — **chờ Lập duyệt** |
 | Fit-gap thô (`../../2-kien-truc-tong-the/FIT-GAP.md`) · tiêu chí chấp nhận · ② · ③ · ④ | Claude làm 09/12 — **chờ Lập duyệt**; còn chờ rà ở mục 6 |
-| Triển khai · nghiệm thu | chưa làm |
+| Triển khai · nghiệm thu | Đã dựng và nghiệm thu 09/12 (56/56 khớp) — `trien-khai.md`; chỗ dựng chứng minh thiết kế sai đã sửa và ghi "(sửa 09/12 khi dựng)" |
 
 Nguồn: `../../2-kien-truc-tong-the/KienTruc_TongThe.md` mục 3.3 (máy hỏng, bảo trì), mục 4 (dòng K5) · `../../1-ho-so-doanh-nghiep/BoChungTu/BoChungTu.md` ND5, SX7, SX8 · `NhuCau.md` (1.2, 3.4).
 
@@ -110,29 +110,29 @@ Máy có 19 chiếc ở 9 trạm (cắt 1, đột 2, chấn 3 = 1 máy 110 t + 2
 | C2 | 1 | Kế toán nhập chi phí giờ theo khoản vào từng trạm | `Workstation`, `Workstation Cost` | Bảng `workstation_costs` (`workstation.json:215`) → `operating_component`, `operating_cost` (`E/manufacturing/doctype/workstation_cost/workstation_cost.json:21,14`); `hour_rate` (:70) tự = tổng. Sáu khoản: Khấu hao máy, Điện, Gas, Bảo trì, Lương thợ trực tiếp, Chi phí chung xưởng [đã dựng 04/12, `scripts/1_ERPNext/du_lieu_xuong.py:141-143`]. Cùng một thao tác với K9.C5.1 | Lưu thường | Accounts Manager | Có sẵn |
 | C2 | 2 | Cho kế toán sửa trạm (mặc định chỉ kỹ thuật) | `Custom DocPerm` | `Workstation`: thêm quyền read, write cho Accounts Manager (mặc định chỉ Manufacturing User: `workstation.json:240`) [mới] | — | Accounts Manager | Cấu hình |
 | C3 | 1 | Dựng đội bảo trì: người quản lý, hai người bảo trì cơ–điện | `Asset Maintenance Team`, `Maintenance Team Member` | `maintenance_team_name`, `maintenance_manager` (User, `E/assets/doctype/asset_maintenance_team/asset_maintenance_team.json:27`), bảng `maintenance_team_members` (:55) → `team_member`, `maintenance_role` [mới: dữ liệu; cần tài khoản người dùng cho 2 người bảo trì] | Lưu thường | Manufacturing User | Có sẵn |
-| C3 | 2 | Lập lịch bảo trì tuần cho từng máy có lịch (Đ2) | `Asset Maintenance` | `asset_name` (`E/assets/doctype/asset_maintenance/asset_maintenance.json:25`, **mỗi máy một bản**), `maintenance_team` (:67), bảng `asset_maintenance_tasks` (:98): `maintenance_task` = "Kiểm dầu, bôi trơn, kiểm dao", `maintenance_type` = Preventive Maintenance, `periodicity` = Weekly, `start_date` = một thứ Bảy, `assign_to` (bắt buộc, `asset_maintenance.py:40`). Lưu thì máy tự giao việc (`assign_tasks`, :71) và tự sinh `Asset Maintenance Log` mỗi kỳ (`sync_maintenance_tasks`, :53) | Lưu thường | Manufacturing User | Có sẵn |
+| C3 | 2 | Lập lịch bảo trì tuần cho từng máy có lịch (Đ2) | `Asset Maintenance` | `asset_name` (`E/assets/doctype/asset_maintenance/asset_maintenance.json:25`, **mỗi máy một bản**), `maintenance_team` (:67), bảng `asset_maintenance_tasks` (:98): `maintenance_task` = "Kiểm dầu, bôi trơn, kiểm dao", `maintenance_type` = Preventive Maintenance, `periodicity` = Weekly, `start_date` = **T7 31/10/2026** (hạn đầu = `start_date` + 7 ngày = 07/11; **sửa 09/12 khi dựng**, trước ghi 03/10), `assign_to` (bắt buộc, `asset_maintenance.py:40`). Lưu thì máy tự giao việc (`assign_tasks`, :71) và tự sinh `Asset Maintenance Log` mỗi kỳ (`sync_maintenance_tasks`, :53) | Lưu thường | Manufacturing User | Có sẵn |
 | C3 | 3 | Thứ Bảy làm xong từng máy: mở log tới hạn, ghi đã làm gì, bất thường gì | `Asset Maintenance Log` | `maintenance_status` Planned → Completed (`E/assets/doctype/asset_maintenance_log/asset_maintenance_log.json:119`), `completion_date` (:113; bắt buộc khi Completed, `asset_maintenance_log.py:50-51`), `actions_performed` (:152) ghi việc + nghe tiếng ("kêu nhẹ khi gập nếp dài"). Submit chỉ khi Completed hoặc Cancelled (`.py:57-60`); Submit xong máy tự đẩy kỳ sau = ngày hoàn thành + 7 ngày (`asset_maintenance.py:102-103`) — hoàn thành trễ thì lịch trôi theo | Planned → Completed (Submit) | Manufacturing User | Có sẵn |
 | C3 | 4 | Quá hạn thì máy tự đánh dấu, quản đốc thấy | `Asset Maintenance Log` | `maintenance_status` → Overdue khi `due_date` (:106) đã qua và chưa hoàn thành (`asset_maintenance_log.py:44-49`; tác vụ hằng ngày `update_asset_maintenance_log_status`, `E/hooks.py:484`) | Overdue | máy | Có sẵn |
-| C3 | 5 | Cuối quý xem số thứ Bảy đã làm trên số phải làm → gộp báo cáo quý (K8.C3.5) | `Report` | Báo cáo "Asset Maintenance" (`E/assets/report/asset_maintenance`) hoặc Report view lưu trên `Asset Maintenance Log` lọc `maintenance_status` = Completed, `completion_date` trong quý | — | Manufacturing User | Có sẵn |
+| C3 | 5 | Cuối quý xem số thứ Bảy đã làm trên số phải làm → gộp báo cáo quý (K8.C3.5) | `Report` | Báo cáo chuẩn "Asset Maintenance" (`E/assets/report/asset_maintenance`) **chỉ mở cho System Manager** (sửa 09/12 khi dựng) → dựng Query Report "CKKLT Bảo trì định kỳ theo máy" trên `Asset Maintenance Log` | — | Manufacturing User | Cấu hình |
 | C4 | 1 | Quản đốc mở **Yêu cầu sửa mới**: máy, lúc hỏng, hiện tượng, mức ảnh hưởng. **Lưu nháp = tin báo máy hỏng SX7** | `Asset Repair` | `asset` (`E/assets/doctype/asset_repair/asset_repair.json:129`), `failure_date` (Datetime, :63) = 12/11 14:10, `description` (:91) = hiện tượng + mức ảnh hưởng; `repair_status` mặc định Pending (:78) | Nháp (Pending) | Manufacturing Manager | Có sẵn |
 | C4 | 2 | Giao việc cho bảo trì (thay tin Zalo gọi bảo trì; vẫn gọi điện khi gấp) | `ToDo` | Nút "Assign to" trên yêu cầu sửa → `allocated_to` = người bảo trì; người đó thấy việc ở trang của mình | — | Manufacturing Manager | Có sẵn |
-| C4 | 3 | Cho bảo trì tạo / sửa yêu cầu sửa và xem tài sản | `Custom DocPerm` | `Asset Repair`: read, create, write, submit cho Manufacturing User (mặc định chỉ Manufacturing Manager, Quality Manager: `asset_repair.json:296,312`); `Asset`: read cho Manufacturing User (mặc định chỉ Accounts User, Quality Manager: `asset.json:648,662`) [mới] | — | Manufacturing User | Cấu hình |
+| C4 | 3 | Cho bảo trì tạo / sửa yêu cầu sửa và xem tài sản | `Custom DocPerm` | `Asset Repair`: read, create, write, submit cho Manufacturing User **và read, write, submit cho Accounts User** (mặc định chỉ Manufacturing Manager, Quality Manager: `asset_repair.json:296,312`; Accounts User thêm 09/12 khi dựng, để chọn hóa đơn mua); `Asset`: read cho Manufacturing User (mặc định chỉ Accounts User, Quality Manager: `asset.json:648,662`) [mới] | — | Manufacturing User | Cấu hình |
 | C5 | 1 | Bảo trì ghi việc đã làm và **giờ giao máy** | `Asset Repair` | `actions_performed` (`asset_repair.json:100`) = "tháo xi lanh, hỏng phớt; thay phớt, châm dầu, chạy thử"; `completion_date` (:70) = 13/11 11:00 (không được trước `failure_date`, `asset_repair.py:84-88`) → máy tự tính `downtime` (chỉ đọc, :105; `asset_repair.py:243-248` ra dạng "20.83 Hrs") | Pending | Manufacturing User | Có sẵn |
-| C5 | 2 | Phụ tùng mua ngoài: kế toán nhập hóa đơn mua (K4.C5); chọn hóa đơn đó vào yêu cầu sửa | `Purchase Invoice`, `Asset Repair`, `Asset Repair Purchase Invoice` | Hóa đơn phải **đã Submit** (`asset_repair.py:119`) và dòng hàng là hàng **không nhập kho**, tài khoản chi phí hợp lệ (:145). Bảng `invoices` (`asset_repair.json:207`): `purchase_invoice`, `expense_account`, `repair_cost`; ô `repair_cost` (:113, chỉ đọc) = tổng các dòng (`asset_repair.py:197-198`). Mặt hàng dịch vụ "Phụ tùng sửa máy" không kho [mới: dữ liệu] | Nháp → Submit (hóa đơn) | Accounts User (hóa đơn) · Manufacturing User (chọn) | Có sẵn |
+| C5 | 2 | Phụ tùng mua ngoài: kế toán nhập hóa đơn mua (K4.C5); **kế toán** chọn hóa đơn đó vào yêu cầu sửa (không phải bảo trì, xem cột Vai trò) | `Purchase Invoice`, `Asset Repair`, `Asset Repair Purchase Invoice` | Hóa đơn phải **đã Submit** (`asset_repair.py:119`) và dòng hàng là hàng **không nhập kho**, tài khoản chi phí hợp lệ (:145). Bảng `invoices` (`asset_repair.json:207`): `purchase_invoice`, `expense_account`, `repair_cost`; ô `repair_cost` (:113, chỉ đọc) = tổng các dòng (`asset_repair.py:197-198`). Mặt hàng dịch vụ "Phụ tùng sửa máy" không kho [mới: dữ liệu] | Nháp → Submit (hóa đơn) | Accounts User (lập hóa đơn **và chọn vào yêu cầu sửa** — **sửa 09/12 khi dựng**: `asset_repair.py:569` đòi quyền đọc `Purchase Invoice` mỗi lần lưu, bảo trì không có) | Có sẵn |
 | C5 | 3 | Phụ tùng lấy từ kho (nếu có; kịch bản 12/11 không dùng): chọn mã, số lượng | `Asset Repair Consumed Item` | Bảng `stock_items` (`asset_repair.json:156`) → `item_code`, `consumed_quantity`, `total_value` (`E/assets/doctype/asset_repair_consumed_item/asset_repair_consumed_item.json:46,26,32`); Submit tự lập phiếu xuất kho (`asset_repair.py:270-301`) → kho thuộc K3 (Đ9) | — | Manufacturing User | Có sẵn |
 | C5 | 4 | Ghi giờ dừng theo giờ làm của trạm: **một dòng mỗi ngày làm việc bị dừng** | `Downtime Entry` | `workstation` (`E/manufacturing/doctype/downtime_entry/downtime_entry.json:24`) = trạm Chấn, `from_time` (:31), `to_time` (:38), `downtime` (phút, chỉ đọc, :63; `downtime_entry.py:37-39`), `stop_reason` (:69, bắt buộc) = Machine malfunction, `remarks` (:80) = mã máy + số yêu cầu sửa. 12/11: 14:10 → 22:00; 13/11: 07:30 → 11:00. Không có trường nối máy: mã máy ghi ở `remarks` | Lưu thường | Manufacturing Manager | Có sẵn |
 | C5 | 5 | Hoàn tất: đổi **Completed**, Submit; **không** vốn hóa chi phí | `Asset Repair` | `repair_status` = Completed (:78); `capitalize_repair_cost` giữ 0 (:146 — vốn hóa sẽ ghi bút toán và dời khấu hao, việc của MISA); `total_repair_cost` (:187) = `repair_cost` + giá trị phụ tùng kho | Pending → Completed (Submit) | Manufacturing User | Có sẵn |
-| C5 | 6 | Danh sách sửa chữa theo máy / tháng / quý: giờ dừng, chi phí | `Report` | Report view lưu trên `Asset Repair`: `asset`, `failure_date`, `downtime`, `total_repair_cost`; K2 đọc giờ dừng ở `Downtime Entry` (báo cáo "Phần năng lực còn trống"), K8 gộp quý (K8.C3.5) | — | Manufacturing Manager | Cấu hình |
+| C5 | 6 | Danh sách sửa chữa theo máy / tháng / quý: giờ dừng, chi phí | `Report` | Query Report "CKKLT Sửa chữa theo máy" (thay Report view vì cần nối `Asset.ckklt_tram`; sửa 09/12 khi dựng): `asset`, `failure_date`, `downtime`, `total_repair_cost`; K2 đọc giờ dừng ở `Downtime Entry` (báo cáo "Phần năng lực còn trống"), K8 gộp quý (K8.C3.5) | — | Manufacturing Manager | Cấu hình |
 
 ### Vai trò hệ thống rút ra từ K5 (cho bảng vai trò chung)
 
-Không tạo vai trò mới; chỉ **ba** thêm quyền (`Custom DocPerm`): Accounts Manager sửa `Workstation`; Manufacturing User tạo / nộp `Asset Repair` và đọc `Asset`.
+Không tạo vai trò mới; chỉ **bốn** thêm quyền (`Custom DocPerm`): Accounts Manager sửa `Workstation`; Manufacturing User tạo / nộp `Asset Repair` và đọc `Asset`; Accounts User sửa / nộp `Asset Repair` (sửa 09/12 khi dựng).
 
 | Người thật | Vai trò hệ thống (có sẵn) | Làm gì trong K5 |
 |---|---|---|
 | Kỹ thuật | `Manufacturing User` | Trạm, số máy, giờ làm (C1) |
 | Kế toán kiêm mua hàng | `Accounts User` (Asset, hóa đơn mua) · `Accounts Manager` (chi phí giờ trạm) | Tài sản, đối chiếu MISA, chi phí giờ trạm (C1, C2); hóa đơn phụ tùng (C5.2) |
-| Bảo trì (2 người) | `Manufacturing User` (có tài khoản riêng, nằm trong đội bảo trì) | Lịch và nhật ký bảo trì, sửa máy (C3, C5) |
+| Bảo trì (2 người) | `Manufacturing User` (có tài khoản riêng, nằm trong đội bảo trì) | Lịch và nhật ký bảo trì, ghi việc đã sửa và giờ giao máy (C3, C5) |
 | Quản đốc | `Manufacturing Manager` | Báo máy hỏng, ghi giờ dừng, nhận máy (C4, C5) |
 | Thợ đứng máy | (chưa có tài khoản — Đ8) | Báo miệng / Zalo cho quản đốc, bảo trì |
 
@@ -170,12 +170,12 @@ Chỗ nối (khớp mục 0):
 
 ## 5. Tiêu chí chấp nhận
 
-Hai kịch bản lấy từ `KichBan_Thang11.md`. Mọi số đầu vào là **Giả định** (ngày giờ G30; chu kỳ, tần suất K11; giá máy G10; cấu hình trạm G5, G6; mã G là mã trong `NguonThamKhao.md`); số kết quả là **phép tính tay** để so với số ERPNext hiện ra khi nghiệm thu. Dòng ghi "đo thật" chỉ có khi đã chạy lệnh (chưa có dòng nào).
+Hai kịch bản lấy từ `KichBan_Thang11.md`. Mọi số đầu vào là **Giả định** (ngày giờ G30; chu kỳ, tần suất K11; giá máy G10; cấu hình trạm G5, G6; mã G là mã trong `NguonThamKhao.md`); số kết quả là **phép tính tay** để so với số ERPNext hiện ra khi nghiệm thu. Số đo thật: `trien-khai.md` mục 3 (09/12, 56/56 khớp).
 Tuần 45 bắt đầu T2 02/11 (kịch bản) → tuần 46 = T2 09/11 → T7 14/11; không có ngày lễ trong tuần.
 
 ### Kịch bản A — Bảo trì thứ Bảy 07/11 (ngày ③; C1, C3) · Demo
 
-**Dữ liệu vào:** 5 máy có lịch: đột CNC số 1, 2 (M02–M03) và chấn 110 t, chấn 30 t số 1, số 2 (M04–M06; số 2 = `MC-CH30-02`); mỗi máy một công việc "Kiểm dầu, bôi trơn, kiểm dao" chu kỳ **Weekly**, `start_date` = T7 03/10/2026 (đầu quý IV); bảo trì 1 làm xong các máy ngày 07/11, riêng chấn 30 t số 2 ghi "kêu nhẹ khi gập nếp dài".
+**Dữ liệu vào:** 5 máy có lịch: đột CNC số 1, 2 (M02–M03) và chấn 110 t, chấn 30 t số 1, số 2 (M04–M06; số 2 = `MC-CH30-02`); mỗi máy một công việc "Kiểm dầu, bôi trơn, kiểm dao" chu kỳ **Weekly**, `start_date` = T7 31/10/2026 (hạn đầu 07/11; sửa 09/12 khi dựng, trước ghi 03/10); bảo trì 1 làm xong các máy ngày 07/11, riêng chấn 30 t số 2 ghi "kêu nhẹ khi gập nếp dài".
 
 **Các bước bấm:**
 1. Kế toán: tạo `Asset` `MC-CH30-02` (nhóm Máy sản xuất, `ckklt_tram` = Chấn CNC, `calculate_depreciation` = 0) → Submit.
@@ -200,9 +200,9 @@ Tuần 45 bắt đầu T2 02/11 (kịch bản) → tuần 46 = T2 09/11 → T7 1
 **Các bước bấm:**
 1. Quản đốc: **Asset Repair** mới → `asset` = `MC-CH30-02`, `failure_date` 12/11 14:10, `description` = hiện tượng + "chấn dồn sang chấn 110 t và chấn 30 t số 1" → Lưu nháp; **Assign to** bảo trì 1.
 2. Kế toán (13/11): lập `Purchase Invoice` 3.200.000, mặt hàng dịch vụ "Phụ tùng sửa máy" → Submit (K4.C5.6).
-3. Bảo trì 1: mở yêu cầu sửa → `actions_performed`, `completion_date` 13/11 11:00 → bảng `invoices` chọn hóa đơn bước 2.
+3. Bảo trì 1: mở yêu cầu sửa → `actions_performed`, `completion_date` 13/11 11:00. **Kế toán** (sửa 09/12 khi dựng): bảng `invoices` chọn hóa đơn bước 2.
 4. Quản đốc: **Downtime Entry** hai dòng, trạm Chấn CNC, `stop_reason` Machine malfunction, `remarks` = `MC-CH30-02` + số yêu cầu sửa: (12/11 14:10 → 22:00) và (13/11 07:30 → 11:00).
-5. Bảo trì 1: `repair_status` = Completed → Submit.
+5. **Kế toán** (sửa 09/12 khi dựng; đã có hóa đơn thì chỉ ai đọc được hóa đơn mới lưu được): `repair_status` = Completed → Submit.
 6. Quản đốc: mở báo cáo "Phần năng lực còn trống theo tuần" (K2.C1.5), trạm Chấn, tuần 46.
 
 **Kết quả mong đợi (tính tay):**
@@ -214,8 +214,8 @@ Tuần 45 bắt đầu T2 02/11 (kịch bản) → tuần 46 = T2 09/11 → T7 1
 | Phút mất trong giờ làm, 13/11 | 11:00 − 07:30 = 3 giờ 30 | **210 phút** (`downtime` dòng 2) |
 | Σ `Downtime Entry` | 470 + 210 | **680 phút** (11 giờ 20) |
 | Đối chiếu với thời gian liền | 1.250 phút − đêm 22:00 → 07:30 (570 phút) = 680 | Khớp (nếu ghi một dòng 1.250 phút thì K2 trừ dư 570 phút) |
-| Khả dụng trạm Chấn tuần 46 (công thức K2) | (6 − 0) × 14,5 giờ × 60 × 3 máy | **15.660 phút-máy** |
-| Sau khi trừ dừng máy | 15.660 − 680 | **14.980**; giảm 680 ÷ 15.660 = **4,34%** |
+| Khả dụng trạm Chấn tuần 46 (công thức K2, giờ hiệu dụng) | 6 ngày × 654 phút × 3 máy (sửa 09/12 khi dựng; trước ghi 15.660 theo giờ treo tường 14,5 giờ) | **11.772 phút-máy** |
+| Sau khi trừ dừng máy | 11.772 − 680 | **11.092**; giảm 680 ÷ 11.772 = **5,78%** (trước ghi 14.980 và 4,34%) |
 | Quy ra tủ 6N ở chấn | 680 ÷ 24 | **≈ 28,3 tủ** (năng lực mất, chưa phải sản lượng mất; kịch bản chấn bù 20 bộ ca 2) |
 | Tiền sửa (`repair_cost`, `total_repair_cost`) | 1 hóa đơn 3.200.000; phụ tùng kho 0 | **3.200.000** |
 | Đối chiếu tạm ứng | 3.500.000 − 3.200.000 | **300.000** (khớp phiếu thu hoàn ứng 13/11) |
@@ -257,4 +257,4 @@ Sau bước 5: yêu cầu sửa ở "Completed", `capitalize_repair_cost` = 0 (k
   - M2 → K8.C3 bảo trì lấy chi phí sửa từ `Asset Repair` (ghi ở K8 mục 6).
   - M3 → **một người ghi**: chỉ quản đốc lập `Downtime Entry` (K5.C5); thợ / tổ trưởng chỉ báo hỏng (K5.C4) và ghi sổ giao ca (K2.C5) — không ghi giờ dừng (ghi ở K2 mục 6).
   - M4 → phụ tùng mua tiền tạm ứng: hóa đơn mua không qua đơn mua → bật cờ cho NCC phụ tùng như NCC xe thuê (ghi ở K4 mục 6).
-- **Sửa sau phản biện 09/12:** kịch bản B dùng 14,5 giờ treo tường của cấu hình MVP; K2 A5 đổi sang giờ hiệu dụng (391 phút/ca) → **tính lại 15.660 và 4,34% khi dựng** theo giờ hiệu dụng đã nạp. Kết luận (năng lực trạm chấn giảm vài %) không đổi. `Asset` nhập tay cho máy đã có: đặt `is_existing_asset` = 1 (kiểm khi dựng).
+- **Sửa sau phản biện 09/12:** kịch bản B dùng 14,5 giờ treo tường của cấu hình MVP; K2 A5 đổi sang giờ hiệu dụng (391 phút/ca) → **tính lại 15.660 và 4,34% khi dựng** theo giờ hiệu dụng đã nạp. Kết luận (năng lực trạm chấn giảm vài %) không đổi. `Asset` nhập tay cho máy đã có: đặt `asset_type` = "Existing Asset" (v16 không còn ô `is_existing_asset`; đã dựng đúng, kèm `Asset Category` `non_depreciable_category` = 1).

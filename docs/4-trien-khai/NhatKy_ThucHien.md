@@ -250,3 +250,18 @@ Nhánh `feat/trien-khai-k4-k3-k7`. Nguyên nhân và số đo: `docs/3-module/K7
 | 4 | `[API]` | Nghiệm thu lại | `k7_nghiem_thu.py`, `k1_nghiem_thu.py` | 71/71 và 40/40 khớp |
 
 Khôi phục: chuyển 24 BOM về `Valuation Rate` bằng PUT `rm_cost_as_per`; xóa 2 Property Setter và Item Price `NVL-SUOTTREO`. Cần xuất fixtures `property_setter.json` (2 dòng mới) — chưa làm.
+
+## 09/12/2026 — Triển khai K5 (Máy và bảo trì)
+
+Nhánh `feat/trien-khai-k4-k3-k7`. Chạy từ `scripts/1_ERPNext/trien_khai/` (mật khẩu đọc từ `dev/.env` trong script, không ghi ra). Chi tiết kết quả: `docs/3-module/K5-may-bao-tri/trien-khai.md`.
+
+| # | Nơi | Thao tác | Lệnh / API | Thay đổi gì → dữ liệu ở đâu |
+|---|---|---|---|---|
+| 1 | `[API]` | Cấu hình đi vào fixtures | `python -X utf8 scripts/1_ERPNext/trien_khai/k5_cau_hinh.py` | Custom Field `Asset.ckklt_tram` · Custom DocPerm `Workstation` (Accounts Manager), `Asset Repair` (Manufacturing User, Accounts User), `Asset` (Manufacturing User đọc) · 2 Query Report "CKKLT Sửa chữa theo máy", "CKKLT Bảo trì định kỳ theo máy" |
+| 2 | `[API]` | Dữ liệu không vào fixtures | `python -X utf8 scripts/1_ERPNext/trien_khai/k5_du_lieu.py` | `Location`, `Item Group`, `Asset Category` "Máy sản xuất" (không khấu hao) · 10 `Item` · 15 `Asset` `ACC-ASS-2026-00001..15` (Submit) · 2 `User` `baotri1@`, `baotri2@` · `Asset Maintenance Team` · 5 `Asset Maintenance` · `Supplier` "Cửa hàng thủy lực (mẫu)" (qua Workflow K4, cờ không cần đơn mua) |
+| 3 | `[API]` | Nghiệm thu 3 kịch bản bằng user thật | `python -X utf8 scripts/1_ERPNext/trien_khai/k5_nghiem_thu.py` | 56/56 khớp → `k5_nghiem_thu_ket_qua.json`. Chứng từ thử: 10 `Asset Maintenance Log` `ACC-AML-2026-00001..10`, `Asset Repair` `ACC-ASR-2026-00001`, hóa đơn mua `ACC-PINV-2026-00010`; `DT-00001/2` của K2 được sửa `remarks` |
+| 4 | `[API]` | Sai sót: bảo trì không chọn được hóa đơn vào yêu cầu sửa | `PUT Asset Repair` bằng `baotri1@` kèm `invoices` → 403 | `get_unallocated_repair_cost` đòi quyền đọc `Purchase Invoice`; thêm Custom DocPerm `Asset Repair` cho Accounts User (đọc, sửa, nộp), kế toán chọn hóa đơn và nộp (lệch thiết kế L2) |
+| 5 | `[API]` | Sai sót: báo cáo chuẩn "Asset Maintenance" chỉ System Manager | `query_report.run` bằng `quandoc@` | Dựng Query Report "CKKLT Bảo trì định kỳ theo máy" (lệch L6) |
+| 6 | `[API]` | Kiểm không phá K2 / K7 | đọc 10 `Workstation` (giờ hiệu dụng, chi phí giờ, số máy) trước / sau; báo cáo K2 tuần 46; `k2_nghiem_thu.py` | Không đổi; báo cáo K2 vẫn đọc 680 phút; `k2_nghiem_thu.py` chạy lại chỉ phát lại kết quả đã lưu (không tính lại) |
+
+Khôi phục: dữ liệu trong volume Docker; trạng thái chạy ở `k5_nghiem_thu_trang_thai.json` (trong `.gitignore`). Dựng lại từ site sạch: `k5_cau_hinh.py` → `k5_du_lieu.py` (sau K2, K4) → `k5_nghiem_thu.py`. Gỡ chứng từ thử: hủy `ACC-ASR-2026-00001` và hóa đơn `ACC-PINV-2026-00010` (không xóa hàng loạt). Cần xuất fixtures (Custom Field, Custom DocPerm, Report).

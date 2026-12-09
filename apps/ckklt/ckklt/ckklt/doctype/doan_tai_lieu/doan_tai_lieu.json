@@ -1,0 +1,75 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-04 13:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tai_lieu",
+  "trang",
+  "khau",
+  "vai_tro_duoc_xem",
+  "van_ban",
+  "vector_json"
+ ],
+ "fields": [
+  {
+   "fieldname": "tai_lieu",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Tài liệu xưởng",
+   "options": "Tai Lieu Xuong",
+   "reqd": 1
+  },
+  {
+   "fieldname": "trang",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Trang"
+  },
+  {
+   "fieldname": "khau",
+   "fieldtype": "Data",
+   "label": "Khâu"
+  },
+  {
+   "fieldname": "vai_tro_duoc_xem",
+   "fieldtype": "Data",
+   "label": "Vai trò được xem"
+  },
+  {
+   "fieldname": "van_ban",
+   "fieldtype": "Long Text",
+   "label": "Nội dung đoạn văn bản",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vector_json",
+   "fieldtype": "Long Text",
+   "label": "Vector Embedding (JSON)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-04 13:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "CKKLT",
+ "name": "Doan Tai Lieu",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "All"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

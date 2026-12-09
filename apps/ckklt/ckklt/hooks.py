@@ -290,8 +290,9 @@ doc_events = {
 		"on_submit": "ckklt.gia_thanh.cap_nhat_tu_bom",
 		"on_update_after_submit": "ckklt.gia_thanh.cap_nhat_tu_bom",
 	},
-	"Stock Entry": {"validate": "ckklt.kho.bo_du_an_dong_ban_thanh_pham"},
-	"Work Order": {"validate": "ckklt.san_xuat.gan_du_an_cho_lenh"},
 }
+
+# Job Card chia lô theo ngày xếp lịch theo giờ của lô (K2 C3.2)
+extend_doctype_class = {"Work Order": ["ckklt.san_xuat.LenhSanXuatMixin"]}
 
 scheduler_events = {"daily": ["ckklt.gia_thanh.cap_nhat_tat_ca"]}

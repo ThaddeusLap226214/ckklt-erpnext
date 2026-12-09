@@ -24,6 +24,7 @@ Nguồn: `../../2-kien-truc-tong-the/KienTruc_TongThe.md` mục 3.3 (khâu Bán 
 | Giao | K3 Kho | Yêu cầu xuất đã được cho phép |
 | Giao | K7 Giá thành | Doanh thu, chi phí bảo hành của đơn (lãi thực) |
 | Giao | K8 Báo cáo | Công nợ theo khách, số bán theo mẫu × kênh |
+| Giao | K9 MISA | Hóa đơn bán (để phát hành hóa đơn điện tử ở MISA) |
 
 ## 1. ① Phân rã
 

@@ -32,6 +32,9 @@ quy trình đối tác Frappe có UAT (kiểm thử chấp nhận) trước khi 
 
 1. **Truy vết (kiểm bằng máy):** `python -X utf8 scripts/5_KiemTra/kiem_truy_vet.py` — mã giấy tờ có thật, yêu cầu con có thật,
    DocType có thật, phủ đủ. Sinh lại `TRUY-VET.md`. Lỗi thì không qua cổng.
+   Thêm 09/12 (Lập lo "kiểm không ra lỗi cũng đáng lo"): **tên trường / tên kỹ thuật** trong cột `Trường` của ③ phải có trong mã nguồn (trừ Custom Field `ckklt_…`) ·
+   cột **Mức** đúng 4 giá trị · mỗi việc con ở ② có **dòng `Neo:` + Demo / Trình bày** · **chỗ nối** mục 0: A ghi Giao cho B thì B phải ghi Nhận từ A (cảnh báo).
+   Mỗi kiểm đều đã thử bằng lỗi gài (file giả `K99`) — bắt được. **Không kiểm được:** phép tính số liệu, quy tắc có hợp lý không → kiểm tay ngẫu nhiên + một lượt phản biện cuối giai đoạn.
 2. **Cổng kiểm theo từng bước** (bảng trên): bước sau không bắt đầu khi bước trước chưa qua cổng.
 3. **10 tiêu chí** `../../../TIEU-CHI-KIEM-CHUNG.md` (ngoài repo, riêng Lập–Claude): số có phép tính + nhãn **Nguồn thật** / **Giả định**,
    chỗ chưa duyệt ghi "Claude quyết (ngày)". Mỗi khối chốt xong: một lượt phản biện độc lập, chỉ đọc.

@@ -2,7 +2,20 @@
 
 Khối đã phân rã: K1, K2, K3, K4, K5, K6, K7, K8, K9, K10 · chưa: — · giấy tờ 73 · yêu cầu con 14 · DocType trong mã nguồn 985
 
-**Kết quả: 0 lỗi, 0 cảnh báo.**
+**Kết quả: 5 lỗi, 2 cảnh báo.**
+
+## Lỗi
+
+- K7.C1: mục ② thiếu dòng 'Neo:' ngày kịch bản hoặc nhãn Demo / Trình bày
+- K7.C2: mục ② thiếu dòng 'Neo:' ngày kịch bản hoặc nhãn Demo / Trình bày
+- K7.C3: mục ② thiếu dòng 'Neo:' ngày kịch bản hoặc nhãn Demo / Trình bày
+- K7.C4: mục ② thiếu dòng 'Neo:' ngày kịch bản hoặc nhãn Demo / Trình bày
+- K7.C5: mục ② thiếu dòng 'Neo:' ngày kịch bản hoặc nhãn Demo / Trình bày
+
+## Cảnh báo
+
+- Chỗ nối: K5 ghi 'Nhận' với K4, nhưng K4 không ghi 'Giao' với K5 (mục 0)
+- Chỗ nối: K8 ghi 'Nhận' với K3, nhưng K3 không ghi 'Giao' với K8 (mục 0)
 
 ## 1. Giấy tờ → việc con
 

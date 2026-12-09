@@ -24,6 +24,7 @@ Biến đơn và mức làm sẵn thành kế hoạch tuần, lệnh, việc ng�
 | Giao | K4 Mua | Nhu cầu vật tư theo kế hoạch |
 | Giao | K7 Giá thành | Làm lại, giờ thực theo đơn (lãi thực) |
 | Giao | K8 Báo cáo | Sản lượng so kế hoạch, hàng lỗi |
+| Giao | K6 Nhân sự | Đề nghị tăng ca theo kế hoạch (quản đốc lập ở K6.C5); sổ giao ca (xác nhận quên quét) |
 
 ## 1. ① Phân rã
 
@@ -306,3 +307,4 @@ Ghi chú nguồn số: kịch bản ⑦ tính tải MIG tăng 120 phút (dùng "
   - M3 → dùng 216,9 phút (bảng 7 mẫu 09/12 mới hơn kịch bản); kết luận không đổi.
   - M4, M5 → chuyển sang ③ K6.
   - **M1 → trình Lập** (trái quyết định H1 phương án C ngày 23/11: "phút tự chỉnh từ giờ thật trên phiếu công đoạn").
+  - **Lập quyết 09/12 (M1): phương án (a)** — tổ trưởng chỉ ghi **số lượng** cuối ca; giá thành dùng phút định mức (`DinhMuc_CongDoan_7Mau.md`). "Chỉnh phút theo giờ thật" (K7 H1-C điểm 4, 23/11) → **Hướng phát triển** (cần máy tính bảng tại trạm, xưởng chưa phủ wifi).

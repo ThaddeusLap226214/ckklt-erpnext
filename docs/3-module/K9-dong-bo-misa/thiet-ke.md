@@ -21,6 +21,7 @@ Quyết định Lập 23/11 (H4): **không kết nối tự động** — xuất
 | Giao | K1 Bán hàng | Số + ngày hóa đơn điện tử |
 | Giao | K4 Mua | Đã trả NCC |
 | Giao | K5, K7 | Chi phí chung (khấu hao, điện, thuê, quản lý) cho giá thành, lãi thực |
+| Giao | K8 Báo cáo | Chi phí chung, đã trả NCC theo MISA (báo cáo tháng, quý) |
 
 ## 1. ① Phân rã
 

@@ -75,6 +75,33 @@ def danh_sach_doctype(ma_nguon):
     return ten
 
 
+def danh_sach_ten_ma(ma_nguon):
+    """Tên trường của mọi DocType + tên báo cáo, thư mục DocType, hàm Python — để kiểm tên trường/tên kỹ thuật agent ghi có thật."""
+    ten = set()
+    goc = [PROJECT / "apps"] + ([ma_nguon] if ma_nguon and ma_nguon.exists() else [])
+    for g in goc:
+        for p in g.glob("**/doctype/*/*.json"):
+            ten.add(p.parent.name)
+            try:
+                d = json.loads(p.read_text(encoding="utf-8"))
+            except (ValueError, UnicodeDecodeError):
+                continue
+            if isinstance(d, dict):
+                ten |= {f.get("fieldname") for f in d.get("fields", []) if f.get("fieldname")}
+        for p in g.glob("**/report/*/"):
+            ten.add(p.name)
+        for p in g.glob("**/*.py"):
+            try:
+                ten |= set(re.findall(r"^\s*def (\w+)", p.read_text(encoding="utf-8", errors="ignore"), re.M))
+            except OSError:
+                pass
+    return ten
+
+
+MUC_XAY = {"Có sẵn", "Thêm trường", "Cấu hình", "Code"}
+MA_KY_THUAT = re.compile(r"^[a-z][a-z0-9_]*$")
+
+
 def muc(text, so):
     """Cắt đoạn từ tiêu đề '## <so>.' tới tiêu đề '## ' kế tiếp."""
     m = re.search(rf"^## {so}\..*?$(.*?)(?=^## |\Z)", text, re.M | re.S)
@@ -88,6 +115,8 @@ def main():
 
     giay, yc = danh_sach_giay(), danh_sach_yc()
     doctypes = danh_sach_doctype(args.ma_nguon)
+    ten_ma = danh_sach_ten_ma(args.ma_nguon)
+    noi = defaultdict(set)  # (khối, chiều) -> các khối đối tác
     loi, canh_bao = [], []
     if not args.ma_nguon.exists():
         canh_bao.append(f"Không thấy mã nguồn ERPNext ở {args.ma_nguon} — chỉ kiểm DocType của app ckklt.")
@@ -128,10 +157,35 @@ def main():
             ai = d["Ai làm"]
             if re.search(r"·|;|\bvà\b|,", ai):
                 canh_bao.append(f"{viec}: cột 'Ai làm' có vẻ nhiều vai trò ({ai}) — nguyên tắc 'một việc, một vai trò'")
+        for tieu_de, dong in doc_bang(muc(text, 0)):
+            if "Chiều" not in tieu_de or "Khối" not in tieu_de:
+                continue
+            for d in dong:
+                chieu = d["Chiều"].strip("* ")
+                ma_khoi = set(re.findall(r"K(\d+)", d["Khối"]))
+                for a, b in re.findall(r"K(\d+)\s*[–-]\s*K(\d+)", d["Khối"]):
+                    ma_khoi |= {str(n) for n in range(int(a), int(b) + 1)}
+                if chieu in ("Nhận", "Giao"):
+                    noi[(khoi, chieu)] |= {f"K{n}" for n in ma_khoi} - {khoi}
+        m2 = muc(text, 2)
+        if m2.strip() and "(chưa làm)" not in m2 and not m2.strip().startswith("Không có"):
+            for m in re.finditer(r"^### (C\d+).*?$(.*?)(?=^### |\Z)", m2, re.M | re.S):
+                doan = m.group(2)
+                if "Neo:" not in doan or not re.search(r"Demo|Trình bày", doan):
+                    loi.append(f"{khoi}.{m.group(1)}: mục ② thiếu dòng 'Neo:' ngày kịch bản hoặc nhãn Demo / Trình bày")
         for tieu_de, dong in doc_bang(muc(text, 3)):
             if "DocType" not in tieu_de:
                 continue
+            cot_truong = next((c for c in tieu_de if c.startswith("Trường")), None)
             for d in dong:
+                vc = d.get("Việc con", "").strip("* ")
+                if "Mức" in d and d["Mức"].strip("* ") and d["Mức"].strip("* ") not in MUC_XAY:
+                    loi.append(f"{khoi}.{vc}: cột Mức = '{d['Mức']}' — phải là một trong {sorted(MUC_XAY)}")
+                if cot_truong:
+                    for tk in BACKTICK.findall(d.get(cot_truong, "")):
+                        tk = tk.strip()
+                        if MA_KY_THUAT.fullmatch(tk) and not tk.startswith("ckklt") and tk not in ten_ma:
+                            loi.append(f"{khoi}.{vc}: tên trường / tên kỹ thuật `{tk}` không thấy trong mã nguồn (không phải Custom Field `ckklt_…`)")
                 viec_cell = next((d[k] for k in ("Việc con", "Mã") if k in d), "")
                 viec = f"{khoi}.{viec_cell.strip('* ')}" if re.fullmatch(r"\**C\d+\**", viec_cell) else khoi
                 for t in BACKTICK.findall(d["DocType"]):
@@ -142,6 +196,12 @@ def main():
                     else:
                         dt_viec[t].add(viec)
 
+    for (a, chieu), doi_tac in sorted(noi.items()):
+        nguoc = "Nhận" if chieu == "Giao" else "Giao"
+        for b in sorted(doi_tac):
+            if (b, nguoc) in noi or (b, "Giao") in noi or (b, "Nhận") in noi:
+                if a not in noi.get((b, nguoc), set()):
+                    canh_bao.append(f"Chỗ nối: {a} ghi '{chieu}' với {b}, nhưng {b} không ghi '{nguoc}' với {a} (mục 0)")
     if khoi_da_phan_ra:
         for g in sorted(giay - set(giay_viec) - set(ngoai), key=lambda x: (re.match(r"\D+", x).group(), int(re.search(r"\d+", x).group()))):
             loi.append(f"Giấy tờ {g} chưa thuộc việc con nào và không ghi ngoài phạm vi")

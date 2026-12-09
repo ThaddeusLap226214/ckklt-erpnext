@@ -18,6 +18,7 @@ Năng lực máy và trạm — nền của kế hoạch tuần. Chủ quản da
 | Giao | K2 Sản xuất | Trạm, năng lực; giờ dừng → năng lực thực |
 | Giao | K7 Giá thành | Chi phí giờ trạm (giá thành chuẩn — K7 H1 phương án C, Lập 23/11) |
 | Giao | K8 Báo cáo | Sự cố, giờ dừng, chi phí bảo trì (báo cáo quý) |
+| Giao | K10 Tài liệu | Danh sách máy (để gắn tài liệu, quy trình vận hành theo máy) |
 
 ## 1. ① Phân rã
 

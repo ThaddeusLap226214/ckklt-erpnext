@@ -364,3 +364,5 @@ Hệ quả: lãi thực (C5) và công nợ khách (K1) tính từ hóa đơn tr
 - Lập quyết H1, H4 (ảnh hưởng nhiều nhất), xác nhận H6.
 - ⑥ Dựng thật K7 trên hệ thống đang chạy (sau khi quyết H1).
 - Khối kế tiếp theo tầng phụ thuộc: K3 (Kho) hoặc K4 (Mua) — tầng chứng từ, dùng định mức của K7.
+
+- **Quyết định mới (Lập 09/12) thay thế H1 phương án C điểm 4** ("phút tự chỉnh từ giờ thật trên phiếu công đoạn"): phiếu công đoạn chỉ ghi số lượng; chỉnh phút theo giờ thật → Hướng phát triển. Lý do: ERPNext chặn giờ chồng trên một trạm khi chạy xen nhiều mẫu; xưởng chưa phủ wifi (xem K2 mục 6).

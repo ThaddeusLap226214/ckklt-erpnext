@@ -271,3 +271,4 @@ Phép đối chiếu Đơn 2 (không chạy demo): thép 3.950 kg → cân 3.956
   - M1 → bỏ "nhận lại đã trả" ở K9.C4: kế toán ghi trả tiền một lần ở K4.C6 (đã sửa K9 ① và mục 0 của K4, K9).
   - M2 → hóa đơn hãng xe thuê do **kế toán lập ở K4.C5** (thủ kho K3.C10 chỉ ghi chuyến thực).
   - M3 → so lại khi dựng (số Production Plan sinh ra vs 1.316 kg kịch bản).
+  - (từ K5 M4, 09/12) NCC phụ tùng (mua bằng tạm ứng khi sửa máy) bật cờ cho phép hóa đơn mua không cần đơn mua, như NCC xe thuê.

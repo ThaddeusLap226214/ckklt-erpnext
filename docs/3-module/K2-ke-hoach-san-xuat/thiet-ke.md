@@ -308,3 +308,4 @@ Ghi chú nguồn số: kịch bản ⑦ tính tải MIG tăng 120 phút (dùng "
   - M4, M5 → chuyển sang ③ K6.
   - **M1 → trình Lập** (trái quyết định H1 phương án C ngày 23/11: "phút tự chỉnh từ giờ thật trên phiếu công đoạn").
   - **Lập quyết 09/12 (M1): phương án (a)** — tổ trưởng chỉ ghi **số lượng** cuối ca; giá thành dùng phút định mức (`DinhMuc_CongDoan_7Mau.md`). "Chỉnh phút theo giờ thật" (K7 H1-C điểm 4, 23/11) → **Hướng phát triển** (cần máy tính bảng tại trạm, xưởng chưa phủ wifi).
+  - (từ K5 M3, 09/12) Giờ dừng máy chỉ quản đốc ghi `Downtime Entry` ở K5.C5; C5 sổ giao ca chỉ ghi chữ (máy dừng lúc nào) — không lập `Downtime Entry` để tránh ghi trùng. Năng lực trừ theo giờ dừng trong giờ làm.

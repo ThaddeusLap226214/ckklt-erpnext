@@ -118,3 +118,4 @@ Kiểm: tổng "còn nợ" khách đại lý E ngày 23/11 khớp dòng BH8 (K1 
 - **Claude rà 09/12:** đồng ý cách gom (không báo cáo quý riêng; Workspace + Dashboard; mức cao nhất Cấu hình).
   - M2 → **sửa:** H4 (hóa đơn lập ở đâu) **đã quyết 23/11** — hóa đơn bán lập trong ERPNext, phát hành hóa đơn điện tử ở MISA. Thu tiền khách (K1.C9) và trả NCC (K4.C6) ghi trong ERPNext → `cash_flow` đủ phần thu – chi theo đơn; **chi nhỏ tiền mặt (KT2) ở MISA** → báo cáo tháng ghi rõ "chưa gồm chi nhỏ tiền mặt".
   - M1, M3, M5 → kiểm khi dựng (cột đầu / cuối tuần; NCC giao trễ; số công nợ 23/11 từ kịch bản). M4 → đúng, nhân sự / lương / VAT nằm ngoài ERPNext lõi.
+  - (từ K5 M2, 09/12) C3.5 bảo trì: chi phí sửa lấy từ `Asset Repair` (`total_repair_cost`); giờ dừng từ `Downtime Entry`.

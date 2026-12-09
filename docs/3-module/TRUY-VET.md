@@ -107,7 +107,14 @@ Khối đã phân rã: K1, K2, K3, K4, K5, K6, K7, K8, K9, K10 · chưa: — · 
 |---|---|
 | `Accounts Settings` | K4.C5 |
 | `Activity Type` | K7.C5 |
-| `Asset Maintenance Log` | K8.C3 |
+| `Asset` | K5.C1 |
+| `Asset Category` | K5.C1 |
+| `Asset Maintenance` | K5.C3 |
+| `Asset Maintenance Log` | K5.C3, K8.C3 |
+| `Asset Maintenance Team` | K5.C3 |
+| `Asset Repair` | K5.C4, K5.C5 |
+| `Asset Repair Consumed Item` | K5.C5 |
+| `Asset Repair Purchase Invoice` | K5.C5 |
 | `BOM` | K7.C1, K7.C2 |
 | `BOM Explosion Item` | K7.C1 |
 | `BOM Item` | K7.C1 |
@@ -116,22 +123,24 @@ Khối đã phân rã: K1, K2, K3, K4, K5, K6, K7, K8, K9, K10 · chưa: — · 
 | `Bin` | K2.C1, K3.C5, K3.C6, K8.C2 |
 | `Buying Settings` | K4.C4 |
 | `Comment` | K2.C5 |
-| `Custom DocPerm` | K1.C11, K1.C7, K3.C7, K7.C1 |
-| `Custom Field` | K1.C11, K3.C1, K3.C10, K3.C8, K7.C1 |
+| `Custom DocPerm` | K1.C11, K1.C7, K3.C7, K5.C2, K5.C4, K7.C1 |
+| `Custom Field` | K1.C11, K3.C1, K3.C10, K3.C8, K5.C1, K7.C1 |
 | `Customer` | K1.C1, K1.C7 |
 | `Customer Group` | K1.C3, K7.C3 |
 | `Dashboard` | K8.C2, K8.C3 |
 | `Delivery Note` | K1.C6, K1.C7, K1.C8, K3.C9, K7.C5, K9.C2 |
 | `Delivery Stop` | K3.C8 |
 | `Delivery Trip` | K3.C10, K3.C8, K3.C9 |
-| `Downtime Entry` | K2.C5, K8.C3 |
+| `Downtime Entry` | K2.C5, K5.C5, K8.C3 |
 | `Driver` | K3.C8 |
 | `File` | K10.C2 |
 | `GL Entry` | K8.C3 |
-| `Item` | K3.C1, K3.C2, K7.C1, K7.C2, K9.C1 |
+| `Item` | K3.C1, K3.C2, K5.C1, K7.C1, K7.C2, K9.C1 |
 | `Item Default` | K3.C1 |
 | `Item Price` | K4.C3, K7.C3 |
 | `Job Card` | K2.C3, K2.C4, K2.C5, K2.C7, K8.C3 |
+| `Location` | K5.C1 |
+| `Maintenance Team Member` | K5.C3 |
 | `Manufacturing Settings` | K2.C2, K2.C7 |
 | `Material Request` | K4.C2 |
 | `Notification` | K1.C11, K1.C6, K2.C1, K3.C3, K4.C4, K7.C1 |
@@ -149,14 +158,14 @@ Khối đã phân rã: K1, K2, K3, K4, K5, K6, K7, K8, K9, K10 · chưa: — · 
 | `Production Plan Item` | K2.C1 |
 | `Project` | K1.C5, K2.C2, K7.C5, K8.C3, K8.C4 |
 | `Property Setter` | K1.C8, K4.C3 |
-| `Purchase Invoice` | K3.C10, K4.C5, K4.C6, K8.C1, K8.C2, K9.C4 |
+| `Purchase Invoice` | K3.C10, K4.C5, K4.C6, K5.C5, K8.C1, K8.C2, K9.C4 |
 | `Purchase Invoice Item` | K7.C5, K9.C4 |
 | `Purchase Order` | K4.C3, K4.C4, K4.C5, K8.C3 |
 | `Purchase Receipt` | K3.C2, K3.C3, K4.C5 |
 | `Purchase Taxes and Charges Template` | K4.C3 |
 | `Quality Inspection` | K3.C3 |
 | `Quotation` | K1.C2, K1.C3, K1.C4, K7.C3, K7.C4 |
-| `Report` | K2.C1, K2.C3, K2.C4, K2.C5, K3.C10, K3.C6, K3.C8, K7.C2, K7.C3, K7.C5 |
+| `Report` | K2.C1, K2.C3, K2.C4, K2.C5, K3.C10, K3.C6, K3.C8, K5.C1, K5.C3, K5.C5, K7.C2, K7.C3, K7.C5 |
 | `Salary Slip` | K9.C3 |
 | `Sales Invoice` | K1.C8, K1.C9, K7.C5, K8.C1, K8.C2, K9.C2 |
 | `Sales Invoice Item` | K9.C2 |
@@ -169,6 +178,7 @@ Khối đã phân rã: K1, K2, K3, K4, K5, K6, K7, K8, K9, K10 · chưa: — · 
 | `Stock Settings` | K1.C5, K3.C3, K3.C6, K4.C5 |
 | `Supplier` | K4.C1, K4.C5 |
 | `Timesheet` | K7.C5 |
+| `ToDo` | K5.C4 |
 | `UOM Conversion Detail` | K3.C1 |
 | `Vehicle` | K3.C8 |
 | `Warehouse` | K3.C1 |
@@ -176,7 +186,7 @@ Khối đã phân rã: K1, K2, K3, K4, K5, K6, K7, K8, K9, K10 · chưa: — · 
 | `Work Order` | K2.C2, K2.C6, K3.C4, K3.C5, K8.C3 |
 | `Workflow` | K1.C4, K1.C6, K1.C7, K3.C7, K3.C9, K4.C1, K4.C4, K7.C4 |
 | `Workspace` | K8.C1, K8.C3 |
-| `Workstation` | K7.C2, K9.C5 |
-| `Workstation Cost` | K7.C2, K9.C5 |
+| `Workstation` | K5.C1, K5.C2, K7.C2, K9.C5 |
+| `Workstation Cost` | K5.C2, K7.C2, K9.C5 |
 | `Doan Tai Lieu` (mới, tự tạo) | K10.C3 |
 | `Tai Lieu Xuong` (mới, tự tạo) | K10.C1 |

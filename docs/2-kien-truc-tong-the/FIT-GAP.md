@@ -53,15 +53,15 @@ Tầng **thô** = cấp module / việc con; tầng **tinh** (trường, Workflo
 |---|---|---|
 | K2 bảng phần trống tuần ✘ | Có xếp lịch theo công suất; không có báo cáo giờ trống | Báo cáo tự tạo: giờ làm việc của trạm (`working_hours`) − giờ `Job Card` đã xếp, theo tuần — `Cấu hình` |
 | K1 hứa lần 2: giữ chỗ | Giữ hàng có tồn: có sẵn (Stock Settings `enable_stock_reservation`); hàng chưa làm: không | Hàng có tồn → giữ bằng `Stock Reservation Entry`; hàng chưa làm → ngày hứa = `delivery_date` của đơn, kiểm bằng báo cáo phần trống, `Work Order` gắn `sales_order`. **Không tự xây cơ chế giữ chỗ** (thêm phức tạp, demo cấn) |
-| K3 phí xe | Không có trường | Xe thuê: `Purchase Invoice` của hãng xe gắn `project` của đơn (có sẵn) · xe công ty: `Thêm trường` phí chuyến trên `Delivery Trip` |
+| K3 phí xe | Không có trường | Xe thuê: `Purchase Invoice` của hãng xe gắn `project` của đơn (có sẵn) · xe công ty: trường phí chuyến chỉ để theo dõi — chi phí xe công ty nằm trong chi phí ngoài sản xuất (K3 M5, 09/12) |
 | K6 Frappe HR, trần tăng ca ◐ / ✘ | hrms 16.52.0 chỉ đòi `erpnext` (không ghim phiên bản), cùng nhánh 16 · trần chỉ theo ngày | Cài `hrms` nhánh 16 lên site (sao lưu site trước) · trần tháng/năm = Server Script — **thư mục `ma-nguon-doc/frappe` là nhánh develop 17.0.0-dev, không dùng để cài** |
 | K6 nhắc hạn nghỉ việc ◐ | `Notification` có "Days Before / Days After" theo trường ngày | `Cấu hình` |
-| K7 lãi thực: tăng ca, phí xe vào `Project` ✘ | `Project` cộng `Timesheet` (`total_costing_amount`), `Purchase Invoice` (`total_purchase_cost`), `Stock Entry` xuất (`total_consumed_material_cost`) | **Mỗi loại chi phí đi đúng một đường** để không tính hai lần: vật tư qua kho → chỉ `Stock Entry`; dịch vụ (xe thuê) → `Purchase Invoice` gắn `project`; thép mua cho đơn **không** gắn `project` ở hóa đơn mua. Tăng ca (H3) → xét ở ③ K6 |
+| K7 lãi thực: tăng ca, phí xe vào `Project` ✘ | `Project` cộng `Timesheet` (`total_costing_amount`), `Purchase Invoice` (`total_purchase_cost`), `Stock Entry` xuất (`total_consumed_material_cost`) | **Mỗi loại chi phí đi đúng một đường** để không tính hai lần: vật tư → **giá vốn xuất kho** (`Gross Profit`), thép mua **không** gắn `project` ở mọi chứng từ mua, lệnh / phiếu lĩnh không gắn `project`; dịch vụ (xe thuê) → `Purchase Invoice` gắn `project`; làm lại / bảo hành theo đơn → `Stock Entry` gắn `project` (sửa 09/12 sau ③ các khối). Tăng ca (H3) → xét ở ③ K6 |
 | K9 MISA nhập Excel ✘ | SME 2026 có nhập khẩu chứng từ từ Excel (mỗi loại một mẫu, chỉ thêm mới) | Giữ thiết kế 23/11 (xuất Excel + chép số hóa đơn về) · loại chứng từ cụ thể: **Giả định** |
 | K10 kho vector ✘ | Phần của Kim, Tuấn Anh (PR #3) | Ghép khi PR vào `main` |
 | (mới) K5 máy ↔ trạm | `Workstation` không có `asset` | `Thêm trường` |
 | (mới) K4 quy tắc đặt mua | Không có quy tắc "lượng xuất tuần trước" | Thủ kho xem báo cáo tiêu hao tuần (`item_wise_consumption`, có sẵn) rồi lập `Material Request` — đúng việc thật thủ kho đang làm; không tự động hóa (tránh code) |
 | (mới) K1 bảo hành | `Warranty Claim` không có link hóa đơn; tủ không theo serial (`BoChungTu.md` BH10 "không serial") | `Thêm trường` link `Sales Invoice` |
 
-**Đếm:** phần lớn `Có sẵn` / `Cấu hình`; `Thêm trường` 4 chỗ (bảo hành, phí xe công ty, máy ↔ trạm, số hóa đơn điện tử); `Code` 2 chỗ (K9 xuất Excel — đã có; K10 RAG) +
+**Đếm:** phần lớn `Có sẵn` / `Cấu hình`; `Thêm trường` 4 chỗ (bảo hành, phí xe công ty, máy ↔ trạm, số hóa đơn điện tử); `Code` (sửa 09/12 sau ③): K9 xuất Excel · K10 RAG · hook tự tạo `Project` khi chốt đơn (K1 Đ7) · tiền tăng ca chia 8 giờ (K6) · lãi dự kiến trên báo giá (đã có) +
 Server Script trần tăng ca. Không chỗ nào phải sửa mã gốc ERPNext.

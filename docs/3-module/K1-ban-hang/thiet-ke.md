@@ -327,7 +327,7 @@ Sau bước 5: `Sales Order.advance_paid` = 59.342.976; báo giá ở "CKKLT Đ�
 **Dữ liệu vào:** khách Đại lý E, nhóm Đại lý, mẫu "Nợ 30 ngày", **hạn mức 100.000.000** (K17) · dư nợ đầu: hóa đơn `00001540` (24 tủ 4N × 1.617.840 = 38.828.160 + VAT 3.882.816) còn nợ **42.710.976** (nạp trước làm dữ liệu nền) · đơn mới 24 × `LOCKER-6N`, niêm yết 2.230.000, giảm đại lý 16% (K15) · `po_no` = `E-1105`.
 
 **Các bước bấm:**
-1. `kinhdoanh@`: Báo giá mới cho Đại lý E, 24 `LOCKER-6N` → giá tự hiện → Duyệt (đơn thường) → **Tạo → Đơn bán hàng** → Submit.
+1. `kinhdoanh@`: Báo giá mới cho Đại lý E, 24 `LOCKER-6N` → giá tự hiện → **Gửi khách** (M4) → **Tạo → Đơn bán hàng** → Submit.
 2. Nhìn thông báo hạn mức: Submit qua.
 3. `kinhdoanh@`: đơn bán → **Tạo → Giao hàng** (ngày 06/11) → **Gửi yêu cầu xuất**. `ketoan@`: mở phiếu → xem dư nợ, hạn mức → **Xác nhận đủ điều kiện xuất**.
 4. `ketoan@`: (sau khi thủ kho ghi xuất, K3) phiếu giao → **Tạo → Hóa đơn bán hàng**.

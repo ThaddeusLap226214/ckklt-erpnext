@@ -295,7 +295,7 @@ Hai kịch bản lấy từ `KichBan_Thang11.md`. Mọi số đầu vào là **G
 | Giờ thực `Attendance` NV-022 ngày 19/11 | 07:30 → 20:30 = 13 giờ; giờ chuẩn 16:30 − 07:30 = 9 giờ | `actual_overtime_duration` = **4** (nếu quét ra đúng 20:30) |
 | `Timesheet` mỗi người | 4 × 76.000 | **304.000**; 10 người = **3.040.000** |
 | Chi phí đơn Đơn 3 tăng thêm | 40 × 76.000 | **3.040.000** (khớp K7 kịch bản B "Trừ tăng ca") |
-| Trả thật NV-022 tối 19/11 theo công thức Frappe | 10.500.000 ÷ 25 ÷ 9 × 1,5 × 4 | **280.000** (kịch bản gốc NS8: 315.000 — mục 6, M1) |
+| Trả thật NV-022 tối 19/11 (NS8, giờ chuẩn 8 — mục 6 M1) | 10.500.000 ÷ 25 ÷ 8 × 1,5 × 4 | **315.000** |
 | Thử vượt (minh họa) NV-033 | 198 + 4 | **202 > 200 → không lưu**, báo còn được thêm 2 giờ |
 
 Không có `ckklt_project` → không có `Timesheet`: kiểm một lần bằng cách bỏ trường ở một dòng, mong đợi không có `Timesheet` cho người đó.
@@ -311,9 +311,9 @@ Không có `ckklt_project` → không có `Timesheet`: kiểm một lần bằng
 | Mã NV | Lương công = `base` ÷ 26 × 25 | Tăng ca (Frappe) | Ăn ca | Bảo hiểm 10,5% × `base` | Thực lĩnh |
 |---|---|---|---|---|---|
 | NV-014 | 11.500.000 ÷ 26 × 25 = **11.057.692** | 0 | 25 × 25.000 = **625.000** | 1.207.500 | 11.057.692 + 625.000 − 1.207.500 = **10.475.192** (khớp NS8) |
-| NV-022 | 10.920.000 ÷ 26 × 25 = **10.500.000** | 10.500.000 ÷ 25 ÷ 9 × 1,5 × 4 = **280.000** | **625.000** | 1.146.600 | 10.500.000 + 280.000 + 625.000 − 1.146.600 = **10.258.400** (NS8: 10.293.400, lệch 35.000) |
-| NV-031 | 9.500.000 ÷ 26 × 25 = **9.134.615** | 9.134.615 ÷ 25 ÷ 9 × 1,5 × 4 = **243.590** | 23 × 25.000 = **575.000** | 997.500 | 9.134.615 + 243.590 + 575.000 − 997.500 = **8.955.705** (NS8: 8.986.153, lệch 30.448) |
-| Cộng 3 người | | | | | **29.689.297** |
+| NV-022 | 10.920.000 ÷ 26 × 25 = **10.500.000** | 10.500.000 ÷ 25 ÷ 8 × 1,5 × 4 = **315.000** | **625.000** | 1.146.600 | 10.500.000 + 315.000 + 625.000 − 1.146.600 = **10.293.400** (khớp NS8) |
+| NV-031 | 9.500.000 ÷ 26 × 25 = **9.134.615** | 9.134.615 ÷ 25 ÷ 8 × 1,5 × 4 = **274.038** | 23 × 25.000 = **575.000** | 997.500 | 9.134.615 + 274.038 + 575.000 − 997.500 = **8.986.153** (khớp NS8) |
+| Cộng 3 người | | | | | **29.754.745** (sửa 09/12: 29.689.297 + 35.000 + 30.448) |
 
 Kiểm thêm: `payment_days` = 25 cho cả ba (25 ngày làm; phép có lương không bị trừ). NV-041 (nghỉ 14/11) và NV-048 (vào 16/11) **không** đưa vào nghiệm thu vì bảo hiểm của hai người này "chưa kiểm chứng" ở nguồn (NS8).
 Số **đo thật** ghi vào `trien-khai.md` sau khi dựng; nếu máy ra khác số trên thì đọc lại công thức Lương công và `payment_days` trước (rủi ro ở mục 6, Đ4).
@@ -349,3 +349,5 @@ Số **đo thật** ghi vào `trien-khai.md` sau khi dựng; nếu máy ra khác
   - M1 → **quyết theo bảng lương xưởng (NS8) và luật:** giờ làm bình thường 8 giờ/ngày (BLLĐ 2019 điều 105 — theo hiểu biết, chưa mở văn bản; Nguồn [50] là bộ luật) → cấu hình ca có **8 giờ làm việc** (trừ 1 giờ nghỉ) để Frappe chia cho 8; nếu Frappe chỉ chia theo độ dài ca thì sửa bằng Server Script — kiểm khi dựng. Tiêu chí chấp nhận dùng số NS8 (thợ B 315.000, thợ lắp E 274.038).
   - M2 → quên quét: quản đốc xác nhận ở C3 bước 3 (bằng lời, hành chính ghi ai xác nhận); bỏ "sổ giao ca" khỏi chỗ nối K2 → K6 (đã sửa mục 0 hai khối).
   - Đ3 số ngày phép năm → 12 ngày làm việc/năm cho công việc bình thường (BLLĐ 2019 điều 113 — theo hiểu biết, chưa mở văn bản) — **Giả định** cho `Leave Type`.
+- **Sửa sau phản biện 09/12 (thay dòng M1 "cấu hình ca 8 giờ" ở trên):** Frappe lấy giờ chuẩn = giờ kết thúc − giờ bắt đầu ca (`employee_checkin.py:340-342`) → không cấu hình được 8 giờ mà vẫn giữ ca 07:30–16:30. **Quyết:** giữ ca thật; tiền tăng ca chia cho 8 giờ bằng **mã nhỏ trong app `ckklt`** (tính lại đơn giá giờ khi lập `Overtime Slip`) — mức **Code**, kiểm khi dựng. Mục 5 đã đổi sang số NS8.
+  - Thứ tự dựng: **cài `hrms` trước** mọi việc K6 (và trước K7 kịch bản B, vì tăng ca vào `Project` qua `Timesheet`). Giám đốc duyệt nhiều phiếu gán ca: duyệt hàng loạt ở màn hình danh sách.

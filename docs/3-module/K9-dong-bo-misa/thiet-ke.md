@@ -93,3 +93,4 @@ Chỗ nối: K1 Giao Hóa đơn bán ↔ K9 Nhận; K3 Giao phiếu nhập/xuấ
 - **Nhãn số liệu:** mọi số ở mục 5 là Nguồn thật (MVP 04/12 hoặc BoChungTu) hoặc "tính tay khi dựng"; không có số tự ước lượng mới.
 - **Claude rà 09/12:** đồng ý cả bộ (ô `ckklt_da_xuat_misa` chống xuất trùng; chi phí chung vào `workstation_costs` cùng K5.C2; bảng lương qua chứng từ nghiệp vụ khác NVK là **Giả định** — không được thì C3 hạ xuống Trình bày).
   - Thêm (từ K3 M7): chênh lệch kiểm kê cuối tháng (`Stock Reconciliation` đã duyệt) xuất kèm file Xuất / Nhập kho tháng để kế toán nhập MISA — thay cột MISA của biên bản KHO5.
+- **Sửa sau phản biện 09/12:** hóa đơn `00001768` trên máy MVP có dòng phụ phí (24.084.000), khác Đơn 1 của K1 (không phụ phí, 220.770.000) → kịch bản B **nghiệm thu bằng hóa đơn Đơn 3** (hoặc dựng lại dữ liệu Đơn 1 khi triển khai).

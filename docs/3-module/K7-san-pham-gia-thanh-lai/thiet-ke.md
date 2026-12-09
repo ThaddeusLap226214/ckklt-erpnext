@@ -38,8 +38,8 @@ K7 không lập chứng từ mua, kho, bán — chỉ nhận số từ các kh�
 |---|---|---|
 | Nhận | K1 Bán hàng | Doanh thu, chi phí bảo hành của đơn (lãi thực); yêu cầu đơn lớn/gấp, đơn đã ký |
 | Nhận | K2 Sản xuất | Làm lại theo đơn (giờ thực theo đơn: hướng phát triển) |
-| Nhận | K3 Kho | Vật tư lĩnh theo đơn, phí vận chuyển (lãi thực) |
-| Nhận | K4 Mua hàng | Giá mua gần nhất; cước lô thép |
+| Nhận | K3 Kho | Giá vốn xuất kho của phiếu giao; làm lại / bảo hành gắn đơn; chuyến xe thuê (lãi thực) |
+| Nhận | K4 Mua hàng | Giá mua gần nhất (đã gồm tiền chở thép — G8) |
 | Nhận | K5 Máy | Chi phí giờ trạm (giá thành chuẩn) |
 | Nhận | K6 Nhân sự | Lương theo trạm; tăng ca thực theo đơn |
 | Nhận | K9 Đồng bộ MISA | Chi phí chung (khấu hao, điện, thuê, quản lý) |
@@ -228,7 +228,7 @@ Gộp bảng bước tin học hóa (cũ mục 3) với ánh xạ DocType (cũ m
 | C4 | 5 | Giám đốc nhập phụ phí chọn; chặn Duyệt nếu phụ phí < hòa vốn mà không có lý do; phụ phí hiện thành **một dòng** `PHU-PHI-DON-GAP` | `Quotation`, `Workflow` | `ckklt_phu_phi_pct`, `ckklt_ly_do_duoi_hoa_von`, `ckklt_lai_du_kien` [đã dựng 04/12]; điều kiện `condition` chỉ bắt duyệt khi đơn gấp | Nháp → Chờ giám đốc duyệt → Đã duyệt | Giám đốc | Code |
 | C4 | 6 | KD gửi báo giá đã duyệt cho khách | `Quotation` | Chỉ gửi khi Đã duyệt | Đã duyệt → Đã gửi | Kinh doanh | Cấu hình |
 | C5 | 1 | Chốt đơn dự án / đơn gấp → **tự tạo hồ sơ lãi đơn** (hook; MVP 04/12 tạo bằng script; K1 Đ7) | `Project`, `Sales Order` | `sales_order`, `project`, `estimated_costing` | — | Máy | Code |
-| C5 | 2 | Xe thuê, cước lô thép: hóa đơn mua dịch vụ gắn dự án của đơn. Thép mua **không** gắn dự án ở chứng từ mua | `Purchase Invoice Item` | `project` → `Project.total_purchase_cost` [đổi: MVP gắn dự án ở đơn mua / phiếu nhập thép — K4 mục 6] | — | Kế toán | Có sẵn |
+| C5 | 2 | Xe thuê (cước chở thép đã nằm trong giá thép — sửa 09/12): hóa đơn mua dịch vụ gắn dự án của đơn. Thép mua **không** gắn dự án ở chứng từ mua | `Purchase Invoice Item` | `project` → `Project.total_purchase_cost` [đổi: MVP gắn dự án ở đơn mua / phiếu nhập thép — K4 mục 6] | — | Kế toán | Có sẵn |
 | C5 | 3 | Tăng ca thực của đơn (nguồn K6, H3) | `Timesheet`, `Activity Type` | `project` trên dòng chấm giờ → `Project.total_costing_amount` (MVP: 100.000 đ/giờ tạm; kịch bản 76.000) | — | Kế toán | Có sẵn |
 | C5 | 4 | Làm lại, bảo hành: vật tư lĩnh thêm ngoài lệnh ghi phiếu kho xuất gắn dự án của đơn gốc | `Stock Entry` | `project` (loại xuất kho, không thuộc lệnh sản xuất) → `Project.total_consumed_material_cost` | — | Thủ kho | Cấu hình |
 | C5 | 5 | Doanh thu của đơn: hóa đơn bán tạo từ phiếu giao, dòng hàng mang dự án | `Sales Invoice` | `project`, `update_stock`, `ckklt_so_hoa_don_misa` [đã dựng 04/12] | Submit | Kế toán | Có sẵn |
@@ -554,3 +554,7 @@ Ký hiệu: ✔ có sẵn · ✚ tự thêm (cấu hình, không code) · ✎ c�
 
 - **Quyết định mới (Lập 09/12) thay thế H1 phương án C điểm 4** ("phút tự chỉnh từ giờ thật trên phiếu công đoạn"): phiếu công đoạn chỉ ghi số lượng; chỉnh phút theo giờ thật → Hướng phát triển. Lý do: ERPNext chặn giờ chồng trên một trạm khi chạy xen nhiều mẫu; xưởng chưa phủ wifi (xem K2 mục 6).
 - Dựng theo mục 3 các dòng `[đổi]` và `[mới]` (báo cáo Lãi đơn, `Pricing Rule` lẻ, hook tạo `Project`, bỏ hai hook gắn dự án cho cụm, quyền Gửi `BOM`, `Notification`); nạp lại phút và định mức 7 mẫu.
+- **Sửa sau phản biện 09/12:**
+  - Bỏ hai hook gắn dự án cho lệnh / phiếu lĩnh (K2 mục 6) — đúng ý mục 6 "không còn cần"; báo cáo Lãi đơn **không đọc** `Project.total_consumed_material_cost` cho vật tư sản xuất, chỉ đọc phần **làm lại / bảo hành gắn đơn**.
+  - **Quy ước tăng ca (Claude quyết):** giá vốn theo giá thành chuẩn (gồm lương theo phút — phân bổ lương cố định), **cộng toàn bộ tiền tăng ca** vì đó là tiền thật trả **thêm** cho đơn (khoản lương cố định vẫn phải trả dù không tăng ca) — không phải tính hai lần. Ghi rõ quy ước này khi bảo vệ.
+  - **Chờ Lập:** lãi thực đang trừ "công suất chưa dùng" 203.629 đ/tủ × SL — **trái H1-C điểm 5** ("chi phí cố định không chia hết vào tủ → chi phí của kỳ"). Tạm quyết: lãi thực **không trừ** khoản này (đưa về chi phí kỳ ở báo cáo tháng); lãi dự kiến tách thành hai dòng "trước / sau bù công suất" để so lãi thực với dòng "trước bù". Đơn 3: lãi thực tăng 16.290.320 so với kịch bản B hiện ghi.

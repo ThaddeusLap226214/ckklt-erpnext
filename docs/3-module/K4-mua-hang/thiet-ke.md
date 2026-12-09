@@ -17,7 +17,7 @@ Hiện trạng: kế toán kiêm mua hàng — một người, hai vai trò hệ
 | Nhận | K3 Kho | Tồn, xuất tuần trước; phiếu nhập; kết quả kiểm nghiệm |
 | Nhận | K2 Sản xuất | Nhu cầu vật tư theo kế hoạch, đơn dự án lớn |
 | Giao | K3 Kho | Đơn mua (để nhập, đối chiếu số lượng) |
-| Giao | K7 Giá thành | Giá mua gần nhất; cước lô thép |
+| Giao | K7 Giá thành | Giá mua gần nhất (đã gồm tiền chở thép — G8) |
 | Giao | K8 Báo cáo | Công nợ phải trả theo NCC, NCC giao trễ |
 | Giao | K9 MISA | Hóa đơn mua |
 | Giao | K5 Máy | Phụ tùng mua cho sửa máy |
@@ -222,11 +222,11 @@ Số kg cân thực (5.702 và 1.318) là số ví dụ trong kịch bản.
 **Dữ liệu vào:** quản đốc báo 17/11 15:00 cần 58 tủ 6N thêm · phôi 119 + 60 + 415 + 355 = 949 cái ≈ 1.316 kg · đơn giá 22.900 · giao 21/11 (G30) · cân thực 1.318 kg · hạn trả 11 ngày · dòng đề nghị mang `project` Đơn 3.
 
 **Các bước bấm:**
-1. `thukho@` (17/11 15:30): Material Request Purchase, 1.316 kg, cần về 21/11, ô `project` = dự án Đơn 3 → Submit.
+1. `thukho@` (17/11 15:30): Material Request Purchase, 1.316 kg, cần về 21/11, **không** chọn `project` (thép không gắn đơn — Đ2) → Submit.
 2. `ketoan@` (16:30): **Tạo → Đơn đặt mua** NCC Thép tấm A → **Gửi giám đốc duyệt**.
 3. `giamdoc@` (17:00): **Duyệt**.
 4. `thukho@` (21/11): **Tạo → Phiếu nhập**, SL 1.318 → Submit.
-5. `ketoan@`: **Tạo → Hóa đơn mua**; **xóa ô `project`** ở dòng thép → Submit. Mở `Project` Đơn 3, đọc `total_purchase_cost`.
+5. `ketoan@`: **Tạo → Hóa đơn mua** → Submit (không có `project` nên không phải xóa gì). Mở `Project` Đơn 3: `total_purchase_cost` chỉ gồm xe thuê 6.000.000.
 6. `ketoan@`: mở `Accounts Payable` xem hạn trả.
 
 **Kết quả mong đợi (tính tay):**
@@ -272,3 +272,4 @@ Phép đối chiếu Đơn 2 (không chạy demo): thép 3.950 kg → cân 3.956
   - M2 → hóa đơn hãng xe thuê do **kế toán lập ở K4.C5** (thủ kho K3.C10 chỉ ghi chuyến thực).
   - M3 → so lại khi dựng (số Production Plan sinh ra vs 1.316 kg kịch bản).
   - (từ K5 M4, 09/12) NCC phụ tùng (mua bằng tạm ứng khi sửa máy) bật cờ cho phép hóa đơn mua không cần đơn mua, như NCC xe thuê.
+- **Sửa sau phản biện 09/12 (thay ③ C5.7, KB-B bước 1 và 5, chữ "cước lô thép" ở C5.6 và ② C5.6):** không còn bước "xóa ô `project`" — thép không gắn dự án từ đề nghị mua. **Bỏ "cước lô thép"** khỏi danh sách dịch vụ gắn đơn: giá thép 22.900 đ/kg **đã gồm chở 1.000 đ/kg** (Giả định G8) → cước đi theo giá vốn cùng thép. Chỉ **xe thuê** (và phụ tùng sửa máy — K5) dùng hóa đơn mua không qua đơn mua. Dòng cước 500.000 của MVP Đơn 3 bỏ khi triển khai.

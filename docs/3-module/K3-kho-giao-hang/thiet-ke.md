@@ -21,7 +21,7 @@ Mọi lần hàng vào / ra kho và mọi chuyến xe. Chủ quản danh mục *
 | Giao | K1 Bán hàng | Tồn khả dụng; chuyến trống; phiếu xuất (để lập hóa đơn) |
 | Giao | K2 Sản xuất | Tồn vật tư, thành phẩm (lập kế hoạch) |
 | Giao | K4 Mua | Phiếu nhập, kết quả kiểm nghiệm (khớp 3 giấy, trừ tiền) |
-| Giao | K7 Giá thành | Vật tư lĩnh theo đơn, phí vận chuyển (lãi thực) |
+| Giao | K7 Giá thành | Giá vốn xuất kho của phiếu giao; phiếu làm lại / bảo hành gắn đơn; chuyến xe thuê (lãi thực) |
 | Giao | K9 MISA | Phiếu nhập / xuất, tổng hợp xuất tháng |
 | Giao | K8 Báo cáo | Tồn, nhập – xuất, kiểm kê, giao đúng hạn |
 
@@ -290,7 +290,7 @@ Mỗi kịch bản: dữ liệu vào lấy từ `KichBan_Thang11.md`, kết qu�
 | Tồn 6N sau ghi xuất 11/11 | 98 − 72 = **26** | khác tồn đầu 12/11 = 29 ở kịch bản (+3): xem M2 mục 6 |
 | Tồn 6N sau ghi xuất 12/11 | 29 − 28 = **1** | |
 | `Sales Order` Đơn 1 | `per_delivered` = 100 ÷ 100 = **100%** | |
-| Giao dồn 30/11–04/12 (⑦) | nhu cầu 14,6 − xe công ty 12,5 = 2,1 → thuê **2 chuyến** | (11 − 4,4) + 8 = 14,6; 5 × 2,5 = 12,5 |
+| Giao dồn 30/11–04/12 (⑦) | nhu cầu 14,6 − xe công ty 12,5 = 2,1 → thuê **2 chuyến** (0,1 chuyến ≈ vài tủ dồn vào chuyến xe công ty còn chỗ — kịch bản ghi thuê 2) | (11 − 4,4) + 8 = 14,6; 5 × 2,5 = 12,5 |
 | Xe thuê Đơn 3 | 2 × 3.000.000 = **6.000.000** đ trên hóa đơn mua gắn dự án | khớp BH13. MVP 04/12 ghi `total_purchase_cost` 6.500.000 gộp xe thuê và cước thép (BAO-CAO-LuongMVP mục 4 dòng 5) — không so thẳng được |
 
 ### KB-2. Nhập thép tuần 06/11 có kiểm nghiệm, và đổi khóa lỗi (ngày ⑤, ⑩) · Demo (thép) + Trình bày (khóa)
@@ -302,7 +302,7 @@ Mỗi kịch bản: dữ liệu vào lấy từ `KichBan_Thang11.md`, kết qu�
 | Kiểm | Số mong đợi | Cách tính |
 |---|---|---|
 | Giá trị nhập thép | 5.702 × 22.900 = **130.575.800** đ | = đơn 130.415.500 + 7 × 22.900 (160.300) |
-| Máy không chặn nhận lệch | 5.702 ≤ 5.695 × 1,005 = 5.723,475 → **được nhận** | thử nhận 5.800 kg → máy chặn (5.800 > 5.723,475) |
+| Máy không chặn nhận lệch | 5.702 ≤ 5.695 × 1,01 = 5.751,95 → **được nhận** | thử nhận 5.800 kg → máy chặn (5.800 > 5.751,95) |
 | Tồn `NVL-THEP-06` | tăng đúng **+5.702 kg** | so `Bin.actual_qty` trước / sau |
 | Quality Inspection thép | 1 phiếu, Accepted, gắn phiếu nhập | |
 | Quality Inspection khóa | Rejected, `sample_size` 45; 40 đạt + 5 không đạt | **Nguồn thật** KHO6 |
@@ -335,7 +335,7 @@ Mỗi kịch bản: dữ liệu vào lấy từ `KichBan_Thang11.md`, kết qu�
   - A4. Kiểm nghiệm: chỉ lập khi nghi ngờ / không đạt; bật `allow_to_make_quality_inspection_after_purchase_or_delivery`, **không** bật `inspection_required_before_purchase` (bật là ép phiếu kiểm mỗi lô, thêm việc mỗi tuần, trái "chỉ khi không đạt" của KHO6); dùng `manual_inspection` để quản đốc tự kết luận, không dựng bảng thông số.
   - A5. Đổi hàng khóa = `Purchase Receipt` trả (`is_return`) −5 và phiếu nhập mới +5, không đụng hóa đơn (kịch bản "không trừ tiền").
   - A6. Kiểm kê qua Workflow giám đốc (chỉ Submit mới đổi tồn), thủ kho có Custom DocPerm tạo / sửa nhưng không Submit.
-  - A7. `over_delivery_receipt_allowance` thép 0,5% (Giả định) để nhận 5.702 kg so với đơn 5.695 kg; **K4 cần chốt** (đơn mua).
+  - A7. `over_delivery_receipt_allowance` thép 1% (K4 Đ5 chốt — sửa 09/12) để nhận 5.702 kg so với đơn 5.695 kg; **K4 cần chốt** (đơn mua).
   - A8. `Item.ckklt_ma_misa` nối mã MISA (V5); K9 đọc khi xuất file nhập khẩu.
   - A9. Vai trò thêm cho người thật (không tạo vai trò mới): thủ kho + `Item Manager`, `Delivery User`; giám đốc + `Stock Manager`; quản đốc + `Quality Manager`.
   - A10. Ba mẫu in tùy chỉnh 01-VT, 02-VT, 05-VT (03-VT thay bằng phiếu `Quality Inspection` in ra).

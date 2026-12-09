@@ -257,3 +257,4 @@ Sau bước 5: yêu cầu sửa ở "Completed", `capitalize_repair_cost` = 0 (k
   - M2 → K8.C3 bảo trì lấy chi phí sửa từ `Asset Repair` (ghi ở K8 mục 6).
   - M3 → **một người ghi**: chỉ quản đốc lập `Downtime Entry` (K5.C5); thợ / tổ trưởng chỉ báo hỏng (K5.C4) và ghi sổ giao ca (K2.C5) — không ghi giờ dừng (ghi ở K2 mục 6).
   - M4 → phụ tùng mua tiền tạm ứng: hóa đơn mua không qua đơn mua → bật cờ cho NCC phụ tùng như NCC xe thuê (ghi ở K4 mục 6).
+- **Sửa sau phản biện 09/12:** kịch bản B dùng 14,5 giờ treo tường của cấu hình MVP; K2 A5 đổi sang giờ hiệu dụng (391 phút/ca) → **tính lại 15.660 và 4,34% khi dựng** theo giờ hiệu dụng đã nạp. Kết luận (năng lực trạm chấn giảm vài %) không đổi. `Asset` nhập tay cho máy đã có: đặt `is_existing_asset` = 1 (kiểm khi dựng).

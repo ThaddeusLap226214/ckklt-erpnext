@@ -22,7 +22,7 @@ Biến đơn và mức làm sẵn thành kế hoạch tuần, lệnh, việc ng�
 | Giao | K1 Bán hàng | Phần trống tuần (hứa ngày); hàng theo đơn đã đủ |
 | Giao | K3 Kho | Đề nghị lĩnh vật tư theo lệnh; thành phẩm làm xong để nhập |
 | Giao | K4 Mua | Nhu cầu vật tư theo kế hoạch |
-| Giao | K7 Giá thành | Làm lại, giờ thực theo đơn (lãi thực) |
+| Giao | K7 Giá thành | Làm lại theo đơn (vật tư làm lại gắn đơn) |
 | Giao | K8 Báo cáo | Sản lượng so kế hoạch, hàng lỗi |
 | Giao | K6 Nhân sự | Đề nghị tăng ca theo kế hoạch (quản đốc lập ở K6.C5) |
 
@@ -176,7 +176,7 @@ Rủi ro: nếu SQL cộng 3 cấp BOM quá rối thì chuyển thành Script Re
 | Người thật | Vai trò hệ thống | Làm gì trong K2 |
 |---|---|---|
 | Quản đốc | `Manufacturing User` (cấp `Production Plan`, `Work Order`, `Job Card`, `Stock Entry`) + `Manufacturing Manager` (sửa `Manufacturing Settings`, `Operation`) + `Stock User` (đọc `Sales Order` để lấy đơn vào kế hoạch) | Lập kế hoạch, ra lệnh, giao việc ngày, đề nghị lĩnh, làm lại |
-| Tổ trưởng, thợ phụ trách ca 2 | **Vai trò mới `CKKLT Tổ trưởng`** + `Custom DocPerm`: `Job Card` đọc / sửa / Submit, `Downtime Entry` đọc / tạo, `Work Order` và `Workstation` chỉ đọc. Không dùng `Manufacturing User` vì vai trò đó cũng tạo và nộp `Production Plan`, `Work Order` (production_plan.json, work_order.json: quyền rwcsc) | Nhập sản lượng, ghi chú giao ca |
+| Tổ trưởng, thợ phụ trách ca 2 | **Vai trò mới `CKKLT Tổ trưởng`** + `Custom DocPerm`: `Job Card` đọc / sửa / Submit, `Downtime Entry` chỉ đọc (chỉ quản đốc ghi — K5 M3), `Work Order` và `Workstation` chỉ đọc. Không dùng `Manufacturing User` vì vai trò đó cũng tạo và nộp `Production Plan`, `Work Order` (production_plan.json, work_order.json: quyền rwcsc) | Nhập sản lượng, ghi chú giao ca |
 | Thủ kho | `Stock User` (K3) | Xác nhận xuất, nhập kho thành phẩm |
 | Kinh doanh | `Sales User` (đọc báo cáo trống, tủ thiếu) | Hứa ngày giao (K1) |
 
@@ -309,3 +309,7 @@ Ghi chú nguồn số: kịch bản ⑦ tính tải MIG tăng 120 phút (dùng "
   - **M1 → trình Lập** (trái quyết định H1 phương án C ngày 23/11: "phút tự chỉnh từ giờ thật trên phiếu công đoạn").
   - **Lập quyết 09/12 (M1): phương án (a)** — tổ trưởng chỉ ghi **số lượng** cuối ca; giá thành dùng phút định mức (`DinhMuc_CongDoan_7Mau.md`). "Chỉnh phút theo giờ thật" (K7 H1-C điểm 4, 23/11) → **Hướng phát triển** (cần máy tính bảng tại trạm, xưởng chưa phủ wifi).
   - (từ K5 M3, 09/12) Giờ dừng máy chỉ quản đốc ghi `Downtime Entry` ở K5.C5; C5 sổ giao ca chỉ ghi chữ (máy dừng lúc nào) — không lập `Downtime Entry` để tránh ghi trùng. Năng lực trừ theo giờ dừng trong giờ làm.
+- **Sửa sau phản biện 09/12 (thay các dòng ③ C2.2, C6.2, ④ dòng 11, A3 ở trên):**
+  - Lệnh (`Work Order`) và phiếu lĩnh (`Stock Entry`) **không mang `project`**; bỏ hai hook `gan_du_an_cho_lenh`, `bo_du_an_dong_ban_thanh_pham` (K7 mục 6). Lệnh vẫn gắn `sales_order` để biết làm cho đơn nào. Lý do: lãi thực lấy vật tư qua giá vốn xuất kho — nếu lệnh / phiếu lĩnh còn `project` thì vật tư 18 tủ Đơn 3 bị cộng hai lần.
+  - Chỉ phiếu xuất vật tư **làm lại theo đơn** và **bảo hành** gắn `project`. Làm lại **hàng làm sẵn** (vd 14 tủ 4N, kịch bản C) là **chi phí của kỳ**, không vào lãi đơn nào; tiền công làm lại không tính riêng (lương cố định đã nằm trong chi phí giờ trạm) — sửa kết quả kịch bản C: chỉ vật tư 1.176.000 đ là chi phí kỳ.
+  - Tách kế hoạch "làm sẵn tuần n" với kế hoạch theo đơn vẫn giữ — lý do còn lại: lệnh làm sẵn không gắn `sales_order`.

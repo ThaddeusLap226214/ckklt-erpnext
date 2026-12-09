@@ -265,3 +265,17 @@ Nhánh `feat/trien-khai-k4-k3-k7`. Chạy từ `scripts/1_ERPNext/trien_khai/` (
 | 6 | `[API]` | Kiểm không phá K2 / K7 | đọc 10 `Workstation` (giờ hiệu dụng, chi phí giờ, số máy) trước / sau; báo cáo K2 tuần 46; `k2_nghiem_thu.py` | Không đổi; báo cáo K2 vẫn đọc 680 phút; `k2_nghiem_thu.py` chạy lại chỉ phát lại kết quả đã lưu (không tính lại) |
 
 Khôi phục: dữ liệu trong volume Docker; trạng thái chạy ở `k5_nghiem_thu_trang_thai.json` (trong `.gitignore`). Dựng lại từ site sạch: `k5_cau_hinh.py` → `k5_du_lieu.py` (sau K2, K4) → `k5_nghiem_thu.py`. Gỡ chứng từ thử: hủy `ACC-ASR-2026-00001` và hóa đơn `ACC-PINV-2026-00010` (không xóa hàng loạt). Cần xuất fixtures (Custom Field, Custom DocPerm, Report).
+
+## 09/12/2026 — Triển khai K9 (Đồng bộ kế toán MISA)
+
+Nhánh `feat/trien-khai-k4-k3-k7`. Chạy từ `scripts/1_ERPNext/trien_khai/`. Chi tiết: `docs/3-module/K9-dong-bo-misa/trien-khai.md`.
+
+| # | Nơi | Thao tác | Lệnh / API | Thay đổi gì → dữ liệu ở đâu |
+|---|---|---|---|---|
+| 1 | `[API]` | Cấu hình đi vào fixtures | `python -X utf8 scripts/1_ERPNext/trien_khai/k9_cau_hinh.py` | 2 Custom Field `ckklt_da_xuat_misa` (`Stock Entry`, `Purchase Invoice`) · Custom DocPerm: `Stock Entry` (Accounts User đọc, ghi, Gửi, báo cáo, xuất), `Sales Invoice`, `Purchase Invoice` (bật xuất cho Accounts User, Accounts Manager) · Query Report mới "CKKLT Xuất vật tư tháng cho MISA", "CKKLT Xuất Excel cho MISA - Hóa đơn mua" · sửa "…Hóa đơn bán" (thêm bộ lọc kỳ, chống trùng) |
+| 2 | `[API]` | Mã MISA thử | `python -X utf8 scripts/1_ERPNext/trien_khai/k9_du_lieu.py` | `Item.ckklt_ma_misa` = `MS-<mã vật tư>` cho 23 mặt hàng có trong chứng từ (Giả định G-K9-3); chạy lại tự bù mặt hàng mới (K5 thêm `DV-PHU-TUNG-MAY`) |
+| 3 | `[API]` | Nghiệm thu bằng user thật, tải Excel thật | `python -X utf8 scripts/1_ERPNext/trien_khai/k9_nghiem_thu.py` | 46/46 khớp → `k9_nghiem_thu_ket_qua.json`; 3 file xlsx mẫu trong `docs/3-module/K9-dong-bo-misa/mau/`. Điền rồi **xóa** `ckklt_da_xuat_misa` trên 12 `Stock Entry` + 3 `Purchase Invoice` và số hóa đơn thử `K9-THU-0001` trên `ACC-SINV-2026-00007` (không để lại dấu) |
+| 4 | `[API]` | Sai sót: kế toán điền ô sau Submit bị 403 | `PUT ckklt_da_xuat_misa` bằng `ketoan@` trên `Stock Entry` đã Submit | Frappe đòi quyền Gửi khi sửa ô cho phép sửa sau Submit; thêm `submit` cho Accounts User trên `Stock Entry` (xin Claude chính quyết có giữ không) |
+| 5 | `[API]` | Sai sót: kỳ vọng "mọi dòng hóa đơn có phiếu giao" | Báo cáo hóa đơn bán | `ACC-SINV-2026-00006` (K1) và `…00007` (K7) lập từ Đơn bán nên không gắn phiếu giao; sửa kiểm: cột phiếu giao khớp với chứng từ |
+
+Khôi phục: dữ liệu trong volume Docker; trạng thái chạy dở ở `k9_nghiem_thu_trang_thai.json` (trong `.gitignore`; script tự xóa ô thử còn sót ở lần chạy sau). Dựng lại từ site sạch: `k3_cau_hinh.py` (có `ckklt_ma_misa`) → `k9_cau_hinh.py` → `k9_du_lieu.py` → `k9_nghiem_thu.py`. Cần xuất fixtures (Custom Field, Custom DocPerm, Report).

@@ -1,0 +1,466 @@
+{
+ "ngay": "2026-12-09",
+ "tong": 46,
+ "khop": 46,
+ "ket_qua": [
+  {
+   "kb": "A",
+   "muc": "Số phiếu kho tháng 11 (Transfer for Manufacture + Issue) đã xác nhận",
+   "mong_doi": 12,
+   "may_ra": 12,
+   "chung_tu": "đếm độc lập từ chứng từ",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "(1) Số dòng báo cáo = số dòng vật tư của các phiếu",
+   "mong_doi": 50,
+   "may_ra": 50,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "(1) Tổng Thành tiền báo cáo = Σ amount các phiếu (đọc từ chứng từ, không qua báo cáo)",
+   "mong_doi": 111314556.46,
+   "may_ra": 111314556.46,
+   "chung_tu": "12 phiếu",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "(1) Tổng Thành tiền = Σ total_amount phía đầu phiếu",
+   "mong_doi": 111314556.46,
+   "may_ra": 111314556.46,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "(2) Số dòng thiếu mã MISA",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "(3) Cột báo cáo (cột mẫu 'Xuất kho' — Giả định G-K9-1)",
+   "mong_doi": [
+    "Ngày hạch toán",
+    "Số phiếu kho",
+    "Mã vật tư MISA",
+    "Mã vật tư",
+    "Tên vật tư",
+    "ĐVT",
+    "Số lượng",
+    "Đơn giá",
+    "Thành tiền",
+    "Mã đơn (dự án)",
+    "Loại phiếu"
+   ],
+   "may_ra": [
+    "Ngày hạch toán",
+    "Số phiếu kho",
+    "Mã vật tư MISA",
+    "Mã vật tư",
+    "Tên vật tư",
+    "ĐVT",
+    "Số lượng",
+    "Đơn giá",
+    "Thành tiền",
+    "Mã đơn (dự án)",
+    "Loại phiếu"
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "(3) Excel tải về: dòng tiêu đề = cột báo cáo",
+   "mong_doi": [
+    "Ngày hạch toán",
+    "Số phiếu kho",
+    "Mã vật tư MISA",
+    "Mã vật tư",
+    "Tên vật tư",
+    "ĐVT",
+    "Số lượng",
+    "Đơn giá",
+    "Thành tiền",
+    "Mã đơn (dự án)",
+    "Loại phiếu"
+   ],
+   "may_ra": [
+    "Ngày hạch toán",
+    "Số phiếu kho",
+    "Mã vật tư MISA",
+    "Mã vật tư",
+    "Tên vật tư",
+    "ĐVT",
+    "Số lượng",
+    "Đơn giá",
+    "Thành tiền",
+    "Mã đơn (dự án)",
+    "Loại phiếu"
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "(3) Excel tải về: số dòng dữ liệu",
+   "mong_doi": 50,
+   "may_ra": 50,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "(3) Excel tải về: tổng Thành tiền",
+   "mong_doi": 111314556.46,
+   "may_ra": 111314556.46,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Tổng hợp: số dòng = số cặp (vật tư, ĐVT)",
+   "mong_doi": 15,
+   "may_ra": 15,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Tổng hợp: tổng Thành tiền không đổi",
+   "mong_doi": 111314556.46,
+   "may_ra": 111314556.46,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Tổng hợp: số lượng NVL-DINHRUT = Σ các phiếu (tính tay)",
+   "mong_doi": 2592.0,
+   "may_ra": 2592.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "(4) Sau điền ô 'đã xuất': mở lại cùng kỳ → số dòng",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "(4) Chọn 'gồm cả phiếu đã xuất' → quay lại đủ dòng",
+   "mong_doi": 50,
+   "may_ra": 50,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Kế toán sửa trường khác của phiếu đã xác nhận (remarks) bị chặn",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Thủ kho (kho@, Stock User) mở báo cáo bị chặn",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Sau dọn ô thử: báo cáo trở lại đủ dòng để Lập bấm lại",
+   "mong_doi": 50,
+   "may_ra": 50,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Báo cáo kỳ 01–09/12 chỉ liệt kê hóa đơn chưa có số MISA (hóa đơn MVP 04/12 đã có số thì vắng)",
+   "mong_doi": [
+    "ACC-SINV-2026-00007"
+   ],
+   "may_ra": [
+    "ACC-SINV-2026-00007"
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "(1) Số dòng = số dòng hàng của hóa đơn (hàng tủ + dòng phụ phí)",
+   "mong_doi": 2,
+   "may_ra": 2,
+   "chung_tu": "ACC-SINV-2026-00007",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "(1) Có dòng phụ phí đơn gấp",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "(1) Dòng tủ 6N: SL",
+   "mong_doi": 80.0,
+   "may_ra": 80.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "(1) Tổng Thành tiền = net_total hóa đơn",
+   "mong_doi": 179827200.0,
+   "may_ra": 179827200.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "(1) Tổng Thuế GTGT các dòng = total_taxes_and_charges (chia theo tỷ lệ thành tiền, làm tròn từng dòng)",
+   "mong_doi": 17982720.0,
+   "may_ra": 17982720.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Excel tải về: số dòng",
+   "mong_doi": 2,
+   "may_ra": 2,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "(2) Lưu được số hóa đơn MISA sau Submit (docstatus vẫn 1)",
+   "mong_doi": [
+    1,
+    "K9-THU-0001",
+    "2026-12-09"
+   ],
+   "may_ra": [
+    1,
+    "K9-THU-0001",
+    "2026-12-09"
+   ],
+   "chung_tu": "ACC-SINV-2026-00007",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "(3) Báo cáo lần sau không còn hóa đơn này",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Chọn 'gồm cả đã có số' → hóa đơn hiện lại, mang số MISA",
+   "mong_doi": "K9-THU-0001",
+   "may_ra": "K9-THU-0001",
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Kế toán sửa trường khác của hóa đơn đã Submit (remarks) bị chặn",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Kinh doanh (kinhdoanh@, Sales User) mở báo cáo bị chặn",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Sau dọn số thử: hóa đơn Đơn 3 trở lại báo cáo",
+   "mong_doi": 2,
+   "may_ra": 2,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Kỳ tháng 11: các hóa đơn chưa có số (BH7)",
+   "mong_doi": [
+    "ACC-SINV-2026-00005",
+    "ACC-SINV-2026-00006"
+   ],
+   "may_ra": [
+    "ACC-SINV-2026-00005",
+    "ACC-SINV-2026-00006"
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Cột Phiếu giao phản ánh đúng chứng từ: hóa đơn có dòng hàng không gắn phiếu giao (lập từ Đơn bán) = đúng những hóa đơn báo cáo để trống",
+   "mong_doi": [
+    "ACC-SINV-2026-00006"
+   ],
+   "may_ra": [
+    "ACC-SINV-2026-00006"
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Số hóa đơn mua tháng 11",
+   "mong_doi": 3,
+   "may_ra": 3,
+   "chung_tu": "ACC-PINV-2026-00003, ACC-PINV-2026-00010, ACC-PINV-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Số dòng hàng = Σ dòng của các hóa đơn",
+   "mong_doi": 3,
+   "may_ra": 3,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Tổng Thành tiền = Σ net_total",
+   "mong_doi": 163958000.0,
+   "may_ra": 163958000.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Tổng Thuế GTGT = Σ total_taxes_and_charges",
+   "mong_doi": 16075800.0,
+   "may_ra": 16075800.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Số hóa đơn NCC của các hóa đơn tháng 11 đều có mặt",
+   "mong_doi": [
+    "HD-A-0441",
+    "HD-A-0460",
+    "HDDT-TL-0001"
+   ],
+   "may_ra": [
+    "HD-A-0441",
+    "HD-A-0460",
+    "HDDT-TL-0001"
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Số dòng thiếu mã MISA",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Báo cáo không có cột 'đã trả' (K4.C6 ghi Payment Entry ngay trong ERPNext)",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Excel tải về: số dòng và cột",
+   "mong_doi": [
+    3,
+    15
+   ],
+   "may_ra": [
+    3,
+    15
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Sau điền ô 'đã xuất': mở lại cùng kỳ → số dòng",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Sau dọn ô thử: trở lại đủ dòng",
+   "mong_doi": 3,
+   "may_ra": 3,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Kỳ 01–09/12: dòng cước xe thuê xếp 'Không qua kho' (mẫu MISA mua hàng không qua kho)",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "D",
+   "muc": "Mọi trạm: chi phí giờ (hour_rate) = Σ dòng chi phí (khấu hao, điện, thuê…) ở bảng workstation_costs",
+   "mong_doi": [],
+   "may_ra": [],
+   "chung_tu": "Workstation",
+   "khop": true
+  },
+  {
+   "kb": "D",
+   "muc": "Kế toán (ketoan@, Accounts Manager) sửa được chi phí trạm (nhập chi phí chung đầu quý)",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "Cắt thủy lực",
+   "khop": true
+  },
+  {
+   "kb": "D",
+   "muc": "K8 đọc từ chi phí giờ trạm: Accounts User đọc được Workstation",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  }
+ ],
+ "ghi_chu": [
+  "Excel xuất vật tư tháng 11: 50 dòng, 8,630 byte, lưu mau/xuat-vat-tu-thang-11.xlsx",
+  "ACC-SINV-2026-00007 do K7 lập từ Đơn bán (không từ phiếu giao) nên cột Phiếu giao trống ở 2/2 dòng; hóa đơn K1 lập từ phiếu giao thì cột này có (kiểm ở kỳ tháng 11 bên dưới)",
+  "Excel hóa đơn bán kỳ 01–09/12: 2 dòng, 5,826 byte",
+  "Hóa đơn lập từ Đơn bán, không gắn phiếu giao (cột Phiếu giao trống): ACC-SINV-2026-00006",
+  "Excel hóa đơn mua tháng 11: 3 dòng, 6,057 byte"
+ ]
+}

@@ -5,7 +5,8 @@ Phụ phí (phương án C của H1, K7 mục 6, điểm 3: phụ phí theo gi�
   phụ phí ngoài sản xuất  = h × Σ chi phí tháng ngoài sản xuất ÷ 1.300 tủ
   phụ phí công suất chưa dùng = h × Σ chi phí tháng của các trạm ÷ 1.300 tủ − chi phí chuyển đổi tủ đó trong BOM
 Với 6N h = 1: ra đúng 248.357 và 203.629 như cap_nhat_gia_thanh.py (04/12).
-Chạy lại được. Cần chạy trước: k2_du_lieu.py (BOM 6 mẫu), k7_cau_hinh.py (Custom Field).
+Chạy lại được. Giá thành chuẩn (09/12): mọi BOM tính vật tư theo bảng giá mua "Standard Buying" (không theo giá tồn Bin) để BOM Update Tool không làm giá tụt.
+Cần chạy trước: k2_du_lieu.py (BOM 6 mẫu), k7_cau_hinh.py (Custom Field).
     python -X utf8 scripts/1_ERPNext/trien_khai/k7_du_lieu.py
 """
 
@@ -43,6 +44,27 @@ def bom_1k(erp):
     if not erp.lay("Item", "LOCKER-1K").get("default_bom"):
         erp.cap_nhat("Item", "LOCKER-1K", {"default_bom": ten})
     print(f"[API] BOM mặc định của LOCKER-1K: {ten}")
+
+
+BANG_GIA_MUA = "Standard Buying"
+GIA_SUOT_TREO = 12000  # G38: DinhMuc_CongDoan_7Mau.md; chưa từng mua nên K4 chưa nạp giá
+
+
+def gia_thanh_chuan(erp):
+    """Giá vật tư trên BOM lấy theo bảng giá mua chuẩn, không theo trung bình Bin mọi kho (gốc lỗi L13: Bin.stock_value chưa đủ vì
+    Repost Item Valuation đang chờ → giá tụt 31–40% khi bấm BOM Update Tool). Chạy lại được."""
+    if not erp.danh_sach("Item Price", loc=[["price_list", "=", BANG_GIA_MUA], ["item_code", "=", "NVL-SUOTTREO"]], truong=["name"]):
+        erp.tao("Item Price", {"doctype": "Item Price", "item_code": "NVL-SUOTTREO", "price_list": BANG_GIA_MUA, "buying": 1,
+                               "price_list_rate": GIA_SUOT_TREO, "uom": "Cái", "currency": "VND", "valid_from": "2026-10-01"},
+                khoa=None)
+    for truong, gia_tri in (("rm_cost_as_per", "Price List"), ("buying_price_list", BANG_GIA_MUA)):
+        ten = f"BOM-{truong}-default"
+        erp.tao("Property Setter", {"doctype": "Property Setter", "name": ten, "doc_type": "BOM", "doctype_or_field": "DocField",
+                                    "field_name": truong, "property": "default", "property_type": "Text", "value": gia_tri,
+                                    "module": "CKKLT"}, khoa=ten)
+    for b in erp.danh_sach("BOM", loc=[["docstatus", "=", 1]], truong=["name", "rm_cost_as_per", "buying_price_list"], gioi_han=500):
+        if b["rm_cost_as_per"] != "Price List" or b["buying_price_list"] != BANG_GIA_MUA:
+            erp.cap_nhat("BOM", b["name"], {"rm_cost_as_per": "Price List", "buying_price_list": BANG_GIA_MUA})
 
 
 def quy_cach(erp):

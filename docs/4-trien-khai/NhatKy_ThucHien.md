@@ -237,3 +237,16 @@ Nhánh `feat/trien-khai-k4-k3-k7`. Chạy từ `scripts/1_ERPNext/trien_khai/` (
 | 7 | `[API]` | Sửa mẫu in 05-VT | `PUT Print Format` "CKKLT 05-VT Biên bản kiểm kê" | Cột chênh lệch là chuỗi (Data), bỏ định dạng số trong mẫu (script đã sửa) |
 
 Khôi phục: dữ liệu nằm trong volume Docker; trạng thái chạy nghiệm thu ở `scripts/1_ERPNext/trien_khai/k3_nghiem_thu_trang_thai.json` (đã đưa vào `.gitignore`). Dựng lại từ site sạch: `k1_*` → `k4_cau_hinh.py` → `k4_du_lieu.py` → `k3_cau_hinh.py` → `k3_du_lieu.py` → `k4_nghiem_thu.py` → `k3_nghiem_thu.py`. Không dùng `down -v`.
+
+## 09/12/2026 — Sửa giá thành tụt khi cập nhật BOM
+
+Nhánh `feat/trien-khai-k4-k3-k7`. Nguyên nhân và số đo: `docs/3-module/K7-san-pham-gia-thanh-lai/trien-khai.md` L13.
+
+| # | Nơi | Thao tác | Lệnh / API | Thay đổi gì → dữ liệu ở đâu |
+|---|---|---|---|---|
+| 1 | `[Container]` | Đọc chứng cứ (chỉ đọc) | `bench console`: `Repost Item Valuation`, `Bin`, `Stock Ledger Entry`, `Scheduled Job Type`; tính thử `calculate_cost(save_updates=False)` | 12 Repost Queued (phiếu lùi ngày của K3); `Bin` thép / khóa ở "Kho nguyên vật liệu" `stock_value` 0; `repost_entries` chạy mỗi giờ; Valuation Rate làm THAN-01 vật tư 439.982 → 193.867 |
+| 2 | `[API]` | Đặt giá thành chuẩn | `k7_du_lieu.py` hàm `gia_thanh_chuan` | `Item Price` `NVL-SUOTTREO` 12.000 (Standard Buying) · 2 Property Setter `BOM-rm_cost_as_per-default`, `BOM-buying_price_list-default` · 24 BOM Đã gửi: `rm_cost_as_per` = Price List, `buying_price_list` = Standard Buying. Giá thành không đổi |
+| 3 | `[API]` | Bấm `BOM Update Tool` 2 lần | `enqueue_update_cost` (Administrator), đẩy tầng bằng `resume_bom_cost_update_jobs` | `BOM-UPDT-LOG-00002`, `…00003` Completed; 24 BOM không đổi; 7 mẫu giữ 6N 1.487.544,5 / 1.939.530,5 |
+| 4 | `[API]` | Nghiệm thu lại | `k7_nghiem_thu.py`, `k1_nghiem_thu.py` | 71/71 và 40/40 khớp |
+
+Khôi phục: chuyển 24 BOM về `Valuation Rate` bằng PUT `rm_cost_as_per`; xóa 2 Property Setter và Item Price `NVL-SUOTTREO`. Cần xuất fixtures `property_setter.json` (2 dòng mới) — chưa làm.

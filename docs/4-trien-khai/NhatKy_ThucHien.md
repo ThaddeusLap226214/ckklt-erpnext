@@ -203,6 +203,25 @@ Nhánh `feat/trien-khai-k4-k3-k7`. Chạy từ `scripts/1_ERPNext/trien_khai/` (
 
 Khôi phục: dữ liệu nằm trong volume Docker; trạng thái chạy nghiệm thu ở `scripts/1_ERPNext/trien_khai/k4_nghiem_thu_trang_thai.json` (đã đưa vào `.gitignore`). Dựng lại từ site sạch: `k1_cau_hinh.py` → `k4_cau_hinh.py` → `k4_du_lieu.py` → `k4_nghiem_thu.py` (cần `PROJ-0002` do `k1_nghiem_thu.py` tạo). Không dùng `down -v`.
 
+## 09/12/2026 — Triển khai K7 (Sản phẩm, giá thành và lãi đơn)
+
+Nhánh `feat/trien-khai-k4-k3-k7`. Chạy từ `scripts/1_ERPNext/trien_khai/` (mật khẩu đọc từ `dev/.env` trong script, không ghi ra). Chi tiết kết quả: `docs/3-module/K7-san-pham-gia-thanh-lai/trien-khai.md`.
+
+| # | Nơi | Thao tác | Lệnh / API | Thay đổi gì → dữ liệu ở đâu |
+|---|---|---|---|---|
+| 1 | `[API]` | Cấu hình đi vào fixtures | `python -X utf8 scripts/1_ERPNext/trien_khai/k7_cau_hinh.py` | 4 Custom Field trên `Item` (quy cách) · Custom DocPerm `BOM` (3 dòng; `Manufacturing User` bỏ Gửi, Hủy), `BOM Update Tool` (2), `BOM Update Log` (3) · Notification "CKKLT Định mức mới có hiệu lực" · Query Report "CKKLT Giá thành 7 mẫu", "CKKLT Giá và lãi theo kênh" (module CKKLT) |
+| 2 | `[API]` | Dữ liệu không vào fixtures | `python -X utf8 scripts/1_ERPNext/trien_khai/k7_du_lieu.py` | `Item` `THAN-07`, `CANH-07`; BOM `BOM-CANH-07-001`, `BOM-THAN-07-001`, `BOM-LOCKER-1K-001` (1K mặc định) · quy cách và 2 phụ phí của 7 mẫu (giá thành đầy đủ 6N 1.939.530, 4N 1.631.950, 3N 1.477.207, 6V 2.018.896, 1T 1.125.947, 2K 1.511.180, 1K 1.336.780) |
+| 3 | `[Windows]` | Viết mã app, sửa script cũ | Tạo `apps/ckklt/ckklt/ckklt/report/lãi_đơn/` (`__init__.py`, `.js`, `.json`, `.py`); sửa `scripts/1_ERPNext/cau_hinh_ckklt.py` (bỏ `SQL_LAI_DON`), `apps/ckklt/ckklt/fixtures/report.json` (gỡ mục "Lãi đơn" Query) | Script Report "Lãi đơn" thay Query Report cũ; hai chỗ cũ không còn tạo báo cáo cùng tên |
+| 4 | `[Container]` | Đồng bộ báo cáo chuẩn vào site | `bench --site ckklt.localhost reload-doc ckklt report 'lãi_đơn'` | `Report` "Lãi đơn" thành Script Report, `is_standard` Yes (cùng tên, không tạo bản ghi mới) |
+| 5 | `[API]` | Nghiệm thu bằng user thật | `python -X utf8 scripts/1_ERPNext/trien_khai/k7_nghiem_thu.py` | Kết quả → `k7_nghiem_thu_ket_qua.json` (số khớp ở `trien-khai.md` mục 3). Chứng từ: báo giá `SAL-QTN-2026-00008…00010` · phiếu giao `MAT-DN-2026-00007` · hóa đơn bán `ACC-SINV-2026-00007` · hóa đơn mua xe `ACC-PINV-2026-00009` · chấm giờ `TS-2026-00002`, `TS-2026-00004` (`Activity Type` "Tăng ca xưởng 76k (K7 thử)") · phiếu xuất `MAT-STE-2026-00051` · BOM thử `BOM-CANH-07-002`, `…003` (đã hủy) · `BOM-UPDT-LOG-00001` |
+| 6 | `[API]` | Sai sót: phiếu giao giao thừa dòng phụ phí | `frappe.client.cancel` `MAT-DN-2026-00006` rồi lập lại `MAT-DN-2026-00007` | Script đặt số lượng 80 cho mọi dòng (có cả dòng dịch vụ `PHU-PHI-DON-GAP`); sửa script lọc dòng tủ. Khôi phục: không cần (phiếu thử, đã hủy) |
+| 7 | `[API]` | Sai sót: xe thuê tính hai lần | `frappe.client.cancel` `ACC-PINV-2026-00006`, `…00007` | K4 đã tạo `ACC-PINV-2026-00005` (2 × 3.000.000) cho Đơn 3; sửa script dùng chứng từ K4, chỉ bù khi thiếu |
+| 8 | `[API]` | Sai sót: minh họa B2 chạy trước khi đo B | `frappe.client.cancel` `ACC-PINV-2026-00008`, `TS-2026-00003`, rồi chạy lại | Đo B sạch (lãi thực 15.624.800) rồi mới thêm B2 (`ACC-PINV-2026-00009`, `TS-2026-00004`); sửa script lưu kết quả B và D1 vào trạng thái để chạy lại không lệch |
+| 9 | `[API]` | Cập nhật giá thành hàng loạt bằng `ketoan@` | `erpnext.manufacturing.doctype.bom_update_tool.bom_update_tool.enqueue_update_cost` | `BOM-UPDT-LOG-00001` (Update Cost) chạy nền 2 tầng × cron 15 phút (20:26 → 20:48). **Sai sót:** giá thành 7 mẫu tụt 31–40% (6N 1.487.544 → 1.022.243) vì `get_valuation_rate` lấy trung bình `Bin` mọi kho, lúc đó Bin thép lệch và Repost Item Valuation đang chờ; `Item.ckklt_gia_thanh_*` tụt theo sau `cap_nhat_tat_ca` |
+| 10 | `[Container]` | Dựng lại giá thành BOM về đúng số | Module tạm `ckklt.tmp_sua_gia_bom.chay` (đặt `get_valuation_rate` = `Item.valuation_rate`, `update_cost` từng BOM từ lá lên; đã xóa file) rồi `ckklt.gia_thanh.cap_nhat_tat_ca` | 7 mẫu về 1.487.544,5 · 1.254.617,7 · 1.137.820,3 · 1.532.811,3 · 845.491,0 · 1.156.518,6 · 1.022.260,5 (khớp trước khi bấm, ±0,01). Khôi phục từ sao lưu không cần |
+
+Khôi phục: dữ liệu nằm trong volume Docker (đã sao lưu site trước khi làm, do Claude chính). Dựng lại từ site sạch: `k1_cau_hinh.py` → `k2_du_lieu.py` → `k7_cau_hinh.py` → `k7_du_lieu.py` → `k1_nghiem_thu.py` → `k4_nghiem_thu.py` → `k7_nghiem_thu.py` (cần Đơn 3 và `PROJ-0002` của K1, xe thuê của K4); báo cáo "Lãi đơn" đưa vào site bằng `bench migrate` hoặc `reload-doc`. Trạng thái chạy nghiệm thu ở `k7_nghiem_thu_trang_thai.json` (đã đưa vào `.gitignore`). Không dùng `down -v`.
+
 ## 09/12/2026 — Triển khai K3 (Kho và giao hàng)
 
 Nhánh `feat/trien-khai-k4-k3-k7`. Chạy từ `scripts/1_ERPNext/trien_khai/` (mật khẩu đọc từ `dev/.env` trong script, không ghi ra). Chi tiết kết quả: `docs/3-module/K3-kho-giao-hang/trien-khai.md`.

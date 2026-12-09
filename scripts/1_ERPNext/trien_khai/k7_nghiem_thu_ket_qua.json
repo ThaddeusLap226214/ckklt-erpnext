@@ -1,0 +1,577 @@
+{
+ "ket_qua": [
+  {
+   "kb": "A1",
+   "muc": "Số mẫu có định mức mặc định (7)",
+   "mong_doi": 7,
+   "may_ra": 7,
+   "chung_tu": "7 Item",
+   "khop": true
+  },
+  {
+   "kb": "A1",
+   "muc": "LOCKER-6N giá thành đầy đủ = vật tư + hệ số phút 1.000 × (chi phí trạm + ngoài SX)/1300",
+   "mong_doi": 1939530.92,
+   "may_ra": 1939530.495,
+   "chung_tu": "BOM-LOCKER-6N-002",
+   "khop": true
+  },
+  {
+   "kb": "A1",
+   "muc": "LOCKER-4N giá thành đầy đủ = vật tư + hệ số phút 0.842 × (chi phí trạm + ngoài SX)/1300",
+   "mong_doi": 1631945.94,
+   "may_ra": 1631949.69,
+   "chung_tu": "BOM-LOCKER-4N-001",
+   "khop": true
+  },
+  {
+   "kb": "A1",
+   "muc": "LOCKER-3N giá thành đầy đủ = vật tư + hệ số phút 0.761 × (chi phí trạm + ngoài SX)/1300",
+   "mong_doi": 1477204.01,
+   "may_ra": 1477207.283333333,
+   "chung_tu": "BOM-LOCKER-3N-001",
+   "khop": true
+  },
+  {
+   "kb": "A1",
+   "muc": "LOCKER-6V giá thành đầy đủ = vật tư + hệ số phút 1.090 × (chi phí trạm + ngoài SX)/1300",
+   "mong_doi": 2018893.19,
+   "may_ra": 2018896.335,
+   "chung_tu": "BOM-LOCKER-6V-001",
+   "khop": true
+  },
+  {
+   "kb": "A1",
+   "muc": "LOCKER-1T giá thành đầy đủ = vật tư + hệ số phút 0.637 × (chi phí trạm + ngoài SX)/1300",
+   "mong_doi": 1125945.52,
+   "may_ra": 1125947.041666667,
+   "chung_tu": "BOM-LOCKER-1T-001",
+   "khop": true
+  },
+  {
+   "kb": "A1",
+   "muc": "LOCKER-2K giá thành đầy đủ = vật tư + hệ số phút 0.790 × (chi phí trạm + ngoài SX)/1300",
+   "mong_doi": 1511177.48,
+   "may_ra": 1511179.591666667,
+   "chung_tu": "BOM-LOCKER-2K-001",
+   "khop": true
+  },
+  {
+   "kb": "A1",
+   "muc": "LOCKER-1K giá thành đầy đủ = vật tư + hệ số phút 0.706 × (chi phí trạm + ngoài SX)/1300",
+   "mong_doi": 1336778.95,
+   "may_ra": 1336780.49,
+   "chung_tu": "BOM-LOCKER-1K-001",
+   "khop": true
+  },
+  {
+   "kb": "A1",
+   "muc": "LOCKER-6N giá thành đầy đủ (số đã dùng ở K1)",
+   "mong_doi": 1939530.495,
+   "may_ra": 1939530.495,
+   "chung_tu": "LOCKER-6N",
+   "khop": true
+  },
+  {
+   "kb": "A1",
+   "muc": "LOCKER-6N giá thành sản xuất (giá tồn kho, BOM)",
+   "mong_doi": 1487544.495,
+   "may_ra": 1487544.495,
+   "chung_tu": "BOM-LOCKER-6N-002",
+   "khop": true
+  },
+  {
+   "kb": "A2",
+   "muc": "Doanh thu 7 mẫu × 10 tủ, giảm dự án 10%",
+   "mong_doi": 119574000,
+   "may_ra": 119574000.0,
+   "chung_tu": "SAL-QTN-2026-00008",
+   "khop": true
+  },
+  {
+   "kb": "A2",
+   "muc": "Giá thành đầy đủ × SL (Σ 7 mẫu)",
+   "mong_doi": 110414909.27,
+   "may_ra": 110414909.26666668,
+   "chung_tu": "SAL-QTN-2026-00008",
+   "khop": true
+  },
+  {
+   "kb": "A2",
+   "muc": "Lãi theo bảng = doanh thu − giá thành",
+   "mong_doi": 9159090.73,
+   "may_ra": 9159090.73333332,
+   "chung_tu": "SAL-QTN-2026-00008",
+   "khop": true
+  },
+  {
+   "kb": "A3",
+   "muc": "Đơn giá sau giảm dự án",
+   "mong_doi": 2007000,
+   "may_ra": 2007000.0,
+   "chung_tu": "SAL-QTN-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "A3",
+   "muc": "Giá thành đầy đủ × SL",
+   "mong_doi": 155162400,
+   "may_ra": 155162439.60000002,
+   "chung_tu": "SAL-QTN-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "A3",
+   "muc": "Lãi theo bảng",
+   "mong_doi": 5397600,
+   "may_ra": 5397560.399999976,
+   "chung_tu": "SAL-QTN-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "A3",
+   "muc": "Lãi không phụ phí",
+   "mong_doi": -3642400,
+   "may_ra": -3642439.600000024,
+   "chung_tu": "SAL-QTN-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "A3",
+   "muc": "Phụ phí hòa vốn (%)",
+   "mong_doi": 2.27,
+   "may_ra": 2.27,
+   "chung_tu": "SAL-QTN-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "A3",
+   "muc": "Phụ phí 12%",
+   "mong_doi": 19267200,
+   "may_ra": 19267200.0,
+   "chung_tu": "SAL-QTN-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "A3",
+   "muc": "Lãi dự kiến cuối",
+   "mong_doi": 15624800,
+   "may_ra": 15624760.399999976,
+   "chung_tu": "SAL-QTN-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "A3",
+   "muc": "Báo giá ở trạng thái đã duyệt (K1 đã thử chặn phụ phí 0,5%)",
+   "mong_doi": "CKKLT Đã duyệt",
+   "may_ra": "CKKLT Đã duyệt",
+   "chung_tu": "SAL-QTN-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Phiếu giao 80 tủ đã ghi xuất",
+   "mong_doi": 80,
+   "may_ra": 80.0,
+   "chung_tu": "MAT-DN-2026-00007",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Phiếu giao mang dự án của đơn",
+   "mong_doi": "PROJ-0002",
+   "may_ra": "PROJ-0002",
+   "chung_tu": "MAT-DN-2026-00007",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Doanh thu chưa thuế (160.560.000 + phụ phí 19.267.200)",
+   "mong_doi": 179827200,
+   "may_ra": 179827200.0,
+   "chung_tu": "ACC-SINV-2026-00007",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Hóa đơn mang dự án",
+   "mong_doi": "PROJ-0002",
+   "may_ra": "PROJ-0002",
+   "chung_tu": "ACC-SINV-2026-00007",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Báo cáo Lãi đơn: doanh thu",
+   "mong_doi": 179827200,
+   "may_ra": 179827200.0,
+   "chung_tu": "PROJ-0002 / SAL-ORD-2026-00003",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Giá vốn xuất kho thật = 80 × 1.487.544 (phụ phí không có giá vốn)",
+   "mong_doi": 119003520,
+   "may_ra": 119003519.632,
+   "chung_tu": "PROJ-0002 / SAL-ORD-2026-00003",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Gross Profit có sẵn = doanh thu − giá vốn",
+   "mong_doi": 60823680,
+   "may_ra": 60823680.368,
+   "chung_tu": "PROJ-0002 / SAL-ORD-2026-00003",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Xe thuê 2 × 3.000.000",
+   "mong_doi": 6000000,
+   "may_ra": 6000000.0,
+   "chung_tu": "PROJ-0002 / SAL-ORD-2026-00003",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Tăng ca 40 giờ × 76.000",
+   "mong_doi": 3040000,
+   "may_ra": 3040000.0,
+   "chung_tu": "PROJ-0002 / SAL-ORD-2026-00003",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Làm lại, bảo hành",
+   "mong_doi": 0,
+   "may_ra": 0.0,
+   "chung_tu": "PROJ-0002 / SAL-ORD-2026-00003",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Phụ phí ngoài SX 80 × 248.357",
+   "mong_doi": 19868560,
+   "may_ra": 19868560.0,
+   "chung_tu": "PROJ-0002 / SAL-ORD-2026-00003",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Phụ phí công suất chưa dùng 80 × 203.629",
+   "mong_doi": 16290320,
+   "may_ra": 16290320.0,
+   "chung_tu": "PROJ-0002 / SAL-ORD-2026-00003",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Lãi thực",
+   "mong_doi": 15624800,
+   "may_ra": 15624800.368,
+   "chung_tu": "PROJ-0002 / SAL-ORD-2026-00003",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Lãi thực (% doanh thu)",
+   "mong_doi": 8.69,
+   "may_ra": 8.69,
+   "chung_tu": "PROJ-0002 / SAL-ORD-2026-00003",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Chênh so lãi dự kiến cuối của báo giá",
+   "mong_doi": 0,
+   "may_ra": 39.968000024557114,
+   "chung_tu": "PROJ-0002 / SAL-ORD-2026-00003",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "giamdoc@ mở được báo cáo Lãi đơn",
+   "mong_doi": 1,
+   "may_ra": 1,
+   "chung_tu": "giamdoc@",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "kinhdoanh@ không mở được báo cáo Lãi đơn",
+   "mong_doi": "Bị chặn",
+   "may_ra": "Bị chặn",
+   "chung_tu": "kinhdoanh@",
+   "khop": true
+  },
+  {
+   "kb": "B2",
+   "muc": "Lãi thực = 15.624.800 − 3.000.000 − 8 × 76.000",
+   "mong_doi": 12016800,
+   "may_ra": 12016800.368,
+   "chung_tu": "PROJ-0002 / SAL-ORD-2026-00003",
+   "khop": true
+  },
+  {
+   "kb": "B2",
+   "muc": "Chênh so lãi dự kiến",
+   "mong_doi": -3608000,
+   "may_ra": -3607960.0319999754,
+   "chung_tu": "PROJ-0002 / SAL-ORD-2026-00003",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Phiếu xuất kho (Material Issue) mang dự án của đơn",
+   "mong_doi": "PROJ-0003",
+   "may_ra": "PROJ-0003",
+   "chung_tu": "MAT-STE-2026-00051",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Làm lại, bảo hành = giá trị xuất của phiếu (1 tủ × giá tồn)",
+   "mong_doi": 1487543.91,
+   "may_ra": 1487543.91,
+   "chung_tu": "PROJ-0003 / MAT-STE-2026-00051",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Giá trị xuất ≈ giá thành sản xuất 6N",
+   "mong_doi": 1487544,
+   "may_ra": 1487543.91,
+   "chung_tu": "MAT-STE-2026-00051",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Lãi thực giảm đúng bằng khoản làm lại",
+   "mong_doi": 5259456.09,
+   "may_ra": 5259456.090000004,
+   "chung_tu": "PROJ-0003 / MAT-STE-2026-00051",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Doanh thu và giá vốn của đơn không đổi",
+   "mong_doi": 349454400.0,
+   "may_ra": 349454400.0,
+   "chung_tu": "PROJ-0003 / MAT-STE-2026-00051",
+   "khop": true
+  },
+  {
+   "kb": "D1",
+   "muc": "Manufacturing User (giamdoc@) bấm Gửi BOM: bị chặn",
+   "mong_doi": "Bị chặn",
+   "may_ra": "Bị chặn",
+   "chung_tu": "BOM-CANH-07-003",
+   "khop": true
+  },
+  {
+   "kb": "D1",
+   "muc": "Quản đốc (Manufacturing Manager) Gửi BOM được",
+   "mong_doi": 1,
+   "may_ra": 1,
+   "chung_tu": "BOM-CANH-07-003",
+   "khop": true
+  },
+  {
+   "kb": "D1",
+   "muc": "Notification 'Định mức mới' tới ketoan@",
+   "mong_doi": "có",
+   "may_ra": "có",
+   "chung_tu": "BOM-CANH-07-003",
+   "khop": true
+  },
+  {
+   "kb": "D1",
+   "muc": "Notification 'Định mức mới' tới kho@",
+   "mong_doi": "có",
+   "may_ra": "có",
+   "chung_tu": "BOM-CANH-07-003",
+   "khop": true
+  },
+  {
+   "kb": "D1",
+   "muc": "Notification 'Định mức mới' tới kinhdoanh@",
+   "mong_doi": "có",
+   "may_ra": "có",
+   "chung_tu": "BOM-CANH-07-003",
+   "khop": true
+  },
+  {
+   "kb": "D1",
+   "muc": "Notification 'Định mức mới' tới quandoc@",
+   "mong_doi": "có",
+   "may_ra": "có",
+   "chung_tu": "BOM-CANH-07-003",
+   "khop": true
+  },
+  {
+   "kb": "D1",
+   "muc": "Quản đốc hủy được BOM thử (dọn dẹp)",
+   "mong_doi": 2,
+   "may_ra": 2,
+   "chung_tu": "BOM-CANH-07-003",
+   "khop": true
+  },
+  {
+   "kb": "D2",
+   "muc": "Quyền ghi BOM Update Tool + đọc BOM Update Log: kinhdoanh@ · ketoan@",
+   "mong_doi": "không · có",
+   "may_ra": "không · có",
+   "chung_tu": "BOM Update Tool",
+   "khop": true
+  },
+  {
+   "kb": "D2",
+   "muc": "Nhật ký cập nhật giá thành do ketoan@ tạo được (chạy nền)",
+   "mong_doi": "ketoan@ckklt.local",
+   "may_ra": "ketoan@ckklt.local",
+   "chung_tu": "BOM-UPDT-LOG-00001",
+   "khop": true
+  },
+  {
+   "kb": "D2",
+   "muc": "Nhật ký cập nhật giá thành chạy xong",
+   "mong_doi": "Completed",
+   "may_ra": "Completed",
+   "chung_tu": "BOM-UPDT-LOG-00001",
+   "khop": true
+  },
+  {
+   "kb": "D2",
+   "muc": "LOCKER-6N: ô giá thành sản xuất trên Item = BOM.total_cost sau cap_nhat_tat_ca",
+   "mong_doi": 1487544.495,
+   "may_ra": 1487544.495,
+   "chung_tu": "BOM-LOCKER-6N-002",
+   "khop": true
+  },
+  {
+   "kb": "D2",
+   "muc": "LOCKER-4N: ô giá thành sản xuất trên Item = BOM.total_cost sau cap_nhat_tat_ca",
+   "mong_doi": 1254617.69,
+   "may_ra": 1254617.69,
+   "chung_tu": "BOM-LOCKER-4N-001",
+   "khop": true
+  },
+  {
+   "kb": "D2",
+   "muc": "LOCKER-3N: ô giá thành sản xuất trên Item = BOM.total_cost sau cap_nhat_tat_ca",
+   "mong_doi": 1137820.283333333,
+   "may_ra": 1137820.283333333,
+   "chung_tu": "BOM-LOCKER-3N-001",
+   "khop": true
+  },
+  {
+   "kb": "D2",
+   "muc": "LOCKER-6V: ô giá thành sản xuất trên Item = BOM.total_cost sau cap_nhat_tat_ca",
+   "mong_doi": 1532811.335,
+   "may_ra": 1532811.335,
+   "chung_tu": "BOM-LOCKER-6V-001",
+   "khop": true
+  },
+  {
+   "kb": "D2",
+   "muc": "LOCKER-1T: ô giá thành sản xuất trên Item = BOM.total_cost sau cap_nhat_tat_ca",
+   "mong_doi": 845491.041666667,
+   "may_ra": 845491.041666667,
+   "chung_tu": "BOM-LOCKER-1T-001",
+   "khop": true
+  },
+  {
+   "kb": "D2",
+   "muc": "LOCKER-2K: ô giá thành sản xuất trên Item = BOM.total_cost sau cap_nhat_tat_ca",
+   "mong_doi": 1156518.591666667,
+   "may_ra": 1156518.591666667,
+   "chung_tu": "BOM-LOCKER-2K-001",
+   "khop": true
+  },
+  {
+   "kb": "D2",
+   "muc": "LOCKER-1K: ô giá thành sản xuất trên Item = BOM.total_cost sau cap_nhat_tat_ca",
+   "mong_doi": 1022260.49,
+   "may_ra": 1022260.49,
+   "chung_tu": "BOM-LOCKER-1K-001",
+   "khop": true
+  },
+  {
+   "kb": "D3",
+   "muc": "Báo cáo giá thành: số mẫu",
+   "mong_doi": 7,
+   "may_ra": 7,
+   "chung_tu": "CKKLT Giá thành 7 mẫu",
+   "khop": true
+  },
+  {
+   "kb": "D3",
+   "muc": "Báo cáo giá thành: tổng 7 giá thành đầy đủ = Σ Item",
+   "mong_doi": 11041490.93,
+   "may_ra": 11041490.93,
+   "chung_tu": "CKKLT Giá thành 7 mẫu",
+   "khop": true
+  },
+  {
+   "kb": "D3",
+   "muc": "6N giá lẻ từ 5 tủ = niêm yết × 0,96",
+   "mong_doi": 2140800,
+   "may_ra": 2140800.0,
+   "chung_tu": "CKKLT Giá và lãi theo kênh",
+   "khop": true
+  },
+  {
+   "kb": "D3",
+   "muc": "6N lãi/tủ đại lý (thiết kế C3 #4: 1.873.200 − 1.939.284 = −66.084)",
+   "mong_doi": -66084,
+   "may_ra": -66330.495,
+   "chung_tu": "CKKLT Giá và lãi theo kênh",
+   "khop": true
+  },
+  {
+   "kb": "D3",
+   "muc": "6N lãi/tủ dự án (thiết kế: 2.007.000 − 1.939.284 = +67.716)",
+   "mong_doi": 67716,
+   "may_ra": 67469.505,
+   "chung_tu": "CKKLT Giá và lãi theo kênh",
+   "khop": true
+  },
+  {
+   "kb": "D3",
+   "muc": "Khách lẻ 4 tủ: giá niêm yết (không giảm)",
+   "mong_doi": 2230000,
+   "may_ra": 2230000.0,
+   "chung_tu": "SAL-QTN-2026-00009",
+   "khop": true
+  },
+  {
+   "kb": "D3",
+   "muc": "Khách lẻ 5 tủ: giảm 4%",
+   "mong_doi": 2140800,
+   "may_ra": 2140800.0,
+   "chung_tu": "SAL-QTN-2026-00010",
+   "khop": true
+  },
+  {
+   "kb": "D4",
+   "muc": "2K kích thước · hình thức",
+   "mong_doi": "378×457×1830 · Theo đơn",
+   "may_ra": "378×457×1830 · Theo đơn",
+   "chung_tu": "LOCKER-2K",
+   "khop": true
+  },
+  {
+   "kb": "D4",
+   "muc": "6N kích thước · hình thức · dày",
+   "mong_doi": "378×450×1830 · Làm sẵn · 0.6",
+   "may_ra": "378×450×1830 · Làm sẵn · 0.6",
+   "chung_tu": "LOCKER-6N",
+   "khop": true
+  }
+ ],
+ "ghi_chu": [
+  "B: 2 chuyến xe thuê của Đơn 3 là hóa đơn mua do nghiệm thu K4 tạo (hóa đơn gắn dự án); K7 chỉ bù khi thiếu",
+  "B: báo giá nguồn ghi lãi dự kiến 15,624,760.4 (giá thành máy 1.939.530,495/tủ; thiết kế làm tròn 1.939.530)",
+  "D2: BOM-UPDT-LOG-00001 đã chạy xong. Lần đầu nó đẩy giá thành 6N từ 1.487.544 xuống 1.022.243 (7 mẫu giảm 31–40%): ERPNext tính vật tư theo trung bình stock_value ÷ actual_qty của mọi Bin trong công ty (bom.py get_valuation_rate), lúc đó thép có Bin lệch (kho nguyên vật liệu 13.027 kg, stock_value 0) và Repost Item Valuation đang chờ từ nghiệm thu K3. Đã dựng lại giá thành về giá tồn của Item (script một lần, không đưa vào repo); xem trien-khai.md L13"
+ ]
+}

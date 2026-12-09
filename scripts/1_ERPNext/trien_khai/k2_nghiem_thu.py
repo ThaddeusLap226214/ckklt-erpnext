@@ -77,17 +77,17 @@ def gia_bom(erp, ma):
 
 
 # ---------------------------------------------------------------- chuẩn bị chung
-def chuan_bi(adm):
+def chuan_bi(adm, khoa="ton_dau"):
     tieu_de("0. Chuẩn bị: Kho thử K2, tồn thành phẩm đầu kịch bản (16/11)")
     adm.tao("Warehouse", {"warehouse_name": TEN_KHO_THU, "company": CTY, "is_group": 0,
                           "parent_warehouse": f"All Warehouses - {VT}"}, khoa=KHO_THU)
-    if "ton_dau" not in tt:
-        tt["ton_dau"] = nhap_phieu(adm, {
+    if khoa not in tt:
+        tt[khoa] = nhap_phieu(adm, {
             "stock_entry_type": "Material Receipt", "purpose": "Material Receipt", "posting_date": "2026-11-16", "set_posting_time": 1,
             "posting_time": "07:00:00", "remarks": "Tồn đầu kịch bản K2 (16/11) — " + GHI_CHU_NHAP,
             "items": [{"item_code": ma, "qty": sl, "t_warehouse": KHO_THU, "basic_rate": gia_bom(adm, ma)} for ma, sl in TON_DAU.items()]})
         luu()
-    print(f"    {tt['ton_dau']}: " + ", ".join(f"{m[7:]} {s}" for m, s in TON_DAU.items()))
+    print(f"    {tt[khoa]}: " + ", ".join(f"{m[7:]} {s}" for m, s in TON_DAU.items()))
 
 
 def don_ban(adm, khoa, khach, ma, so_luong, ngay, giao, gia=2230000):
@@ -531,6 +531,9 @@ def bao_cao_job_card_va_quyen(adm, qd, to_truong, kd):
     co_ghi_chu = any("CNC-6N-r03" in str(r.get("remarks", "")) for r in giao_ca if isinstance(r, dict))
     so("Giao ca hiện việc dở kèm ghi chú của tổ trưởng", True, co_ghi_chu, ghi["name"])
 
+    d2 = chay_bao_cao(qd, "CKKLT Tủ thiếu cho đơn", {"sales_order": tt["don_2"], "kho": KHO_THU, "ban_thuong": 0})[0]
+    so("Tách làm sẵn / theo đơn: hai kế hoạch gắn Đơn 2 (63 + 63 tủ 2K) không bị tính là làm sẵn", 0, d2["lam_san"], tt["don_2"])
+
     tieu_de("C3.3 máy hỏng / thiếu người: đổi trạm của Job Card nháp; Downtime Entry trừ vào báo cáo năng lực")
     sau = next(r for r in the if r["operation"] == "Chấn gấp")
     chan_sau, tin_sau = thu_bi_chan(qd, lambda: qd.cap_nhat("Job Card", sau["name"], {"workstation": "Chấn CNC"}), "OperationSequenceError")
@@ -581,10 +584,31 @@ def bao_cao_job_card_va_quyen(adm, qd, to_truong, kd):
     so("Tổ trưởng KHÔNG tạo được phiếu kho", True, chan, tin)
 
 
+def demo(adm, qd):
+    """Dựng sẵn trạng thái 17/11 09:10 (trước dồn) trong kho riêng để Lập mở báo cáo 'Tủ thiếu cho đơn' ra đúng 22 / 58 khi chụp màn hình."""
+    global KHO_THU, TEN_KHO_THU
+    TEN_KHO_THU = "Kho thử K2 demo"
+    KHO_THU = f"{TEN_KHO_THU} - {VT}"
+    chuan_bi(adm, khoa="demo_ton_dau")
+    cho = don_ban(adm, "demo_khach_le", KHACH_LE, "LOCKER-6N", 11, "2026-11-13", "2026-11-25")
+    don3 = don_ban(adm, "demo_don_3", KHACH_DU_AN, "LOCKER-6N", 80, "2026-11-17", "2026-12-01")
+    if "demo_kh_t47" in tt and adm.lay("Production Plan", tt["demo_kh_t47"])["docstatus"] == 2:
+        del tt["demo_kh_t47"]  # kế hoạch demo đã hủy sau lần chụp trước: lập lại
+    kh = ke_hoach(qd, "demo_kh_t47", [("LOCKER-6N", 104, "2026-11-17"), ("LOCKER-4N", 60, "2026-11-17"), ("LOCKER-3N", 40, "2026-11-17"),
+                                      ("LOCKER-6V", 27, "2026-11-17"), ("LOCKER-1T", 15, "2026-11-17")])
+    dong = chay_bao_cao(qd, "CKKLT Tủ thiếu cho đơn", {"sales_order": don3, "kho": KHO_THU, "ban_thuong": 92})[0]
+    print(f"\nDemo sẵn sàng: kho '{KHO_THU}', khách chờ {cho}, Đơn 3 {don3}, kế hoạch {kh}")
+    print(f"Mở báo cáo 'CKKLT Tủ thiếu cho đơn': Đơn bán {don3}, Kho '{KHO_THU}', Bán thường 92 → khả dụng {dong['kha_dung']:g}, thiếu {dong['thieu']:g}")
+    luu()
+
+
 def main():
     che_do = sys.argv[1] if len(sys.argv) > 1 else "tat_ca"
     adm = ERPNext()
     qd, kd, kho_user, to_truong = phien("quandoc"), phien("kinhdoanh"), phien("kho"), phien("totruong")
+    if che_do == "demo":
+        demo(adm, qd)
+        return
     cac_buoc = [
         ("kb1", lambda: kb1(adm, qd, kd, kho_user)),
         ("kb2", lambda: kb2(adm, qd, kd, kho_user, to_truong)),

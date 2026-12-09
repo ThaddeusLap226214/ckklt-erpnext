@@ -430,6 +430,13 @@
    "chung_tu": "báo cáo năng lực",
    "khop": true,
    "ghi_chu": ""
+  },
+  "Tách làm sẵn / theo đơn: hai kế hoạch gắn Đơn 2 (63 + 63 tủ 2K) không bị tính là làm sẵn": {
+   "mong_doi": 0,
+   "may_ra": 0.0,
+   "chung_tu": "SAL-ORD-2026-00021",
+   "khop": true,
+   "ghi_chu": ""
   }
  }
 }

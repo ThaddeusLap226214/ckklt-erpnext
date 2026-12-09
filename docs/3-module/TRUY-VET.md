@@ -126,6 +126,7 @@ Khối đã phân rã: K1, K2, K3, K4, K5, K6, K7, K8, K9, K10 · chưa: — · 
 | `Delivery Trip` | K3.C10, K3.C8, K3.C9 |
 | `Downtime Entry` | K2.C5, K8.C3 |
 | `Driver` | K3.C8 |
+| `File` | K10.C2 |
 | `GL Entry` | K8.C3 |
 | `Item` | K3.C1, K3.C2, K7.C1, K7.C2, K9.C1 |
 | `Item Default` | K3.C1 |
@@ -136,6 +137,7 @@ Khối đã phân rã: K1, K2, K3, K4, K5, K6, K7, K8, K9, K10 · chưa: — · 
 | `Notification` | K1.C11, K1.C6, K2.C1, K3.C3, K4.C4, K7.C1 |
 | `Number Card` | K8.C2 |
 | `Operation` | K2.C3, K2.C7 |
+| `Page` | K10.C4 |
 | `Payment Entry` | K1.C9, K4.C6, K8.C1, K8.C2 |
 | `Payment Entry Reference` | K1.C9, K4.C6 |
 | `Payment Terms Template` | K1.C1, K4.C1 |
@@ -176,3 +178,5 @@ Khối đã phân rã: K1, K2, K3, K4, K5, K6, K7, K8, K9, K10 · chưa: — · 
 | `Workspace` | K8.C1, K8.C3 |
 | `Workstation` | K7.C2, K9.C5 |
 | `Workstation Cost` | K7.C2, K9.C5 |
+| `Doan Tai Lieu` (mới, tự tạo) | K10.C3 |
+| `Tai Lieu Xuong` (mới, tự tạo) | K10.C1 |

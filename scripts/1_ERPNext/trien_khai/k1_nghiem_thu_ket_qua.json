@@ -1,0 +1,327 @@
+{
+ "ket_qua": [
+  {
+   "kb": "A",
+   "muc": "Đơn giá sau giảm dự án",
+   "mong_doi": 2007000,
+   "may_ra": 2007000.0,
+   "chung_tu": "SAL-QTN-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Tiền hàng (trước phụ phí)",
+   "mong_doi": 160560000,
+   "may_ra": 160560000.0,
+   "chung_tu": "SAL-QTN-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Giá thành đầy đủ x SL",
+   "mong_doi": 155162400,
+   "may_ra": 155162439.60000002,
+   "chung_tu": "SAL-QTN-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Lãi theo bảng",
+   "mong_doi": 5397600,
+   "may_ra": 5397560.399999976,
+   "chung_tu": "SAL-QTN-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Lãi không phụ phí",
+   "mong_doi": -3642400,
+   "may_ra": -3642439.600000024,
+   "chung_tu": "SAL-QTN-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Phụ phí hòa vốn (%)",
+   "mong_doi": 2.27,
+   "may_ra": 2.27,
+   "chung_tu": "SAL-QTN-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Trạng thái báo giá sau duyệt",
+   "mong_doi": "CKKLT Đã duyệt",
+   "may_ra": "CKKLT Đã duyệt",
+   "chung_tu": "SAL-QTN-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Phụ phí 12%",
+   "mong_doi": 19267200,
+   "may_ra": 19267200.0,
+   "chung_tu": "SAL-QTN-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Lãi dự kiến cuối",
+   "mong_doi": 15624800,
+   "may_ra": 15624760.399999976,
+   "chung_tu": "SAL-QTN-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Tổng cộng báo giá (đã VAT)",
+   "mong_doi": 197809920,
+   "may_ra": 197809920.0,
+   "chung_tu": "SAL-QTN-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Tổng đơn bán",
+   "mong_doi": 197809920,
+   "may_ra": 197809920.0,
+   "chung_tu": "SAL-ORD-2026-00003",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Số tiền cọc 30% (lịch thanh toán dòng 1)",
+   "mong_doi": 59342976,
+   "may_ra": 59342976.0,
+   "chung_tu": "SAL-ORD-2026-00003",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Số tiền còn lại 70%",
+   "mong_doi": 138466944,
+   "may_ra": 138466944.0,
+   "chung_tu": "SAL-ORD-2026-00003",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Hồ sơ lãi đơn (Project) tự mở khi Submit",
+   "mong_doi": "có",
+   "may_ra": "có",
+   "chung_tu": "PROJ-0002",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "advance_paid của đơn sau thu cọc",
+   "mong_doi": 59342976,
+   "may_ra": 59342976.0,
+   "chung_tu": "ACC-PAY-2026-00003",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Đơn giá đại lý (giảm 16%)",
+   "mong_doi": 1873200,
+   "may_ra": 1873200.0,
+   "chung_tu": "SAL-QTN-2026-00005",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Tiền hàng",
+   "mong_doi": 44956800,
+   "may_ra": 44956800.0,
+   "chung_tu": "SAL-QTN-2026-00005",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Tổng báo giá (đã VAT)",
+   "mong_doi": 49452480,
+   "may_ra": 49452480.0,
+   "chung_tu": "SAL-QTN-2026-00005",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Đơn thường: 'Gửi khách' đi thẳng tới Đã duyệt, không qua giám đốc",
+   "mong_doi": "CKKLT Đã duyệt",
+   "may_ra": "CKKLT Đã duyệt",
+   "chung_tu": "SAL-QTN-2026-00005",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Mẫu thanh toán của đơn (lấy từ hồ sơ khách)",
+   "mong_doi": "Nợ 30 ngày",
+   "may_ra": "Nợ 30 ngày",
+   "chung_tu": "SAL-ORD-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Submit đơn #1 (dư nợ 92.163.456 ≤ hạn mức 100.000.000) không cần giám đốc",
+   "mong_doi": "Qua",
+   "may_ra": "Qua",
+   "chung_tu": "SAL-ORD-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Phiếu giao sau 'Ghi xuất kho'",
+   "mong_doi": "CKKLT Đã ghi xuất",
+   "may_ra": "CKKLT Đã ghi xuất",
+   "chung_tu": "MAT-DN-2026-00003",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Hóa đơn bán: tổng",
+   "mong_doi": 49452480,
+   "may_ra": 49452480.0,
+   "chung_tu": "ACC-SINV-2026-00005",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Hạn thanh toán hóa đơn",
+   "mong_doi": "2026-12-06",
+   "may_ra": "2026-12-06",
+   "chung_tu": "ACC-SINV-2026-00005",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Dư nợ Đại lý E sau hóa đơn (tổng outstanding các hóa đơn)",
+   "mong_doi": 92163456,
+   "may_ra": 92163456.0,
+   "chung_tu": "ACC-SINV-2026-00005",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Tiền hàng",
+   "mong_doi": 200700000,
+   "may_ra": 200700000.0,
+   "chung_tu": "SAL-ORD-2026-00006",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Tổng đơn (VAT 10%)",
+   "mong_doi": 220770000,
+   "may_ra": 220770000.0,
+   "chung_tu": "SAL-ORD-2026-00006",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Cọc 30% (lịch thanh toán dòng 1)",
+   "mong_doi": 66231000,
+   "may_ra": 66231000.0,
+   "chung_tu": "SAL-ORD-2026-00006",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Hồ sơ lãi đơn (Project) tự mở (khách nhóm Dự án)",
+   "mong_doi": "có",
+   "may_ra": "có",
+   "chung_tu": "PROJ-0003",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "advance_paid sau cọc",
+   "mong_doi": 66231000,
+   "may_ra": 66231000.0,
+   "chung_tu": "ACC-PAY-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Hai phiếu giao: tổng số tủ",
+   "mong_doi": 100,
+   "may_ra": 100.0,
+   "chung_tu": "MAT-DN-2026-00004, MAT-DN-2026-00005",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Phiếu giao 1 sau 'Ghi xuất kho'",
+   "mong_doi": "CKKLT Đã ghi xuất",
+   "may_ra": "CKKLT Đã ghi xuất",
+   "chung_tu": "MAT-DN-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Phiếu giao 2 sau 'Ghi xuất kho'",
+   "mong_doi": "CKKLT Đã ghi xuất",
+   "may_ra": "CKKLT Đã ghi xuất",
+   "chung_tu": "MAT-DN-2026-00005",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Hóa đơn 13/11: tổng",
+   "mong_doi": 220770000,
+   "may_ra": 220770000.0,
+   "chung_tu": "ACC-SINV-2026-00006",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Cọc tự trừ: tổng hóa đơn − tiền ứng tự điền (còn nợ lúc lập)",
+   "mong_doi": 154539000,
+   "may_ra": 154539000.0,
+   "chung_tu": "ACC-SINV-2026-00006",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Sau thanh toán 03/12: còn nợ",
+   "mong_doi": 0,
+   "may_ra": 0.0,
+   "chung_tu": "ACC-PAY-2026-00005",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Trạng thái hóa đơn",
+   "mong_doi": "Paid",
+   "may_ra": "Paid",
+   "chung_tu": "ACC-SINV-2026-00006",
+   "khop": true
+  },
+  {
+   "kb": "D",
+   "muc": "Đơn Đại lý E (kênh đại lý, không gấp) không mở Project",
+   "mong_doi": "không",
+   "may_ra": "không",
+   "chung_tu": "SAL-ORD-2026-00004",
+   "khop": true
+  },
+  {
+   "kb": "D",
+   "muc": "kinhdoanh@ tạo được Warranty Claim; ngày hóa đơn tự lấy",
+   "mong_doi": "2026-11-13",
+   "may_ra": "2026-11-13",
+   "chung_tu": "SER-WRN-2026-00001",
+   "khop": true
+  },
+  {
+   "kb": "D",
+   "muc": "Quản đốc nhận thông báo yêu cầu bảo hành mới",
+   "mong_doi": "có",
+   "may_ra": "có",
+   "chung_tu": "SER-WRN-2026-00001",
+   "khop": true
+  }
+ ],
+ "ghi_chu": [
+  "C: hạn thanh toán 70% trên hóa đơn: 2026-11-13 (46,361,700), 2026-12-13 (108,177,300)"
+ ]
+}

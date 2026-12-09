@@ -25,7 +25,7 @@ Các thư mục `TaiLieu_MRP_Locker/01_TaiLieu_ERPNext`, `03_MayMoc`, `05_HoaCha
 
 ```
 Project/
-├── docs/KienTrucHeThong/1_KhaoSat/                  HỒ SƠ HIỆN TRẠNG (bước 1)
+├── docs/1-ho-so-doanh-nghiep/                  HỒ SƠ HIỆN TRẠNG (bước 1)
 │   ├── BucTranh_DoanhNghiep/
 │   │   ├── BucTranh_DoanhNghiep.md                  bức tranh 7 phần: sản phẩm · buôn bán · quy mô · cách hoạt động · nguồn lực · tiền · lỗ hổng
 │   │   ├── SanPham_ChiTiet.md                       7 mẫu tủ: cấu tạo, giá, lãi

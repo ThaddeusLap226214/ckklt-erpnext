@@ -2,7 +2,7 @@
 
 Dùng để trả lời giảng viên: **"đổi nghiệp vụ này thì sửa ở đâu?"**. Mỗi dòng: nghiệp vụ → DocType (loại tài liệu, mỗi loại là một bảng + form) và trường → đã cấu hình gì →
 tên trong `apps/ckklt/ckklt/fixtures/` (hoặc script) → đổi thì sửa ở giao diện nào, file nào.
-Thiết kế gốc: `docs/KienTrucHeThong/6_Module/K7_SanPham_GiaThanh_Lai.md` mục 5 (K7), `3_KienTruc/KienTruc_TongThe.md` mục 4, 5.1. Báo cáo kết quả: `BAO-CAO-LuongMVP.md`.
+Thiết kế gốc: `docs/3-module/K7-san-pham-gia-thanh-lai/thiet-ke.md` mục 5 (K7), `2-kien-truc-tong-the/KienTruc_TongThe.md` mục 4, 5.1. Báo cáo kết quả: `BAO-CAO-LuongMVP.md`.
 
 ## Cách mở rộng ERPNext ở đây (thứ tự ưu tiên, không sửa mã gốc)
 

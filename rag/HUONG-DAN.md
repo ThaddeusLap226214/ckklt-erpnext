@@ -37,7 +37,7 @@ TRUY VẤN (mỗi câu hỏi)
                                →  prompt = system prompt + các đoạn + câu hỏi  →  LLM  →  { trả lời, nguồn[] }
 ```
 
-Ba quyết định thiết kế (căn cứ: `docs/KienTrucHeThong/3_KienTruc/KienTruc_TongThe.md` mục 5.1–5.2):
+Ba quyết định thiết kế (căn cứ: `docs/2-kien-truc-tong-the/KienTruc_TongThe.md` mục 5.1–5.2):
 
 1. **Không dùng CSDL vector riêng.** Kho tài liệu của xưởng nhỏ (cỡ vài trăm đoạn); vector lưu như dữ liệu thường và tính độ tương đồng cosine bằng Python.
    Lý do: MariaDB bản đang phổ biến trên dịch vụ lưu trữ Frappe chưa có kiểu vector, và ràng buộc chi phí của doanh nghiệp. Giai đoạn phát triển lưu kho đoạn ra file JSON; khi tích hợp, chuyển vào DocType của ERPNext.
@@ -49,7 +49,7 @@ Ba quyết định thiết kế (căn cứ: `docs/KienTrucHeThong/3_KienTruc/Kie
 ### 4.1. Danh mục tài liệu cần có
 
 Xưởng có 10 khâu: cắt, đột CNC, chấn CNC, hàn điểm, hàn MIG, mài, tẩy dầu – phosphat, sơn tĩnh điện, sấy, lắp ráp – đóng gói
-(danh sách máy và kiểu máy: `docs/KienTrucHeThong/1_KhaoSat/BucTranh_DoanhNghiep/NguonLuc_ChiTiet.md` mục 1 và 2.1).
+(danh sách máy và kiểu máy: `docs/1-ho-so-doanh-nghiep/BucTranh_DoanhNghiep/NguonLuc_ChiTiet.md` mục 1 và 2.1).
 
 | Loại | Mã loại trong tên file | Yêu cầu tối thiểu | Nguồn hợp lệ |
 |---|---|---|---|

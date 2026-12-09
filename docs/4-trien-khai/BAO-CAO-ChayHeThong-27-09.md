@@ -72,7 +72,7 @@ Không có bước nào phải bấm nút cuối. Hệ thống chạy được n
 ### Bước 3 — Dữ liệu thật của xưởng
 
 - **Ngữ cảnh:** kế hoạch cũ ghi độ dày thép 0,7 và 0,8 mm nhưng chưa có căn cứ.
-- **Thực hiện:** tra cứu và chốt số liệu, ghi nguồn trong `docs/NguonDuLieu_MasterData.md`. Sản phẩm tham chiếu là **Hòa Phát TU986**: 378 × 450 × 1830 mm, thép **0,6 mm**, giá bán 2.280.000 đ.
+- **Thực hiện:** tra cứu và chốt số liệu, ghi nguồn trong `docs/tham-khao/NguonDuLieu_MasterData.md`. Sản phẩm tham chiếu là **Hòa Phát TU986**: 378 × 450 × 1830 mm, thép **0,6 mm**, giá bán 2.280.000 đ.
 - **Kiến thức đứng sau:** nguyên tắc "không bịa số liệu" — số nào tự ước (thời gian công đoạn, chi phí giờ máy, giá bản lề/chân đế/bao bì) đều được đánh dấu **GIA_DINH** trong `scripts/1_ERPNext/du_lieu_xuong.py` để đưa vào báo cáo kèm giả định.
 - **Kết quả:** định mức thép tính từ diện tích phôi phẳng × 4,71 kg/m² + 10% hao hụt → cụm thân 20,7 kg, mỗi cánh 0,61 kg.
 

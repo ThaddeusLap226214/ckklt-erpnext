@@ -1,6 +1,6 @@
 # Bước 3 — Từ vấn đề đến kiến trúc tổng thể của CKKLT (bắt đầu 27/10/2026)
 
-**Một nguồn chuẩn duy nhất** cho bước 3. Đầu vào: `../2_YeuCau/NhuCau.md` (5 nhu cầu, 15 yêu cầu con, ngân sách, ràng buộc R1–R6).
+**Một nguồn chuẩn duy nhất** cho bước 3. Đầu vào: `../1-ho-so-doanh-nghiep/NhuCau.md` (5 nhu cầu, 15 yêu cầu con, ngân sách, ràng buộc R1–R6).
 Quyết định duyệt: [GhiChu_Duyet.md](GhiChu_Duyet.md). Nhãn số: `Nguồn [n]` hoặc `Giả định Gn` như bức tranh.
 
 **Mạch đi (Lập chốt 27/10):**

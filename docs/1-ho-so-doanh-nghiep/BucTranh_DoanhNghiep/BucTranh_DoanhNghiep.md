@@ -134,7 +134,7 @@ Lưu ý thực tế: kế toán vẫn cần cho thuế, MISA, hóa đơn điện
 | **Tiền dư thật** | **~97 tr/tháng** — Giả định + phép tính: 2.613,8 − 1.357,7 − 686,8 − 183,7 − 202,9 − 5,9 − 15,0 − 64,5 = 97,4 (làm tròn) (chạy lại 27/10: bỏ IT thuê ngoài) |
 | Vốn bỏ ra lúc đầu | 12,9 tỷ: máy, xe, cải tạo 8,77 · lỗ khởi động 2,16 · cọc, vật tư, lương ứng trước 1,96 — chủ 9,0 + vay 3,9 (Giả định G25: vay 30%, 5 năm; lỗ khởi động 2,16 tỷ là kết quả mô phỏng 4 tháng đầu 50 → 75% sản lượng) |
 | Doanh nghiệp | Đã chạy **4 năm** (Giả định G25), đang năm thứ 5; phần của chủ ~6,1 tỷ (đã hao ~2,9 tỷ, chủ yếu lỗ khởi động); thu lại vốn chủ ~4,5 năm sau khi hết nợ (Giả định + phép tính: 9.023,6 ÷ (166,8 × 12)) |
-| Ngân sách cải tiến | Lần đầu ≤ ~190 tr trọn gói, mỗi tháng ≤ ~9,5 tr — giám đốc ước theo tiền dư (bước 2: `../../2_YeuCau/NhuCau.md` mục 3; trần cũ 13 tr = Giả định 0,5% doanh thu do Claude đặt 20/10, đã bỏ) |
+| Ngân sách cải tiến | Lần đầu ≤ ~190 tr trọn gói, mỗi tháng ≤ ~9,5 tr — giám đốc ước theo tiền dư (bước 2: `../../1-ho-so-doanh-nghiep/NhuCau.md` mục 3; trần cũ 13 tr = Giả định 0,5% doanh thu do Claude đặt 20/10, đã bỏ) |
 | Đối chiếu ngành | Lãi ròng 2,8–3,0% — sát đầu trên Xuân Hòa (−2%…+3%) ✓ · biên gộp 19% > Xuân Hòa 14,6% (cảnh báo). Mốc ngành: Nguồn [79] (Xuân Hòa, biên gộp quý 12,0–19,5%), Nguồn [80] (ngành 1,7–2,0%); số của CKKLT là Giả định G32 |
 
 **Cảnh báo để sau:** giá giảm ~4% là tiền dư về gần 0 (1% giá ≈ 26 tr/tháng — Giả định G1 + phép tính: 1% × 2.614) · biên gộp cao hơn ngành · vay 30%, 4 năm, tiền mặt 0,5 tỷ là Giả định G25 dựng câu chuyện.
@@ -167,4 +167,4 @@ Số dư tại một ngày (khách nợ ~1,5 tỷ, hàng tồn ~1,1 tỷ, nợ n
 - Ghi lại cách làm (quy trình máy, an toàn) để bớt phụ thuộc người.
 - Khi có hệ thống: gộp bớt việc văn phòng (hành chính, kế toán) — phần lương tiết kiệm thành lãi (mục 5).
 - Sau này nhận thêm sản phẩm kim loại tấm khác — khi đó không giữ "tồn vật liệu tối đa đầu tuần" như hiện nay được (cách này chỉ hợp vì các mẫu hao hao, cùng thép 0,6 mm, cỡ phôi gần nhau) mà phải **tính cỡ phôi và lượng đặt theo kế hoạch** — bài toán mở rộng.
-- Ngân sách cải tiến chịu được ngay từ năm nay: **lần đầu ≤ ~190 tr trọn gói** (công kỹ sư + thiết bị xưởng), **mỗi tháng sau ≤ ~9,5 tr** (phí đám mây, duy trì, sửa lỗi, chỉnh nhỏ) — chi tiết `../../2_YeuCau/NhuCau.md` mục 3.2 (sửa 09/11: trước ghi "≤ 13 tr/tháng", trần cũ đã bỏ 27/10).
+- Ngân sách cải tiến chịu được ngay từ năm nay: **lần đầu ≤ ~190 tr trọn gói** (công kỹ sư + thiết bị xưởng), **mỗi tháng sau ≤ ~9,5 tr** (phí đám mây, duy trì, sửa lỗi, chỉnh nhỏ) — chi tiết `../../1-ho-so-doanh-nghiep/NhuCau.md` mục 3.2 (sửa 09/11: trước ghi "≤ 13 tr/tháng", trần cũ đã bỏ 27/10).

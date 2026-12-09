@@ -20,7 +20,7 @@ Claude tra 13/11/2026. Nguồn: **mã nguồn**, không phải trang giới thi�
 (Sửa 18/11: trước ghi 185 vì đếm cả thư mục rỗng `stock/report/serial_`; nay chỉ đếm thư mục có file `<tên>.json`.)
 
 Cột **DocType** = tổng (trong đó *chứng từ* = loại có nút Submit — ghi sổ, khóa sửa). Bảng con (dòng chi tiết, ví dụ dòng hàng trong đơn) chiếm 250/529.
-Cột **Khối CKKLT** = đã ghi trong `3_KienTruc/KienTruc_TongThe.md` mục 5.1 (27/10). "chưa xét" = mục 5.1 chưa nhắc → fit-gap 2.2 quyết.
+Cột **Khối CKKLT** = đã ghi trong `2-kien-truc-tong-the/KienTruc_TongThe.md` mục 5.1 (27/10). "chưa xét" = mục 5.1 chưa nhắc → fit-gap 2.2 quyết.
 
 ### 2a. Module nghiệp vụ (12)
 
@@ -71,7 +71,7 @@ tăng ca `Overtime Type` / `Overtime Slip`, bảng lương `Salary Slip`, chạy
 
 ## Repo và hệ thống đang chạy còn nguyên bản gốc (kiểm 13/11)
 
-Lập nhớ đầu kỳ từng cho Claude cấu hình DocType → đã kiểm để chắc số liệu trên không bị ảnh hưởng (chi tiết: `docs/NhatKy_ThucHien.md` mục 13/11):
+Lập nhớ đầu kỳ từng cho Claude cấu hình DocType → đã kiểm để chắc số liệu trên không bị ảnh hưởng (chi tiết: `docs/4-trien-khai/NhatKy_ThucHien.md` mục 13/11):
 - 4 repo: 0 file sửa. Mã ERPNext trong container trùng 100% với `repo/erpnext` v16.35.0 (`scripts/1_ERPNext/so_ma_container_voi_repo.py`).
 - CSDL: 0 DocType tự tạo, 0 Server/Client Script; 12 Custom Field + 181 Property Setter đều do hệ thống sinh lúc cài app và Setup Wizard (27/09).
 - Thứ đã nạp đầu kỳ chỉ là **dữ liệu** (Item, BOM, Workstation, đơn hàng…), không phải cấu hình DocType.

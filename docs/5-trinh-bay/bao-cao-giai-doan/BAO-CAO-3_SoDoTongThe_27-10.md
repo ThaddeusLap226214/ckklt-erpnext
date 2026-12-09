@@ -1,7 +1,7 @@
 # Báo cáo bước 3 — Sơ đồ kiến trúc tổng thể CKKLT (27/10/2026)
 
-**Giao gì:** sơ đồ kiến trúc tổng thể bản 2 (`../3_KienTruc/hinh/SoDo_TongThe.png`, `.svg`, `.drawio`) + file chuẩn `../3_KienTruc/KienTruc_TongThe.md`
-(vấn đề → nhận định → khâu → khối → sơ đồ) + ghi chú duyệt `../3_KienTruc/GhiChu_Duyet.md`. **Cho ai:** Lập (bảo vệ, làm slide), nhóm.
+**Giao gì:** sơ đồ kiến trúc tổng thể bản 2 (`../2-kien-truc-tong-the/hinh/SoDo_TongThe.png`, `.svg`, `.drawio`) + file chuẩn `../2-kien-truc-tong-the/KienTruc_TongThe.md`
+(vấn đề → nhận định → khâu → khối → sơ đồ) + ghi chú duyệt `../2-kien-truc-tong-the/GhiChu_Duyet.md`. **Cho ai:** Lập (bảo vệ, làm slide), nhóm.
 **Trạng thái:** ✅ Lập duyệt từng tầng trên sơ đồ 27/10. Bỏ bước chạy thử kịch bản tháng 11 (Lập 27/10: không cần).
 
 ## Yêu cầu ← bằng chứng

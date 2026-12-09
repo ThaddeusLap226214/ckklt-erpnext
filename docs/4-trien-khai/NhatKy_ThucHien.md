@@ -24,7 +24,7 @@ Ký hiệu nơi thao tác:
 | 4 | `[Git]` | Chuyển mã nguồn ERPNext về đúng phiên bản sẽ cài | `git fetch --depth 1 origin tag v16.35.0` → `git switch --detach v16.35.0` (trong `repo/erpnext`) | `git describe --tags` = `v16.35.0`. **Phát hiện:** bản này **không có** thư mục `services/` và `scheduling/` như nhánh `develop` |
 | 5 | — | Tra lại vị trí hàm lõi trên v16.35.0 | `grep` trong `erpnext/manufacturing/doctype/` | Toàn bộ logic nằm ở file `.py` chính của DocType (ví dụ `get_items_for_material_requests()` ở `production_plan.py` dòng 1745). Hàm kiểm tra năng lực ở `work_order.py` → `prepare_data_for_job_card()` — **cùng logic** với `develop` |
 | 6 | — | Cập nhật bài trình bày | Sửa mục 4.5 và 5 của `docs/TrinhBay_DeTai3.md` | Bảng ánh xạ ghi theo v16.35.0, có số dòng |
-| 7 | `[Internet]` | Tìm dữ liệu thật cho xưởng | Tra cứu web | Sản phẩm tham chiếu **Hòa Phát TU986**, giá thép, khóa, dây hàn, sơn, điện, lương, lịch nghỉ lễ 2026 → ghi vào `docs/NguonDuLieu_MasterData.md` |
+| 7 | `[Internet]` | Tìm dữ liệu thật cho xưởng | Tra cứu web | Sản phẩm tham chiếu **Hòa Phát TU986**, giá thép, khóa, dây hàn, sơn, điện, lương, lịch nghỉ lễ 2026 → ghi vào `docs/tham-khao/NguonDuLieu_MasterData.md` |
 | 8 | `[Windows]` | Kiểm tra tiến độ tải Docker | `Get-DeliveryOptimizationStatus` | Sau 6 phút mới tải 70 / 628 MB (~0,2 MB/giây) |
 | 9 | `[Windows]` | Đo tốc độ mạng bằng cách tải thẳng | `curl` tải thử 20 giây | Chỉ 1,4 MB / 20 giây → **mạng chậm là nguyên nhân**, không phải do winget |
 | 10 | `[Windows]` | **Dừng** tiến trình cài theo yêu cầu người dùng | Dừng tác vụ `winget` | Docker **chưa cài**. Dừng để hộp thoại quyền quản trị (UAC) không bật lên khi không có người ở máy |
@@ -61,7 +61,7 @@ Ký hiệu nơi thao tác:
 | 29 | — | **Phát hiện 3** | lỗi chi phí 10,3 tỷ | `bom.py get_additional_costs` nhân tổng chi phí thực tế với số lượng → thổi gấp `qty` lần. Đã sửa về chi phí kế hoạch/đơn vị × số lượng |
 | 30 | `[API]` | Hoàn thành sản xuất | `scripts/1_ERPNext/hoan_thanh_san_xuat.py` | 6 Stock Entry: 600 cánh (58,685 tr) → 100 thân (54,253 tr) → **100 tủ trong kho thành phẩm, 133.771.666 đ** = 1.337.717 đ/tủ |
 
-**Đã xong Giai đoạn A → D của kế hoạch.** Báo cáo đầy đủ: `docs/BAO-CAO-ChayHeThong-27-09.md`.
+**Đã xong Giai đoạn A → D của kế hoạch.** Báo cáo đầy đủ: `docs/4-trien-khai/BAO-CAO-ChayHeThong-27-09.md`.
 
 
 ---
@@ -85,8 +85,8 @@ Ký hiệu nơi thao tác:
 | # | Nơi | Thao tác | Lệnh | Kết quả |
 |---|---|---|---|---|
 | 1 | `[Windows]` | Tải mã nguồn Frappe HR **chỉ để đọc** (như `repo/erpnext`, `repo/frappe`) | `git clone --depth 1 --branch version-16 https://github.com/frappe/hrms.git repo/hrms` | Commit 5c72c06 (22/10/2026). Không sửa gì; xóa thư mục là gỡ |
-| 2 | `[Windows]` | Kiểm ERPNext, Frappe HR, Frappe (đọc file) | `ls`, `grep`, đọc `.json` DocType | Kết quả: `docs/KienTrucHeThong/3_KienTruc/KienTruc_TongThe.md` mục 5.2 |
-| 3 | `[Windows]` | Vẽ sơ đồ tổng thể bản 1 | `python -X utf8 ve_sodo_tongthe.py` (trong `scripts/3_VeHinh/`; ảnh PNG chụp bằng Edge chạy ẩn) | `docs/KienTrucHeThong/3_KienTruc/hinh/SoDo_TongThe.{svg,drawio,png}` |
+| 2 | `[Windows]` | Kiểm ERPNext, Frappe HR, Frappe (đọc file) | `ls`, `grep`, đọc `.json` DocType | Kết quả: `docs/2-kien-truc-tong-the/KienTruc_TongThe.md` mục 5.2 |
+| 3 | `[Windows]` | Vẽ sơ đồ tổng thể bản 1 | `python -X utf8 ve_sodo_tongthe.py` (trong `scripts/3_VeHinh/`; ảnh PNG chụp bằng Edge chạy ẩn) | `docs/2-kien-truc-tong-the/hinh/SoDo_TongThe.{svg,drawio,png}` |
 
 ## 13/11/2026 — Kiểm repo và ERPNext đang chạy có bị tùy biến không (chỉ đọc, không ghi DB)
 

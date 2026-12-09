@@ -1,7 +1,7 @@
 # Báo cáo: luồng MVP "đơn gấp 100 tủ LOCKER-6N" chạy trọn trên ERPNext (04/12/2026)
 
 Nhánh `feat/mvp-luong-don-gap` (từ `main`). Môi trường: ERPNext / Frappe v16.35.0, site `ckklt.localhost` ở http://localhost:8100.
-Tài liệu đi kèm: `docs/03-anh-xa-doctype.md` (đổi nghiệp vụ thì sửa ở đâu) · `docs/KICH-BAN-DEMO.md` (10 phút bấm) · `docs/NhatKy_ThucHien.md` (mục 04/12 buổi chiều).
+Tài liệu đi kèm: `docs/4-trien-khai/03-anh-xa-doctype.md` (đổi nghiệp vụ thì sửa ở đâu) · `docs/4-trien-khai/KICH-BAN-DEMO.md` (10 phút bấm) · `docs/4-trien-khai/NhatKy_ThucHien.md` (mục 04/12 buổi chiều).
 
 ## Kết quả bàn giao
 

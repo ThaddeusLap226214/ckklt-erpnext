@@ -1,6 +1,6 @@
 # Báo cáo bước 2 — Nhu cầu của CKKLT (27/10/2026)
 
-**Giao cái gì — cho ai — dùng thế nào:** bản chuẩn nhu cầu `2_YeuCau/NhuCau.md` cho Lập (và nhóm nếu dùng chung), làm **đầu vào duy nhất của bước 3 (sơ đồ kiến trúc tổng thể)**: mỗi khối trong sơ đồ phải trỏ về một yêu cầu con ở đây. Quyết định duyệt: `2_YeuCau/GhiChu_Duyet.md`.
+**Giao cái gì — cho ai — dùng thế nào:** bản chuẩn nhu cầu `1-ho-so-doanh-nghiep/NhuCau.md` cho Lập (và nhóm nếu dùng chung), làm **đầu vào duy nhất của bước 3 (sơ đồ kiến trúc tổng thể)**: mỗi khối trong sơ đồ phải trỏ về một yêu cầu con ở đây. Quyết định duyệt: `2_YeuCau/GhiChu_Duyet.md`.
 **Trạng thái:** đủ, Lập duyệt từng phần trong chat 27/10. Chưa gửi ai.
 
 ## Yêu cầu ← bằng chứng
@@ -37,4 +37,4 @@
 
 ## Mở đường cho bước sau
 - **Bước 3 sơ đồ tổng thể:** mỗi khối trỏ về yêu cầu con 1.1–5.2; tầng người dùng chọn thiết bị xưởng trong trần 190 tr; ERPNext + Frappe HR + MISA (giữ); 6 thay đổi sơ đồ đã gom từ 20/10 (`CLAUDE.local.md`) xét lại theo nhu cầu mới (ví dụ thay đổi (3) Zalo OA/Fanpage 24/7 nay là H4 — hướng phát triển).
-- Cần báo ai: nếu nhóm dùng chung → Lập báo nhóm đường dẫn `2_YeuCau/NhuCau.md`.
+- Cần báo ai: nếu nhóm dùng chung → Lập báo nhóm đường dẫn `1-ho-so-doanh-nghiep/NhuCau.md`.

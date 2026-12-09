@@ -29,7 +29,7 @@ Nếu hết giờ: bỏ bước 2 và bước 5 (chỉ nói), giữ 3, 4, 6.
 
 | Câu hỏi | Mở |
 |---|---|
-| "Đổi nghiệp vụ thì sửa ở đâu?" | `docs/03-anh-xa-doctype.md` (bảng 19 dòng, cột cuối) |
+| "Đổi nghiệp vụ thì sửa ở đâu?" | `docs/4-trien-khai/03-anh-xa-doctype.md` (bảng 19 dòng, cột cuối) |
 | "Sao không sửa thẳng ERPNext?" | `CLAUDE.md` quy tắc cứng 1 · `apps/ckklt/ckklt/hooks.py` (`doc_events`) |
-| "Lãi thực lấy từ đâu?" | `Project.gross_margin` + báo cáo Lãi đơn; số từng chứng từ ở `docs/BAO-CAO-LuongMVP.md` |
-| "Số nào đo thật, số nào giả định?" | `docs/BAO-CAO-LuongMVP.md` mục "Giả định" |
+| "Lãi thực lấy từ đâu?" | `Project.gross_margin` + báo cáo Lãi đơn; số từng chứng từ ở `docs/4-trien-khai/BAO-CAO-LuongMVP.md` |
+| "Số nào đo thật, số nào giả định?" | `docs/4-trien-khai/BAO-CAO-LuongMVP.md` mục "Giả định" |

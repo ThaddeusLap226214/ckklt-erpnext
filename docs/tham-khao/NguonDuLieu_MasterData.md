@@ -154,4 +154,4 @@ Cập nhật 20/10/2026 — đánh dấu mục đã có số (ERPNext **chưa n�
 5. Thời gian chờ hàng (lead time) của thép và phụ kiện.
    → **Đã có số, phần lớn Giả định:** `HienTrang/05_VatTu_Kho.md` mục 1.4.
 
-Đường dẫn `HienTrang/…` ở trên nay nằm trong `KienTrucHeThong/_cu/1_HienTrang_truoc-26-10/ChiTiet/` (bản cũ, chuyển 27/10). Bản hiện hành: `KienTrucHeThong/1_KhaoSat/BucTranh_DoanhNghiep/`.
+Đường dẫn `HienTrang/…` ở trên nay nằm trong `KienTrucHeThong/_cu/1_HienTrang_truoc-26-10/ChiTiet/` (bản cũ, chuyển 27/10). Bản hiện hành: `1-ho-so-doanh-nghiep/BucTranh_DoanhNghiep/`.

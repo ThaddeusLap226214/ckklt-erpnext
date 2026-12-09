@@ -1,7 +1,7 @@
 # Chú thích thuyết trình — dán vào phần ghi chú (notes) của từng slide
 
 **Bản 2 (27/10/2026)** — slide 1, 3–9 rút gọn theo đúng nội dung hiển thị trên slide NotebookLM. Mỗi mục dưới đây là nội dung nói khi trình bày slide tương ứng trong `MoTa_Slide_NotebookLM.md`.
-Văn phong trung tính như báo cáo. Số liệu kinh doanh của CKKLT là số mô phỏng (doanh nghiệp tự cung cấp, nhóm dựng từ số liệu ngành), nguồn và giả định ghi ở `../1_KhaoSat/BucTranh_DoanhNghiep/NguonThamKhao.md`.
+Văn phong trung tính như báo cáo. Số liệu kinh doanh của CKKLT là số mô phỏng (doanh nghiệp tự cung cấp, nhóm dựng từ số liệu ngành), nguồn và giả định ghi ở `../1-ho-so-doanh-nghiep/BucTranh_DoanhNghiep/NguonThamKhao.md`.
 
 ---
 

@@ -1,10 +1,10 @@
 # Bước 2 — Nhu cầu của CKKLT (bắt đầu 27/10/2026)
 
-**Một nguồn chuẩn duy nhất** cho nhu cầu. Đầu vào duy nhất: bước 1 — `../1_KhaoSat/BoChungTu/BoChungTu.md` mục 4 (13 chỗ vướng, 18 khâu "Ổn") và `../1_KhaoSat/BucTranh_DoanhNghiep/BucTranh_DoanhNghiep.md` mục 5–7.
+**Một nguồn chuẩn duy nhất** cho nhu cầu. Đầu vào duy nhất: bước 1 — `../1-ho-so-doanh-nghiep/BoChungTu/BoChungTu.md` mục 4 (13 chỗ vướng, 18 khâu "Ổn") và `../1-ho-so-doanh-nghiep/BucTranh_DoanhNghiep/BucTranh_DoanhNghiep.md` mục 5–7.
 Bản 20/10 (`../_cu/2_YeuCau_06-20-10/Cau1_NhuCau_20-10.md`) dựa hiện trạng cũ — **không đọc khi làm việc**. Quyết định duyệt: [GhiChu_Duyet.md](GhiChu_Duyet.md).
 Nhãn số: `Nguồn [n]` hoặc `Giả định Gn` như bức tranh.
 
-**✅ Bước 2 xong 27/10/2026.** Báo cáo: `../9_BaoCao/BAO-CAO-2_NhuCau_27-10.md`.
+**✅ Bước 2 xong 27/10/2026.** Báo cáo: `../5-trinh-bay/bao-cao-giai-doan/BAO-CAO-2_NhuCau_27-10.md`.
 **Bước 2 xong khi:** có 5 nhu cầu, mỗi nhu cầu phân rã thành yêu cầu con trỏ về chỗ vướng (mục 1–2), và ràng buộc ngân sách (mục 3).
 Thiết bị ở xưởng (máy tính bảng hay màn hình tại trạm) là việc của **tầng người dùng (Client) ở bước 3**, không chọn ở đây. Lợi ích bằng tiền so với chi phí: **bước 5** (triển khai + chi phí).
 
@@ -87,7 +87,7 @@ N4, N5: độc lập, làm song song được
 
 | # | Việc | Từ | Lý do |
 |---|---|---|---|
-| H1 | Số lô, số serial để truy lô lỗi và bảo hành | V13 | Nhẹ; Lập quyết 27/10. **Sửa 27/10 (bước 3):** "lịch sử từng máy" (V9) bỏ khỏi H1 — dữ liệu bảo trì vào hệ thống chung nên lịch sử máy tự có (`../3_KienTruc/KienTruc_TongThe.md` mục 3) |
+| H1 | Số lô, số serial để truy lô lỗi và bảo hành | V13 | Nhẹ; Lập quyết 27/10. **Sửa 27/10 (bước 3):** "lịch sử từng máy" (V9) bỏ khỏi H1 — dữ liệu bảo trì vào hệ thống chung nên lịch sử máy tự có (`../2-kien-truc-tong-the/KienTruc_TongThe.md` mục 3) |
 | H2 | Tính cỡ phôi và lượng đặt theo kế hoạch khi nhận thêm sản phẩm khác | Bức tranh mục 7 | Chưa xảy ra |
 | H3 | Chatbot hỏi tiến độ, tồn kho bằng lời (AI Agent đọc dữ liệu ERPNext — giáo trình Chương 11) | Lập nêu 27/10 | Phần dữ liệu đã có ở 1.2, 5.1; chatbot đồ án chỉ tra tài liệu (RAG) |
 | H5 | Nhắc hạn huấn luyện an toàn lại, cấp bảo hộ (yêu cầu con 4.2 cũ); sổ theo dõi tai nạn lao động | V4 | Lập 27/10 (bước 3): bỏ cho đơn giản, chi tiết quá |

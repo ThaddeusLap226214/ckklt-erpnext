@@ -164,5 +164,5 @@ Mạch bài: **⓪ Giới thiệu → ① Doanh nghiệp → ② Vấn đề và
 ### Slide 9 — Sơ đồ kiến trúc tổng thể
 
 - **Tiêu đề:** Sơ đồ kiến trúc tổng thể hệ thống
-- **[DÁN ẢNH]** — khung trống chiếm gần hết slide; nhóm dán `../3_KienTruc/hinh/SoDo_TongThe.png`.
+- **[DÁN ẢNH]** — khung trống chiếm gần hết slide; nhóm dán `../2-kien-truc-tong-the/hinh/SoDo_TongThe.png`.
 - Không thêm chữ khác ngoài tiêu đề.

@@ -1,6 +1,6 @@
 # Báo cáo bước 1 — Hiện trạng doanh nghiệp CKKLT (đi lại 26–27/10/2026)
 
-**Giao cái gì — cho ai — dùng thế nào:** bản chuẩn hiện trạng của Công ty Cơ khí Kim loại tấm (CKKLT, hư cấu, Đà Nẵng) cho Lập và nhóm, làm **đầu vào duy nhất của bước 2 (nhu cầu)**. Mở theo thứ tự: `1_KhaoSat/BucTranh_DoanhNghiep/BucTranh_DoanhNghiep.md` → `1_KhaoSat/BoChungTu/BoChungTu.md` → (khi cần) `TruongDuLieu.md`, `KichBan_Thang11.md`, `GhiChu_Duyet.md`.
+**Giao cái gì — cho ai — dùng thế nào:** bản chuẩn hiện trạng của Công ty Cơ khí Kim loại tấm (CKKLT, hư cấu, Đà Nẵng) cho Lập và nhóm, làm **đầu vào duy nhất của bước 2 (nhu cầu)**. Mở theo thứ tự: `1-ho-so-doanh-nghiep/BucTranh_DoanhNghiep/BucTranh_DoanhNghiep.md` → `1-ho-so-doanh-nghiep/BoChungTu/BoChungTu.md` → (khi cần) `TruongDuLieu.md`, `KichBan_Thang11.md`, `GhiChu_Duyet.md`.
 **Trạng thái:** đủ, Lập đã duyệt từng phần. Chưa gửi ai (đồ án cá nhân trong nhóm — nếu nhóm cần dùng thì Lập báo nhóm đường dẫn).
 
 ## Yêu cầu ← bằng chứng

@@ -31,10 +31,14 @@ có trợ lý tra cứu tài liệu xưởng (RAG) nằm trong ERPNext.
 ├── scripts/2_…, 3_…         mô hình số liệu doanh nghiệp, vẽ sơ đồ
 ├── rag/                     phần K10 — trợ lý tra cứu tài liệu (đọc rag/HUONG-DAN.md)
 ├── TaiLieu_MRP_Locker/      kho tài liệu xưởng = nguyên liệu cho RAG; 07_MasterData = CSV dữ liệu nền
-└── docs/
-    ├── KienTrucHeThong/     thiết kế: khảo sát → nhu cầu → kiến trúc → từng module (đọc README.md trong đó)
-    ├── NhatKy_ThucHien.md   nhật ký từng thao tác đã chạy trên ERPNext
-    └── BAO-CAO-*.md         báo cáo từng phần việc
+├── scripts/5_KiemTra/       kiem_truy_vet.py — kiểm truy vết thiết kế module, sinh docs/3-module/TRUY-VET.md
+└── docs/                    bản đồ: docs/README.md
+    ├── 1-ho-so-doanh-nghiep/   hiện trạng, 73 giấy tờ, kịch bản tháng 11, nhu cầu
+    ├── 2-kien-truc-tong-the/   43 khâu → 10 khối, sơ đồ, module lõi ERPNext, fit-gap
+    ├── 3-module/               mỗi khối K1–K10: thiet-ke.md + trien-khai.md; README.md = quy trình + cổng kiểm
+    ├── 4-trien-khai/           ánh xạ DocType, kịch bản demo, NhatKy_ThucHien.md, báo cáo chạy
+    ├── 5-trinh-bay/            slide, báo cáo giai đoạn
+    └── tham-khao/              kiến trúc Frappe, kế hoạch cũ
 ```
 
 Quy ước tên file trong `TaiLieu_MRP_Locker/`: `[Loại]_[Máy hoặc công đoạn]_[Tên ngắn].[đuôi]` (ví dụ `ATLD_Han_QCVN-03-2011.pdf`).
@@ -56,10 +60,10 @@ Tài liệu: `docs.frappe.io/erpnext`, `docs.frappe.io/framework`.
 
 - Company "Cơ khí Kim loại tấm" (CKKLT), VND. Cây kho: NVL → Bán thành phẩm → WIP → Thành phẩm → Phế phẩm.
 - BOM 3 cấp: `LOCKER-6N` ← `THAN-01` × 1 + `CANH-01` × 6 + phụ kiện. Kiểm: 100 tủ → 600 cánh cửa.
-- 10 khối K1–K10: `docs/KienTrucHeThong/3_KienTruc/KienTruc_TongThe.md` mục 4. Giữ MISA cho sổ sách, thuế, hóa đơn điện tử
+- 10 khối K1–K10: `docs/2-kien-truc-tong-the/KienTruc_TongThe.md` mục 4. Giữ MISA cho sổ sách, thuế, hóa đơn điện tử
   (ERPNext không có hệ thống tài khoản, hóa đơn điện tử Việt Nam).
 - MVP (chốt 04/12): một luồng trọn **đơn gấp 100 tủ 6N**: báo giá có lãi dự kiến, giám đốc duyệt → đơn bán → kế hoạch, lệnh sản xuất, phiếu công đoạn
   → mua, nhập vật tư → lĩnh vật tư theo đơn → nhập thành phẩm → giao hàng → hóa đơn, thu tiền → **lãi thực của đơn** (`Project`) → xuất Excel cho MISA.
-- Ghi mọi thao tác trên ERPNext vào `docs/NhatKy_ThucHien.md`: lệnh/API → thay đổi gì → dữ liệu ở đâu.
+- Ghi mọi thao tác trên ERPNext vào `docs/4-trien-khai/NhatKy_ThucHien.md`: lệnh/API → thay đổi gì → dữ liệu ở đâu.
 
 Ghi chú riêng của từng người: `CLAUDE.local.md` (không commit).

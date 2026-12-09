@@ -5,7 +5,7 @@
   "document_type": "Quotation",
   "enable_action_confirmation": 0,
   "is_active": 1,
-  "modified": "2026-12-04 11:17:45.674041",
+  "modified": "2026-12-09 15:34:23.628051",
   "name": "CKKLT Duyệt báo giá đơn gấp",
   "override_status": 0,
   "send_email_alert": 0,
@@ -66,7 +66,7 @@
     "workflow_builder_id": null
    },
    {
-    "action": "CKKLT Duyệt (đơn thường)",
+    "action": "CKKLT Gửi khách",
     "allow_self_approval": 1,
     "allowed": "Sales User",
     "condition": "not doc.ckklt_don_gap",
@@ -101,6 +101,135 @@
   ],
   "workflow_data": null,
   "workflow_name": "CKKLT Duyệt báo giá đơn gấp",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow",
+  "document_type": "Delivery Note",
+  "enable_action_confirmation": 0,
+  "is_active": 1,
+  "modified": "2026-12-09 15:34:21.610050",
+  "name": "CKKLT Xuất hàng",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "Sales User",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "evaluate_as_expression": 0,
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "send_email": 1,
+    "state": "CKKLT Phiếu nháp",
+    "update_field": null,
+    "update_value": null,
+    "workflow_builder_id": null
+   },
+   {
+    "allow_edit": "Accounts User",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "evaluate_as_expression": 0,
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "send_email": 1,
+    "state": "CKKLT Chờ kế toán xác nhận",
+    "update_field": null,
+    "update_value": null,
+    "workflow_builder_id": null
+   },
+   {
+    "allow_edit": "Stock User",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "evaluate_as_expression": 0,
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "send_email": 1,
+    "state": "CKKLT Đã xác nhận xuất",
+    "update_field": null,
+    "update_value": null,
+    "workflow_builder_id": null
+   },
+   {
+    "allow_edit": "Stock User",
+    "avoid_status_override": 0,
+    "doc_status": "1",
+    "evaluate_as_expression": 0,
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "send_email": 1,
+    "state": "CKKLT Đã ghi xuất",
+    "update_field": null,
+    "update_value": null,
+    "workflow_builder_id": null
+   }
+  ],
+  "transitions": [
+   {
+    "action": "CKKLT Gửi yêu cầu xuất",
+    "allow_self_approval": 1,
+    "allowed": "Sales User",
+    "condition": null,
+    "next_state": "CKKLT Chờ kế toán xác nhận",
+    "send_email_to_creator": 0,
+    "state": "CKKLT Phiếu nháp",
+    "transition_tasks": null,
+    "workflow_builder_id": null
+   },
+   {
+    "action": "CKKLT Xác nhận đủ điều kiện xuất",
+    "allow_self_approval": 1,
+    "allowed": "Accounts User",
+    "condition": null,
+    "next_state": "CKKLT Đã xác nhận xuất",
+    "send_email_to_creator": 0,
+    "state": "CKKLT Chờ kế toán xác nhận",
+    "transition_tasks": null,
+    "workflow_builder_id": null
+   },
+   {
+    "action": "CKKLT Giám đốc duyệt xuất ngoại lệ",
+    "allow_self_approval": 1,
+    "allowed": "Sales Manager",
+    "condition": null,
+    "next_state": "CKKLT Đã xác nhận xuất",
+    "send_email_to_creator": 0,
+    "state": "CKKLT Chờ kế toán xác nhận",
+    "transition_tasks": null,
+    "workflow_builder_id": null
+   },
+   {
+    "action": "CKKLT Chưa đủ điều kiện, trả kinh doanh",
+    "allow_self_approval": 1,
+    "allowed": "Accounts User",
+    "condition": null,
+    "next_state": "CKKLT Phiếu nháp",
+    "send_email_to_creator": 0,
+    "state": "CKKLT Chờ kế toán xác nhận",
+    "transition_tasks": null,
+    "workflow_builder_id": null
+   },
+   {
+    "action": "CKKLT Ghi xuất kho",
+    "allow_self_approval": 1,
+    "allowed": "Stock User",
+    "condition": null,
+    "next_state": "CKKLT Đã ghi xuất",
+    "send_email_to_creator": 0,
+    "state": "CKKLT Đã xác nhận xuất",
+    "transition_tasks": null,
+    "workflow_builder_id": null
+   }
+  ],
+  "workflow_data": null,
+  "workflow_name": "CKKLT Xuất hàng",
   "workflow_state_field": "workflow_state"
  }
 ]

@@ -1,6 +1,6 @@
 # Truy vết — sinh tự động bởi `scripts/5_KiemTra/kiem_truy_vet.py` (không sửa tay)
 
-Khối đã phân rã: K1, K2, K3, K4, K5, K6, K7, K8, K9, K10 · chưa: — · giấy tờ 73 · yêu cầu con 14 · DocType trong mã nguồn 985
+Khối đã phân rã: K1, K2, K3, K4, K5, K6, K7, K8, K9, K10 · chưa: — · giấy tờ 73 · yêu cầu con 14 · DocType trong mã nguồn 987
 
 **Kết quả: 0 lỗi, 0 cảnh báo.**
 

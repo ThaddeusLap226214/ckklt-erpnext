@@ -9,13 +9,6 @@
  {
   "docstatus": 0,
   "doctype": "Workflow Action Master",
-  "modified": "2026-12-04 11:17:45.502600",
-  "name": "CKKLT Duyệt (đơn thường)",
-  "workflow_action_name": "CKKLT Duyệt (đơn thường)"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow Action Master",
   "modified": "2026-12-04 11:17:45.567643",
   "name": "CKKLT Giám đốc duyệt",
   "workflow_action_name": "CKKLT Giám đốc duyệt"
@@ -26,5 +19,47 @@
   "modified": "2026-12-04 11:17:45.619213",
   "name": "CKKLT Trả lại kinh doanh",
   "workflow_action_name": "CKKLT Trả lại kinh doanh"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 15:34:21.428668",
+  "name": "CKKLT Chưa đủ điều kiện, trả kinh doanh",
+  "workflow_action_name": "CKKLT Chưa đủ điều kiện, trả kinh doanh"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 15:34:21.457311",
+  "name": "CKKLT Gửi yêu cầu xuất",
+  "workflow_action_name": "CKKLT Gửi yêu cầu xuất"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 15:34:21.512962",
+  "name": "CKKLT Ghi xuất kho",
+  "workflow_action_name": "CKKLT Ghi xuất kho"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 15:34:21.534643",
+  "name": "CKKLT Xác nhận đủ điều kiện xuất",
+  "workflow_action_name": "CKKLT Xác nhận đủ điều kiện xuất"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 15:34:21.556660",
+  "name": "CKKLT Giám đốc duyệt xuất ngoại lệ",
+  "workflow_action_name": "CKKLT Giám đốc duyệt xuất ngoại lệ"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 15:34:23.560457",
+  "name": "CKKLT Gửi khách",
+  "workflow_action_name": "CKKLT Gửi khách"
  }
 ]

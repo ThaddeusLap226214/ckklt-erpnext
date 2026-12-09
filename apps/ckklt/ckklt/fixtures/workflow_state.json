@@ -25,5 +25,41 @@
   "name": "CKKLT Đã duyệt",
   "style": "Success",
   "workflow_state_name": "CKKLT Đã duyệt"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-09 15:34:21.280199",
+  "name": "CKKLT Phiếu nháp",
+  "style": "Warning",
+  "workflow_state_name": "CKKLT Phiếu nháp"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-09 15:34:21.317422",
+  "name": "CKKLT Chờ kế toán xác nhận",
+  "style": "Primary",
+  "workflow_state_name": "CKKLT Chờ kế toán xác nhận"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-09 15:34:21.361153",
+  "name": "CKKLT Đã xác nhận xuất",
+  "style": "Info",
+  "workflow_state_name": "CKKLT Đã xác nhận xuất"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-09 15:34:21.399879",
+  "name": "CKKLT Đã ghi xuất",
+  "style": "Success",
+  "workflow_state_name": "CKKLT Đã ghi xuất"
  }
 ]

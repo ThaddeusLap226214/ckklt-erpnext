@@ -1,13 +1,13 @@
 """Dữ liệu nền (master data) của xưởng tủ locker CKKLT — SỐ MỚI (bản 04/12/2026).
 
 Nguồn từng số (mỗi số chỉ một trong hai nhãn):
-  [SP]  docs/KienTrucHeThong/1_KhaoSat/BucTranh_DoanhNghiep/SanPham_ChiTiet.md   (7 mẫu, giá, 22,57 kg thép)
-  [NL]  docs/KienTrucHeThong/1_KhaoSat/BucTranh_DoanhNghiep/NguonLuc_ChiTiet.md  (19 máy, khấu hao, phút/tủ, lương)
-  [K7]  docs/KienTrucHeThong/6_Module/K7_SanPham_GiaThanh_Lai.md (mục 2 C2: chi phí tháng 1.148,9 tr; mục 6: H1 phương án C)
+  [SP]  docs/1-ho-so-doanh-nghiep/BucTranh_DoanhNghiep/SanPham_ChiTiet.md   (7 mẫu, giá, 22,57 kg thép)
+  [NL]  docs/1-ho-so-doanh-nghiep/BucTranh_DoanhNghiep/NguonLuc_ChiTiet.md  (19 máy, khấu hao, phút/tủ, lương)
+  [K7]  docs/3-module/K7-san-pham-gia-thanh-lai/thiet-ke.md (mục 2 C2: chi phí tháng 1.148,9 tr; mục 6: H1 phương án C)
   [VT]  scripts/2_MoHinh_DoanhNghiep/ketqua/kq_80-20_6N-2K.md (bảng vật tư 6N, đơn giá từng món)
   [CT]  docs/KienTrucHeThong/_cu/1_HienTrang_truoc-26-10/ChiTiet/02_SanPham_LOCKER-6N.md (khối lượng từng chi tiết: cánh 0,558 kg, 65 nếp)
 Nhãn: "Giả định Gn" = nhóm tự đặt (căn cứ ở NguonThamKhao.md mục B). "Giả định D1…" = giả định MỚI của bước dựng 04/12
-(ghi ở docs/BAO-CAO-MoiTruong-DuLieuNen-04-12.md mục "Giả định mới").
+(ghi ở docs/4-trien-khai/BAO-CAO-MoiTruong-DuLieuNen-04-12.md mục "Giả định mới").
 """
 
 CONG_TY = {"ten": "Cơ khí Kim loại tấm", "viet_tat": "CKKLT", "tien_te": "VND", "quoc_gia": "Vietnam"}

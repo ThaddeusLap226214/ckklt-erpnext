@@ -4,7 +4,7 @@ import sys
 from xml.sax.saxutils import escape
 
 sys.stdout.reconfigure(encoding='utf-8')
-OUT = r'D:\N4-HK1\Cơ sở Hệ thống thông tin\Project\docs\KienTrucHeThong\7_Frappe\hinh'
+OUT = r'D:\N4-HK1\Cơ sở Hệ thống thông tin\Project\docs\tham-khao\frappe\hinh'
 TEN = 'Frappe_1_TongThe'
 W, H = 1600, 1075
 SANS = "Segoe UI, Arial, sans-serif"

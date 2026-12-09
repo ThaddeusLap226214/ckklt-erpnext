@@ -1,4 +1,4 @@
-"""Chạy trọn luồng MVP "đơn gấp 100 tủ LOCKER-6N" trên ERPNext qua REST API (xem docs/KICH-BAN-DEMO.md).
+"""Chạy trọn luồng MVP "đơn gấp 100 tủ LOCKER-6N" trên ERPNext qua REST API (xem docs/4-trien-khai/KICH-BAN-DEMO.md).
 
 Báo giá đơn gấp (kinh doanh) -> giám đốc duyệt (Workflow) -> Sales Order + Project -> Production Plan ->
 Material Request -> Purchase Order -> Purchase Receipt -> Work Order (cụm thân, cánh, tủ) -> Job Card ->

@@ -8,7 +8,7 @@ import markdown
 from pypdf import PdfWriter
 
 sys.stdout.reconfigure(encoding='utf-8')
-DIR = r'D:\N4-HK1\Cơ sở Hệ thống thông tin\Project\docs\KienTrucHeThong\7_Frappe'
+DIR = r'D:\N4-HK1\Cơ sở Hệ thống thông tin\Project\docs\tham-khao\frappe'
 MD = os.path.join(DIR, 'BaoCao_KienTruc_Frappe_3SoDo.md')
 OUT = os.path.join(DIR, 'BaoCao_KienTruc_Frappe_3SoDo.pdf')
 TAM = os.path.join(DIR, '_tam')

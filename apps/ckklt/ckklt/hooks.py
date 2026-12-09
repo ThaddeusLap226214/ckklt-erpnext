@@ -279,7 +279,7 @@ fixtures = [
 ]
 
 
-# Mở rộng ERPNext không sửa mã gốc (đọc docs/03-anh-xa-doctype.md)
+# Mở rộng ERPNext không sửa mã gốc (đọc docs/4-trien-khai/03-anh-xa-doctype.md)
 doctype_js = {"Quotation": "public/js/quotation.js"}
 
 doc_events = {

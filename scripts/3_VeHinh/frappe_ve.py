@@ -2,7 +2,7 @@ import os
 import subprocess
 from xml.sax.saxutils import escape
 
-OUT = r'D:\N4-HK1\Cơ sở Hệ thống thông tin\Project\docs\KienTrucHeThong\7_Frappe\hinh'
+OUT = r'D:\N4-HK1\Cơ sở Hệ thống thông tin\Project\docs\tham-khao\frappe\hinh'
 SANS = "Segoe UI, Arial, sans-serif"
 MONO = "Consolas, monospace"
 EDGE = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'

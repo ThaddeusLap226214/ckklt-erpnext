@@ -35,13 +35,13 @@ Bật / tắt, lỗi hay gặp: [dev/README.md](dev/README.md).
 | Cần | Mở |
 |---|---|
 | Cài, bật, tắt hệ thống | [dev/README.md](dev/README.md) |
-| Doanh nghiệp, vấn đề, nhu cầu, kiến trúc 10 khối | [docs/KienTrucHeThong/README.md](docs/KienTrucHeThong/README.md) |
-| Thiết kế một module: nghiệp vụ → tin học hóa → DocType | [docs/KienTrucHeThong/6_Module/](docs/KienTrucHeThong/6_Module/) |
-| Dữ liệu nền đã nạp, giá thành 6N đo được | [docs/BAO-CAO-MoiTruong-DuLieuNen-04-12.md](docs/BAO-CAO-MoiTruong-DuLieuNen-04-12.md) |
-| Luồng MVP đơn gấp 100 tủ 6N: kết quả, số lãi dự kiến / thực | [docs/BAO-CAO-LuongMVP.md](docs/BAO-CAO-LuongMVP.md) |
-| Nghiệp vụ → DocType → cấu hình → đổi nghiệp vụ thì sửa ở đâu | [docs/03-anh-xa-doctype.md](docs/03-anh-xa-doctype.md) |
-| Kịch bản bấm demo ~10 phút | [docs/KICH-BAN-DEMO.md](docs/KICH-BAN-DEMO.md) |
-| Từng thao tác đã chạy trên ERPNext | [docs/NhatKy_ThucHien.md](docs/NhatKy_ThucHien.md) |
+| Doanh nghiệp, vấn đề, nhu cầu, kiến trúc 10 khối | [docs/README.md](docs/README.md) |
+| Thiết kế một module: nghiệp vụ → tin học hóa → DocType | [docs/3-module/](docs/3-module/) |
+| Dữ liệu nền đã nạp, giá thành 6N đo được | [docs/4-trien-khai/BAO-CAO-MoiTruong-DuLieuNen-04-12.md](docs/4-trien-khai/BAO-CAO-MoiTruong-DuLieuNen-04-12.md) |
+| Luồng MVP đơn gấp 100 tủ 6N: kết quả, số lãi dự kiến / thực | [docs/4-trien-khai/BAO-CAO-LuongMVP.md](docs/4-trien-khai/BAO-CAO-LuongMVP.md) |
+| Nghiệp vụ → DocType → cấu hình → đổi nghiệp vụ thì sửa ở đâu | [docs/4-trien-khai/03-anh-xa-doctype.md](docs/4-trien-khai/03-anh-xa-doctype.md) |
+| Kịch bản bấm demo ~10 phút | [docs/4-trien-khai/KICH-BAN-DEMO.md](docs/4-trien-khai/KICH-BAN-DEMO.md) |
+| Từng thao tác đã chạy trên ERPNext | [docs/4-trien-khai/NhatKy_ThucHien.md](docs/4-trien-khai/NhatKy_ThucHien.md) |
 | Phân hệ tra cứu tài liệu (K10 — RAG) | [rag/HUONG-DAN.md](rag/HUONG-DAN.md) |
 | Script nạp dữ liệu, mô hình số liệu, vẽ sơ đồ | [scripts/README.md](scripts/README.md) |
 | Quy tắc chung của nhóm | [CLAUDE.md](CLAUDE.md) |

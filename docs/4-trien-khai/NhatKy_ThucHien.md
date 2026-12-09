@@ -162,3 +162,26 @@ Nhánh `feat/trien-khai-k1-k2`. Chạy từ `scripts/1_ERPNext/trien_khai/` (m�
 | 8 | `[API]` | Sửa kịch bản cũ theo tên hành động mới | Sửa `cau_hinh_ckklt.py`, `chay_luong_mvp.py` | "CKKLT Duyệt (đơn thường)" → "CKKLT Gửi khách" |
 
 Khôi phục: dữ liệu nằm trong volume Docker; trạng thái chạy nghiệm thu ở `scripts/1_ERPNext/trien_khai/k1_nghiem_thu_trang_thai.json` (đã đưa vào `.gitignore`). Dựng lại từ site sạch: `cau_hinh_ckklt.py` → `k1_cau_hinh.py` → `k1_du_lieu.py` → `k1_nghiem_thu.py`. Không dùng `down -v`.
+
+## 09/12/2026 — Triển khai K2 (Kế hoạch và sản xuất)
+
+Nhánh `feat/trien-khai-k1-k2`. Chạy từ `scripts/1_ERPNext/trien_khai/` (mật khẩu đọc từ `dev/.env` trong script, không ghi ra). Chi tiết kết quả: `docs/3-module/K2-ke-hoach-san-xuat/trien-khai.md`.
+
+| # | Nơi | Thao tác | Lệnh / API | Thay đổi gì → dữ liệu ở đâu |
+|---|---|---|---|---|
+| 1 | `[Windows]` | Bỏ hai hook gắn dự án cho lệnh | Sửa `apps/ckklt/ckklt/hooks.py` (gỡ `Stock Entry.validate`, `Work Order.validate`), `git rm` `kho.py` | Lệnh cụm và phiếu lĩnh không còn tự gắn `project` (K7: lãi thực lấy vật tư qua giá vốn xuất kho) |
+| 2 | `[API]` | Giờ làm việc trạm theo giờ hiệu dụng | `python -X utf8 scripts/1_ERPNext/trien_khai/k2_du_lieu.py` | 10 `Workstation`: một khung 07:30 → 14:01 (391 phút), trạm có ca 2 đến 18:24:30 (654,5 phút) |
+| 3 | `[API]` | Chia lô theo ngày, công đoạn sửa, thiết lập sản xuất | cùng script | 10 `Operation` bật `create_job_card_based_on_batch_size` · mới `Operation` "Mài và sơn lại" · `Manufacturing Settings` (30 ngày, không tăng ca tự xếp, không bắt giờ) · `Company.default_operating_cost_account` · `Property Setter` `Work Order.update_consumed_material_cost_in_project` = 0 |
+| 4 | `[API]` | Vật tư và BOM cho K2 | cùng script | Item `NVL-SUOTTREO`, `THAN-02…06`, `CANH-02…06` · BOM mới: 4N, 3N, 6V, 1T, 2K (3 cấp, phút nhân lô) · BOM 6N bản `BOM-*-002` có lô (giá thành 1.487.544, không đổi) |
+| 5 | `[API]` | Vai trò, quyền, user | cùng script | Role "CKKLT Tổ trưởng" · Custom DocPerm Job Card / Work Order / Workstation / Downtime Entry (hàm Permission Manager chép cả quyền chuẩn) · user `totruong@ckklt.local` |
+| 6 | `[API]` | Báo cáo lưu sẵn và thông báo | cùng script | Report Builder "CKKLT Việc ngày theo trạm", "CKKLT Giao ca - việc dở" · Notification "CKKLT Kế hoạch sản xuất đã nộp" |
+| 7 | `[Windows]` | Viết mã app | Tạo `apps/ckklt/ckklt/ckklt/report/ckklt_tủ_thiếu_cho_đơn/`, `.../ckklt_năng_lực_còn_trống_theo_tuần/`, `apps/ckklt/ckklt/san_xuat.py` (mixin), thêm `extend_doctype_class` vào `hooks.py` | 2 Script Report chuẩn; mixin xếp lịch Job Card theo giờ của lô |
+| 8 | `[Container]` | Đồng bộ báo cáo chuẩn vào site | `bench --site ckklt.localhost reload-doc ckklt report <tên thư mục>` | 2 `Report` `is_standard` = Yes, module CKKLT |
+| 9 | `[API]` | Sai sót: ERPNext xếp lịch mỗi Job Card theo giờ cả lệnh | Quan sát `Job Card` của `MFG-WO-2026-00010` (thân 2K 63 tủ, 6 lô) | `time_required` mỗi thẻ bằng cả lệnh (1.008 thay 176 phút), MIG xếp tới 04/12. Hủy 3 lệnh thử `MFG-WO-2026-00009…11`, thêm mixin (bước 7), tạo lại |
+| 10 | `[API]` | Sai sót: tổ trưởng Submit Job Card báo 403 | `PUT Job Card` docstatus 1 bằng `totruong@` | `wo.save()` cần quyền Work Order write + submit: thêm hai quyền (script bước 5) |
+| 11 | `[API]` | Sai sót: nhập kho Manufacture báo "Account is required" | Submit `Stock Entry` Manufacture thân 6N | Thẻ không ghi giờ → dòng chi phí định mức cần tài khoản: đặt `Company.default_operating_cost_account` (script bước 3) |
+| 12 | `[API]` | Nghiệm thu 3 kịch bản + kiểm phụ bằng user thật | `K2_KHO_THU="Kho thử K2 lần 4"; python -X utf8 scripts/1_ERPNext/trien_khai/k2_nghiem_thu.py` | 52 mục, 51 khớp, 1 lệch có chủ ý (phôi 22,2 kg vs 22,573 kg). Kho `Kho thử K2 lần 4`; tồn đầu `MAT-STE-2026-00038`; đơn `SAL-ORD-2026-00019…21`; kế hoạch `MFG-PP-2026-00037…44`; lệnh `MFG-WO-2026-00036…42`; phiếu `MAT-STE-2026-00039…46`; `DT-00001/2`; nhân viên thử "Thợ máy chấn (K2 thử)" |
+| 13 | `[API]` | Dọn chứng từ thử các đợt trước | `frappe.client.cancel` các kế hoạch, lệnh, đơn của đợt 1–3 không có phiếu kho; xóa 3 kế hoạch nháp | Hủy (docstatus 2). **Không hủy được** phiếu kho, lệnh có phiếu kho và vật tư thử của đợt 1–3 (`NegativeStockError` do phiếu MVP sau đó dùng chung kho dở dang): còn lại ở kho "Kho thử K2", "Kho thử K2 lần 2", "Kho thử K2 lần 3", không ảnh hưởng "Kho thành phẩm" của K1 |
+| 14 | `[API]` | Dựng kho demo cho màn hình chụp | `python -X utf8 scripts/1_ERPNext/trien_khai/k2_nghiem_thu.py demo` | Kho "Kho thử K2 demo": tồn đầu `MAT-STE-2026-00047`, `SAL-ORD-2026-00022/23`; kế hoạch demo đã hủy sau khi thử (lệnh `demo` lập lại khi cần) |
+
+Khôi phục: dữ liệu ở volume Docker (đã sao lưu site trước khi làm, do Claude chính). Dựng lại từ site sạch: `nap_du_lieu.py` → `cau_hinh_ckklt.py` → `k2_du_lieu.py` → `k2_nghiem_thu.py`; sau khi Claude chính xuất fixtures thì `bench migrate` đưa phần cấu hình vào. Trạng thái nghiệm thu: `k2_nghiem_thu_trang_thai.json` (đã đưa vào `.gitignore`).

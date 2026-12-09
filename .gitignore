@@ -45,3 +45,4 @@ rag/.env
 
 # Trạng thái chạy nghiệm thu K1 (tên chứng từ riêng từng site)
 scripts/1_ERPNext/trien_khai/k1_nghiem_thu_trang_thai.json
+scripts/1_ERPNext/trien_khai/k2_nghiem_thu_trang_thai.json

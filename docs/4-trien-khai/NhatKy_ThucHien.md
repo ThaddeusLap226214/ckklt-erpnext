@@ -279,3 +279,18 @@ Nhánh `feat/trien-khai-k4-k3-k7`. Chạy từ `scripts/1_ERPNext/trien_khai/`. 
 | 5 | `[API]` | Sai sót: kỳ vọng "mọi dòng hóa đơn có phiếu giao" | Báo cáo hóa đơn bán | `ACC-SINV-2026-00006` (K1) và `…00007` (K7) lập từ Đơn bán nên không gắn phiếu giao; sửa kiểm: cột phiếu giao khớp với chứng từ |
 
 Khôi phục: dữ liệu trong volume Docker; trạng thái chạy dở ở `k9_nghiem_thu_trang_thai.json` (trong `.gitignore`; script tự xóa ô thử còn sót ở lần chạy sau). Dựng lại từ site sạch: `k3_cau_hinh.py` (có `ckklt_ma_misa`) → `k9_cau_hinh.py` → `k9_du_lieu.py` → `k9_nghiem_thu.py`. Cần xuất fixtures (Custom Field, Custom DocPerm, Report).
+
+## 09/12/2026 — Triển khai K8 (Báo cáo)
+
+Nhánh `feat/trien-khai-k4-k3-k7`. Chạy từ `scripts/1_ERPNext/trien_khai/`. Chi tiết: `docs/3-module/K8-bao-cao/trien-khai.md`. K8 chỉ đọc, không ghi chứng từ.
+
+| # | Nơi | Thao tác | Lệnh / API | Thay đổi gì → dữ liệu ở đâu |
+|---|---|---|---|---|
+| 1 | `[API]` | Cấu hình đi vào fixtures | `python -X utf8 scripts/1_ERPNext/trien_khai/k8_cau_hinh.py` | 10 Custom Report (bộ lọc lưu sẵn cho báo cáo có sẵn) · Query Report "CKKLT NCC giao trễ" · Report Builder "CKKLT Bảo hành" · 10 Number Card · 2 Dashboard Chart · 2 Dashboard · 3 Workspace (Họp tuần, Họp tháng, Tổng kết quý) · Custom DocPerm `Warranty Claim` / `Sales Manager` |
+| 2 | `[API]` | Nghiệm thu bằng user thật | `python -X utf8 scripts/1_ERPNext/trien_khai/k8_nghiem_thu.py` | 65/65 khớp → `k8_nghiem_thu_ket_qua.json`. Chỉ đọc, không tạo chứng từ |
+| 3 | `[API]` | Sai sót: Workspace gắn module CKKLT bị 403 | `get_desktop_page` bằng 4 user mẫu | Frappe chỉ cho workspace của module mà user có DocType đọc được; đặt `module` trống trên 3 Workspace |
+| 4 | `[API]` | Sai sót: tuổi nợ tính từ hôm nay | `query_report.run` công nợ ngày 23/11 | Bộ lọc `age_as_on` thiếu → mặc định Today; thêm `age_as_on = Report Date` vào bộ lọc lưu sẵn; kiểm lại 23/11 khớp sổ cái |
+| 5 | `[API]` | Sai sót: nhóm theo tài khoản + lọc tài khoản bị chặn; thiếu quyền đọc bảo hành | `general_ledger`; `k8_cau_hinh.py` | Đổi sang "Group by Voucher (Consolidated)"; thêm quyền đọc `Warranty Claim` cho `Sales Manager` (thẻ bảo hành báo thiếu quyền với `giamdoc@`) |
+| 6 | `[API]` | Sai sót: kiểm cột giờ dừng | `downtime_analysis` | Báo cáo đã đổi phút ra giờ (680 phút → 11,33); sửa kỳ vọng, bỏ ghi chú "lỗi nhãn" viết nhầm |
+
+Khôi phục: dữ liệu trong volume Docker; không có trạng thái dở. Dựng lại từ site sạch: `k8_cau_hinh.py` sau K1–K7 (cần các báo cáo của K2, K3, K5, K7 để gom vào Workspace). Gỡ: xóa 3 Workspace, 2 Dashboard, 2 Dashboard Chart, 10 Number Card, 12 Report CKKLT, từng cái một. Cần xuất fixtures (Report, Number Card, Dashboard, Dashboard Chart, Workspace, Custom DocPerm).

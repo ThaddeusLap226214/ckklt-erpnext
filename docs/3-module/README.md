@@ -24,6 +24,10 @@ quy trình đối tác Frappe có UAT (kiểm thử chấp nhận) trước khi 
 **Mức xây (thứ tự ưu tiên, quy tắc cứng 1 trong `Project/CLAUDE.md`):** `Có sẵn` (DocType có sẵn, chỉ nhập dữ liệu / chọn tùy chọn) ·
 `Thêm trường` (Custom Field, Property Setter) · `Cấu hình` (Workflow, Notification, quyền, báo cáo, Client/Server Script) · `Code` (mã Python trong app `ckklt`).
 
+**Cổng "sát thực tế, demo được" (Lập dặn 09/12)** — áp ở bước 3–5: mỗi việc con neo vào **một ngày cụ thể trong kịch bản tháng 11**
+(ai làm, giờ nào, giấy gì — cột "KB" trong `BoChungTu.md` mục 2) và được đánh dấu **Demo** (chạy trên giao diện khi bảo vệ) hoặc **Trình bày** (chỉ nói, ví dụ việc hằng năm).
+Ở bước ③: đi đúng luồng màn hình có sẵn của ERPNext (nút "Tạo →" sinh chứng từ sau), không thêm bước nhập tay mà người thật không làm; mỗi việc demo ≤ 1–2 màn hình.
+
 ## 2. Ba lớp gác chống sinh nội dung không kiểm soát
 
 1. **Truy vết (kiểm bằng máy):** `python -X utf8 scripts/5_KiemTra/kiem_truy_vet.py` — mã giấy tờ có thật, yêu cầu con có thật,

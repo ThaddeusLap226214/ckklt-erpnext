@@ -443,9 +443,10 @@ def kb2(adm, kho_, kt, qd):
                                                                    "print_format": "CKKLT 01-VT Phiếu nhập kho"})["message"]["html"]
     so(kb, "Mẫu 01-VT ra đủ tiêu đề, NCC, 5.702", True, all(s in html for s in ("PHIẾU NHẬP KHO (01-VT)", "NCC Thép tấm A", "5,702")), pr)
     # mã MISA duy nhất
+    ma_cu = kho_.lay("Item", KHOA).get("ckklt_ma_misa") or ""  # trả lại mã cũ: để trống thì Excel xuất vật tư (K9) có dòng thiếu mã MISA
     kho_._goi("PUT", f"/api/resource/Item/{KHOA}", {"ckklt_ma_misa": "K3-THU-MISA"})
     chan, _ = bi_chan(lambda: kho_._goi("PUT", "/api/resource/Item/NVL-BANLE", {"ckklt_ma_misa": "K3-THU-MISA"}))
-    kho_._goi("PUT", f"/api/resource/Item/{KHOA}", {"ckklt_ma_misa": ""})
+    kho_._goi("PUT", f"/api/resource/Item/{KHOA}", {"ckklt_ma_misa": ma_cu})
     so(kb, "Mã MISA trùng giữa hai vật tư bị chặn (thủ kho nhập, Item Manager)", True, chan, f"{KHOA}, NVL-BANLE")
 
 

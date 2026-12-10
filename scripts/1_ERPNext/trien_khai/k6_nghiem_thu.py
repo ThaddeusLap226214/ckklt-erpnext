@@ -168,7 +168,8 @@ def attendance(adm, ma, ngay):
 
 
 def ts_cua(adm, ma):
-    return adm.danh_sach("Timesheet", loc=[["employee", "=", ma], ["docstatus", "=", 1]], truong=["name", "total_costing_amount", "total_hours"])
+    # chỉ Timesheet đến 30/11: sau đó luồng trọn (luong_tron.py) chấm tăng ca tháng 12 cho cùng người
+    return adm.danh_sach("Timesheet", loc=[["employee", "=", ma], ["docstatus", "=", 1], ["start_date", "<=", "2026-11-30"]], truong=["name", "total_costing_amount", "total_hours"])
 
 
 # ---------------------------------------------------------------- 0

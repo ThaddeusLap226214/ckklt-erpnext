@@ -45,7 +45,7 @@ def khop_tu_khoa(tra_loi_text: str, tu_khoa: str) -> bool:
 
 
 def cham(nhan: str) -> None:
-    with open(FILE_CAU_HOI, encoding="utf-8", newline="") as f:
+    with open(FILE_CAU_HOI, encoding="utf-8-sig", newline="") as f:
         danh_sach = list(csv.DictReader(f))
     quyen = {r["ten_file"]: {q.lower() for q in tach_vai_tro(r["vai_tro_duoc_xem"])} for r in doc_danh_muc()}
     ket_qua = []

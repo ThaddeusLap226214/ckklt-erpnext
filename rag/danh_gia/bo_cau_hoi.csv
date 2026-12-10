@@ -39,7 +39,7 @@
 38,N,Cáp thép hoặc xích nâng phải kiểm tra những dấu hiệu hư hỏng nào?,Tat ca,"KHÔNG TÌM THẤY (QCVN 07 không liệt kê dấu hiệu hư hỏng cáp, xích; đổi loại 10/12)",,,khong_co_thong_tin,,
 39,N,Nồng độ pha chế (phần trăm) của dung dịch tẩy dầu trong bể xưởng là bao nhiêu?,Tat ca,"KHÔNG TÌM THẤY (SOP tẩy dầu chỉ có thời gian ngâm; SDS chỉ ghi thành phần chất thô, không có nồng độ bể)",,,khong_co_thong_tin,,
 40,N,Quy trình pha chế hóa chất bể phosphat gồm những bước nào?,Tat ca,"KHÔNG TÌM THẤY (SOP-07 chỉ có quy trình nhúng, không có bước pha chế)",,,khong_co_thong_tin,,
-41,Q,"Theo manual máy chấn thủy lực BP-3305CNC, có được đặt tay vào vùng khuôn không?",Sales User,KHÔNG TÌM THẤY (Kinh doanh không có quyền xem manual máy),,,ngoai_quyen,,
+41,Q,"Theo manual máy chấn thủy lực BP-3305CNC, áp suất thủy lực tối đa của máy là bao nhiêu?",Sales User,KHÔNG TÌM THẤY (Kinh doanh không có quyền xem manual máy),,,ngoai_quyen,,
 42,Q,Kích thước phôi phẳng của cánh cửa C01 tủ LOCKER-6N là bao nhiêu?,Sales User,KHÔNG TÌM THẤY (bản vẽ và thông số chỉ cho Quản đốc / Tổ trưởng),,,ngoai_quyen,,
 43,Q,"Lực chấn tiêu chuẩn của máy chấn CNC cho tôn dày 0,6 mm là bao nhiêu?",Stock User,KHÔNG TÌM THẤY (SOP chấn chỉ cho Quản đốc / Tổ trưởng),,,ngoai_quyen,,
 44,Q,Máy đột CNC cần kiểm tra những gì trước khi chạy?,Sales User,KHÔNG TÌM THẤY (SOP đột chỉ cho Quản đốc / Tổ trưởng),,,ngoai_quyen,,

@@ -96,7 +96,38 @@ def _vector_da_co(cac_khoa: list[str]) -> dict[str, list[float]]:
     return co_san
 
 
-def _nap_mot_tai_lieu(ten: str) -> tuple[int, int]:
+def nap_tu_bo_dem_may(duong_dan: str = "du_lieu/cache_vector.json") -> dict:
+    """Chạy một lần (bench execute): nạp các tài liệu Chưa nạp / Lỗi bằng vector đã tạo khi nạp trên máy.
+
+    Không gọi Gemini: tài liệu nào có đoạn không khớp khóa bộ đệm thì để nguyên trạng thái và báo ra.
+    """
+    _them_duong_dan_rag()
+    from rag_core import cau_hinh
+
+    tep = Path(duong_dan)
+    if not tep.is_absolute():
+        tep = cau_hinh.THU_MUC_RAG / tep
+    bo_dem = json.loads(tep.read_text(encoding="utf-8"))
+    ket_qua = {"xong": [], "thieu_vector": {}, "loi": {}}
+    for ten in frappe.get_all("Tai Lieu Xuong", filters={"trang_thai_nap": ["in", ["Chưa nạp", "Lỗi"]]}, pluck="name"):
+        tep_tl = frappe.db.get_value("Tai Lieu Xuong", ten, "tep_tai_lieu") or ""
+        if Path(tep_tl).suffix.lower() not in (".pdf", ".docx"):
+            continue
+        try:
+            so_doan, thieu = _nap_mot_tai_lieu(ten, bo_dem_ngoai=bo_dem)
+            if thieu:
+                ket_qua["thieu_vector"][ten] = thieu
+                continue
+            _ghi_trang_thai(ten, "Xong", f"{so_doan} đoạn: lấy từ bộ đệm khi nạp trên máy, 0 đoạn gọi Gemini", so_doan)
+            ket_qua["xong"].append(ten)
+        except Exception as e:
+            frappe.db.rollback()
+            ket_qua["loi"][ten] = f"{type(e).__name__}: {e}"
+    print(json.dumps({k: (len(v) if k == "xong" else v) for k, v in ket_qua.items()}, ensure_ascii=False, indent=1))
+    return ket_qua
+
+
+def _nap_mot_tai_lieu(ten: str, bo_dem_ngoai: dict | None = None) -> tuple[int, int]:
     _them_duong_dan_rag()
     from rag_core import nap
 
@@ -113,6 +144,14 @@ def _nap_mot_tai_lieu(ten: str) -> tuple[int, int]:
 
     vector = _vector_da_co([d["khoa_cache"] for d in doan])
     can_tao = [i for i, d in enumerate(doan) if d["khoa_cache"] not in vector]
+    if bo_dem_ngoai is not None:
+        for i in can_tao:
+            if doan[i]["khoa_cache"] in bo_dem_ngoai:
+                vector[doan[i]["khoa_cache"]] = bo_dem_ngoai[doan[i]["khoa_cache"]]
+        thieu = [i for i in can_tao if doan[i]["khoa_cache"] not in vector]
+        if thieu:
+            return len(doan), len(thieu)
+        can_tao = []
     if can_tao:
         khoa = _khoa_gemini()
         for bat_dau in range(0, len(can_tao), KHUC_EMBEDDING):

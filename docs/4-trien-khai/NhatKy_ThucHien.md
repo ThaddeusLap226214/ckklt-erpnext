@@ -390,3 +390,13 @@ Nhánh `feat/trien-khai-k4-k3-k7`. Không đụng `rag/`, DocType K10. Chi tiế
 | 4 | `[Container]` | Xuất fixtures | `bench --site ckklt.localhost export-fixtures --app ckklt` | Diff chỉ gồm 2 Custom Field mới và 3 Report K9 (không có thay đổi lạ). Gỡ: `git revert e21a6c2` |
 | 5 | `[API]` | Kiểm demo Phần A bước 4 bằng `ketoan@` | script tạm ngoài repo (scratchpad) | Báo cáo 07–10/12: 2 dòng, thuế 22.478.400; điền số `DEMO-0001` → 0 dòng; dọn lại → 2 dòng (đã xóa ô). Chỉ đọc cộng ghi-xóa ô thử |
 
+
+## 10/12/2026 tối — K10: nạp vào ERPNext bằng vector đã tạo trên máy (không gọi Gemini)
+
+| # | Loại | Việc | Lệnh / API | Thay đổi gì, ở đâu |
+|---|---|---|---|---|
+| 1 | `[Docker]` | Bật lại môi trường | Docker Desktop + `docker compose up -d` | Không đổi dữ liệu |
+| 2 | `[bench]` | Nạp tài liệu Chưa nạp / Lỗi từ `rag/du_lieu/cache_vector.json` (648 vector, nạp trên máy chiều 10/12) | `bench --site ckklt.localhost execute ckklt.rag_nap.nap_tu_bo_dem_may` | 22 tài liệu → Xong. `Tai Lieu Xuong`: Xong 41 (558 đoạn), Lỗi 3, Chưa nạp 1 (không phải PDF/DOCX). `Doan Tai Lieu` 574 đoạn, đủ vector. 0 lần gọi Gemini |
+| 3 | — | 3 tài liệu thiếu 43 vector (khóa bộ đệm đổi): SH-12010 3 (trang_nap đổi khi nghiệm thu), TT 25/2022 2, NĐ 44 VBHN 38 (tiêu đề rút ngắn → văn bản đem embedding đổi) | — | Để nguyên trạng thái Lỗi; nạp khi có hạn mức Gemini: `python -X utf8 nap_vao_erpnext.py --cho` trong `rag/` |
+
+Gỡ: hủy được bằng cách xóa `Doan Tai Lieu` của tài liệu đó (hoặc bấm Nạp lại). Không xóa dữ liệu nào khác.

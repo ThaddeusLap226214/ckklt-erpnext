@@ -761,6 +761,15 @@ def bc_dong(erp, ten, loc):
     return nhan, [{n: r[c] for n, c in zip(nhan, cot)} for r in k["result"] if isinstance(r, dict)]
 
 
+def bc_mua(erp, loc):
+    """Báo cáo hóa đơn mua có bộ lọc 'Hình thức mua' (mỗi file một loại): gộp cả hai để đối chiếu tổng."""
+    r = []
+    for ht in ("Qua kho", "Không qua kho"):
+        nhan, rows = bc_dong(erp, BC_MUA, {**loc, "hinh_thuc": ht})
+        r += rows
+    return nhan, r
+
+
 def luu_mau(ten, b):
     MAU.mkdir(parents=True, exist_ok=True)
     (MAU / ten).write_bytes(b)
@@ -778,7 +787,7 @@ def k9(adm):
     cua = [r for r in rows if r["Hóa đơn bán (nội bộ)"] == hd["name"]]
     buoc("K9", "ketoan@", hd["name"], "Hóa đơn bán: số dòng = số dòng hàng (tủ + phụ phí)", len(hd["items"]), len(cua), S)
     buoc("K9", "ketoan@", hd["name"], "Hóa đơn bán: Σ Thành tiền = net_total 224.784.000", round(hd["net_total"], 2), round(sum(so_hoc(r["Thành tiền"]) for r in cua), 2), S, dung_sai=1)
-    buoc("K9", "ketoan@", hd["name"], "Hóa đơn bán: Σ Thuế GTGT = 22.478.400", round(hd["total_taxes_and_charges"], 2), round(sum(so_hoc(r["Thuế GTGT"]) for r in cua), 2), S, dung_sai=len(cua))
+    buoc("K9", "ketoan@", hd["name"], "Hóa đơn bán: Σ Thuế GTGT = 22.478.400", round(hd["total_taxes_and_charges"], 2), round(sum(so_hoc(r["Tiền thuế GTGT"]) for r in cua), 2), S, dung_sai=len(cua))
     dau, dong_xl, b = tai_excel(kt, BC_BAN, loc)
     buoc("K9", "ketoan@", hd["name"], "Excel hóa đơn bán tải về: số dòng khớp báo cáo", len(rows), len(dong_xl), S)
     luu_mau("luong-tron-hoa-don-ban.xlsx", b)
@@ -826,7 +835,7 @@ def k9(adm):
 
     # --- hóa đơn mua (vật tư + xe thuê)
     loc = {**ky, "da_xuat": "Chỉ hóa đơn chưa xuất"}
-    nhan, rows = bc_dong(kt, BC_MUA, loc)
+    nhan, rows = bc_mua(kt, loc)
     hd_mua = [tt["pi"], tt["pi_xe"]]
     cua = [r for r in rows if r["Chứng từ nội bộ"] in hd_mua]
     pis = [adm.lay("Purchase Invoice", p) for p in hd_mua]
@@ -835,12 +844,12 @@ def k9(adm):
          round(sum(so_hoc(r["Thành tiền"]) for r in cua), 2), S, dung_sai=1)
     buoc("K9", "ketoan@", tt["pi_xe"], "Cước xe thuê xếp 'Không qua kho' (mẫu MISA mua hàng không qua kho)", True,
          any(r["Hình thức MISA"] == "Không qua kho" for r in cua if r["Chứng từ nội bộ"] == tt["pi_xe"]), S)
-    dau, dong_xl, b = tai_excel(kt, BC_MUA, loc)
+    dau, dong_xl, b = tai_excel(kt, BC_MUA, {**loc, "hinh_thuc": "Qua kho"})
     luu_mau("luong-tron-hoa-don-mua.xlsx", b)
     try:
         for p in hd_mua:
             adm._goi("PUT", f"/api/resource/Purchase%20Invoice/{urllib.parse.quote(p)}", {"ckklt_da_xuat_misa": N_GIAO})
-        _, r2 = bc_dong(kt, BC_MUA, loc)
+        _, r2 = bc_mua(kt, loc)
         buoc("K9", "ketoan@", ", ".join(hd_mua), "Chống xuất trùng: sau điền ô 'đã xuất', báo cáo không còn hóa đơn mua của đơn", 0,
              sum(1 for r in r2 if r["Chứng từ nội bộ"] in hd_mua), S)
     finally:

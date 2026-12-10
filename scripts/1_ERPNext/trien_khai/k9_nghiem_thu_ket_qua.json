@@ -1,7 +1,7 @@
 {
  "ngay": "2026-12-10",
- "tong": 46,
- "khop": 46,
+ "tong": 58,
+ "khop": 58,
  "ket_qua": [
   {
    "kb": "A",
@@ -209,6 +209,52 @@
   },
   {
    "kb": "B",
+   "muc": "(1) Mỗi dòng có mã khách hàng MISA, mã hàng MISA không trống",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "(1) Mã khách hàng MISA = ô Mã MISA của Customer",
+   "mong_doi": [
+    "KH-BENH-VIEN-D"
+   ],
+   "may_ra": [
+    "KH-BENH-VIEN-D"
+   ],
+   "chung_tu": "Bệnh viện D",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "(1) % thuế GTGT mọi dòng = thuế suất của hóa đơn (10)",
+   "mong_doi": [
+    10.0,
+    10.0
+   ],
+   "may_ra": [
+    10.0,
+    10.0
+   ],
+   "chung_tu": "ACC-SINV-2026-00007",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "(1) Mỗi dòng 'Kiêm phiếu xuất kho' = update_stock của hóa đơn",
+   "mong_doi": [
+    "Không"
+   ],
+   "may_ra": [
+    "Không"
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
    "muc": "(1) Có dòng phụ phí đơn gấp",
    "mong_doi": true,
    "may_ra": true,
@@ -233,7 +279,7 @@
   },
   {
    "kb": "B",
-   "muc": "(1) Tổng Thuế GTGT các dòng = total_taxes_and_charges (chia theo tỷ lệ thành tiền, làm tròn từng dòng)",
+   "muc": "(1) Tổng Tiền thuế GTGT các dòng = total_taxes_and_charges (chia theo tỷ lệ thành tiền, làm tròn từng dòng)",
    "mong_doi": 17982720.0,
    "may_ra": 17982720.0,
    "chung_tu": "",
@@ -331,7 +377,7 @@
   },
   {
    "kb": "C",
-   "muc": "Số hóa đơn mua tháng 11",
+   "muc": "Số hóa đơn mua tháng 11 (hai phần gộp lại)",
    "mong_doi": 3,
    "may_ra": 3,
    "chung_tu": "ACC-PINV-2026-00003, ACC-PINV-2026-00010, ACC-PINV-2026-00004",
@@ -355,7 +401,7 @@
   },
   {
    "kb": "C",
-   "muc": "Tổng Thuế GTGT = Σ total_taxes_and_charges",
+   "muc": "Tổng Tiền thuế GTGT = Σ total_taxes_and_charges",
    "mong_doi": 16075800.0,
    "may_ra": 16075800.0,
    "chung_tu": "",
@@ -379,9 +425,65 @@
   },
   {
    "kb": "C",
-   "muc": "Số dòng thiếu mã MISA",
+   "muc": "Số dòng thiếu mã hàng MISA",
    "mong_doi": 0,
    "may_ra": 0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Số dòng thiếu mã nhà cung cấp MISA",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "% thuế GTGT mỗi dòng = Σ rate các dòng thuế 'On Net Total' của hóa đơn (hóa đơn không có dòng thuế → 0)",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Tách Qua kho / Không qua kho: hai phần không trùng dòng",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Tách: mọi dòng ở phần Qua kho có 'Hình thức MISA' = Qua kho, phần kia = Không qua kho",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Tách: tổng Thành tiền hai phần = Σ net_total (không mất, không thừa)",
+   "mong_doi": 163958000.0,
+   "may_ra": 163958000.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Tách: số dòng hai phần = số dòng tổng",
+   "mong_doi": 3,
+   "may_ra": 3,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Phụ tùng sửa máy ACC-PINV-2026-00010 nằm ở phần Không qua kho",
+   "mong_doi": true,
+   "may_ra": true,
    "chung_tu": "",
    "khop": true
   },
@@ -395,21 +497,35 @@
   },
   {
    "kb": "C",
-   "muc": "Excel tải về: số dòng và cột",
+   "muc": "Excel Qua kho: số dòng và cột",
    "mong_doi": [
-    3,
-    15
+    2,
+    17
    ],
    "may_ra": [
-    3,
-    15
+    2,
+    17
    ],
    "chung_tu": "",
    "khop": true
   },
   {
    "kb": "C",
-   "muc": "Sau điền ô 'đã xuất': mở lại cùng kỳ → số dòng",
+   "muc": "Excel Không qua kho: số dòng và cột",
+   "mong_doi": [
+    1,
+    17
+   ],
+   "may_ra": [
+    1,
+    17
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C",
+   "muc": "Sau điền ô 'đã xuất': mở lại cùng kỳ → số dòng (cả hai phần)",
    "mong_doi": 0,
    "may_ra": 0,
    "chung_tu": "",
@@ -425,9 +541,15 @@
   },
   {
    "kb": "C",
-   "muc": "Kỳ 01–09/12: dòng cước xe thuê xếp 'Không qua kho' (mẫu MISA mua hàng không qua kho)",
-   "mong_doi": true,
-   "may_ra": true,
+   "muc": "Kỳ 01–09/12: dòng cước xe thuê chỉ ở phần 'Không qua kho'",
+   "mong_doi": [
+    true,
+    false
+   ],
+   "may_ra": [
+    true,
+    false
+   ],
    "chung_tu": "",
    "khop": true
   },
@@ -459,8 +581,9 @@
  "ghi_chu": [
   "Excel xuất vật tư tháng 11: 46 dòng, 8,301 byte, lưu mau/xuat-vat-tu-thang-11.xlsx",
   "ACC-SINV-2026-00007 do K7 lập từ Đơn bán (không từ phiếu giao) nên cột Phiếu giao trống ở 2/2 dòng; hóa đơn K1 lập từ phiếu giao thì cột này có (kiểm ở kỳ tháng 11 bên dưới)",
-  "Excel hóa đơn bán kỳ 01–09/12: 2 dòng, 5,826 byte",
+  "Excel hóa đơn bán kỳ 01–09/12: 2 dòng, 5,969 byte",
   "Hóa đơn lập từ Đơn bán, không gắn phiếu giao (cột Phiếu giao trống): ACC-SINV-2026-00006",
-  "Excel hóa đơn mua tháng 11: 3 dòng, 6,057 byte"
+  "Excel hóa đơn mua tháng 11 (Qua kho): 2 dòng, 5,978 byte",
+  "Excel hóa đơn mua tháng 11 (Không qua kho): 1 dòng, 5,890 byte"
  ]
 }

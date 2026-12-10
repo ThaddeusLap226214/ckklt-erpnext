@@ -84,6 +84,16 @@ def chay_bc(erp, ten, loc):
     return nhan, [{n: r[c] for n, c in zip(nhan, cot)} for r in kq["result"]]
 
 
+QUA_KHO, KHONG_QUA_KHO = "Qua kho", "Không qua kho"
+
+
+def chay_mua(erp, loc):
+    """Hóa đơn mua phải chọn 'Hình thức mua' (mỗi file một loại): trả (nhãn cột, dòng Qua kho, dòng Không qua kho)."""
+    nhan, qk = chay_bc(erp, BC_MUA, {**loc, "hinh_thuc": QUA_KHO})
+    _, kqk = chay_bc(erp, BC_MUA, {**loc, "hinh_thuc": KHONG_QUA_KHO})
+    return nhan, qk, kqk
+
+
 def tai_excel(erp, ten, loc):
     """Gọi đúng API mà nút Menu → Export → Excel của báo cáo gọi; trả về (tên cột, các dòng) đọc lại từ file .xlsx thật và bytes."""
     data = urllib.parse.urlencode({"report_name": ten, "file_format_type": "Excel", "filters": json.dumps(loc)}).encode()
@@ -196,10 +206,16 @@ def kb_b(adm, kt):
     cua_don = [r for r in rows if r["Hóa đơn bán (nội bộ)"] == HD_DON3]
     so("B", "Báo cáo kỳ 01–09/12 chỉ liệt kê hóa đơn chưa có số MISA (hóa đơn MVP 04/12 đã có số thì vắng)", {HD_DON3}, {r["Hóa đơn bán (nội bộ)"] for r in rows})
     so("B", "(1) Số dòng = số dòng hàng của hóa đơn (hàng tủ + dòng phụ phí)", len(hd["items"]), len(cua_don), HD_DON3)
-    so("B", "(1) Có dòng phụ phí đơn gấp", True, any(r["Mã hàng"] == "PHU-PHI-DON-GAP" for r in cua_don))
-    so("B", "(1) Dòng tủ 6N: SL", 80.0, float(next(r for r in cua_don if r["Mã hàng"] == "LOCKER-6N")["SL"]))
+    so("B", "(1) Mỗi dòng có mã khách hàng MISA, mã hàng MISA không trống", 0, sum(1 for r in cua_don if not r["Mã khách hàng"] or not r["Mã hàng"]))
+    ma_kh = adm.lay("Customer", hd["customer"]).get("ckklt_ma_misa")
+    so("B", "(1) Mã khách hàng MISA = ô Mã MISA của Customer", {ma_kh}, {r["Mã khách hàng"] for r in cua_don}, hd["customer"])
+    thue = sum(t["rate"] for t in hd["taxes"] if t["charge_type"] == "On Net Total")
+    so("B", "(1) % thuế GTGT mọi dòng = thuế suất của hóa đơn (10)", [thue] * len(cua_don), [float(r["% thuế GTGT"]) for r in cua_don], HD_DON3)
+    so("B", "(1) Mỗi dòng 'Kiêm phiếu xuất kho' = update_stock của hóa đơn", {"Có" if hd.get("update_stock") else "Không"}, {r["Kiêm phiếu xuất kho"] for r in cua_don})
+    so("B", "(1) Có dòng phụ phí đơn gấp", True, any(r["Mã hàng ERPNext"] == "PHU-PHI-DON-GAP" for r in cua_don))
+    so("B", "(1) Dòng tủ 6N: SL", 80.0, float(next(r for r in cua_don if r["Mã hàng ERPNext"] == "LOCKER-6N")["SL"]))
     so("B", "(1) Tổng Thành tiền = net_total hóa đơn", hd["net_total"], tong(cua_don, "Thành tiền"), dung_sai=1)
-    so("B", "(1) Tổng Thuế GTGT các dòng = total_taxes_and_charges (chia theo tỷ lệ thành tiền, làm tròn từng dòng)", hd["total_taxes_and_charges"], tong(cua_don, "Thuế GTGT"), dung_sai=len(cua_don))
+    so("B", "(1) Tổng Tiền thuế GTGT các dòng = total_taxes_and_charges (chia theo tỷ lệ thành tiền, làm tròn từng dòng)", hd["total_taxes_and_charges"], tong(cua_don, "Tiền thuế GTGT"), dung_sai=len(cua_don))
     ghi_chu.append(f"{HD_DON3} do K7 lập từ Đơn bán (không từ phiếu giao) nên cột Phiếu giao trống ở {sum(1 for r in cua_don if not r['Phiếu giao'])}/{len(cua_don)} dòng; hóa đơn K1 lập từ phiếu giao thì cột này có (kiểm ở kỳ tháng 11 bên dưới)")
     dau, dong_xl, b = tai_excel(kt, BC_BAN, ky)
     so("B", "Excel tải về: số dòng", len(rows), len(dong_xl))
@@ -222,7 +238,7 @@ def kb_b(adm, kt):
     ds = [x["name"] for x in adm.danh_sach("Sales Invoice", loc=[["docstatus", "=", 1], ["posting_date", "between", ["2026-11-01", "2026-11-30"]], ["ckklt_so_hoa_don_misa", "is", "not set"]], truong=["name"])]
     so("B", "Kỳ tháng 11: các hóa đơn chưa có số (BH7)", sorted(ds), sorted({r["Hóa đơn bán (nội bộ)"] for r in r11}))
     thieu_tay = sorted(x for x in ds if any(not i.get("delivery_note") for i in adm.lay("Sales Invoice", x)["items"] if i["item_code"] != "PHU-PHI-DON-GAP"))
-    thieu_bc = sorted({r["Hóa đơn bán (nội bộ)"] for r in r11 if r["Mã hàng"] != "PHU-PHI-DON-GAP" and not r["Phiếu giao"]})
+    thieu_bc = sorted({r["Hóa đơn bán (nội bộ)"] for r in r11 if r["Mã hàng ERPNext"] != "PHU-PHI-DON-GAP" and not r["Phiếu giao"]})
     so("B", "Cột Phiếu giao phản ánh đúng chứng từ: hóa đơn có dòng hàng không gắn phiếu giao (lập từ Đơn bán) = đúng những hóa đơn báo cáo để trống", thieu_tay, thieu_bc)
     ghi_chu.append(f"Hóa đơn lập từ Đơn bán, không gắn phiếu giao (cột Phiếu giao trống): {', '.join(thieu_tay)}")
 
@@ -232,30 +248,40 @@ def kb_c(adm, kt):
     ky = {"tu_ngay": "2026-11-01", "den_ngay": "2026-11-30"}
     loc = {**ky, "da_xuat": CHUA_HD}
     ds = phieu_ky(adm, "Purchase Invoice", ky["tu_ngay"], ky["den_ngay"])
-    nhan, rows = chay_bc(kt, BC_MUA, loc)
-    so("C", "Số hóa đơn mua tháng 11", len(ds), len({r["Chứng từ nội bộ"] for r in rows}), ", ".join(d["name"] for d in ds))
+    nhan, qk, kqk = chay_mua(kt, loc)
+    rows = qk + kqk
+    so("C", "Số hóa đơn mua tháng 11 (hai phần gộp lại)", len(ds), len({r["Chứng từ nội bộ"] for r in rows}), ", ".join(d["name"] for d in ds))
     so("C", "Số dòng hàng = Σ dòng của các hóa đơn", sum(len(d["items"]) for d in ds), len(rows))
     so("C", "Tổng Thành tiền = Σ net_total", round(sum(d["net_total"] for d in ds), 2), round(tong(rows, "Thành tiền"), 2), dung_sai=1)
-    so("C", "Tổng Thuế GTGT = Σ total_taxes_and_charges", round(sum(d["total_taxes_and_charges"] for d in ds), 2), round(tong(rows, "Thuế GTGT"), 2), dung_sai=len(rows))
+    so("C", "Tổng Tiền thuế GTGT = Σ total_taxes_and_charges", round(sum(d["total_taxes_and_charges"] for d in ds), 2), round(tong(rows, "Tiền thuế GTGT"), 2), dung_sai=len(rows))
     so("C", "Số hóa đơn NCC của các hóa đơn tháng 11 đều có mặt", sorted(d["bill_no"] for d in ds), sorted({r["Số hóa đơn NCC"] for r in rows}))
-    so("C", "Số dòng thiếu mã MISA", 0, sum(1 for r in rows if not r["Mã MISA"]))
+    so("C", "Số dòng thiếu mã hàng MISA", 0, sum(1 for r in rows if not r["Mã hàng"]))
+    so("C", "Số dòng thiếu mã nhà cung cấp MISA", 0, sum(1 for r in rows if not r["Mã nhà cung cấp"]))
+    so("C", "% thuế GTGT mỗi dòng = Σ rate các dòng thuế 'On Net Total' của hóa đơn (hóa đơn không có dòng thuế → 0)",
+       True, all(abs(so_hoc(r["% thuế GTGT"]) - sum(t["rate"] for t in next(d for d in ds if d["name"] == r["Chứng từ nội bộ"])["taxes"] if t["charge_type"] == "On Net Total")) < 0.001 for r in rows))
+    so("C", "Tách Qua kho / Không qua kho: hai phần không trùng dòng", 0, len({(r["Chứng từ nội bộ"], r["Mã hàng ERPNext"]) for r in qk} & {(r["Chứng từ nội bộ"], r["Mã hàng ERPNext"]) for r in kqk}))
+    so("C", "Tách: mọi dòng ở phần Qua kho có 'Hình thức MISA' = Qua kho, phần kia = Không qua kho", True,
+       all(r["Hình thức MISA"] == QUA_KHO for r in qk) and all(r["Hình thức MISA"] == KHONG_QUA_KHO for r in kqk))
+    so("C", "Tách: tổng Thành tiền hai phần = Σ net_total (không mất, không thừa)", round(sum(d["net_total"] for d in ds), 2), round(tong(qk, "Thành tiền") + tong(kqk, "Thành tiền"), 2), dung_sai=1)
+    so("C", "Tách: số dòng hai phần = số dòng tổng", len(rows), len(qk) + len(kqk))
+    so("C", "Phụ tùng sửa máy ACC-PINV-2026-00010 nằm ở phần Không qua kho", True, any(r["Chứng từ nội bộ"] == "ACC-PINV-2026-00010" for r in kqk))
     so("C", "Báo cáo không có cột 'đã trả' (K4.C6 ghi Payment Entry ngay trong ERPNext)", 0, sum(1 for n in nhan if "trả" in n.lower()))
-    dau, dong_xl, b = tai_excel(kt, BC_MUA, loc)
-    so("C", "Excel tải về: số dòng và cột", [len(rows), len(nhan)], [len(dong_xl), len(dau)])
-    luu_mau("hoa-don-mua-thang-11.xlsx", b)
-    ghi_chu.append(f"Excel hóa đơn mua tháng 11: {len(dong_xl)} dòng, {len(b):,} byte")
+    for tenf, ht, phan in (("hoa-don-mua-thang-11-qua-kho.xlsx", QUA_KHO, qk), ("hoa-don-mua-thang-11-khong-qua-kho.xlsx", KHONG_QUA_KHO, kqk)):
+        dau, dong_xl, b = tai_excel(kt, BC_MUA, {**loc, "hinh_thuc": ht})
+        so("C", f"Excel {ht}: số dòng và cột", [len(phan), len(nhan)], [len(dong_xl), len(dau)])
+        luu_mau(tenf, b)
+        ghi_chu.append(f"Excel hóa đơn mua tháng 11 ({ht}): {len(dong_xl)} dòng, {len(b):,} byte")
     for d in ds:
         danh_dau(kt, "Purchase Invoice", d["name"], HOM_NAY)
         tt["dang_danh_dau"].append(["Purchase Invoice", d["name"]])
     luu()
-    _, r0 = chay_bc(kt, BC_MUA, loc)
-    so("C", "Sau điền ô 'đã xuất': mở lại cùng kỳ → số dòng", 0, len(r0))
+    _, a0, b0 = chay_mua(kt, loc)
+    so("C", "Sau điền ô 'đã xuất': mở lại cùng kỳ → số dòng (cả hai phần)", 0, len(a0) + len(b0))
     don_dau(adm)
-    _, r2 = chay_bc(kt, BC_MUA, loc)
-    so("C", "Sau dọn ô thử: trở lại đủ dòng", len(rows), len(r2))
-    # kỳ tháng 12 có hàng không qua kho (cước xe)
-    _, r12 = chay_bc(kt, BC_MUA, {"tu_ngay": "2026-12-01", "den_ngay": "2026-12-09", "da_xuat": CHUA_HD})
-    so("C", "Kỳ 01–09/12: dòng cước xe thuê xếp 'Không qua kho' (mẫu MISA mua hàng không qua kho)", True, any(r["Hình thức MISA"] == "Không qua kho" for r in r12))
+    _, a2, b2 = chay_mua(kt, loc)
+    so("C", "Sau dọn ô thử: trở lại đủ dòng", len(rows), len(a2) + len(b2))
+    _, a12, b12 = chay_mua(kt, {"tu_ngay": "2026-12-01", "den_ngay": "2026-12-09", "da_xuat": CHUA_HD})
+    so("C", "Kỳ 01–09/12: dòng cước xe thuê chỉ ở phần 'Không qua kho'", [True, False], [any(r["Mã hàng ERPNext"] == "DV-XE-THUE" for r in b12), any(r["Mã hàng ERPNext"] == "DV-XE-THUE" for r in a12)])
 
 
 def kb_d(adm, kt):

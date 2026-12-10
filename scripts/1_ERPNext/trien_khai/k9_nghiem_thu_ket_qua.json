@@ -1,5 +1,5 @@
 {
- "ngay": "2026-12-09",
+ "ngay": "2026-12-10",
  "tong": 46,
  "khop": 46,
  "ket_qua": [
@@ -14,24 +14,24 @@
   {
    "kb": "A",
    "muc": "(1) Số dòng báo cáo = số dòng vật tư của các phiếu",
-   "mong_doi": 50,
-   "may_ra": 50,
+   "mong_doi": 46,
+   "may_ra": 46,
    "chung_tu": "",
    "khop": true
   },
   {
    "kb": "A",
    "muc": "(1) Tổng Thành tiền báo cáo = Σ amount các phiếu (đọc từ chứng từ, không qua báo cáo)",
-   "mong_doi": 111314556.46,
-   "may_ra": 111314556.46,
+   "mong_doi": 71227754.4,
+   "may_ra": 71227754.4,
    "chung_tu": "12 phiếu",
    "khop": true
   },
   {
    "kb": "A",
-   "muc": "(1) Tổng Thành tiền = Σ total_amount phía đầu phiếu",
-   "mong_doi": 111314556.46,
-   "may_ra": 111314556.46,
+   "muc": "(1) Tổng Thành tiền = Σ total_amount phía đầu phiếu (bỏ bán thành phẩm)",
+   "mong_doi": 71227754.4,
+   "may_ra": 71227754.4,
    "chung_tu": "",
    "khop": true
   },
@@ -110,32 +110,32 @@
   {
    "kb": "A",
    "muc": "(3) Excel tải về: số dòng dữ liệu",
-   "mong_doi": 50,
-   "may_ra": 50,
+   "mong_doi": 46,
+   "may_ra": 46,
    "chung_tu": "",
    "khop": true
   },
   {
    "kb": "A",
    "muc": "(3) Excel tải về: tổng Thành tiền",
-   "mong_doi": 111314556.46,
-   "may_ra": 111314556.46,
+   "mong_doi": 71227754.4,
+   "may_ra": 71227754.4,
    "chung_tu": "",
    "khop": true
   },
   {
    "kb": "A",
    "muc": "Tổng hợp: số dòng = số cặp (vật tư, ĐVT)",
-   "mong_doi": 15,
-   "may_ra": 15,
+   "mong_doi": 13,
+   "may_ra": 13,
    "chung_tu": "",
    "khop": true
   },
   {
    "kb": "A",
    "muc": "Tổng hợp: tổng Thành tiền không đổi",
-   "mong_doi": 111314556.46,
-   "may_ra": 111314556.46,
+   "mong_doi": 71227754.4,
+   "may_ra": 71227754.4,
    "chung_tu": "",
    "khop": true
   },
@@ -158,8 +158,8 @@
   {
    "kb": "A",
    "muc": "(4) Chọn 'gồm cả phiếu đã xuất' → quay lại đủ dòng",
-   "mong_doi": 50,
-   "may_ra": 50,
+   "mong_doi": 46,
+   "may_ra": 46,
    "chung_tu": "",
    "khop": true
   },
@@ -182,8 +182,8 @@
   {
    "kb": "A",
    "muc": "Sau dọn ô thử: báo cáo trở lại đủ dòng để Lập bấm lại",
-   "mong_doi": 50,
-   "may_ra": 50,
+   "mong_doi": 46,
+   "may_ra": 46,
    "chung_tu": "",
    "khop": true
   },
@@ -253,12 +253,12 @@
    "mong_doi": [
     1,
     "K9-THU-0001",
-    "2026-12-09"
+    "2026-12-10"
    ],
    "may_ra": [
     1,
     "K9-THU-0001",
-    "2026-12-09"
+    "2026-12-10"
    ],
    "chung_tu": "ACC-SINV-2026-00007",
    "khop": true
@@ -457,7 +457,7 @@
   }
  ],
  "ghi_chu": [
-  "Excel xuất vật tư tháng 11: 50 dòng, 8,630 byte, lưu mau/xuat-vat-tu-thang-11.xlsx",
+  "Excel xuất vật tư tháng 11: 46 dòng, 8,301 byte, lưu mau/xuat-vat-tu-thang-11.xlsx",
   "ACC-SINV-2026-00007 do K7 lập từ Đơn bán (không từ phiếu giao) nên cột Phiếu giao trống ở 2/2 dòng; hóa đơn K1 lập từ phiếu giao thì cột này có (kiểm ở kỳ tháng 11 bên dưới)",
   "Excel hóa đơn bán kỳ 01–09/12: 2 dòng, 5,826 byte",
   "Hóa đơn lập từ Đơn bán, không gắn phiếu giao (cột Phiếu giao trống): ACC-SINV-2026-00006",

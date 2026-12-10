@@ -67,6 +67,7 @@ JOIN `tabItem` i ON i.name = sed.item_code
 WHERE se.docstatus = 1
   AND se.posting_date BETWEEN %(tu_ngay)s AND %(den_ngay)s
   AND se.stock_entry_type IN ('Material Transfer for Manufacture', 'Material Issue')
+  AND i.item_group <> 'Bán thành phẩm'
   AND (%(da_xuat)s = '{GOM_DA_XUAT}' OR se.ckklt_da_xuat_misa IS NULL)
 GROUP BY sed.item_code, sed.uom, IF(%(tong_hop)s = '{TONG_HOP}', '', sed.name)
 ORDER BY 1, 2, sed.item_code"""

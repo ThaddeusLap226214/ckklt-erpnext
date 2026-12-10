@@ -140,7 +140,9 @@ def kb_a(adm, kt):
     ky = {"tu_ngay": "2026-11-01", "den_ngay": "2026-11-30"}
     loai = ["Material Transfer for Manufacture", "Material Issue"]
     ds = phieu_ky(adm, "Stock Entry", ky["tu_ngay"], ky["den_ngay"], loai)
-    dong_tay = [(s["name"], d["item_code"], d["uom"], d["qty"], d["amount"]) for s in ds for d in s["items"]]
+    # bán thành phẩm (THAN-01, CANH-01) chuyển giữa kho là nội bộ, không phải xuất vật tư: đã tính ở phiếu lĩnh thép (sửa 10/12, luồng trọn)
+    btp = {r["name"] for r in adm.danh_sach("Item", loc=[["item_group", "=", "Bán thành phẩm"]], truong=["name"], gioi_han=500)}
+    dong_tay = [(s["name"], d["item_code"], d["uom"], d["qty"], d["amount"]) for s in ds for d in s["items"] if d["item_code"] not in btp]
     tien_tay = sum(x[4] for x in dong_tay)
     so("A", "Số phiếu kho tháng 11 (Transfer for Manufacture + Issue) đã xác nhận", len(ds), len({r[0] for r in dong_tay}), "đếm độc lập từ chứng từ")
     loc = {**ky, "tong_hop": CHI_TIET, "da_xuat": CHUA_XUAT}
@@ -148,7 +150,7 @@ def kb_a(adm, kt):
     so("A", "(1) Số dòng báo cáo = số dòng vật tư của các phiếu", len(dong_tay), len(rows))
     so("A", "(1) Tổng Thành tiền báo cáo = Σ amount các phiếu (đọc từ chứng từ, không qua báo cáo)", round(tien_tay, 2), round(tong(rows, "Thành tiền"), 2),
        f"{len(ds)} phiếu", dung_sai=1)
-    so("A", "(1) Tổng Thành tiền = Σ total_amount phía đầu phiếu", round(sum(s["total_amount"] for s in ds), 2), round(tong(rows, "Thành tiền"), 2), dung_sai=1)
+    so("A", "(1) Tổng Thành tiền = Σ total_amount phía đầu phiếu (bỏ bán thành phẩm)", round(sum(s["total_amount"] for s in ds) - sum(d["amount"] for s in ds for d in s["items"] if d["item_code"] in btp), 2), round(tong(rows, "Thành tiền"), 2), dung_sai=1)
     so("A", "(2) Số dòng thiếu mã MISA", 0, sum(1 for r in rows if not r["Mã vật tư MISA"]))
     so("A", "(3) Cột báo cáo (cột mẫu 'Xuất kho' — Giả định G-K9-1)",
        ["Ngày hạch toán", "Số phiếu kho", "Mã vật tư MISA", "Mã vật tư", "Tên vật tư", "ĐVT", "Số lượng", "Đơn giá", "Thành tiền", "Mã đơn (dự án)", "Loại phiếu"], nhan)

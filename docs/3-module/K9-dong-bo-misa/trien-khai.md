@@ -1,6 +1,6 @@
 # K9 — Triển khai và nghiệm thu (bước ⑦ Dựng, bước ⑧ Nghiệm thu)
 
-Ngày làm: 09/12/2026 · nhánh `feat/trien-khai-k4-k3-k7` · site `ckklt.localhost` (ERPNext/Frappe v16.35.0).
+Ngày làm: 09/12/2026 (C1, C2, C4, C5) và 10/12/2026 (C3 sau K6) · nhánh `feat/trien-khai-k4-k3-k7` · site `ckklt.localhost` (ERPNext/Frappe v16.35.0).
 Thiết kế gốc: `thiet-ke.md` (mục 3 bảng ③, mục 5 kịch bản, mục 6). Nhật ký thao tác: `../../4-trien-khai/NhatKy_ThucHien.md` mục "09/12/2026 — Triển khai K9".
 Số "máy ra" dưới đây là **đo thật** từ `scripts/1_ERPNext/trien_khai/k9_nghiem_thu.py` (kết quả thô: `k9_nghiem_thu_ket_qua.json`). Cột MISA ↔ cột Excel và mã MISA vẫn là **Giả định** (G-K9-1, G-K9-3): K9 chỉ xuất file đúng cột thiết kế, **không khẳng định MISA nhận được**.
 
@@ -18,9 +18,10 @@ Số "máy ra" dưới đây là **đo thật** từ `scripts/1_ERPNext/trien_kh
 | C4: hóa đơn mua xuất không gõ lại, không nhận "đã trả" về | Kỳ tháng 11: 3 hóa đơn (`ACC-PINV-2026-00003`, `…00004`, `…00010`), 3 dòng, Σ thành tiền 163.958.000 = Σ `net_total`, Σ thuế 16.075.800; ngày + số hóa đơn NCC có đủ; cột "Hình thức MISA" tách Qua kho / Không qua kho (dòng phụ tùng sửa máy `00010` là Không qua kho); báo cáo không có cột "đã trả". Chống trùng: điền ô → 0 dòng. File: `mau/hoa-don-mua-thang-11.xlsx` | Khớp |
 | Quyền thật | `kho@` (Stock User) mở báo cáo xuất vật tư bị chặn; `kinhdoanh@` (Sales User) mở báo cáo hóa đơn bán bị chặn; `ketoan@` mở và tải được cả 3 báo cáo | Khớp |
 | C5: chi phí chung nhập vào chi phí giờ trạm, K7/K8 đọc | 48 dòng `Workstation Cost`: mọi trạm có `hour_rate` = Σ `operating_cost`; `ketoan@` (Accounts Manager) có quyền sửa `Workstation`, Accounts User đọc được | Khớp (**có sẵn**, không dựng thêm; chưa chạy thao tác nhập số đầu quý, theo thiết kế chỉ Trình bày) |
+| C3: bảng lương tháng 11 xuất Excel, không gõ lại, chống xuất trùng | `ketoan@` chạy "CKKLT Xuất Excel cho MISA - Bảng lương" kỳ 01–30/11: 3 phiếu lương K6; Σ lương gộp 33.106.345,45, khấu trừ 3.351.600, thực lĩnh 29.754.745,45 (đọc độc lập từ từng `Salary Slip`); tải Excel thật 9 cột × 3 dòng; điền `ckklt_da_xuat_misa` → 0 dòng, "Gồm cả" → 3 dòng; `kinhdoanh@`, `hanhchinh@` bị chặn (mục 3.1) | Khớp 13/13. **Giả định G-K9-2** (Chứng từ NVK) chưa kiểm với MISA thật |
 
 **Chỗ còn nghi / chưa làm**
-1. **C3 Bảng lương chưa dựng**: site chưa cài Frappe HR (API trả 404 khi đọc DocType `Salary Slip`; `bench version` chỉ có frappe, erpnext, ckklt); chờ K6. Khi K6 xong: thêm `ckklt_da_xuat_misa` vào `Salary Slip` và báo cáo cùng mẫu `k9_cau_hinh.py`. Và vẫn là **Giả định G-K9-2**: MISA nhận bảng lương qua Chứng từ NVK.
+1. **C3 Bảng lương: đã dựng 10/12** (K6 đã cài Frappe HR, xem mục 3.1; 13/13 mục khớp). Vẫn là **Giả định G-K9-2**: MISA nhận bảng lương qua Chứng từ NVK (trang MISA không liệt kê mẫu nhập bảng lương). File Excel xuất 9 cột, **không** có cột tài khoản Nợ / Có (K9 không tự đặt tài khoản chi phí lương; kế toán chọn khi lập NVK). Số tiền là số máy ra (có 2 số lẻ ở tiền tăng ca, xem K6 `trien-khai.md` chỗ còn nghi 3).
 2. **Cột MISA ↔ cột Excel và mã MISA** là Giả định (G-K9-1, G-K9-3): chưa có file mẫu tải từ MISA; mã MISA thử `MS-…` do script điền (23 mặt hàng), kế toán phải ghi đè bằng mã thật (K3.C1.2).
 3. **Chênh lệch kiểm kê** (`Stock Reconciliation` đã duyệt) kèm file Xuất / Nhập kho tháng (mục "Thêm từ K3 M7" của thiết kế) **chưa làm**: cần thêm mẫu "Nhập kho" riêng; để ngoài phạm vi 09/12.
 4. **Quyền rộng hơn mong muốn** (xin Claude chính quyết): để kế toán điền được ô sau Submit, Frappe đòi quyền Gửi (`submit`) trên `Stock Entry`, nên `Accounts User` có thể Gửi phiếu kho nháp của thủ kho. Cách thu hẹp: bỏ `write`, `submit` và thêm một hàm máy chủ nhỏ trong app (kiểm vai kế toán, chỉ ghi ô `ckklt_da_xuat_misa`) kèm nút ở danh sách. Thêm nữa: Accounts User / Manager có nút Export (mọi cột) ở danh sách Sales Invoice, Purchase Invoice, Stock Entry.
@@ -38,7 +39,8 @@ Mức xây: Có sẵn · Thêm trường · Cấu hình · Code. Nơi: **fixture
 | C1 #2, C4 #2 | Custom Field `ckklt_da_xuat_misa` (Date, sửa được sau Submit, không chép khi nhân bản, chỉ đọc khi đã có ngày) trên `Stock Entry` (sau `project`) và `Purchase Invoice` (sau `bill_date`) | fixture (`Custom Field`) | Thêm trường |
 | C2 #1 | Báo cáo "CKKLT Xuất Excel cho MISA - Hóa đơn bán" (đã dựng 04/12) **thêm** bộ lọc Từ ngày, Đến ngày, "Hóa đơn đã phát hành" (Chỉ chưa có số MISA / Gồm cả) | fixture (`Report`, sửa) | Cấu hình |
 | C2 #2 | Hai trường `ckklt_so_hoa_don_misa`, `ckklt_ngay_hoa_don_misa` (đã có từ 04/12; nghiệm thu lại sau Submit) | fixture cũ | Thêm trường |
-| C3 #1, #2 | **Chưa dựng** (chờ K6, mục "Chỗ còn nghi" 1) | — | — |
+| C3 #1 | Query Report "CKKLT Xuất Excel cho MISA - Bảng lương" (ref `Salary Slip`, Accounts Manager): lọc Từ ngày, Đến ngày, "Phiếu lương đã xuất" (Chỉ chưa xuất / Gồm cả); 9 cột (ngày hạch toán = ngày cuối kỳ, số phiếu, mã NV, họ tên, bộ phận, lương gộp, khấu trừ, thực lĩnh, diễn giải "Lương tháng M/YYYY - tên") | fixture (`Report`), dựng bằng `k9_cau_hinh.py` (hàm `c3`) | Code |
+| C3 #2 | Custom Field `Salary Slip.ckklt_da_xuat_misa` (Date, sửa được sau Submit, không chép khi nhân bản, chỉ đọc khi đã có ngày); quyền ghi / Submit của Accounts Manager trên `Salary Slip` do K6 cấp | fixture (`Custom Field`, `Custom DocPerm`) | Thêm trường |
 | C4 #1 | Query Report "CKKLT Xuất Excel cho MISA - Hóa đơn mua" (ref `Purchase Invoice`): lọc kỳ, đã xuất; 15 cột gồm ngày + số hóa đơn NCC, MST, mã MISA, Hình thức MISA (Qua kho / Không qua kho), thuế chia theo tỷ lệ | fixture (`Report`) | Code |
 | (quyền) | `Custom DocPerm`: `Stock Entry` (Accounts User: đọc, ghi, Gửi, báo cáo, xuất), `Sales Invoice` và `Purchase Invoice` (Accounts User, Accounts Manager: bật xuất). Lần đầu máy chép toàn bộ quyền chuẩn của 3 DocType sang `Custom DocPerm` nên fixture có thêm các dòng chép | fixture (`Custom DocPerm`) | Cấu hình |
 | C1 #1 (mã MISA) | `Item.ckklt_ma_misa` điền mã thử `MS-<mã>` cho 23 mặt hàng có trong chứng từ | script `k9_du_lieu.py` (dữ liệu, không vào fixtures) | — |
@@ -46,7 +48,7 @@ Mức xây: Có sẵn · Thêm trường · Cấu hình · Code. Nơi: **fixture
 
 ### 2.1 Cấu hình đã tạo trên site (danh sách để xuất fixtures)
 
-Custom Field 2 (`Stock Entry-ckklt_da_xuat_misa`, `Purchase Invoice-ckklt_da_xuat_misa`) · Custom DocPerm: `Stock Entry` (chép quyền chuẩn + Accounts User), `Sales Invoice` (chép + export cho Accounts User, Accounts Manager), `Purchase Invoice` (chép + export cho hai vai trên) · Report (Query, module CKKLT) 3: "CKKLT Xuất vật tư tháng cho MISA" (mới), "CKKLT Xuất Excel cho MISA - Hóa đơn mua" (mới), "CKKLT Xuất Excel cho MISA - Hóa đơn bán" (đã có, **đổi query và thêm 3 bộ lọc** — phải xuất lại `report.json`; nếu file cũ còn bản không bộ lọc thì `migrate` đè lại).
+Custom Field 3 (`Stock Entry-ckklt_da_xuat_misa`, `Purchase Invoice-ckklt_da_xuat_misa`, và từ 10/12 `Salary Slip-ckklt_da_xuat_misa`) · Custom DocPerm: `Stock Entry` (chép quyền chuẩn + Accounts User), `Sales Invoice` (chép + export cho Accounts User, Accounts Manager), `Purchase Invoice` (chép + export cho hai vai trên) · Report (Query, module CKKLT) 4: "CKKLT Xuất vật tư tháng cho MISA" (mới), "CKKLT Xuất Excel cho MISA - Hóa đơn mua" (mới), "CKKLT Xuất Excel cho MISA - Bảng lương" (mới 10/12), "CKKLT Xuất Excel cho MISA - Hóa đơn bán" (đã có, **đổi query và thêm 3 bộ lọc** — phải xuất lại `report.json`; nếu file cũ còn bản không bộ lọc thì `migrate` đè lại).
 
 ## 3. Kết quả nghiệm thu
 
@@ -78,6 +80,26 @@ Custom Field 2 (`Stock Entry-ckklt_da_xuat_misa`, `Purchase Invoice-ckklt_da_xua
 | D | Mọi trạm: `hour_rate` = Σ `operating_cost` | không trạm lệch | không trạm lệch | 48 dòng chi phí |
 | D | Kế toán sửa được trạm; Accounts User đọc được | có · có | có · có | |
 
+### 3.1 K9.C3 — bảng lương tháng 11 (10/12)
+
+Nghiệm thu bằng `scripts/1_ERPNext/trien_khai/k9_nghiem_thu_c3.py` (kết quả thô: `k9_nghiem_thu_c3_ket_qua.json`), đăng nhập `ketoan@` (Accounts Manager); dùng 3 phiếu lương đã Submit của K6 (`Sal Slip/NV-014/00001`, `…/NV-022/00001`, `…/NV-031/00001`, kỳ 01–30/11/2026), không tạo chứng từ mới. Cần chạy trước: `k6_cau_hinh.py`, `k6_du_lieu.py`, `k6_nghiem_thu.py`, `k9_cau_hinh.py`. Tổng: **13/13 mục khớp**. Ô thử `ckklt_da_xuat_misa` được xóa lại cuối script.
+
+| Mục | Mong đợi | Máy ra | Khớp? |
+|---|---|---|---|
+| Báo cáo kỳ 01–30/11 (chỉ chưa xuất): số phiếu lương | 3 | 3 | Khớp |
+| Σ lương gộp (đọc từ `gross_pay` từng phiếu, không qua báo cáo) | 33.106.345,45 | 33.106.345,45 | Khớp |
+| Σ khấu trừ = 1.207.500 + 1.146.600 + 997.500 | 3.351.600 | 3.351.600 | Khớp |
+| Σ thực lĩnh (K6 mục 5: 29.754.745; máy giữ 2 số lẻ) | 29.754.745 | 29.754.745,45 | Khớp (dung sai 1–2 đ) |
+| Mỗi dòng: lương gộp − khấu trừ = thực lĩnh | đúng | đúng | Khớp |
+| Diễn giải mỗi dòng "Lương tháng 11/2026 - tên" | đúng | đúng | Khớp |
+| Tải Excel thật (API của Menu → Export → Excel): số cột, số dòng | 9 · 3 | 9 · 3 | Khớp. File mẫu: `mau/bang-luong-thang-11.xlsx` |
+| Điền `ckklt_da_xuat_misa` trên 3 phiếu → báo cáo cùng kỳ | 0 dòng | 0 | Khớp |
+| "Gồm cả phiếu lương đã xuất" | 3 dòng | 3 | Khớp |
+| Phiếu đã Submit: sửa trường khác (tên) | bị chặn | bị chặn | Khớp |
+| Xóa ô thử: báo cáo ra lại | 3 dòng | 3 | Khớp |
+| `kinhdoanh@` mở báo cáo | bị chặn | bị chặn | Khớp |
+| `hanhchinh@` (HR User) mở báo cáo | bị chặn | bị chặn | Khớp |
+
 ## 4. Màn hình Lập cần tự bấm và chụp khi bảo vệ
 
 Địa chỉ `http://localhost:8100`. Mật khẩu user mẫu: `USER_MAU_PASSWORD` trong `dev/.env`. Sau nghiệm thu, mọi ô đánh dấu và số hóa đơn thử đã được xóa nên bấm lại từ đầu được.
@@ -91,6 +113,9 @@ Custom Field 2 (`Stock Entry-ckklt_da_xuat_misa`, `Purchase Invoice-ckklt_da_xua
 | 5 | `ketoan@` | Mở `ACC-SINV-2026-00007` → điền "Số hóa đơn MISA", "Ngày hóa đơn MISA" | Lưu được sau Submit; báo cáo ở #4 hết dòng |
 | 6 | `ketoan@` | Báo cáo "CKKLT Xuất Excel cho MISA - Hóa đơn mua", tháng 11 | 3 dòng, cột "Hình thức MISA" (Qua kho / Không qua kho) |
 | 7 | `ketoan@` | `Workstation` "Cắt thủy lực" → bảng chi phí giờ | Dòng khấu hao / điện / thuê (C5, nơi nhập chi phí chung đầu quý; **Trình bày**, không bấm lưu) |
+| 8 | `ketoan@` | Báo cáo "CKKLT Xuất Excel cho MISA - Bảng lương", 01/11–30/11/2026; Menu → Export → Excel | 3 dòng (NV-014, NV-022, NV-031), thực lĩnh cộng 29.754.745,45; mở file xlsx |
+| 9 | `ketoan@` | `Salary Slip` `Sal Slip/NV-022/00001` → ô "Ngày đã xuất sang MISA" (sau khi Submit) | Điền được; báo cáo ở #8 còn 2 dòng (xóa ô để bấm lại) |
+
 
 ## 5. Lệch giữa thiết kế và lúc dựng
 
@@ -99,4 +124,4 @@ Custom Field 2 (`Stock Entry-ckklt_da_xuat_misa`, `Purchase Invoice-ckklt_da_xua
 | L1 | Kế toán "bấm Export" ở Menu | Frappe chỉ cho xuất báo cáo nếu có quyền `export` trên DocType gốc; Accounts User chuẩn không có (cả báo cáo hóa đơn bán dựng 04/12 cũng chưa xuất được cho `ketoan@`) | Custom DocPerm bật `export` cho 3 DocType nguồn |
 | L2 | Điền ô sau Submit bằng "Bulk Update" | Sửa ô cho phép sửa sau Submit vẫn đòi quyền `submit` | Accounts User thêm `write`, `submit` trên `Stock Entry` (xin quyết, mục "Chỗ còn nghi" 4) |
 | L3 | Bộ lọc kiểu ô tích | Query Report SQL không chịu bộ lọc thiếu giá trị | Dùng ô chọn (Select) có giá trị mặc định |
-| L4 | C3 Bảng lương | Chưa có Frappe HR | Hoãn, chờ K6 |
+| L4 | C3 Bảng lương | Chưa có Frappe HR (09/12) | Đã dựng 10/12 sau K6 (mục 3.1); không có lệch thiết kế mới |

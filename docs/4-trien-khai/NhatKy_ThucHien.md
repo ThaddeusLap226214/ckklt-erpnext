@@ -294,3 +294,38 @@ Nhánh `feat/trien-khai-k4-k3-k7`. Chạy từ `scripts/1_ERPNext/trien_khai/`. 
 | 6 | `[API]` | Sai sót: kiểm cột giờ dừng | `downtime_analysis` | Báo cáo đã đổi phút ra giờ (680 phút → 11,33); sửa kỳ vọng, bỏ ghi chú "lỗi nhãn" viết nhầm |
 
 Khôi phục: dữ liệu trong volume Docker; không có trạng thái dở. Dựng lại từ site sạch: `k8_cau_hinh.py` sau K1–K7 (cần các báo cáo của K2, K3, K5, K7 để gom vào Workspace). Gỡ: xóa 3 Workspace, 2 Dashboard, 2 Dashboard Chart, 10 Number Card, 12 Report CKKLT, từng cái một. Cần xuất fixtures (Report, Number Card, Dashboard, Dashboard Chart, Workspace, Custom DocPerm).
+
+## 10/12/2026 — Cài Frappe HR và triển khai K6 (Nhân sự – chấm công – lương)
+
+Nhánh `feat/trien-khai-k4-k3-k7`. Chạy từ `scripts/1_ERPNext/trien_khai/` (mật khẩu đọc từ `dev/.env`, không ghi ra). Chi tiết: `docs/3-module/K6-nhan-su/trien-khai.md`. **Trước khi cài hrms đã có bản sao lưu site** lúc 08:44 ngày 10/12: `_luu-tru\saoluu-site-2026-12-10-truoc-k6\` (không sao lưu lại).
+
+| # | Nơi | Thao tác | Lệnh / API | Thay đổi gì → dữ liệu ở đâu |
+|---|---|---|---|---|
+| 1 | `[Docker]` | Tải app Frappe HR vào bench | `bench get-app --branch v16.52.0 hrms https://github.com/frappe/hrms` (lần đầu) | Thư mục `apps/hrms` trong volume `bench-data` (bản này khai `frappe >= 16.50.0` nên **không dùng**) |
+| 2 | `[Docker]` | Chuyển sang bản tương thích | `git -C apps/hrms fetch --depth 1 upstream tag v16.49.0`; `git checkout v16.49.0`; `pip install -e apps/hrms`; ghi lại `sites/apps.txt` (`frappe`, `ckklt`, `erpnext`, `hrms`) | `hrms` tag `v16.49.0` (file `__version__` ghi `16.20.1`, commit `6f5ac24`); khai `frappe >= 16.0.0`. Một lần ghi nhầm `sites/apps.txt` thành `erpnexthrms` (tệp không có xuống dòng cuối), đã sửa ngay |
+| 3 | `[Docker]` | Cài lên site | `bench --site ckklt.localhost install-app hrms` | App `hrms` trong `list-apps` (frappe 16.35.0, erpnext 16.35.0, ckklt, hrms). Lần chạy nền đầu bị ngắt khi container khởi động lại, chạy lại báo "đã cài" |
+| 4 | `[Docker]` | Web báo lỗi 500 `AttributeError: is_ajax` ngay sau khi cài | `docker compose restart frappe` | Tiến trình web cũ chưa nạp app mới; khởi động lại container (không mất dữ liệu) → đăng nhập được; đọc `Sales Order`, `Work Order` qua REST vẫn được |
+| 5 | `[Docker]` | Bật Server Script | `bench set-config -g server_script_enabled true` | `common_site_config.json` (thêm vào `dev/container/02-tao-site.sh` để dựng lại) |
+| 6 | `[Windows]` | Cập nhật dựng lại từ máy sạch | sửa `dev/container/01-dung-bench.sh` (get-app hrms v16.49.0), `02-tao-site.sh` (install-app hrms, Server Script), `dev/README.md` | Dựng máy mới có hrms sau erpnext, trước ckklt |
+| 7 | `[API]` | Cấu hình đi vào fixtures | `python -X utf8 scripts/1_ERPNext/trien_khai/k6_cau_hinh.py` | HR Settings (tên = mã NV), Payroll Settings (Attendance, phiếu tăng ca); Account `Payroll Payable - CKKLT` loại Payable; user `hanhchinh@`, thêm vai trò cho `giamdoc@`, `quandoc@`; 5 Custom Field (+ `workflow_state`); 3 Server Script; 3 Shift Type; 2 Leave Type; Overtime Type; 4 Salary Component; Salary Structure; Activity Type "Tăng ca đơn hàng"; Workflow "CKKLT Duyệt tăng ca"; 2 Notification; Report "CKKLT Tăng ca lũy kế"; Custom DocPerm (Payroll Entry, Overtime Slip, Salary Slip, Additional Salary, Employee…) |
+| 8 | `[Windows]` | Mã trong app | `apps/ckklt/ckklt/tang_ca.py` + `hooks.py` (`doc_events` Overtime Slip; `fixtures` thêm Server Script) | Giờ chuẩn tiền tăng ca = 8 (M1) |
+| 9 | `[API]` | Dữ liệu không vào fixtures | `python -X utf8 scripts/1_ERPNext/trien_khai/k6_du_lieu.py` | Holiday List Assignment; 4 Designation; 11 `Employee` `NV-014`…`NV-034`; 3 `Salary Structure Assignment`; 11 `Leave Allocation`; `Project` thử `PROJ-0015`; 141 `Employee Checkin` (3 người, tháng 11) |
+| 10 | `[API]` | Sai sót: chạy xử lý chấm công **trước** khi nhập phép, phiếu tăng ca | `Shift Type.process_auto_attendance` bằng Administrator (thử) | Máy tự đánh `Absent` cho NV-022 19/11, NV-031 20, 23, 24/11; đã hủy và xóa đúng 4 bản `Attendance` này (`HR-ATT-2026-00072`…`75`) trước khi chạy kịch bản thật |
+| 11 | `[API]` | Sai sót: nhập lượt vào 07:28 cho 9 người tăng ca | `k6_nghiem_thu.py` lần đầu | Giờ thực ra 4,03 thay vì 4,0 (khác thiết kế); đã hủy và xóa `Timesheet` `TS-2026-00006`…`14`, `Attendance` `HR-ATT-2026-00078`…`86`, 18 lượt quét của 9 người, nhập lại 07:30 |
+| 12 | `[API]` | Sai sót: dòng nháp thử trần tháng còn sót (lần chạy đứt giữa chừng do URL có dấu cách) | `DELETE` 10 `Shift Assignment` nháp của NV-014 (`HR-SHA-26-12-00002`…`11`) | Đã xóa; sửa script dùng URL mã hóa |
+| 13 | `[API]` | Nghiệm thu 6 nhóm, user thật | `python -X utf8 scripts/1_ERPNext/trien_khai/k6_nghiem_thu.py` | **76/76 khớp** → `k6_nghiem_thu_ket_qua.json`. Chứng từ: 10 `Shift Assignment` tăng ca đã duyệt + 1 tăng ca chung (`HR-EMP-00001`, 21/11), 11 `Attendance` tăng ca, 10 `Timesheet`, `HR-LAP-2026-00001`, `Payroll Entry` `HR-PRUN-2026-00001`, 2 `Overtime Slip`, 2 `Additional Salary`, 3 `Salary Slip` đã Submit, 1 `Job Applicant` mẫu |
+| 14 | `[API]` | Kiểm không phá khối khác | `k9_nghiem_thu.py` (46/46), `k8_nghiem_thu.py` (65/65), đọc `Sales Order`, `Work Order`, `Asset`, `Purchase Invoice` | Không đổi; hoàn tác file kết quả / mẫu Excel của K8, K9 (`git checkout`) vì chạy lại chỉ làm đổi ngày |
+
+Khôi phục: dữ liệu trong volume Docker. Trở về trước K6: **chỉ khi Lập quyết định**, khôi phục bản sao lưu `_luu-tru\saoluu-site-2026-12-10-truoc-k6\` (thao tác này mất mọi thứ làm sau 08:44 ngày 10/12; không tự làm). Gỡ nhẹ: hủy từng chứng từ K6 (phiếu lương, Payroll Entry, `Shift Assignment`…) — không xóa hàng loạt. Dựng lại từ site sạch: `dev/setup.ps1` (có hrms) → `k3_cau_hinh.py` … → `k6_cau_hinh.py` → `k6_du_lieu.py` → `k6_nghiem_thu.py`. Cần xuất fixtures (Custom Field, Server Script, Workflow + State + Action Master, Notification, Report, Custom DocPerm).
+
+## 10/12/2026 — Triển khai K9.C3 (bảng lương sang MISA)
+
+Nhánh `feat/trien-khai-k4-k3-k7`. Sau K6. Chi tiết: `docs/3-module/K9-dong-bo-misa/trien-khai.md` mục 3.1.
+
+| # | Nơi | Thao tác | Lệnh / API | Thay đổi gì → dữ liệu ở đâu |
+|---|---|---|---|---|
+| 1 | `[API]` | Cấu hình C3 | `python -X utf8 scripts/1_ERPNext/trien_khai/k9_cau_hinh.py` (hàm `c3`) | Custom Field `Salary Slip.ckklt_da_xuat_misa`; Query Report "CKKLT Xuất Excel cho MISA - Bảng lương" (Accounts Manager) |
+| 2 | `[API]` | Nghiệm thu bằng `ketoan@`, tải Excel thật | `python -X utf8 scripts/1_ERPNext/trien_khai/k9_nghiem_thu_c3.py` | 13/13 khớp → `k9_nghiem_thu_c3_ket_qua.json`; `docs/3-module/K9-dong-bo-misa/mau/bang-luong-thang-11.xlsx`. Điền rồi **xóa** `ckklt_da_xuat_misa` trên 3 phiếu lương |
+
+Khôi phục: không có trạng thái dở (script tự xóa ô thử). Cần xuất fixtures (Custom Field, Report).
+

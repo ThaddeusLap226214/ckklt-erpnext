@@ -1,0 +1,117 @@
+{
+ "ngay": "2026-12-10",
+ "tong": 13,
+ "khop": 13,
+ "ket_qua": [
+  {
+   "kb": "C3",
+   "muc": "Báo cáo 'Xuất Excel cho MISA - Bảng lương' kỳ 01–30/11 (ketoan@): 3 phiếu lương đã Submit",
+   "mong_doi": 3,
+   "may_ra": 3,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C3",
+   "muc": "Σ lương gộp = Σ gross_pay của 3 phiếu (đọc từ chứng từ)",
+   "mong_doi": 33106345.45,
+   "may_ra": 33106345.45,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C3",
+   "muc": "Σ khấu trừ = 1.207.500 + 1.146.600 + 997.500",
+   "mong_doi": 3351600,
+   "may_ra": 3351600.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C3",
+   "muc": "Σ thực lĩnh = 29.754.745 (khớp bảng lương B)",
+   "mong_doi": 29754745,
+   "may_ra": 29754745.45,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C3",
+   "muc": "Mỗi dòng: lương gộp − khấu trừ = thực lĩnh",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C3",
+   "muc": "Diễn giải mỗi dòng 'Lương tháng 11/2026 - <tên>'",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C3",
+   "muc": "Tải Excel thật (API của Menu → Export → Excel): đủ 9 cột, 3 dòng",
+   "mong_doi": [
+    9,
+    3
+   ],
+   "may_ra": [
+    9,
+    3
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C3",
+   "muc": "Sau khi điền 'Ngày đã xuất sang MISA' trên 3 phiếu, báo cáo cùng kỳ ra 0 dòng",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C3",
+   "muc": "Chọn 'Gồm cả phiếu lương đã xuất' thì 3 dòng trở lại",
+   "mong_doi": 3,
+   "may_ra": 3,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C3",
+   "muc": "Phiếu đã Submit: sửa trường khác (tên) vẫn bị chặn; chỉ ô đánh dấu đổi được",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C3",
+   "muc": "Đã xóa ô thử: báo cáo ra lại 3 dòng cho Lập tự bấm",
+   "mong_doi": 3,
+   "may_ra": 3,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C3",
+   "muc": "Quyền: kinhdoanh@ không mở được báo cáo bảng lương",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C3",
+   "muc": "Quyền: hanhchinh@ (HR User, không phải kế toán) không mở được báo cáo bảng lương",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  }
+ ]
+}

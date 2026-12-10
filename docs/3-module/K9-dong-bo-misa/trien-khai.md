@@ -127,3 +127,39 @@ Nghiệm thu bằng `scripts/1_ERPNext/trien_khai/k9_nghiem_thu_c3.py` (kết qu
 | L3 | Bộ lọc kiểu ô tích | Query Report SQL không chịu bộ lọc thiếu giá trị | Dùng ô chọn (Select) có giá trị mặc định |
 | L4 | C3 Bảng lương | Chưa có Frappe HR (09/12) | Đã dựng 10/12 sau K6 (mục 3.1); không có lệch thiết kế mới |
 | L5 | C1 #1: xuất vật tư = mọi dòng của phiếu `Material Transfer for Manufacture` và `Material Issue` | Phiếu lĩnh cho lệnh tủ chứa cả **thân, cánh (bán thành phẩm)**; báo cáo lúc đầu xuất luôn hai dòng này, đếm hai lần giá trị thép (luồng trọn đơn 100 tủ: 216.907.598 đ thay vì 105.555.370 đ) | **Sửa 10/12** (`luong_tron.py`, `LUONG-TRON.md`): báo cáo bỏ dòng mà `Item.item_group` = "Bán thành phẩm" (thêm một điều kiện vào SQL; `k9_cau_hinh.py` + `fixtures/report.json`). Kiểm: Σ xuất của 3 phiếu lĩnh của đơn = 105.555.370 ≈ 100 × vật tư 1.055.554 (K7 mục 3 A1, lệch 30 đ). `k9_nghiem_thu.py` sửa phép đối chiếu độc lập theo cùng quy tắc; vẫn 46/46. Chỉ nguyên liệu thật được xuất sang MISA; chuyển thân, cánh giữa kho là nội bộ xưởng |
+
+## 6. Đối chiếu với MISA thật (tra nguồn 10/12/2026)
+
+Nguồn chính: trang trợ giúp **MISA SME 2026** "Làm thế nào để nhập khẩu các Danh mục, Số dư, Chứng từ từ file excel vào phần mềm?"
+(https://helpsme.misa.vn/2026/kb/html_10050000, "Cập nhật 12/10/2026"). Phụ: trợ giúp AMIS Kế toán (bản đám mây của MISA) — chỉ dùng
+cho chi tiết cột, ghi rõ nhãn. **Chưa thử nhập vào phần mềm MISA thật, chưa có tệp mẫu thật** (tệp mẫu chỉ tải được từ trong phần mềm).
+
+### 6.1 Đã xác nhận bằng nguồn (thay một phần Giả định G-K9-1, G-K9-2)
+
+| Ý | Trích nguyên văn | Nhãn |
+|---|---|---|
+| MISA SME có nhập chứng từ từ Excel | menu "Tệp\Nhập khẩu từ Excel", 4 bước; "Tải tệp dữ liệu mẫu…"; "Ghép dữ liệu" → "Kiểm tra dữ liệu" → "Thực hiện" | SME 2026 |
+| Nhập được đúng 4 loại K9 cần | Bán hàng: "Bán hàng", "Hóa đơn bán hàng" · Mua hàng: "Mua hàng qua kho", "Mua hàng không qua kho", "Mua dịch vụ" · Kho: "Xuất kho" · Tổng hợp: "Chứng từ NVK" | SME 2026 |
+| Bảng lương **không** có mẫu nhập riêng | danh sách không có mục tiền lương → đi qua "Chứng từ NVK" như G-K9-2 | SME 2026 (suy từ danh sách) |
+| Mỗi loại chứng từ một file | "01 file Excel mẫu riêng biệt"; "Không gộp nhiều loại chứng từ vào cùng 1 file Excel" | SME 2026 |
+| Nhập xong chưa vào sổ | chứng từ ở trạng thái "chưa ghi sổ" — kế toán kiểm rồi mới ghi sổ | SME 2026 |
+| Không nhập đè | chứng từ chỉ "Thêm mới", "chưa hỗ trợ hình thức Cập nhật hoặc Ghi đè"; sửa thì "xóa chứng từ đã nhập khẩu trước đó" rồi nhập lại | SME 2026 |
+| File tự làm dùng được nếu ghép cột | cột "Bắt buộc" phải được ghép; tên cột khác phần mềm thì "phải chọn lại cột ghép" | SME 2026 + AMIS |
+| Đối tượng tìm theo mã | phần mềm "căn cứ theo MÃ"; khách chưa có thì "phải khai báo Khách hàng này vào danh mục trước" | AMIS |
+
+→ Ô "đã xuất sang MISA" của K9 **đúng là cần thiết**: MISA không chặn nhập trùng (chỉ "Thêm mới"), nên chống trùng phải làm ở phía ERPNext.
+
+### 6.2 Chỗ file K9 còn thiếu so với mẫu MISA (chưa sửa — để sau demo)
+
+| File K9 | Thiếu | Nhãn | Hậu quả khi nhập |
+|---|---|---|---|
+| Hóa đơn bán | **Mã khách hàng** MISA (đang xuất tên khách); **mã hàng MISA** (đang xuất mã ERPNext `LOCKER-6N`); **% thuế GTGT** (đang chỉ có tiền thuế); Số chứng từ, "Kiêm phiếu xuất kho"/"Số phiếu xuất", "TK giá vốn", TK Nợ/Có, "Hình thức thanh toán" | AMIS (tên cột) | Không ghép được mã → báo lỗi "không có trên danh mục"; kế toán phải thêm cột tay |
+| Hóa đơn mua | Gộp "Qua kho" và "Không qua kho" trong một file | SME 2026 (một loại một file) | Lọc theo cột "Hình thức MISA" thành 2 file rồi nhập 2 lần |
+| Hóa đơn mua | Mã nhà cung cấp MISA; % thuế | AMIS | Như trên |
+| Xuất vật tư | Mã kho, lý do xuất, TK Nợ/Có | Suy luận Claude (mẫu xuất kho chưa đọc được cột) | Kế toán chọn khi ghép hoặc thêm cột |
+| Bảng lương | TK Nợ/Có (cố ý không đặt, G-K9-2) | SME 2026 + thiết kế | Kế toán chọn TK khi lập NVK |
+
+Cách sửa nếu làm tiếp (mức Code nhỏ, sửa SQL báo cáo + fixtures): thêm Custom Field mã MISA cho `Customer`, `Supplier`; báo cáo lấy mã MISA thay mã ERPNext; thêm cột % thuế.
+Trước khi sửa nên **tải tệp mẫu thật trong MISA SME** (Tệp → Nhập khẩu từ Excel → chọn loại → "Tải tệp dữ liệu mẫu…") để đặt đúng tên cột, rồi tự động ghép được.
+
+**Lập 10/12:** sửa các chỗ thiếu ở 6.2 làm **cùng lúc với K10** nếu nhanh; không làm trước demo.

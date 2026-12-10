@@ -41,6 +41,7 @@ services:
     volumes:
       - bench-data:/home/frappe/bench-vol
       - ../apps/ckklt:/home/frappe/ckklt-src
+      - ../rag:/home/frappe/rag:ro  # K10: mã RAG (rag_core) + kho đoạn cho ckklt.rag_api
       - ./container:/home/frappe/dev-scripts:ro
     depends_on:
       - mariadb

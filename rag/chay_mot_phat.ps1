@@ -1,0 +1,28 @@
+# Phần B của K10: chạy MỘT LẦN sau khi đã có GEMINI_API_KEY trong rag/.env.
+#   cd rag ; powershell -ExecutionPolicy Bypass -File .\chay_mot_phat.ps1
+# Không in khóa. Gặp lỗi 429 (hết hạn mức miễn phí) thì mã tự chờ và thử lại; dừng hẳn thì chạy lại, đoạn nào
+# đã có vector được giữ (không gọi API lại).
+$ErrorActionPreference = "Stop"
+$rag = Split-Path -Parent $MyInvocation.MyCommand.Path
+$goc = Split-Path -Parent $rag
+Set-Location $rag
+
+$envFile = Join-Path $rag ".env"
+if (-not (Test-Path $envFile) -or -not (Select-String -Path $envFile -Pattern '^\s*GEMINI_API_KEY\s*=\s*\S+' -Quiet)) {
+    Write-Host "Chưa có GEMINI_API_KEY trong rag/.env. Tạo file từ .env.example rồi dán khóa vào." ; exit 1
+}
+
+python -m pip install -q -r requirements.txt
+python -X utf8 -m danh_gia.kiem_dap_an                 # kiểm bộ câu hỏi ↔ trang nguồn (không tốn API)
+python -X utf8 -m rag_core.nap                         # nạp: trích → chia đoạn → embedding → du_lieu/kho_doan.json
+python -X utf8 -m danh_gia.cham --nhan sau             # chấm bộ câu hỏi (ghi danh_gia/ket_qua_sau.json)
+python -X utf8 -m danh_gia.cham --bao-cao              # dựng danh_gia/KET-QUA.md
+
+# Đưa khóa vào site (site_config.json, không vào repo) rồi nạp kho đoạn vào ERPNext
+$khoa = ((Get-Content $envFile | Where-Object { $_ -match '^\s*GEMINI_API_KEY\s*=' }) -replace '^\s*GEMINI_API_KEY\s*=\s*', '').Trim().Trim('"').Trim("'")
+$khoa | docker compose -f "$goc\dev\docker-compose.yml" exec -T frappe bash -lc 'read -r k; cd /home/frappe/bench-vol/frappe-bench && bench --site ckklt.localhost set-config gemini_api_key "$k"'
+docker compose -f "$goc\dev\docker-compose.yml" exec -T frappe bash -lc "cd /home/frappe/bench-vol/frappe-bench && bench --site ckklt.localhost set-config ckklt_rag_path /home/frappe/rag"
+Remove-Variable khoa
+
+python -X utf8 nap_vao_erpnext.py
+python -X utf8 nghiem_thu_erpnext.py

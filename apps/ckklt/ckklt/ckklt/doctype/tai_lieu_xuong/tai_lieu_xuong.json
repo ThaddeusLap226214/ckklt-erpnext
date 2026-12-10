@@ -6,10 +6,18 @@
  "engine": "InnoDB",
  "field_order": [
   "tieu_de",
+  "ten_file",
   "tep_tai_lieu",
   "loai",
   "khau",
   "vai_tro_duoc_xem",
+  "section_nguon",
+  "so_hieu",
+  "ngay_ban_hanh",
+  "ngon_ngu",
+  "trong_repo",
+  "nguon",
+  "ghi_chu",
   "section_lien_ket",
   "mau_tu",
   "tram_lam_viec",
@@ -23,6 +31,14 @@
    "label": "Tiêu đề tài liệu",
    "reqd": 1,
    "unique": 1
+  },
+  {
+   "fieldname": "ten_file",
+   "fieldtype": "Data",
+   "label": "Tên file gốc",
+   "unique": 1,
+   "in_list_view": 0,
+   "description": "Khớp cột ten_file trong rag/danh_muc_tai_lieu.csv"
   },
   {
    "fieldname": "tep_tai_lieu",
@@ -48,7 +64,44 @@
    "default": "Tat ca",
    "fieldname": "vai_tro_duoc_xem",
    "fieldtype": "Data",
-   "label": "Vai trò được xem (cách nhau bởi dấu ;)"
+   "label": "Vai trò được xem (cách nhau bởi dấu ;)",
+   "description": "Tên vai trò thật trên site, cách nhau bởi dấu ;. Ghi 'Tat ca' nếu mọi người dùng nội bộ được xem. Không cấp quyền đọc DocType cho vai trò: người dùng hỏi qua trang Tra cứu, lọc theo cột này."
+  },
+  {
+   "fieldname": "section_nguon",
+   "fieldtype": "Section Break",
+   "label": "Nguồn tài liệu"
+  },
+  {
+   "fieldname": "so_hieu",
+   "fieldtype": "Data",
+   "label": "Số hiệu"
+  },
+  {
+   "fieldname": "ngay_ban_hanh",
+   "fieldtype": "Data",
+   "label": "Ngày ban hành / phiên bản"
+  },
+  {
+   "fieldname": "ngon_ngu",
+   "fieldtype": "Select",
+   "label": "Ngôn ngữ",
+   "options": "\nvi\nen\nfr"
+  },
+  {
+   "fieldname": "trong_repo",
+   "fieldtype": "Check",
+   "label": "File nằm trong repo"
+  },
+  {
+   "fieldname": "nguon",
+   "fieldtype": "Small Text",
+   "label": "Nguồn (URL / nơi phát hành)"
+  },
+  {
+   "fieldname": "ghi_chu",
+   "fieldtype": "Small Text",
+   "label": "Ghi chú (vd. tài liệu tương đương)"
   },
   {
    "fieldname": "section_lien_ket",
@@ -76,7 +129,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-04 13:30:00.000000",
+ "modified": "2026-12-10 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "CKKLT",
  "name": "Tai Lieu Xuong",
@@ -95,8 +148,11 @@
    "write": 1
   },
   {
+   "create": 1,
    "read": 1,
-   "role": "All"
+   "role": "Manufacturing Manager",
+   "write": 1,
+   "report": 1
   }
  ],
  "sort_field": "modified",

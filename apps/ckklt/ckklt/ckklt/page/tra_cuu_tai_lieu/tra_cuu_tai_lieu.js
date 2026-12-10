@@ -54,7 +54,7 @@ frappe.pages["tra-cuu-tai-lieu"].on_page_load = function (wrapper) {
 
 		frappe.call({
 			method: "ckklt.rag_api.hoi_tai_lieu",
-			args: { cau_hoi: cau_hoi, k: 5 },
+			args: { cau_hoi: cau_hoi },
 			callback: function (r) {
 				$status.hide();
 				$btn.prop("disabled", false);
@@ -68,9 +68,10 @@ frappe.pages["tra-cuu-tai-lieu"].on_page_load = function (wrapper) {
 					$sources.append("<li class='text-muted'>Không có nguồn trích dẫn.</li>");
 				} else {
 					nguon.forEach((n) => {
+						const lien_ket = "/api/method/ckklt.rag_api.tai_tep?tai_lieu=" + encodeURIComponent(n.tai_lieu);
 						$sources.append(
 							`<li class="mb-2 p-2 bg-light rounded">
-								<strong>${frappe.utils.escape_html(n.tai_lieu)}</strong> (Trang ${n.trang})<br/>
+								<a href="${lien_ket}" target="_blank" rel="noopener"><strong>${frappe.utils.escape_html(n.tai_lieu)}</strong></a> (Trang ${n.trang})<br/>
 								<small class="text-muted">${frappe.utils.escape_html(n.trich || "")}</small>
 							</li>`
 						);

@@ -62,6 +62,32 @@ def tach_trang_nap(chuoi: str) -> set:
     return ket_qua
 
 
+def doan_tu_tep(duong_dan: Path, ten_file: str, khau: str, vai_tro: List[str], tieu_de: str,
+                trang_nap: str = "", doan_nap: str = "") -> List[Dict]:
+    """Trích chữ, chọn trang / đoạn, chia đoạn cho MỘT tệp. Dùng chung cho nạp dòng lệnh và job nạp trong ERPNext."""
+    cac_trang, trang_rong = trich_tai_lieu(duong_dan)
+    if trang_rong:
+        print(f"[CẢNH BÁO] {ten_file} có trang rỗng: {trang_rong}")
+    chon_trang = tach_trang_nap(trang_nap)
+    if chon_trang:
+        cac_trang = [(n, vb) for n, vb in cac_trang if n in chon_trang]
+        print(f"[CHỌN TRANG] {ten_file}: chỉ nạp trang {trang_nap} ({len(cac_trang)} trang có chữ)")
+    doan_file = chia_doan_van_ban(cac_trang=cac_trang, ten_file=ten_file, khau=khau, vai_tro_duoc_xem=vai_tro, tieu_de=tieu_de)
+    chon_doan = tach_trang_nap(doan_nap)
+    if chon_doan:
+        # tệp không có số trang (docx): chọn theo số thứ tự đoạn, là số cuối của mã đoạn
+        doan_file = [d for d in doan_file if int(d["id"].rsplit("_", 1)[1]) in chon_doan]
+    return doan_file
+
+
+def gan_khoa_cache(cac_doan: List[Dict]) -> List[str]:
+    """Gán `khoa_cache` (băm văn bản đem embedding + model + số chiều) cho từng đoạn; trả về danh sách văn bản đem embedding."""
+    van_ban_nhung = [van_ban_de_embedding(d) for d in cac_doan]
+    for d, vb in zip(cac_doan, van_ban_nhung):
+        d["khoa_cache"] = _khoa_cache(vb)
+    return van_ban_nhung
+
+
 def doc_va_chia_doan() -> List[Dict]:
     tat_ca_doan: List[Dict] = []
     for row in doc_danh_muc():
@@ -73,24 +99,10 @@ def doc_va_chia_doan() -> List[Dict]:
         if duong_dan.suffix.lower() not in DINH_DANG_DOC_DUOC:
             print(f"[BỎ QUA] {ten_file}: định dạng {duong_dan.suffix} không trích chữ được — {row.get('ghi_chu', '')[:100]}")
             continue
-        cac_trang, trang_rong = trich_tai_lieu(duong_dan)
-        if trang_rong:
-            print(f"[CẢNH BÁO] {ten_file} có trang rỗng: {trang_rong}")
-        trang_nap = tach_trang_nap(row.get("trang_nap", ""))
-        if trang_nap:
-            cac_trang = [(n, vb) for n, vb in cac_trang if n in trang_nap]
-            print(f"[CHỌN TRANG] {ten_file}: chỉ nạp trang {row['trang_nap']} ({len(cac_trang)} trang có chữ)")
-        doan_file = chia_doan_van_ban(
-            cac_trang=cac_trang,
-            ten_file=ten_file,
-            khau=row["khau"].strip(),
-            vai_tro_duoc_xem=tach_vai_tro(row["vai_tro_duoc_xem"]),
-            tieu_de=row["tieu_de"].strip(),
+        doan_file = doan_tu_tep(
+            duong_dan, ten_file, row["khau"].strip(), tach_vai_tro(row["vai_tro_duoc_xem"]), row["tieu_de"].strip(),
+            row.get("trang_nap") or "", row.get("doan_nap") or "",
         )
-        doan_nap = tach_trang_nap(row.get("doan_nap", ""))
-        if doan_nap:
-            # tệp không có số trang (docx): chọn theo số thứ tự đoạn, là số cuối của mã đoạn
-            doan_file = [d for d in doan_file if int(d["id"].rsplit("_", 1)[1]) in doan_nap]
         tat_ca_doan.extend(doan_file)
         print(f"[ĐÃ ĐỌC] {ten_file}: {len(doan_file)} đoạn")
     return tat_ca_doan
@@ -115,9 +127,7 @@ def nap_tat_ca(chi_doc: bool = False) -> None:
             if d.get("khoa_cache"):
                 cu[d["khoa_cache"]] = d["vector"]
 
-    van_ban_nhung = [van_ban_de_embedding(d) for d in tat_ca_doan]
-    for d, vb in zip(tat_ca_doan, van_ban_nhung):
-        d["khoa_cache"] = _khoa_cache(vb)
+    van_ban_nhung = gan_khoa_cache(tat_ca_doan)
     can_tao = [i for i, d in enumerate(tat_ca_doan) if d["khoa_cache"] not in cu]
     print(f"{len(tat_ca_doan)} đoạn: {len(tat_ca_doan) - len(can_tao)} dùng lại vector cũ, {len(can_tao)} cần tạo mới.")
 

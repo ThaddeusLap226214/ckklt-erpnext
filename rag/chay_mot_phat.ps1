@@ -14,15 +14,15 @@ if (-not (Test-Path $envFile) -or -not (Select-String -Path $envFile -Pattern '^
 
 python -m pip install -q -r requirements.txt
 python -X utf8 -m danh_gia.kiem_dap_an                 # kiểm bộ câu hỏi ↔ trang nguồn (không tốn API)
-python -X utf8 -m rag_core.nap                         # nạp: trích → chia đoạn → embedding → du_lieu/kho_doan.json
+python -X utf8 -m rag_core.nap                         # CHỈ để chấm điểm ngoài hệ thống: embedding → du_lieu/kho_doan.json
 python -X utf8 -m danh_gia.cham --nhan sau             # chấm bộ câu hỏi (ghi danh_gia/ket_qua_sau.json)
 python -X utf8 -m danh_gia.cham --bao-cao              # dựng danh_gia/KET-QUA.md
 
-# Đưa khóa vào site (site_config.json, không vào repo) rồi nạp kho đoạn vào ERPNext
+# Đưa khóa vào site (site_config.json, không vào repo). Việc nạp thật do ERPNext tự làm trong job nền khi lưu Tai Lieu Xuong.
 $khoa = ((Get-Content $envFile | Where-Object { $_ -match '^\s*GEMINI_API_KEY\s*=' }) -replace '^\s*GEMINI_API_KEY\s*=\s*', '').Trim().Trim('"').Trim("'")
 $khoa | docker compose -f "$goc\dev\docker-compose.yml" exec -T frappe bash -lc 'read -r k; cd /home/frappe/bench-vol/frappe-bench && bench --site ckklt.localhost set-config gemini_api_key "$k"'
 docker compose -f "$goc\dev\docker-compose.yml" exec -T frappe bash -lc "cd /home/frappe/bench-vol/frappe-bench && bench --site ckklt.localhost set-config ckklt_rag_path /home/frappe/rag"
 Remove-Variable khoa
 
-python -X utf8 nap_vao_erpnext.py
+python -X utf8 nap_vao_erpnext.py --cho                # đưa danh mục lên Tai Lieu Xuong, đợi job nạp xong
 python -X utf8 nghiem_thu_erpnext.py

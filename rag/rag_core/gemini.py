@@ -16,6 +16,7 @@ from rag_core import cau_hinh
 
 GOC_API = "https://generativelanguage.googleapis.com/v1beta"
 SO_LAN_THU_LAI = 6
+TRAN_CHO_GIAY = 300
 so_lan_429 = 0  # đếm để ghi vào KET-QUA.md
 
 
@@ -67,7 +68,11 @@ def _goi(duong: str, noi_dung: dict, khoa: str) -> dict:
         if r.status_code in (429, 500, 503) and lan < SO_LAN_THU_LAI - 1:
             if r.status_code == 429:
                 so_lan_429 += 1
-            time.sleep(_cho_theo_loi(r, lan))
+            cho = _cho_theo_loi(r, lan)
+            if cho > TRAN_CHO_GIAY:
+                # retryDelay dài hàng giờ = hết hạn mức ngày: báo ngay, không treo job
+                raise LoiGemini(f"Gemini trả {r.status_code}, bảo chờ {cho:.0f}s (hết hạn mức): {r.text[:300]}")
+            time.sleep(cho)
             continue
         try:
             thong_bao = r.json()["error"]["message"]

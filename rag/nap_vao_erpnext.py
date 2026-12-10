@@ -1,14 +1,15 @@
-"""Nạp kho đoạn (rag/du_lieu/kho_doan.json) và tài liệu vào DocType của ERPNext qua REST.
+"""Đồng bộ danh mục tài liệu (danh_muc_tai_lieu.csv) lên DocType `Tai Lieu Xuong` của ERPNext qua REST.
 
-Chạy lại được, không nhân đôi:
-- `Tai Lieu Xuong`: một bản ghi cho mỗi dòng danh mục có file; đã có thì chỉ cập nhật siêu dữ liệu, không tải tệp lại.
-- `Doan Tai Lieu`: mã đoạn (`ma_doan`) là tên bản ghi; nội dung không đổi (dấu vân tay) thì bỏ qua; đoạn không còn
-  trong kho thì xóa. Chỉ đụng tới đoạn của các tài liệu có trong danh mục.
+Từ 10/12/2026 việc NẠP (trích chữ, chia đoạn, embedding, ghi `Doan Tai Lieu`) do ERPNext tự làm trong job nền khi
+`Tai Lieu Xuong` được lưu: DocType là nguồn chuẩn duy nhất, không còn đọc / ghi rag/du_lieu/kho_doan.json.
+Lệnh này chỉ đưa danh mục lên; chạy lại an toàn, không nhân đôi:
+- chưa có bản ghi → tải tệp lên (private) và tạo; đã có → cập nhật siêu dữ liệu, `trang_nap`, `doan_nap`;
+- tệp trong repo / thư mục ngoài repo khác bản trên site (so băm md5) → tải tệp mới lên; ERPNext tự nạp lại.
+ERPNext chỉ nạp lại khi trường liên quan đổi, nên chạy lần 2 không tốn lần gọi Gemini nào.
 
-Cần: site đã `bench migrate` (có DocType), kho đoạn đã nạp bằng `python -m rag_core.nap`.
 Tài khoản: Administrator, mật khẩu lấy từ ERP_ADMIN_PASSWORD hoặc ADMIN_PASSWORD trong dev/.env (không in ra).
 
-    python -X utf8 nap_vao_erpnext.py [--chi-kiem]
+    python -X utf8 nap_vao_erpnext.py [--chi-kiem] [--cho]     (--cho: đợi job nạp xong rồi in trạng thái)
 """
 
 import argparse
@@ -17,6 +18,7 @@ import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 
 import requests
@@ -85,80 +87,87 @@ class ERPNext:
         return r.json()["message"]["file_url"]
 
 
-def dau_van_tay(d: dict) -> str:
-    chuoi = json.dumps([d["tai_lieu"], d["trang"], d["khau"], d["vai_tro_duoc_xem"], d["van_ban"], d.get("khoa_cache")], ensure_ascii=False)
-    return hashlib.sha1(chuoi.encode("utf-8")).hexdigest()
+def _chuan(x) -> str:
+    return "" if x in (None, 0) else str(x)
 
 
-def nap(chi_kiem: bool) -> None:
-    kho = json.loads(cau_hinh.FILE_KHO_DOAN.read_text(encoding="utf-8")) if cau_hinh.FILE_KHO_DOAN.exists() else []
-    if not kho:
-        sys.exit("Chưa có kho đoạn: chạy trước `python -X utf8 -m rag_core.nap`")
+def md5(duong_dan: Path) -> str:
+    return hashlib.md5(duong_dan.read_bytes()).hexdigest()
+
+
+def trang_thai_nap(erp: ERPNext) -> list:
+    return erp.lay("Tai Lieu Xuong", fields='["name","ten_file","trang_thai_nap","so_doan","thong_bao_nap"]', limit_page_length=0)
+
+
+def cho_nap_xong(erp: ERPNext, toi_da_giay: int = 3600) -> None:
+    han = time.time() + toi_da_giay
+    while time.time() < han:
+        ds = trang_thai_nap(erp)
+        dang = [d for d in ds if d["trang_thai_nap"] == "Đang nạp"]
+        print(f"  đang nạp: {len(dang)}", flush=True)
+        if not dang:
+            break
+        time.sleep(15)
+    for d in trang_thai_nap(erp):
+        print(f"[{d['trang_thai_nap']}] {d['ten_file']}: {d['so_doan'] or 0} đoạn {d['thong_bao_nap'] or ''}"[:200])
+
+
+def dong_bo(chi_kiem: bool, cho: bool) -> None:
     erp = ERPNext()
-
-    tieu_de_theo_file = {}
     for r in doc_danh_muc():
-        duong_dan = cau_hinh.tim_file(r["ten_file"].strip())
+        ten_file = r["ten_file"].strip()
+        duong_dan = cau_hinh.tim_file(ten_file)
         if not duong_dan:
-            print(f"[BỎ QUA] chưa có file: {r['ten_file']}")
+            print(f"[BỎ QUA] chưa có file: {ten_file}")
             continue
         tieu_de = r["tieu_de"].strip()
-        tieu_de_theo_file[r["ten_file"].strip()] = tieu_de
         thong_tin = {
-            "tieu_de": tieu_de, "ten_file": r["ten_file"].strip(), "loai": r["loai"].strip(), "khau": r["khau"].strip(),
+            "ten_file": ten_file, "loai": r["loai"].strip(), "khau": r["khau"].strip(),
             "vai_tro_duoc_xem": r["vai_tro_duoc_xem"].strip() or "Tat ca", "so_hieu": r["so_hieu"].strip(),
             "ngay_ban_hanh": r["ngay_ban_hanh"].strip(), "ngon_ngu": r["ngon_ngu"].strip(),
-            "trong_repo": 1 if r["trong_repo"].strip() == "co" else 0, "nguon": r["nguon"].strip(), "ghi_chu": r.get("ghi_chu", "").strip(),
+            "trong_repo": 1 if r["trong_repo"].strip() == "co" else 0, "nguon": r["nguon"].strip(),
+            "ghi_chu": r.get("ghi_chu", "").strip(), "trang_nap": (r.get("trang_nap") or "").strip(),
+            "doan_nap": (r.get("doan_nap") or "").strip(),
         }
         hien_co = erp.lay_mot("Tai Lieu Xuong", tieu_de)
-        if chi_kiem:
-            print(f"[KIỂM] Tai Lieu Xuong {'đã có' if hien_co else 'sẽ tạo'}: {tieu_de[:60]}")
-            continue
         if hien_co:
-            erp.sua("Tai Lieu Xuong", tieu_de, {k: v for k, v in thong_tin.items() if k != "tieu_de"})
-            print(f"[CẬP NHẬT] {r['ten_file']}")
+            f = erp.lay("File", filters=json.dumps([["file_url", "=", hien_co.get("tep_tai_lieu")]]), fields='["content_hash"]')
+            if not f or f[0].get("content_hash") != md5(duong_dan):
+                if chi_kiem:
+                    print(f"[KIỂM] tệp khác bản trên site: {ten_file}")
+                else:
+                    thong_tin["tep_tai_lieu"] = erp.tai_tep_len(duong_dan)
+            doi = {k: v for k, v in thong_tin.items() if k == "tep_tai_lieu" or _chuan(hien_co.get(k)) != _chuan(v)}
+            if chi_kiem:
+                print(f"[KIỂM] {ten_file}: sẽ sửa {sorted(doi)}" if doi else f"[KIỂM] {ten_file}: giữ nguyên")
+                continue
+            if doi:
+                erp.sua("Tai Lieu Xuong", tieu_de, doi)
+                print(f"[CẬP NHẬT] {ten_file}: {sorted(doi)}")
+            else:
+                print(f"[GIỮ] {ten_file}")
         else:
+            if chi_kiem:
+                print(f"[KIỂM] sẽ tạo: {ten_file}")
+                continue
+            thong_tin["tieu_de"] = tieu_de
             thong_tin["tep_tai_lieu"] = erp.tai_tep_len(duong_dan)
             erp.tao("Tai Lieu Xuong", thong_tin)
-            print(f"[TẠO] {r['ten_file']}")
-
-    hien_co = {d["name"]: d.get("dau_van_tay") for d in erp.lay("Doan Tai Lieu", fields='["name","dau_van_tay"]', limit_page_length=0)} if not chi_kiem else {}
-    ma_moi = set()
-    tao = sua = giu = 0
-    for d in kho:
-        ten_tai_lieu = tieu_de_theo_file.get(d["tai_lieu"])
-        if not ten_tai_lieu:
-            continue
-        ma_moi.add(d["id"])
-        van_tay = dau_van_tay(d)
-        if chi_kiem:
-            continue
-        ban_ghi = {
-            "ma_doan": d["id"], "tai_lieu": ten_tai_lieu, "trang": d["trang"], "khau": d["khau"],
-            "vai_tro_duoc_xem": ";".join(d["vai_tro_duoc_xem"]), "van_ban": d["van_ban"],
-            "vector_json": json.dumps([round(x, 6) for x in d["vector"]]), "dau_van_tay": van_tay,
-        }
-        if d["id"] not in hien_co:
-            erp.tao("Doan Tai Lieu", ban_ghi)
-            tao += 1
-        elif hien_co[d["id"]] != van_tay:
-            erp.sua("Doan Tai Lieu", d["id"], ban_ghi)
-            sua += 1
-        else:
-            giu += 1
-    xoa = 0
+            print(f"[TẠO] {ten_file}")
     if not chi_kiem:
-        cac_tai_lieu = set(tieu_de_theo_file.values())
-        for ten, _ in hien_co.items():
-            if ten not in ma_moi:
-                doan = erp.lay_mot("Doan Tai Lieu", ten)
-                if doan and doan["tai_lieu"] in cac_tai_lieu:
-                    erp.xoa("Doan Tai Lieu", ten)
-                    xoa += 1
-    print(f"Đoạn: tạo {tao}, sửa {sua}, giữ nguyên {giu}, xóa {xoa}; kho có {len(ma_moi)} đoạn thuộc tài liệu trong danh mục.")
+        # bản ghi có sẵn mà chưa từng nạp (hoặc nạp lỗi, vd. hết hạn mức ngày) thì yêu cầu nạp: nút "Nạp lại" qua REST
+        for d in trang_thai_nap(erp):
+            co_chu = (d["ten_file"] or "").lower().endswith((".pdf", ".docx"))
+            if co_chu and d["trang_thai_nap"] in ("Chưa nạp", "Lỗi"):
+                erp.s.post(f"{erp.goc}/api/method/ckklt.rag_nap.nap_lai", json={"tai_lieu": d["name"]}, timeout=60).raise_for_status()
+                print(f"[YÊU CẦU NẠP] {d['ten_file']} (đang {d['trang_thai_nap']})")
+    if cho and not chi_kiem:
+        cho_nap_xong(erp)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--chi-kiem", action="store_true", help="chỉ in việc sẽ làm, không ghi")
-    nap(ap.parse_args().chi_kiem)
+    ap.add_argument("--cho", action="store_true", help="đợi job nạp trong ERPNext xong rồi in trạng thái")
+    a = ap.parse_args()
+    dong_bo(a.chi_kiem, a.cho)

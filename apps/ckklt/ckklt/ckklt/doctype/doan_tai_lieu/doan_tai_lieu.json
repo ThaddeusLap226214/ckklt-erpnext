@@ -12,7 +12,8 @@
   "vai_tro_duoc_xem",
   "van_ban",
   "vector_json",
-  "dau_van_tay"
+  "dau_van_tay",
+  "khoa_cache"
  ],
  "fields": [
   {
@@ -65,11 +66,19 @@
    "label": "Dấu vân tay nội dung",
    "read_only": 1,
    "description": "Băm nội dung đoạn; nạp lại thấy không đổi thì bỏ qua"
+  },
+  {
+   "fieldname": "khoa_cache",
+   "fieldtype": "Data",
+   "label": "Khóa bộ đệm vector",
+   "read_only": 1,
+   "search_index": 1,
+   "description": "Băm (model, số chiều, văn bản đem embedding): đoạn có cùng khóa thì dùng lại vector, không gọi lại Gemini"
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-10 10:00:00.000000",
+ "modified": "2026-12-10 17:00:00.000000",
  "modified_by": "Administrator",
  "module": "CKKLT",
  "name": "Doan Tai Lieu",

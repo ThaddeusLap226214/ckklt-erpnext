@@ -87,6 +87,10 @@ def doc_va_chia_doan() -> List[Dict]:
             vai_tro_duoc_xem=tach_vai_tro(row["vai_tro_duoc_xem"]),
             tieu_de=row["tieu_de"].strip(),
         )
+        doan_nap = tach_trang_nap(row.get("doan_nap", ""))
+        if doan_nap:
+            # tệp không có số trang (docx): chọn theo số thứ tự đoạn, là số cuối của mã đoạn
+            doan_file = [d for d in doan_file if int(d["id"].rsplit("_", 1)[1]) in doan_nap]
         tat_ca_doan.extend(doan_file)
         print(f"[ĐÃ ĐỌC] {ten_file}: {len(doan_file)} đoạn")
     return tat_ca_doan

@@ -10,6 +10,7 @@ from typing import Dict, List, Tuple
 
 from rag_core import cau_hinh
 
+SO_TU_TOI_DA_MOT_CAU = 250
 MAU_SO_MUC = re.compile(r"^\d+(\.\d+)*\.$")
 MAU_TIEU_DE_MUC = re.compile(r"^(\d{1,2})\.\s+([^.]{3,70})$")
 
@@ -30,7 +31,15 @@ def tach_cau(van_ban: str) -> List[str]:
         cho_ghep = ""
     if cho_ghep:
         cac_cau.append(cho_ghep)
-    return cac_cau
+    # câu quá dài (văn bản pháp quy liệt kê bằng dấu chấm phẩy, bảng không có dấu chấm): cắt theo số từ
+    ket_qua: List[str] = []
+    for cau in cac_cau:
+        tu = cau.split()
+        if len(tu) <= SO_TU_TOI_DA_MOT_CAU:
+            ket_qua.append(cau)
+        else:
+            ket_qua.extend(" ".join(tu[i:i + 150]) for i in range(0, len(tu), 150))
+    return ket_qua
 
 
 def _doan(ten_file: str, tieu_de: str, so_trang: int, thu_tu: int, noi_dung: str, vai_tro, khau) -> Dict:
@@ -112,9 +121,18 @@ def _chia_theo_muc(
             nhom[-1].extend(hien_tai)
         else:
             nhom.append(hien_tai)
-    return [
-        _doan(ten_file, tieu_de, so_trang, i, "\n".join(n), vai_tro, khau) for i, n in enumerate(nhom, start=1)
-    ]
+    ket_qua: List[Dict] = []
+    for n in nhom:
+        van_ban = "\n".join(n)
+        if len(van_ban.split()) > toi_da * 1.5:
+            # mục quá dài (vd. mục "Các bước" của SOP nhiều kịch bản, hoặc quy chuẩn): chia tiếp theo câu
+            con = _chia_theo_cau([(so_trang, van_ban)], ten_file, tieu_de, khau, vai_tro, toi_da, cau_hinh.SO_TU_CHONG_LAN)
+            for d in con:
+                d["id"] = f"{ten_file}_p{so_trang}_{len(ket_qua) + 1}"
+                ket_qua.append(d)
+        else:
+            ket_qua.append(_doan(ten_file, tieu_de, so_trang, len(ket_qua) + 1, van_ban, vai_tro, khau))
+    return ket_qua
 
 
 def chia_doan_van_ban(

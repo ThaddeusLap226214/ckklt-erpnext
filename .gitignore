@@ -41,6 +41,7 @@ scripts/1_ERPNext/_trang_thai_mvp.json
 
 # Dữ liệu sinh ra khi nạp RAG (không commit)
 rag/du_lieu/kho_doan.json
+rag/du_lieu/cache_vector.json
 rag/.env
 
 # Trạng thái chạy nghiệm thu K1 (tên chứng từ riêng từng site)

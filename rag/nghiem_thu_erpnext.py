@@ -68,6 +68,10 @@ def main() -> None:
     r = requests.get(url, params={"tai_lieu": "SDS_XuLyBeMat_MicrolokMZN.pdf"}, headers={"Host": HOST})
     ghi("Khách chưa đăng nhập KHÔNG mở được tệp", r.status_code in (401, 403), f"HTTP {r.status_code}")
 
+    # 2b. Trang Tra cứu tài liệu mở được (REST lấy định nghĩa trang như giao diện làm)
+    r = tt.get(f"{GOC}/api/method/frappe.desk.desk_page.getpage", params={"name": "tra-cuu-tai-lieu"})
+    ghi("totruong@ mở được trang Tra cứu tài liệu", r.status_code == 200 and "tra-cuu-tai-lieu" in r.text, f"HTTP {r.status_code}, {len(r.content)} byte")
+
     # 3. Hỏi đáp (cần khóa)
     code, d = hoi(tt, "Vành chắn bảo vệ của máy mài góc cầm tay có bắt buộc phải lắp không?")
     if code != 200:
@@ -78,6 +82,10 @@ def main() -> None:
         m = d["message"]
         ghi("totruong@ hỏi có thông tin → có nguồn", (not m["khong_tim_thay"]) and bool(m["nguon"]),
             f"nguồn: {[(n['tai_lieu'], n['trang']) for n in m['nguon']]}")
+        code, d = hoi(kd, "Tăng ca vào ngày thường được trả ít nhất bao nhiêu phần trăm lương?")
+        m = d.get("message", {})
+        ghi("kinhdoanh@ hỏi luật lao động (tài liệu Tat ca) → có nguồn", code == 200 and (not m.get("khong_tim_thay")) and bool(m.get("nguon")),
+            f"nguồn: {[(n['tai_lieu'], n['trang']) for n in m.get('nguon', [])]}; trả lời: {str(m.get('tra_loi', ''))[:90]}")
         code, d = hoi(kd, "Theo manual máy chấn thủy lực BP-3305CNC, có được đặt tay vào vùng khuôn không?")
         m = d.get("message", {})
         ghi("kinhdoanh@ hỏi manual máy chấn (ngoài quyền) → bị chặn", code == 200 and m.get("khong_tim_thay") is True and not m.get("nguon"),

@@ -11,6 +11,7 @@ import argparse
 import csv
 import hashlib
 import json
+import time
 from pathlib import Path
 from typing import Dict, List
 
@@ -46,6 +47,21 @@ def tach_vai_tro(chuoi: str) -> List[str]:
     return [v.strip() for v in chuoi.split(";") if v.strip()]
 
 
+def tach_trang_nap(chuoi: str) -> set:
+    """"16-18,23" -> {16, 17, 18, 23}; rỗng = nạp mọi trang."""
+    ket_qua = set()
+    for phan in (chuoi or "").split(","):
+        phan = phan.strip()
+        if not phan:
+            continue
+        if "-" in phan:
+            a, b = phan.split("-", 1)
+            ket_qua.update(range(int(a), int(b) + 1))
+        else:
+            ket_qua.add(int(phan))
+    return ket_qua
+
+
 def doc_va_chia_doan() -> List[Dict]:
     tat_ca_doan: List[Dict] = []
     for row in doc_danh_muc():
@@ -60,6 +76,10 @@ def doc_va_chia_doan() -> List[Dict]:
         cac_trang, trang_rong = trich_tai_lieu(duong_dan)
         if trang_rong:
             print(f"[CẢNH BÁO] {ten_file} có trang rỗng: {trang_rong}")
+        trang_nap = tach_trang_nap(row.get("trang_nap", ""))
+        if trang_nap:
+            cac_trang = [(n, vb) for n, vb in cac_trang if n in trang_nap]
+            print(f"[CHỌN TRANG] {ten_file}: chỉ nạp trang {row['trang_nap']} ({len(cac_trang)} trang có chữ)")
         doan_file = chia_doan_van_ban(
             cac_trang=cac_trang,
             ten_file=ten_file,
@@ -82,7 +102,10 @@ def nap_tat_ca(chi_doc: bool = False) -> None:
         print(f"Tổng {len(tat_ca_doan)} đoạn, trung bình {sum(tu) / len(tu):.0f} từ/đoạn (chưa gọi API).")
         return
 
+    file_cache = cau_hinh.FILE_KHO_DOAN.parent / "cache_vector.json"
     cu: Dict[str, List[float]] = {}
+    if file_cache.exists():
+        cu.update(json.loads(file_cache.read_text(encoding="utf-8")))
     if cau_hinh.FILE_KHO_DOAN.exists():
         for d in json.loads(cau_hinh.FILE_KHO_DOAN.read_text(encoding="utf-8")):
             if d.get("khoa_cache"):
@@ -96,14 +119,16 @@ def nap_tat_ca(chi_doc: bool = False) -> None:
 
     if can_tao:
         khoa = gemini.lay_khoa()
-        vectors = gemini.tao_embedding(
-            [van_ban_nhung[i] for i in can_tao],
-            khoa=khoa,
-            loai="RETRIEVAL_DOCUMENT",
-            tien_do=lambda x, n: print(f"  embedding {x}/{n}"),
-        )
-        for i, vec in zip(can_tao, vectors):
-            cu[tat_ca_doan[i]["khoa_cache"]] = vec
+        cau_hinh.FILE_KHO_DOAN.parent.mkdir(parents=True, exist_ok=True)
+        # nạp theo khúc 60 đoạn và lưu cache sau mỗi khúc: bị 429 / lỗi mạng giữa chừng thì chạy lại là tiếp tục
+        for bat_dau in range(0, len(can_tao), 60):
+            khuc = can_tao[bat_dau : bat_dau + 60]
+            vectors = gemini.tao_embedding([van_ban_nhung[i] for i in khuc], khoa=khoa, loai="RETRIEVAL_DOCUMENT")
+            for i, vec in zip(khuc, vectors):
+                cu[tat_ca_doan[i]["khoa_cache"]] = vec
+            file_cache.write_text(json.dumps(cu), encoding="utf-8")
+            print(f"  embedding {min(bat_dau + 60, len(can_tao))}/{len(can_tao)} (429: {gemini.so_lan_429} lần)", flush=True)
+            time.sleep(cau_hinh.NGHI_GIUA_LO_GIAY)
     for d in tat_ca_doan:
         d["vector"] = cu[d["khoa_cache"]]
 

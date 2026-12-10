@@ -54,7 +54,7 @@ def cham(nhan: str) -> None:
         loai = c["loai_kiem_tra"]
         kq = tra_loi(cau_hoi=c["cau_hoi"], vai_tro=vai_tro)
         truy_hoi = {(d["tai_lieu"], int(d["trang"])) for d in kq["da_truy_hoi"]}
-        dong = {"id": c["id"], "loai": loai, "cau_hoi": c["cau_hoi"], "vai_tro": c["vai_tro_hoi"],
+        dong = {"id": c["id"], "tinh_huong": c.get("tinh_huong", ""), "loai": loai, "cau_hoi": c["cau_hoi"], "vai_tro": c["vai_tro_hoi"],
                 "tra_loi": kq["tra_loi"], "khong_tim_thay": kq["khong_tim_thay"],
                 "nguon": [f"{n['tai_lieu']} tr.{n['trang']}" for n in kq["nguon"]],
                 "truy_hoi": sorted(f"{t} tr.{p}" for t, p in truy_hoi)}
@@ -110,10 +110,19 @@ def bao_cao() -> None:
                        ("Chính xác (từ khóa)", "chinh_xac"), ("Từ chối đúng (không có thông tin)", "khong_tt"),
                        ("Chặn ngoài quyền", "ngoai_quyen")]:
             dong.append(f"| {ten} | {s[k][0]}/{s[k][1]} |")
-        dong += ["", "| ID | Loại | Đạt | Vai trò | Câu hỏi | Trả lời tóm tắt |", "|---|---|---|---|---|---|"]
+        theo_th: dict = {}
+        for x in lan["ket_qua"]:
+            d = theo_th.setdefault(x.get("tinh_huong") or "?", [0, 0])
+            d[0] += 1 if x["dat"] else 0
+            d[1] += 1
+        dong += ["", "Theo tình huống (Đạt = truy hồi đúng trang, có căn cứ, có từ khóa; hoặc từ chối / chặn đúng):", "",
+                 "| Tình huống | Đạt | Tổng |", "|---|---|---|"]
+        for k in sorted(theo_th):
+            dong.append(f"| {k} | {theo_th[k][0]} | {theo_th[k][1]} |")
+        dong += ["", "| ID | TH | Loại | Đạt | Vai trò | Câu hỏi | Trả lời tóm tắt |", "|---|---|---|---|---|---|---|"]
         for x in lan["ket_qua"]:
             tl = x["tra_loi"].replace("\n", " ").replace("|", "/")
-            dong.append(f"| {x['id']} | {x['loai']} | {'Đạt' if x['dat'] else '**Không**'} | {x['vai_tro']} | {x['cau_hoi']} | {tl[:120]}{'...' if len(tl) > 120 else ''} |")
+            dong.append(f"| {x['id']} | {x.get('tinh_huong', '')} | {x['loai']} | {'Đạt' if x['dat'] else '**Không**'} | {x['vai_tro']} | {x['cau_hoi']} | {tl[:120]}{'...' if len(tl) > 120 else ''} |")
         dong.append("")
     FILE_KET_QUA.write_text("\n".join(dong), encoding="utf-8")
     print(f"Đã ghi {FILE_KET_QUA}")

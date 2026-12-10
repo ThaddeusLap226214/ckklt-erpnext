@@ -12,24 +12,6 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2026-12-10 08:59:49.426902",
-  "name": "CKKLT Tăng ca chờ giám đốc",
-  "style": "Primary",
-  "workflow_state_name": "CKKLT Tăng ca chờ giám đốc"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
-  "modified": "2026-12-10 08:59:49.453278",
-  "name": "CKKLT Tăng ca đã duyệt",
-  "style": "Success",
-  "workflow_state_name": "CKKLT Tăng ca đã duyệt"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
   "modified": "2026-12-04 11:17:45.378043",
   "name": "CKKLT Nháp",
   "style": "Warning",
@@ -187,5 +169,23 @@
   "name": "CKKLT Đơn mua đã duyệt",
   "style": "Success",
   "workflow_state_name": "CKKLT Đơn mua đã duyệt"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-10 08:59:49.426902",
+  "name": "CKKLT Tăng ca chờ giám đốc",
+  "style": "Primary",
+  "workflow_state_name": "CKKLT Tăng ca chờ giám đốc"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-10 08:59:49.453278",
+  "name": "CKKLT Tăng ca đã duyệt",
+  "style": "Success",
+  "workflow_state_name": "CKKLT Tăng ca đã duyệt"
  }
 ]

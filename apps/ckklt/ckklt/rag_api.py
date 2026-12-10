@@ -54,40 +54,60 @@ def _duoc_xem(vai_tro: list[str], vai_tro_duoc_xem: str) -> bool:
     return bool({v.lower() for v in vai_tro} & cho_phep)
 
 
+KHOA_CACHE_KHO = "ckklt_rag_kho"
+
+
+def xoa_cache_kho() -> None:
+    frappe.cache.delete_value(KHOA_CACHE_KHO)
+
+
+def _dau_moc() -> list:
+    """Dấu hiệu kho đã đổi (số đoạn / số tài liệu + lần sửa gần nhất): rẻ, không đọc vector."""
+    return [
+        frappe.db.sql("select count(*), max(modified) from `tabDoan Tai Lieu`")[0],
+        frappe.db.sql("select count(*), max(modified) from `tabTai Lieu Xuong`")[0],
+    ]
+
+
+def _dung_kho(dau_moc: list) -> dict:
+    """Đọc toàn bộ đoạn từ DocType một lần, gom vector thành một ma trận numpy."""
+    import numpy as np
+
+    tai_lieu = {t.name: t for t in frappe.get_all("Tai Lieu Xuong", fields=["name", "ten_file", "vai_tro_duoc_xem"], limit_page_length=0)}
+    doan, vector = [], []
+    for d in frappe.get_all(
+        "Doan Tai Lieu", fields=["name", "tai_lieu", "trang", "khau", "vai_tro_duoc_xem", "van_ban", "vector_json"], limit_page_length=0
+    ):
+        if not d.vector_json or d.tai_lieu not in tai_lieu:
+            continue
+        tl = tai_lieu[d.tai_lieu]
+        doan.append(
+            {
+                "id": d.name, "tai_lieu": tl.ten_file or tl.name, "trang": d.trang, "khau": d.khau, "van_ban": d.van_ban,
+                "vai_tro_tai_lieu": tl.vai_tro_duoc_xem, "vai_tro_doan": d.vai_tro_duoc_xem,
+            }
+        )
+        vector.append(json.loads(d.vector_json))
+    kho = {"dau_moc": dau_moc, "doan": doan, "vector": np.array(vector, dtype=np.float32)}
+    return kho
+
+
 def _doc_kho_doan(vai_tro: list[str]) -> list[dict]:
-    """Đọc từ DocType các đoạn mà vai trò được xem; chỉ tải vector của đoạn đã qua lọc."""
-    cac_tai_lieu = frappe.get_all("Tai Lieu Xuong", fields=["name", "ten_file", "vai_tro_duoc_xem"], limit_page_length=0)
-    ten_hien_thi = {t.name: t.ten_file or t.name for t in cac_tai_lieu}
-    duoc_xem = {t.name for t in cac_tai_lieu if _duoc_xem(vai_tro, t.vai_tro_duoc_xem)}
-    if not duoc_xem:
-        return []
-    ten_doan = frappe.get_all(
-        "Doan Tai Lieu",
-        filters={"tai_lieu": ["in", list(duoc_xem)]},
-        fields=["name", "vai_tro_duoc_xem"],
-        limit_page_length=0,
-    )
-    ten_duoc_xem = [d.name for d in ten_doan if _duoc_xem(vai_tro, d.vai_tro_duoc_xem)]
-    kho = []
-    for i in range(0, len(ten_duoc_xem), 100):
-        for d in frappe.get_all(
-            "Doan Tai Lieu",
-            filters={"name": ["in", ten_duoc_xem[i : i + 100]]},
-            fields=["name", "tai_lieu", "trang", "khau", "vai_tro_duoc_xem", "van_ban", "vector_json"],
-            limit_page_length=0,
-        ):
-            kho.append(
-                {
-                    "id": d.name,
-                    "tai_lieu": ten_hien_thi.get(d.tai_lieu, d.tai_lieu),
-                    "trang": d.trang,
-                    "khau": d.khau,
-                    "van_ban": d.van_ban,
-                    "vai_tro_duoc_xem": [v.strip() for v in (d.vai_tro_duoc_xem or "").split(";") if v.strip()],
-                    "vector": json.loads(d.vector_json or "[]"),
-                }
-            )
-    return [d for d in kho if d["vector"]]
+    """Kho đoạn nằm trong cache Redis của Frappe; chỉ dựng lại khi dấu mốc đổi. Lọc vai trò trước khi truy hồi."""
+    dau_moc = _dau_moc()
+    kho = frappe.cache.get_value(KHOA_CACHE_KHO)
+    if not kho or kho["dau_moc"] != dau_moc:
+        kho = _dung_kho(dau_moc)
+        frappe.cache.set_value(KHOA_CACHE_KHO, kho)
+    return [
+        {
+            "id": d["id"], "tai_lieu": d["tai_lieu"], "trang": d["trang"], "khau": d["khau"], "van_ban": d["van_ban"],
+            "vai_tro_duoc_xem": [v.strip() for v in (d["vai_tro_doan"] or "").split(";") if v.strip()],
+            "vector": kho["vector"][i],
+        }
+        for i, d in enumerate(kho["doan"])
+        if _duoc_xem(vai_tro, d["vai_tro_tai_lieu"]) and _duoc_xem(vai_tro, d["vai_tro_doan"])
+    ]
 
 
 @frappe.whitelist()

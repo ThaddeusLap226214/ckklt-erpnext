@@ -171,6 +171,8 @@ Ghi chú: số tay "trống MIG tuần 47–48 = 880 phút (6,4%)" **không** kh
 - Phiếu làm lại theo đơn / bảo hành: gắn `project` bằng tay ở phiếu `Material Issue` (K7); làm lại hàng làm sẵn (KB-3) là chi phí kỳ, không gắn.
 - Giá thành chuẩn: BOM 6N bản 002 và BOM mới của 4N, 3N, 6V, 1T, 2K có `set_cost_based_on_bom_qty`; hook `gia_thanh.cap_nhat_tu_bom` đã chạy: `ckklt_gia_thanh_san_xuat` 6N = 1.487.544 (cũ), 4N 1.254.618, 2K 1.156.519, 1T 845.491. Hai phụ phí (ngoài sản xuất, công suất chưa dùng) của 4N, 3N, 6V, 1T, 2K chưa nạp (K7).
 
+**Ghi thêm 10/12 (luồng trọn đơn gấp 100 tủ, `docs/4-trien-khai/LUONG-TRON.md`):** thiết kế K2 nói lệnh và phiếu lĩnh không mang `project` (tránh cộng vật tư hai lần vào lãi đơn, K7 mục 6). Thực tế ERPNext chép `project` từ đơn bán xuống **lệnh tủ** (và phiếu lĩnh, phiếu nhập kho của lệnh đó) khi đơn đã có Project (K1 tự mở); **lệnh thân, cánh do Production Plan sinh thì không có**. Không gây cộng hai lần vì báo cáo "Lãi đơn" chỉ cộng phiếu `Material Issue` có `project` (lãi thực khớp lãi dự kiến, chênh +53 đ); giữ nguyên, không thêm hook.
+
 ## 6. Chưa làm / việc còn lại
 
 | Việc | Ai | Ghi chú |

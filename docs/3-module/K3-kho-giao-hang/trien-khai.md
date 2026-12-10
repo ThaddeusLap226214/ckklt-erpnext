@@ -183,3 +183,5 @@ Tổng: **50/50 mục khớp** (KB-1 24, KB-2 14, KB-3 12). Tồn sau từng phi
 - K9: đối chiếu tồn MISA với tồn ERPNext sau kiểm kê (M7); xuất file kiểm kê.
 - `KICH-BAN-DEMO.md` (M9) cần cập nhật: giao 2 phiếu (72 + 28) thay một phiếu 100, thêm chuyến xe.
 - Thiết kế K1 mục 6 / `K1/trien-khai.md`: thủ kho đã chạy "Ghi xuất kho"; kinh doanh bỏ `Stock User`.
+- **Phiếu giao từ đơn có dòng phụ phí (10/12, luồng trọn):** để nguyên dòng `PHU-PHI-DON-GAP` ở phiếu đợt 1 (số lượng 1, dịch vụ không ra kho); xóa dòng này thì đơn bán kẹt "To Deliver" 99%. Phiếu đợt 2 máy tự bỏ dòng đã giao đủ. Thủ kho dặn: chỉ sửa số lượng dòng tủ. Xem `K7/trien-khai.md` mục 6 và `docs/4-trien-khai/LUONG-TRON.md`.
+- **Phép thử mã MISA trùng (10/12):** `k3_nghiem_thu.py` từng ghi `""` vào `ckklt_ma_misa` của `NVL-KHOA` khi dọn, làm Excel xuất vật tư (K9) có dòng thiếu mã. Đã sửa: trả lại mã cũ (`MS-NVL-KHOA`); 50/50.

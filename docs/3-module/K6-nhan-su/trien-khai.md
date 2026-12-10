@@ -214,3 +214,4 @@ Chứng từ: đơn phép `HR-LAP-2026-00001`, Payroll Entry `HR-PRUN-2026-00001
 | Tạo NV-041 (nghỉ việc), NV-048 (vào làm), đủ 47 người, lương cho 8 người còn lại | Khi có nguồn | C2, C9, C10 là Trình bày |
 | Thay nhân viên thử `HR-EMP-00001` ở K2 (`Downtime Entry.operator`) bằng nhân viên thật | K2 / K5 | K6 không sửa dữ liệu khối khác |
 | Nâng `frappe` lên ≥ 16.50 để dùng `hrms` 16.52.0 (nếu cần) | Claude chính | Chỗ còn nghi 2 |
+- **Phép kiểm "mỗi người một Timesheet 304.000" của `k6_nghiem_thu.py` (10/12):** đếm mọi Timesheet của người đó, nên hỏng khi luồng trọn (`luong_tron.py`) chấm tăng ca tháng 12 cho cùng 10 người (`TS-2026-00023…32`). Đã sửa phép kiểm chỉ lấy Timesheet có `start_date` ≤ 30/11; 76/76 khớp. Hành vi K6 không đổi: giờ tăng ca tháng 12 vào đúng `PROJ-0016`, bảng lương tháng 12 sẽ lấy khi chạy kỳ lương 12.

@@ -23,7 +23,7 @@ Mọi số trong kịch bản là **Giả định** của mô hình doanh nghi�
 1. Chưa bấm trên giao diện (form), chỉ chạy REST bằng user mẫu: quyền và logic server kiểm thật; bố cục báo cáo (cột, định dạng tiền), nút hiện / ẩn của `BOM` theo quyền chưa chụp. Danh sách màn hình ở mục 4.
 2. Phụ phí 5 mẫu mới + 1K dùng **cách tôi chọn** (mục 5, L1): hệ số = tổng phút ÷ phút 6N. Cách khác (hệ số G51) cho số khác, đặc biệt 6V. Cần Claude chính / Lập xác nhận cách chia.
 3. Mọi phút công đoạn 7 mẫu là Giả định chưa bấm giờ (G41–G49); số giá thành 5 mẫu mới và 1K chỉ chắc bằng các phút đó.
-4. Tăng ca (K6), xe thuê (K4), phiếu xuất (K3.C9) dùng chứng từ thử thay khối chưa dựng / dựng song song; số 76.000 đ/giờ là Giả định K8.
+4. Tăng ca (K6), xe thuê (K4), phiếu xuất (K3.C9) dùng chứng từ thử thay khối chưa dựng / dựng song song; số 76.000 đ/giờ là Giả định K8. **Đã kiểm lại 10/12 bằng chứng từ thật của cả chuỗi (đơn gấp 100 tủ `PROJ-0016`, K6 chấm công thật, K4 hóa đơn xe thật, K3 phiếu giao qua Workflow): lãi thực 21.791.004 so lãi dự kiến 21.790.951, chênh +53; xem `../../4-trien-khai/LUONG-TRON.md`.** Báo cáo "Lãi đơn" không phải sửa.
 5. `BOM Update Tool` đã sửa (09/12, L13): mọi BOM tính vật tư theo bảng giá mua `Standard Buying` (`rm_cost_as_per` = `Price List`), không theo trung bình `Bin` nên bấm lúc nào cũng ra cùng số; xem L13 và mục 6.
 
 ## 2. Dòng thiết kế ③ → đã dựng gì → nằm ở đâu
@@ -234,5 +234,5 @@ Lãi/tủ theo kênh (đ, **đo thật** từ báo cáo; giá bán = niêm yết
 | Nạp lại phút 5 mẫu mới sau khi bấm giờ thật (G41–G49) → giá thành đổi | Sau này | Hướng phát triển (K2 M1) |
 | Chụp 14 màn hình ở mục 4; xác nhận `BOM Update Log` chạy xong (L5) | Lập | |
 | Tăng ca thật từ K6 (Frappe HR); xe thuê thật từ K4; thủ kho ghi xuất từ K3.C9 | K3, K4, K6 | K7 hiện dùng chứng từ thử (remark "K7") |
-| Lọc dòng dịch vụ khỏi phiếu giao (L7) | K3 | |
+| ~~Lọc dòng dịch vụ khỏi phiếu giao (L7)~~ → **Làm ngược lại (10/12, luồng trọn):** đừng lọc. Bỏ dòng `PHU-PHI-DON-GAP` khỏi phiếu giao thì đơn bán kẹt "To Deliver" 99% mãi (phụ phí 0/1 đã giao). Để dòng này ở phiếu giao đợt 1 (số lượng 1, không ra kho; phiếu đợt 2 máy tự bỏ dòng đã giao đủ) thì đơn về "Completed", như đơn MVP | Claude chính | `luong_tron.py` hàm `phieu_giao` |
 | ~~Quyết cách cập nhật giá thành thật (L13)~~ → **Đã quyết và làm 09/12:** `rm_cost_as_per` = `Price List` (Standard Buying) cho mọi BOM. Khi giá mua đổi, kế toán sửa `Item Price` rồi mới bấm `BOM Update Tool` (giá thành theo bảng giá, không theo tồn kho) | Claude chính | K7 đổi cấu hình BOM; cần xuất fixtures `property_setter.json` (2 dòng mới) |

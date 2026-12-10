@@ -346,3 +346,25 @@ Nhánh `feat/trien-khai-k4-k3-k7`. Chi tiết nghiệm thu: `docs/3-module/K10-t
 
 Khôi phục chung: các `Tai Lieu Xuong` xóa được từ giao diện / REST; tệp trong `/private/files` của site; mã RAG là file trong repo (git).
 
+
+## 10/12/2026 — Luồng trọn: đơn gấp 100 tủ 6N qua K1 → K9
+
+Nhánh `feat/trien-khai-k4-k3-k7`. Chi tiết, mã chứng từ, kỳ vọng và thực tế từng bước: `docs/4-trien-khai/LUONG-TRON.md`. Không đụng `rag/`, DocType của K10, không `bench migrate`, không `export-fixtures`.
+
+| # | Nơi | Thao tác | Lệnh / API | Thay đổi gì → dữ liệu ở đâu / khôi phục |
+|---|---|---|---|---|
+| 1 | `[API]` | K1: báo giá, duyệt, đơn bán, cọc | `python -X utf8 scripts/1_ERPNext/trien_khai/luong_tron.py k1` (kinhdoanh@, giamdoc@, ketoan@) | `SAL-QTN-2026-00011`, `SAL-ORD-2026-00027` (tự mở `PROJ-0016`), `ACC-PAY-2026-00007` (74.178.720). Hủy lần lượt theo thứ tự ngược |
+| 2 | `[API]` | K2: kế hoạch, lệnh 3 cấp | `luong_tron.py k2` (quandoc@) | `MFG-PP-2026-00047`; `MFG-WO-2026-00045` (tủ), `…46` (thân), `…47` (cánh); 78 Job Card tự sinh |
+| 3 | `[API]` | K4: mua vật tư thiếu, xe thuê | `luong_tron.py k4` (kho@, ketoan@, giamdoc@) | `MAT-MR-2026-00005`, `DH-26-1210-01`, `MAT-PRE-2026-00015`, `ACC-PINV-2026-00011` (34.533.088); `ACC-PINV-2026-00012` xe thuê (6.000.000, gắn `PROJ-0016`) |
+| 4 | `[API]` | K3/K2/K5: lĩnh, Job Card, nhập kho | `luong_tron.py k3 k3b` (quandoc@, kho@, totruong@) | `MAT-STE-2026-00056…61` (lĩnh thân, cánh; nhập thân, cánh; lĩnh tủ; nhập 100 tủ); 78 Job Card đã nộp. Khôi phục: hủy phiếu theo thứ tự ngược |
+| 5 | `[API]` | K6: tăng ca | `luong_tron.py k6` (hanhchinh@, giamdoc@; Administrator nhập lượt quét, chạy `process_auto_attendance` của "Ca 1 tăng ca") | 10 `Shift Assignment` (`HR-SHA-26-12-00102…111`), 20 `Employee Checkin`, 10 `Attendance` (`HR-ATT-2026-00098…107`), 10 `Timesheet` (`TS-2026-00023…32`). `last_sync_of_checkin` của Ca 1 tăng ca đặt lại `2026-11-30 23:59:00` sau khi chạy |
+| 6 | `[API]` | K3: giao hàng 2 đợt | `luong_tron.py giao` | Lần đầu bỏ dòng phụ phí khỏi phiếu giao (`MAT-DN-2026-00012`, `…13`) làm đơn bán kẹt "To Deliver" 99%; **hủy cả hai** bằng `frappe.client.cancel` (Administrator) rồi lập lại `MAT-DN-2026-00014` (60 tủ, có dòng phụ phí), `…15` (40 tủ) |
+| 7 | `[Container]` | Tính lại giá tồn sau khi hủy phiếu giao | `bench --site ckklt.localhost execute erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.repost_entries` | 21 `Repost Item Valuation` đang chờ (do các phiếu kho và lần hủy) chạy xong, hàng đợi về 0; không migrate |
+| 8 | `[API]` | K1: hóa đơn bán, thu 70% | `luong_tron.py ban` (ketoan@) | `ACC-SINV-2026-00008` (247.262.400), `ACC-PAY-2026-00008` (173.083.680); hóa đơn Paid, đơn Completed |
+| 9 | `[API]` | K7, K8: đo "Lãi đơn", thẻ số, công nợ | `luong_tron.py k7 k8` | Chỉ đọc. Lãi thực 21.791.004 so dự kiến 21.790.951 |
+| 10 | `[API]` | K9: Excel cho MISA, chống xuất trùng | `luong_tron.py k9` (ketoan@) | Điền rồi **xóa** `ckklt_da_xuat_misa` (3 phiếu lĩnh, 2 hóa đơn mua) và số hóa đơn MISA thử `LT-THU-0001`; 3 file mẫu `docs/3-module/K9-dong-bo-misa/mau/luong-tron-*.xlsx` |
+| 11 | `[API]` | **Sửa chỗ nối K9:** báo cáo xuất vật tư bỏ bán thành phẩm | `k9_cau_hinh.py` hàm `bao_cao` cho "CKKLT Xuất vật tư tháng cho MISA" (thêm `AND i.item_group <> 'Bán thành phẩm'`); sửa tay `apps/ckklt/ckklt/fixtures/report.json` cùng một dòng | Báo cáo trên site và trong fixtures cùng nội dung. Khôi phục: bỏ điều kiện trong `SQL_VAT_TU`, chạy lại hàm. **Cần `export-fixtures` (Report)** |
+| 12 | `[API]` | Sửa phép kiểm nghiệm thu | `k9_nghiem_thu.py` (loại bán thành phẩm khỏi đối chiếu độc lập), `k6_nghiem_thu.py` (Timesheet đến 30/11), `k3_nghiem_thu.py` (trả lại mã MISA cũ của `NVL-KHOA`, chạy `k9_du_lieu.py` điền lại `MS-NVL-KHOA`) | Chỉ code kiểm thử; 1 Item được điền lại mã MISA |
+| 13 | `[API]` | Chạy lại nghiệm thu K1–K9 | `k1…k9_nghiem_thu.py`, `k9_nghiem_thu_c3.py` | 526/528 mục khớp (2 lệch cũ: K2 phôi 22,2 kg, K4 tên đơn mua theo ngày). `k4_/k5_nghiem_thu_ket_qua.json` đưa về bản trong git (chỉ khác ngày chạy) |
+
+Khôi phục chung: không có thao tác xóa hàng loạt. Gỡ nhẹ: hủy chứng từ theo thứ tự ngược sơ đồ trong `LUONG-TRON.md` mục 2 (hóa đơn, phiếu giao, phiếu kho, lệnh…). Khôi phục toàn bộ chỉ khi Lập quyết (bản sao lưu `_luu-tru\saoluu-site-2026-12-10-truoc-k6\`, mất mọi thứ sau 08:44 ngày 10/12).

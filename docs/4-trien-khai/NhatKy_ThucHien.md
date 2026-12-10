@@ -368,3 +368,12 @@ Nhánh `feat/trien-khai-k4-k3-k7`. Chi tiết, mã chứng từ, kỳ vọng và
 | 13 | `[API]` | Chạy lại nghiệm thu K1–K9 | `k1…k9_nghiem_thu.py`, `k9_nghiem_thu_c3.py` | 526/528 mục khớp (2 lệch cũ: K2 phôi 22,2 kg, K4 tên đơn mua theo ngày). `k4_/k5_nghiem_thu_ket_qua.json` đưa về bản trong git (chỉ khác ngày chạy) |
 
 Khôi phục chung: không có thao tác xóa hàng loạt. Gỡ nhẹ: hủy chứng từ theo thứ tự ngược sơ đồ trong `LUONG-TRON.md` mục 2 (hóa đơn, phiếu giao, phiếu kho, lệnh…). Khôi phục toàn bộ chỉ khi Lập quyết (bản sao lưu `_luu-tru\saoluu-site-2026-12-10-truoc-k6\`, mất mọi thứ sau 08:44 ngày 10/12).
+
+## 10/12/2026 15:00 — Kiểm kịch bản demo (`KICH-BAN-DEMO.md`)
+
+| # | Loại | Việc | Lệnh / API | Thay đổi gì, ở đâu |
+|---|---|---|---|---|
+| 1 | `[Docker]` | Bật môi trường | `dev\bat.ps1` (`docker compose up -d`) | Không đổi dữ liệu |
+| 2 | `[API]` | Đọc chứng từ, chạy báo cáo đúng user của kịch bản | `_luu-tru/kiem-kich-ban-demo-2026-12-10/kiem.py` | Chỉ đọc. 61/61 khớp |
+| 3 | `[API]` | Thử bước [Bấm] báo giá đơn gấp (kinhdoanh@ → giamdoc@) và tăng ca 5 giờ (hanhchinh@) | `kiem.py`, `kb1_lai.py` | Tạo rồi **xóa** báo giá thử `SAL-QTN-2026-00012` (2 lần, không duyệt); tăng ca 5 giờ bị chặn, không tạo phiếu. Phát hiện: báo giá không chọn bảng giá thì lấy "Standard Selling" → 1.806.300 (giảm hai lần); trên form, chọn khách "Bệnh viện D" tự đổi bảng giá "Niêm yết" → 2.007.000 đúng |
+| 4 | `[Docker]` | Xóa stack cũ `frappe_docker` (bản `pwd.yml` cổng 8080, tạo 16/11 từ `Project\repo\frappe_docker\pwd.yml`) — Lập cho xóa sau khi kiểm | `docker rm` 10 container · `docker volume rm` 4 volume · `docker network rm` · `docker rmi frappe/erpnext:v16.35.0` (4,1 GB, không container nào khác dùng) | Đã kiểm trước khi xóa: volume `sites` không có site nào; CSDL chỉ có cơ sở hệ thống (`mysql`, `performance_schema`, `sys`). Không khôi phục được, nhưng không mất dữ liệu nào. `ckklt-dev` không bị đụng |

@@ -1,4 +1,4 @@
-# Phần B của K10: chạy MỘT LẦN sau khi đã có GEMINI_API_KEY trong rag/.env.
+﻿# Phần B của K10: chạy MỘT LẦN sau khi đã có GEMINI_API_KEY trong rag/.env.
 #   cd rag ; powershell -ExecutionPolicy Bypass -File .\chay_mot_phat.ps1
 # Không in khóa. Gặp lỗi 429 (hết hạn mức miễn phí) thì mã tự chờ và thử lại; dừng hẳn thì chạy lại, đoạn nào
 # đã có vector được giữ (không gọi API lại).
@@ -20,7 +20,9 @@ python -X utf8 -m danh_gia.cham --bao-cao              # dựng danh_gia/KET-QUA
 
 # Đưa khóa vào site (site_config.json, không vào repo). Việc nạp thật do ERPNext tự làm trong job nền khi lưu Tai Lieu Xuong.
 $khoa = ((Get-Content $envFile | Where-Object { $_ -match '^\s*GEMINI_API_KEY\s*=' }) -replace '^\s*GEMINI_API_KEY\s*=\s*', '').Trim().Trim('"').Trim("'")
-$khoa | docker compose -f "$goc\dev\docker-compose.yml" exec -T frappe bash -lc 'read -r k; cd /home/frappe/bench-vol/frappe-bench && bench --site ckklt.localhost set-config gemini_api_key "$k"'
+$env:K10_GEMINI_KHOA = $khoa  # chuyển qua biến môi trường: pipe của PowerShell 5.1 chèn BOM / CR vào khóa
+docker compose -f "$goc\dev\docker-compose.yml" exec -T -e K10_GEMINI_KHOA frappe bash -lc 'cd /home/frappe/bench-vol/frappe-bench && bench --site ckklt.localhost set-config gemini_api_key "$K10_GEMINI_KHOA"'
+Remove-Item Env:K10_GEMINI_KHOA
 docker compose -f "$goc\dev\docker-compose.yml" exec -T frappe bash -lc "cd /home/frappe/bench-vol/frappe-bench && bench --site ckklt.localhost set-config ckklt_rag_path /home/frappe/rag"
 Remove-Variable khoa
 

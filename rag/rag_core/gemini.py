@@ -28,14 +28,17 @@ def lay_khoa(khoa: str | None = None) -> str:
     """Khóa theo thứ tự: tham số (ERPNext lấy từ site_config.json) → biến môi trường → rag/.env."""
     if khoa:
         return khoa
-    khoa = os.getenv("GEMINI_API_KEY")
-    if not khoa:
-        file_env = cau_hinh.THU_MUC_RAG / ".env"
-        if file_env.exists():
-            for dong in file_env.read_text(encoding="utf-8").splitlines():
-                m = re.match(r"\s*GEMINI_API_KEY\s*=\s*(.*)", dong)
-                if m:
-                    khoa = m.group(1).strip().strip("\"'")
+    env: dict = {}
+    file_env = cau_hinh.THU_MUC_RAG / ".env"
+    if file_env.exists():
+        for dong in file_env.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"\s*([A-Z0-9_]+)\s*=\s*(.*)", dong)
+            if m:
+                env[m.group(1)] = m.group(2).strip().strip("\"'")
+    # GEMINI_KHOA_DUNG=2 → dùng GEMINI_API_KEY2; mặc định 1 → GEMINI_API_KEY
+    so = (os.getenv("GEMINI_KHOA_DUNG") or env.get("GEMINI_KHOA_DUNG") or "1").strip()
+    ten = "GEMINI_API_KEY" if so == "1" else f"GEMINI_API_KEY{so}"
+    khoa = os.getenv(ten) or env.get(ten)
     if not khoa:
         raise ValueError("Chưa cấu hình GEMINI_API_KEY (rag/.env hoặc site_config.json: gemini_api_key)")
     return khoa

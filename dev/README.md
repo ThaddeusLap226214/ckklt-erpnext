@@ -8,7 +8,7 @@ thêm vài điều chỉnh cho dự án này:
 | Cổng | Web **8100**, realtime 9100 (đổi trong `.env`) | Không đụng cổng 8080 của bản demo `pwd.yml` cũ |
 | Bench | Nằm trong **volume Docker** `bench-data` | Bind mount cả bench trên Windows rất chậm (`node_modules`, `env`) |
 | App `ckklt` | Mã nguồn ở `Project/apps/ckklt` (trong repo), **bind mount** vào container, nối vào bench bằng symlink + `pip install -e` | Sửa code từ Windows, commit cùng repo, không có `.git` lồng |
-| Phiên bản | Frappe và ERPNext cùng tag `v16.35.0` | Khớp bản đã chạy giữa kỳ; không cài HRMS |
+| Phiên bản | Frappe và ERPNext cùng tag `v16.35.0`; Frappe HR (`hrms`) tag `v16.49.0` (từ 10/12, khối K6) | Khớp bản đã chạy giữa kỳ. hrms từ v16.50 đòi frappe >= 16.50 nên dùng v16.49.0 (khai frappe >= 16.0) |
 | Site | `ckklt.localhost` (`*.localhost` tự trỏ về máy bạn trong Chrome/Edge/Firefox) | Theo hướng dẫn dev của frappe_docker |
 
 ## Yêu cầu máy
@@ -30,8 +30,8 @@ powershell -ExecutionPolicy Bypass -File .\setup.ps1
 
 1. Tạo `dev\.env` từ `.env.example` với mật khẩu ngẫu nhiên (file này **không commit**).
 2. `docker compose up -d` (MariaDB, Redis, container `frappe`).
-3. `container/01-dung-bench.sh`: `bench init` (Frappe v16.35.0), `bench get-app erpnext` (v16.35.0), nối `apps/ckklt`.
-4. `container/02-tao-site.sh`: `bench new-site ckklt.localhost`, cài `erpnext` và `ckklt`, bật `developer_mode`.
+3. `container/01-dung-bench.sh`: `bench init` (Frappe v16.35.0), `bench get-app erpnext` (v16.35.0), `bench get-app hrms` (v16.49.0), nối `apps/ckklt`.
+4. `container/02-tao-site.sh`: `bench new-site ckklt.localhost`, cài `erpnext`, `hrms` và `ckklt`, bật `developer_mode`.
 5. Khởi động lại container → chạy `bench start` (web, realtime, scheduler, worker, build giao diện).
 6. `scripts/1_ERPNext/chay_setup_wizard.py` (công ty "Cơ khí Kim loại tấm", viết tắt CKKLT, VND, Vietnam, năm tài chính 2026)
    rồi `scripts/1_ERPNext/nap_du_lieu.py` (dữ liệu nền, số mới).

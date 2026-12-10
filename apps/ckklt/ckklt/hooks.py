@@ -276,6 +276,7 @@ fixtures = [
 	{"dt": "Role", "filters": [["name", "like", "CKKLT%"]]},
 	{"dt": "Custom DocPerm"},  # không có trường module; site chỉ chứa phân quyền do nhóm tự thêm
 	{"dt": "Report", "filters": [["module", "=", "CKKLT"], ["is_standard", "=", "No"]]},  # báo cáo chuẩn nằm thẳng trong app (ckklt/ckklt/report)
+	{"dt": "Server Script", "filters": [["name", "like", "CKKLT%"]]},  # K6: trần tăng ca, tăng ca vào đơn, ngày có mặt (cần server_script_enabled)
 ]
 
 
@@ -286,6 +287,7 @@ doc_events = {
 	"Quotation": {"validate": "ckklt.bao_gia.tinh_lai_du_kien"},
 	"Sales Order": {"on_submit": "ckklt.du_an.tu_tao_project"},
 	"Item": {"validate": "ckklt.gia_thanh.cap_nhat_tu_item"},
+	"Overtime Slip": {"validate": "ckklt.tang_ca.dat_gio_chuan"},
 	"BOM": {
 		"on_submit": "ckklt.gia_thanh.cap_nhat_tu_bom",
 		"on_update_after_submit": "ckklt.gia_thanh.cap_nhat_tu_bom",

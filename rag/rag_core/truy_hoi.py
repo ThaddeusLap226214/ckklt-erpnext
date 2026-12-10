@@ -1,15 +1,14 @@
 """Bước 7: Truy hồi k đoạn gần nhất theo độ tương đồng cosine sau khi lọc phân quyền."""
 
 import json
-import os
-from pathlib import Path
 from typing import Dict, List
-import numpy as np
-from dotenv import load_dotenv
-from google import genai
 
-THU_MUC_RAG = Path(__file__).resolve().parents[1]
-FILE_KHO_DOAN = THU_MUC_RAG / "du_lieu" / "kho_doan.json"
+import numpy as np
+
+from rag_core import cau_hinh, gemini
+
+FILE_KHO_DOAN = cau_hinh.FILE_KHO_DOAN
+TAT_CA_VAI_TRO = "*"  # ERPNext truyền vào cho System Manager / Administrator: xem mọi tài liệu
 
 
 def tai_kho_doan() -> List[Dict]:
@@ -25,6 +24,8 @@ def tai_kho_doan() -> List[Dict]:
 def loc_theo_vai_tro(kho_doan: List[Dict], vai_tro: List[str]) -> List[Dict]:
     """Lọc các đoạn mà vai trò người hỏi được phép xem (trước khi truy hồi)."""
     vai_tro_set = {v.strip().lower() for v in vai_tro if v.strip()}
+    if TAT_CA_VAI_TRO in vai_tro_set:
+        return list(kho_doan)
     ket_qua = []
     for doan in kho_doan:
         quyen_doan = {q.strip().lower() for q in doan.get("vai_tro_duoc_xem", [])}
@@ -45,27 +46,24 @@ def tinh_cosine(vec_a: np.ndarray, mat_b: np.ndarray) -> np.ndarray:
 def truy_hoi(
     cau_hoi: str,
     vai_tro: List[str],
-    k: int = 5,
-    client: genai.Client | None = None,
+    k: int | None = None,
+    khoa: str | None = None,
+    kho_doan: List[Dict] | None = None,
 ) -> List[Dict]:
-    """Trả về k đoạn liên quan nhất mà vai_tro được phép xem."""
-    kho_doan = tai_kho_doan()
+    """Trả về k đoạn liên quan nhất mà vai_tro được phép xem.
+
+    kho_doan: danh sách đoạn (có khóa `vector`). Không truyền thì đọc rag/du_lieu/kho_doan.json;
+    ERPNext truyền vào các đoạn đọc từ DocType Doan Tai Lieu (đã lọc vai trò ở phía ERPNext, ở đây lọc lại).
+    """
+    k = k or cau_hinh.K_MAC_DINH
+    if kho_doan is None:
+        kho_doan = tai_kho_doan()
     doan_hop_le = loc_theo_vai_tro(kho_doan, vai_tro)
     if not doan_hop_le:
         return []
 
-    if client is None:
-        load_dotenv(THU_MUC_RAG / ".env")
-        api_key = os.getenv("GEMINI_API_KEY")
-        if not api_key:
-            raise ValueError("Chưa cấu hình GEMINI_API_KEY trong rag/.env")
-        client = genai.Client(api_key=api_key)
-
-    resp = client.models.embed_content(
-        model="gemini-embedding-001",
-        contents=cau_hoi,
-    )
-    vec_cau_hoi = np.array(resp.embeddings[0].values, dtype=np.float32)
+    vec = gemini.tao_embedding([cau_hoi], khoa=khoa, loai="RETRIEVAL_QUERY")[0]
+    vec_cau_hoi = np.array(vec, dtype=np.float32)
     mat_doan = np.array([d["vector"] for d in doan_hop_le], dtype=np.float32)
 
     diem = tinh_cosine(vec_cau_hoi, mat_doan)
@@ -77,5 +75,4 @@ def truy_hoi(
         doan["diem_cosine"] = float(diem[int(idx)])
         doan.pop("vector", None)
         ket_qua.append(doan)
-
     return ket_qua

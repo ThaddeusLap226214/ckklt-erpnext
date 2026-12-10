@@ -92,8 +92,9 @@ File `rag/danh_muc_tai_lieu.csv`, mỗi tài liệu một dòng:
 | `so_hieu`, `ngay_ban_hanh` | Số hiệu văn bản; ngày ban hành hoặc phiên bản |
 | `nguon` | URL hoặc nơi phát hành; "nội bộ" với SOP |
 | `ngon_ngu` | vi / en |
-| `vai_tro_duoc_xem` | Danh sách vai trò, ví dụ `Tat ca` cho tài liệu an toàn; `Ky thuat;Quan doc;Tho Chan` cho bản vẽ, chương trình CNC |
-| `trong_repo` | co / khong (tài liệu không được phân phối công khai) |
+| `vai_tro_duoc_xem` | Tên **vai trò thật trên site ERPNext** cách nhau bởi `;` (vd. `Manufacturing Manager;CKKLT Tổ trưởng` cho bản vẽ, SOP đột / chấn); `Tat ca` = mọi người dùng nội bộ đã đăng nhập |
+| `trong_repo` | co / khong (tài liệu không được phân phối công khai; file `khong` đặt ở thư mục ngoài repo, đường dẫn `RAG_TAI_LIEU_NGOAI_REPO`, mặc định `_luu-tru/tai-lieu-rag-ngoai-repo` cạnh thư mục repo) |
+| `ghi_chu` | (thêm 10/12) vd. "tương đương", giới hạn của tài liệu |
 
 ## 5. Chuỗi công việc
 
@@ -118,7 +119,8 @@ các bước mã nguồn dùng trước 3 văn bản QCVN đang có trong `TaiLi
 ## 6. Giao diện hàm (điểm nối giữa mã RAG và ERPNext)
 
 ```python
-def tra_loi(cau_hoi: str, vai_tro: list[str], k: int = 5) -> dict:
+def tra_loi(cau_hoi: str, vai_tro: list[str], k: int | None = None, kho_doan=None, khoa=None) -> dict:
+    # k mặc định theo rag_core/cau_hinh.py; kho_doan, khoa do ERPNext truyền vào (đoạn đọc từ DocType, khóa từ site_config.json)
     # trả về:
     # {
     #   "tra_loi": str,

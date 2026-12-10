@@ -1,102 +1,119 @@
-"""Bước 6: Nạp tài liệu từ danh mục, tạo embedding và lưu kho đoạn ra JSON."""
+"""Bước 6: Nạp tài liệu từ danh mục, tạo embedding và lưu kho đoạn ra JSON.
 
+Chạy lại được toàn bộ: đoạn nào đã có vector (cùng văn bản, cùng model, cùng số chiều) thì lấy từ kho cũ,
+không gọi API lại — nên bị giới hạn 429 giữa chừng thì chạy lại là tiếp tục được.
+
+    python -m rag_core.nap              nạp đầy đủ (cần GEMINI_API_KEY)
+    python -m rag_core.nap --chi-doc    chỉ đọc + chia đoạn, in thống kê, không gọi API
+"""
+
+import argparse
 import csv
+import hashlib
 import json
-import os
 from pathlib import Path
 from typing import Dict, List
-from dotenv import load_dotenv
-from google import genai
 
-from rag_core.trich import trich_tai_lieu
+from rag_core import cau_hinh, gemini
 from rag_core.chia_doan import chia_doan_van_ban
+from rag_core.trich import trich_tai_lieu
 
-THU_MUC_RAG = Path(__file__).resolve().parents[1]
-GOC_DU_AN = THU_MUC_RAG.parent
-FILE_DANH_MUC = THU_MUC_RAG / "danh_muc_tai_lieu.csv"
-FILE_KHO_DOAN = THU_MUC_RAG / "du_lieu" / "kho_doan.json"
+DINH_DANG_DOC_DUOC = {".pdf", ".docx"}
 
 
-def tim_file_trong_kho(ten_file: str) -> Path | None:
-    """Tìm file tài liệu theo tên trong TaiLieu_MRP_Locker."""
-    thu_muc_tai_lieu = GOC_DU_AN / "TaiLieu_MRP_Locker"
-    for path in thu_muc_tai_lieu.rglob(ten_file):
-        if path.is_file():
-            return path
-    return None
+def van_ban_de_embedding(doan: Dict) -> str:
+    """Văn bản đem embedding = tiêu đề tài liệu + trang + nội dung (đoạn không bị mất ngữ cảnh)."""
+    if doan["tai_lieu"].lower().endswith(".docx"):
+        dau = doan["tieu_de"]
+    else:
+        dau = f"{doan['tieu_de']} (trang {doan['trang']})"
+    return f"{dau}\n{doan['van_ban']}"
 
 
-def tao_embedding_batch(client: genai.Client, cac_van_ban: List[str]) -> List[List[float]]:
-    """Tạo embedding cho danh sách đoạn văn bản bằng Gemini API."""
-    ket_qua: List[List[float]] = []
-    # Gọi từng batch nhỏ (tối đa 50 đoạn/lần) để tránh giới hạn kích thước request
-    kich_thuoc_batch = 50
-    for i in range(0, len(cac_van_ban), kich_thuoc_batch):
-        batch = cac_van_ban[i : i + kich_thuoc_batch]
-        resp = client.models.embed_content(
-            model="gemini-embedding-001",
-            contents=batch,
-        )
-        for emb in resp.embeddings:
-            ket_qua.append(list(emb.values))
-    return ket_qua
+def _khoa_cache(van_ban: str) -> str:
+    chuoi = f"{cau_hinh.MODEL_EMBEDDING}|{cau_hinh.SO_CHIEU_VECTOR}|{van_ban}"
+    return hashlib.sha1(chuoi.encode("utf-8")).hexdigest()
 
 
-def nap_tat_ca() -> None:
-    """Đọc danh mục, trích văn bản, chia đoạn, tạo embedding và lưu kho_doan.json."""
-    load_dotenv(THU_MUC_RAG / ".env")
-    api_key = os.getenv("GEMINI_API_KEY")
-    if not api_key:
-        raise ValueError("Chưa cấu hình GEMINI_API_KEY trong rag/.env")
+def doc_danh_muc() -> List[Dict]:
+    if not cau_hinh.FILE_DANH_MUC.exists():
+        raise FileNotFoundError(f"Không tìm thấy {cau_hinh.FILE_DANH_MUC}")
+    with open(cau_hinh.FILE_DANH_MUC, mode="r", encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
 
-    client = genai.Client(api_key=api_key)
 
-    if not FILE_DANH_MUC.exists():
-        raise FileNotFoundError(f"Không tìm thấy {FILE_DANH_MUC}")
+def tach_vai_tro(chuoi: str) -> List[str]:
+    return [v.strip() for v in chuoi.split(";") if v.strip()]
 
+
+def doc_va_chia_doan() -> List[Dict]:
     tat_ca_doan: List[Dict] = []
-    with open(FILE_DANH_MUC, mode="r", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            ten_file = row["ten_file"].strip()
-            khau = row["khau"].strip()
-            vai_tro = [v.strip() for v in row["vai_tro_duoc_xem"].split(";") if v.strip()]
+    for row in doc_danh_muc():
+        ten_file = row["ten_file"].strip()
+        duong_dan = cau_hinh.tim_file(ten_file)
+        if not duong_dan:
+            print(f"[BỎ QUA] Không tìm thấy file: {ten_file} (trong_repo={row.get('trong_repo', '?')})")
+            continue
+        if duong_dan.suffix.lower() not in DINH_DANG_DOC_DUOC:
+            print(f"[BỎ QUA] {ten_file}: định dạng {duong_dan.suffix} không trích chữ được — {row.get('ghi_chu', '')[:100]}")
+            continue
+        cac_trang, trang_rong = trich_tai_lieu(duong_dan)
+        if trang_rong:
+            print(f"[CẢNH BÁO] {ten_file} có trang rỗng: {trang_rong}")
+        doan_file = chia_doan_van_ban(
+            cac_trang=cac_trang,
+            ten_file=ten_file,
+            khau=row["khau"].strip(),
+            vai_tro_duoc_xem=tach_vai_tro(row["vai_tro_duoc_xem"]),
+            tieu_de=row["tieu_de"].strip(),
+        )
+        tat_ca_doan.extend(doan_file)
+        print(f"[ĐÃ ĐỌC] {ten_file}: {len(doan_file)} đoạn")
+    return tat_ca_doan
 
-            duong_dan = tim_file_trong_kho(ten_file)
-            if not duong_dan:
-                print(f"[BỎ QUA] Không tìm thấy file: {ten_file}")
-                continue
 
-            cac_trang, trang_rong = trich_tai_lieu(duong_dan)
-            if trang_rong:
-                print(f"[CẢNH BÁO] {ten_file} có trang rỗng: {trang_rong}")
-
-            doan_file = chia_doan_van_ban(
-                cac_trang=cac_trang,
-                ten_file=ten_file,
-                khau=khau,
-                vai_tro_duoc_xem=vai_tro,
-            )
-            tat_ca_doan.extend(doan_file)
-            print(f"[ĐÃ ĐỌC] {ten_file}: {len(doan_file)} đoạn")
-
+def nap_tat_ca(chi_doc: bool = False) -> None:
+    tat_ca_doan = doc_va_chia_doan()
     if not tat_ca_doan:
         print("Không có đoạn văn bản nào để nạp.")
         return
+    if chi_doc:
+        tu = [len(d["van_ban"].split()) for d in tat_ca_doan]
+        print(f"Tổng {len(tat_ca_doan)} đoạn, trung bình {sum(tu) / len(tu):.0f} từ/đoạn (chưa gọi API).")
+        return
 
-    print(f"Đang tạo embedding cho {len(tat_ca_doan)} đoạn...")
-    cac_van_ban = [d["van_ban"] for d in tat_ca_doan]
-    vectors = tao_embedding_batch(client, cac_van_ban)
+    cu: Dict[str, List[float]] = {}
+    if cau_hinh.FILE_KHO_DOAN.exists():
+        for d in json.loads(cau_hinh.FILE_KHO_DOAN.read_text(encoding="utf-8")):
+            if d.get("khoa_cache"):
+                cu[d["khoa_cache"]] = d["vector"]
 
-    for doan, vec in zip(tat_ca_doan, vectors):
-        doan["vector"] = vec
+    van_ban_nhung = [van_ban_de_embedding(d) for d in tat_ca_doan]
+    for d, vb in zip(tat_ca_doan, van_ban_nhung):
+        d["khoa_cache"] = _khoa_cache(vb)
+    can_tao = [i for i, d in enumerate(tat_ca_doan) if d["khoa_cache"] not in cu]
+    print(f"{len(tat_ca_doan)} đoạn: {len(tat_ca_doan) - len(can_tao)} dùng lại vector cũ, {len(can_tao)} cần tạo mới.")
 
-    FILE_KHO_DOAN.parent.mkdir(parents=True, exist_ok=True)
-    with open(FILE_KHO_DOAN, mode="w", encoding="utf-8") as f:
+    if can_tao:
+        khoa = gemini.lay_khoa()
+        vectors = gemini.tao_embedding(
+            [van_ban_nhung[i] for i in can_tao],
+            khoa=khoa,
+            loai="RETRIEVAL_DOCUMENT",
+            tien_do=lambda x, n: print(f"  embedding {x}/{n}"),
+        )
+        for i, vec in zip(can_tao, vectors):
+            cu[tat_ca_doan[i]["khoa_cache"]] = vec
+    for d in tat_ca_doan:
+        d["vector"] = cu[d["khoa_cache"]]
+
+    cau_hinh.FILE_KHO_DOAN.parent.mkdir(parents=True, exist_ok=True)
+    with open(cau_hinh.FILE_KHO_DOAN, mode="w", encoding="utf-8") as f:
         json.dump(tat_ca_doan, f, ensure_ascii=False)
-
-    print(f"Hoàn tất! Đã lưu {len(tat_ca_doan)} đoạn vào {FILE_KHO_DOAN}")
+    print(f"Hoàn tất! Đã lưu {len(tat_ca_doan)} đoạn vào {cau_hinh.FILE_KHO_DOAN} (429: {gemini.so_lan_429} lần)")
 
 
 if __name__ == "__main__":
-    nap_tat_ca()
+    ap = argparse.ArgumentParser(description="Nạp tài liệu xưởng vào kho đoạn")
+    ap.add_argument("--chi-doc", action="store_true", help="chỉ đọc và chia đoạn, không gọi API")
+    nap_tat_ca(chi_doc=ap.parse_args().chi_doc)

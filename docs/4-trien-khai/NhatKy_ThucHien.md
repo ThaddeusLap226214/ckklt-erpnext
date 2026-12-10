@@ -329,3 +329,20 @@ Nhánh `feat/trien-khai-k4-k3-k7`. Sau K6. Chi tiết: `docs/3-module/K9-dong-bo
 
 Khôi phục: không có trạng thái dở (script tự xóa ô thử). Cần xuất fixtures (Custom Field, Report).
 
+## 10/12/2026 — Hoàn thiện K10 (tra cứu tài liệu xưởng bằng RAG)
+
+Nhánh `feat/trien-khai-k4-k3-k7`. Chi tiết nghiệm thu: `docs/3-module/K10-tai-lieu-rag/trien-khai.md`; tổng hợp cho nhóm: `rag/THAY-DOI-2026-12-10.md`. **Chưa có khóa Gemini → chưa gọi Gemini lần nào.**
+
+| # | Nơi | Làm gì | Lệnh / API | Thay đổi gì → dữ liệu ở đâu / khôi phục |
+|---|---|---|---|---|
+| 1 | `[Internet]` | Tìm và tải tài liệu bản gốc | `WebSearch`, `curl` (11 lần tìm kiếm + 3 lần mở trang) | 3 SDS vào `TaiLieu_MRP_Locker/05_HoaChat/`; 3 manual vào `D:\N4-HK1\Cơ sở Hệ thống thông tin\_luu-tru\tai-lieu-rag-ngoai-repo\` (ngoài repo). Không tìm được manual đột CNC, SDS epoxy-polyester |
+| 2 | `[Container]` | Cài `numpy` vào bench env | `./env/bin/pip install google-genai numpy` → **sai**: `google-genai` kéo `google-auth` 2.63.4 (Frappe ghim ~=2.48). Gỡ: `pip uninstall google-genai`; đưa về `google-auth~=2.48.0`, `Pillow==13.0.0`, `python-dateutil==4.0.0` (hai bản sau là bản đang chạy từ trước, do hrms kéo lên; `pip check` vẫn báo Frappe ghim Pillow ~=12.3, dateutil ~=2.9 — tình trạng có từ trước) | Còn lại: `numpy` 2.5.5. Khôi phục: `pip uninstall numpy` |
+| 3 | `[Docker]` | Chép mã RAG vào container | `docker cp rag/. ckklt-dev-frappe-1:/home/frappe/rag/` | Bản tạm (mất khi tạo lại container); lâu dài dùng mount thêm ở `dev/docker-compose.yml` (cần `docker compose up -d`) |
+| 4 | `[Container]` | Áp DocType đã sửa | `bench --site ckklt.localhost migrate` (sau khi kiểm `list-apps` có hrms và không có tiến trình migrate khác) | `Tai Lieu Xuong`, `Doan Tai Lieu` có trên site lần đầu (bản `main` chưa migrate); quyền bỏ All |
+| 5 | `[API]` | Thử nạp bằng vector giả 8 chiều (không có khóa) | `python nap_vao_erpnext.py` hai lần (Administrator, mật khẩu từ `dev/.env`) | Lần 1: 21 `Tai Lieu Xuong` (tải 21 tệp lên private files) + 526 `Doan Tai Lieu`; lần 2: tạo 0, sửa 0, giữ 526 |
+| 6 | `[Container]` | Thử hỏi với Gemini giả (thay `_goi`) bằng `kinhdoanh@`, `totruong@`, Guest | `python` + `frappe.set_user` | Chỉ kiểm lọc vai trò và đường ống |
+| 7 | `[Container]` | **Xóa 526 `Doan Tai Lieu` giả** | `frappe.db.delete("Doan Tai Lieu")` | `Doan Tai Lieu` = 0; `Tai Lieu Xuong` = 21 (tệp thật) còn lại. Nạp thật: `rag/chay_mot_phat.ps1` hoặc `python nap_vao_erpnext.py` sau `python -m rag_core.nap` |
+| 8 | `[API]` | Nghiệm thu quyền | `python nghiem_thu_erpnext.py` | 10 đạt, 2 bỏ qua (thiếu khóa); không ghi dữ liệu |
+
+Khôi phục chung: các `Tai Lieu Xuong` xóa được từ giao diện / REST; tệp trong `/private/files` của site; mã RAG là file trong repo (git).
+

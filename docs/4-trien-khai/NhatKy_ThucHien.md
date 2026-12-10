@@ -377,3 +377,16 @@ Khôi phục chung: không có thao tác xóa hàng loạt. Gỡ nhẹ: hủy ch
 | 2 | `[API]` | Đọc chứng từ, chạy báo cáo đúng user của kịch bản | `_luu-tru/kiem-kich-ban-demo-2026-12-10/kiem.py` | Chỉ đọc. 61/61 khớp |
 | 3 | `[API]` | Thử bước [Bấm] báo giá đơn gấp (kinhdoanh@ → giamdoc@) và tăng ca 5 giờ (hanhchinh@) | `kiem.py`, `kb1_lai.py` | Tạo rồi **xóa** báo giá thử `SAL-QTN-2026-00012` (2 lần, không duyệt); tăng ca 5 giờ bị chặn, không tạo phiếu. Phát hiện: báo giá không chọn bảng giá thì lấy "Standard Selling" → 1.806.300 (giảm hai lần); trên form, chọn khách "Bệnh viện D" tự đổi bảng giá "Niêm yết" → 2.007.000 đúng |
 | 4 | `[Docker]` | Xóa stack cũ `frappe_docker` (bản `pwd.yml` cổng 8080, tạo 16/11 từ `Project\repo\frappe_docker\pwd.yml`) — Lập cho xóa sau khi kiểm | `docker rm` 10 container · `docker volume rm` 4 volume · `docker network rm` · `docker rmi frappe/erpnext:v16.35.0` (4,1 GB, không container nào khác dùng) | Đã kiểm trước khi xóa: volume `sites` không có site nào; CSDL chỉ có cơ sở hệ thống (`mysql`, `performance_schema`, `sys`). Không khôi phục được, nhưng không mất dữ liệu nào. `ckklt-dev` không bị đụng |
+
+## 10/12/2026 — K9 khớp mẫu MISA
+
+Nhánh `feat/trien-khai-k4-k3-k7`. Không đụng `rag/`, DocType K10. Chi tiết: `docs/3-module/K9-dong-bo-misa/trien-khai.md` mục 6.3.
+
+| # | Nơi | Thao tác | Lệnh / API | Thay đổi gì → ở đâu → cách gỡ |
+|---|---|---|---|---|
+| 1 | `[API]` | Thêm Custom Field mã MISA, cập nhật SQL 2 báo cáo, thêm bộ lọc "Hình thức mua" | `python -X utf8 scripts/1_ERPNext/trien_khai/k9_cau_hinh.py` | `Customer-ckklt_ma_misa`, `Supplier-ckklt_ma_misa`; Report hóa đơn bán, hóa đơn mua sửa query + filters. Gỡ: xóa 2 Custom Field, chạy lại `k9_cau_hinh.py` bản git cũ (commit trước `e21a6c2`) |
+| 2 | `[API]` | Điền mã MISA thử | `k9_du_lieu.py` (qua `k9_nghiem_thu.py`) | 8 Customer `KH-…`, 10 Supplier `NCC-…` (ghi đè được ở form). Gỡ: đặt `ckklt_ma_misa` = rỗng |
+| 3 | `[API]` | Nghiệm thu | `k9_nghiem_thu.py`, `k9_nghiem_thu_c3.py`, `luong_tron.py k9` | 58/58, 13/13, 16/16. Ô thử (`ckklt_da_xuat_misa`, số hóa đơn MISA) điền rồi xóa. `luong_tron_ket_qua.json` bị chế độ `k9` ghi đè nên khôi phục từ git |
+| 4 | `[Container]` | Xuất fixtures | `bench --site ckklt.localhost export-fixtures --app ckklt` | Diff chỉ gồm 2 Custom Field mới và 3 Report K9 (không có thay đổi lạ). Gỡ: `git revert e21a6c2` |
+| 5 | `[API]` | Kiểm demo Phần A bước 4 bằng `ketoan@` | script tạm ngoài repo (scratchpad) | Báo cáo 07–10/12: 2 dòng, thuế 22.478.400; điền số `DEMO-0001` → 0 dòng; dọn lại → 2 dòng (đã xóa ô). Chỉ đọc cộng ghi-xóa ô thử |
+

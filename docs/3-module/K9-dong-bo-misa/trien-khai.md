@@ -38,22 +38,22 @@ Mức xây: Có sẵn · Thêm trường · Cấu hình · Code. Nơi: **fixture
 |---|---|---|---|
 | C1 #1 | Query Report "CKKLT Xuất vật tư tháng cho MISA" (ref `Stock Entry`): lọc Từ ngày, Đến ngày, Cách xuất (Chi tiết theo phiếu / Tổng hợp theo vật tư), Phiếu đã xuất (Chỉ chưa xuất / Gồm cả); 11 cột (mã MISA, đơn giá, thành tiền, mã đơn…) | fixture (`Report`) | Code |
 | C1 #2, C4 #2 | Custom Field `ckklt_da_xuat_misa` (Date, sửa được sau Submit, không chép khi nhân bản, chỉ đọc khi đã có ngày) trên `Stock Entry` (sau `project`) và `Purchase Invoice` (sau `bill_date`) | fixture (`Custom Field`) | Thêm trường |
-| C2 #1 | Báo cáo "CKKLT Xuất Excel cho MISA - Hóa đơn bán" (đã dựng 04/12) **thêm** bộ lọc Từ ngày, Đến ngày, "Hóa đơn đã phát hành" (Chỉ chưa có số MISA / Gồm cả) | fixture (`Report`, sửa) | Cấu hình |
+| C2 #1 | Báo cáo "CKKLT Xuất Excel cho MISA - Hóa đơn bán" (đã dựng 04/12) **thêm** (10/12 chiều: Mã khách hàng MISA, Mã hàng MISA, % thuế GTGT, Kiêm phiếu xuất kho — mục 6.3) bộ lọc Từ ngày, Đến ngày, "Hóa đơn đã phát hành" (Chỉ chưa có số MISA / Gồm cả) | fixture (`Report`, sửa) | Cấu hình |
 | C2 #2 | Hai trường `ckklt_so_hoa_don_misa`, `ckklt_ngay_hoa_don_misa` (đã có từ 04/12; nghiệm thu lại sau Submit) | fixture cũ | Thêm trường |
 | C3 #1 | Query Report "CKKLT Xuất Excel cho MISA - Bảng lương" (ref `Salary Slip`, Accounts Manager): lọc Từ ngày, Đến ngày, "Phiếu lương đã xuất" (Chỉ chưa xuất / Gồm cả); 9 cột (ngày hạch toán = ngày cuối kỳ, số phiếu, mã NV, họ tên, bộ phận, lương gộp, khấu trừ, thực lĩnh, diễn giải "Lương tháng M/YYYY - tên") | fixture (`Report`), dựng bằng `k9_cau_hinh.py` (hàm `c3`) | Code |
 | C3 #2 | Custom Field `Salary Slip.ckklt_da_xuat_misa` (Date, sửa được sau Submit, không chép khi nhân bản, chỉ đọc khi đã có ngày); quyền ghi / Submit của Accounts Manager trên `Salary Slip` do K6 cấp | fixture (`Custom Field`, `Custom DocPerm`) | Thêm trường |
-| C4 #1 | Query Report "CKKLT Xuất Excel cho MISA - Hóa đơn mua" (ref `Purchase Invoice`): lọc kỳ, đã xuất; 15 cột gồm ngày + số hóa đơn NCC, MST, mã MISA, Hình thức MISA (Qua kho / Không qua kho), thuế chia theo tỷ lệ | fixture (`Report`) | Code |
+| C4 #1 | Query Report "CKKLT Xuất Excel cho MISA - Hóa đơn mua" (ref `Purchase Invoice`): lọc kỳ, đã xuất, **Hình thức mua** (Qua kho / Không qua kho, mỗi file một loại, từ 10/12 chiều); 17 cột gồm ngày + số hóa đơn NCC, mã + tên NCC, MST, mã hàng MISA, % thuế GTGT, tiền thuế chia theo tỷ lệ | fixture (`Report`) | Code |
 | (quyền) | `Custom DocPerm`: `Stock Entry` (Accounts User: đọc, ghi, Gửi, báo cáo, xuất), `Sales Invoice` và `Purchase Invoice` (Accounts User, Accounts Manager: bật xuất). Lần đầu máy chép toàn bộ quyền chuẩn của 3 DocType sang `Custom DocPerm` nên fixture có thêm các dòng chép | fixture (`Custom DocPerm`) | Cấu hình |
-| C1 #1 (mã MISA) | `Item.ckklt_ma_misa` điền mã thử `MS-<mã>` cho 23 mặt hàng có trong chứng từ | script `k9_du_lieu.py` (dữ liệu, không vào fixtures) | — |
+| C1 #1 (mã MISA) | `Item.ckklt_ma_misa` điền mã thử `MS-<mã>` cho 23 mặt hàng có trong chứng từ; từ 10/12 chiều thêm mã thử `KH-…` cho `Customer`, `NCC-…` cho `Supplier` | script `k9_du_lieu.py` (dữ liệu, không vào fixtures) | — |
 | C5 #1, #2 | Có sẵn: bảng `workstation_costs` của `Workstation`, kế toán sửa được; K7, K8 đọc `hour_rate` | — | Có sẵn |
 
 ### 2.1 Cấu hình đã tạo trên site (danh sách để xuất fixtures)
 
-Custom Field 3 (`Stock Entry-ckklt_da_xuat_misa`, `Purchase Invoice-ckklt_da_xuat_misa`, và từ 10/12 `Salary Slip-ckklt_da_xuat_misa`) · Custom DocPerm: `Stock Entry` (chép quyền chuẩn + Accounts User), `Sales Invoice` (chép + export cho Accounts User, Accounts Manager), `Purchase Invoice` (chép + export cho hai vai trên) · Report (Query, module CKKLT) 4: "CKKLT Xuất vật tư tháng cho MISA" (mới), "CKKLT Xuất Excel cho MISA - Hóa đơn mua" (mới), "CKKLT Xuất Excel cho MISA - Bảng lương" (mới 10/12), "CKKLT Xuất Excel cho MISA - Hóa đơn bán" (đã có, **đổi query và thêm 3 bộ lọc** — phải xuất lại `report.json`; nếu file cũ còn bản không bộ lọc thì `migrate` đè lại).
+Custom Field 5 (thêm 10/12 chiều `Customer-ckklt_ma_misa`, `Supplier-ckklt_ma_misa`; `Stock Entry-ckklt_da_xuat_misa`, `Purchase Invoice-ckklt_da_xuat_misa`, và từ 10/12 `Salary Slip-ckklt_da_xuat_misa`) · Custom DocPerm: `Stock Entry` (chép quyền chuẩn + Accounts User), `Sales Invoice` (chép + export cho Accounts User, Accounts Manager), `Purchase Invoice` (chép + export cho hai vai trên) · Report (Query, module CKKLT) 4: "CKKLT Xuất vật tư tháng cho MISA" (mới), "CKKLT Xuất Excel cho MISA - Hóa đơn mua" (mới), "CKKLT Xuất Excel cho MISA - Bảng lương" (mới 10/12), "CKKLT Xuất Excel cho MISA - Hóa đơn bán" (đã có, **đổi query và thêm 3 bộ lọc** — phải xuất lại `report.json`; nếu file cũ còn bản không bộ lọc thì `migrate` đè lại).
 
 ## 3. Kết quả nghiệm thu
 
-Đăng nhập đúng user: `ketoan@` (Accounts Manager + Accounts User) làm các bước kế toán; `kho@`, `kinhdoanh@` kiểm bị chặn; Administrator chỉ đọc số kỳ vọng và xóa ô thử. Chứng từ dùng lại của K1–K5, K7, không tạo mới. Tổng: **46/46 mục khớp**.
+Đăng nhập đúng user: `ketoan@` (Accounts Manager + Accounts User) làm các bước kế toán; `kho@`, `kinhdoanh@` kiểm bị chặn; Administrator chỉ đọc số kỳ vọng và xóa ô thử. Chứng từ dùng lại của K1–K5, K7, không tạo mới. Tổng: **46/46 mục khớp** (09–10/12 sáng; sau sửa khớp MISA chiều 10/12: **58/58**, mục 6.3).
 
 | Kịch bản | Mục | Mong đợi | Máy ra | Chứng từ |
 |---|---|---|---|---|
@@ -149,7 +149,7 @@ cho chi tiết cột, ghi rõ nhãn. **Chưa thử nhập vào phần mềm MISA
 
 → Ô "đã xuất sang MISA" của K9 **đúng là cần thiết**: MISA không chặn nhập trùng (chỉ "Thêm mới"), nên chống trùng phải làm ở phía ERPNext.
 
-### 6.2 Chỗ file K9 còn thiếu so với mẫu MISA (chưa sửa — để sau demo)
+### 6.2 Chỗ file K9 còn thiếu so với mẫu MISA (bảng gốc 10/12 sáng; đã sửa phần lớn ở mục 6.3)
 
 | File K9 | Thiếu | Nhãn | Hậu quả khi nhập |
 |---|---|---|---|
@@ -162,4 +162,23 @@ cho chi tiết cột, ghi rõ nhãn. **Chưa thử nhập vào phần mềm MISA
 Cách sửa nếu làm tiếp (mức Code nhỏ, sửa SQL báo cáo + fixtures): thêm Custom Field mã MISA cho `Customer`, `Supplier`; báo cáo lấy mã MISA thay mã ERPNext; thêm cột % thuế.
 Trước khi sửa nên **tải tệp mẫu thật trong MISA SME** (Tệp → Nhập khẩu từ Excel → chọn loại → "Tải tệp dữ liệu mẫu…") để đặt đúng tên cột, rồi tự động ghép được.
 
-**Lập 10/12:** sửa các chỗ thiếu ở 6.2 làm **cùng lúc với K10** nếu nhanh; không làm trước demo.
+**Lập 10/12:** sửa các chỗ thiếu ở 6.2 làm cùng lúc với K10 nếu nhanh → đã làm chiều 10/12, xem 6.3.
+
+### 6.3 Đã sửa 10/12 (chiều)
+
+Tên cột đặt theo nhãn AMIS đã trích ở 6.1/6.2 ("Mã khách hàng", "Mã hàng", "% thuế GTGT", "Kiêm phiếu xuất kho", "Số chứng từ"). **Chưa có tệp mẫu thật nên tên cột vẫn là Giả định G-K9-1**; kế toán ghép cột khi nhập.
+
+| Chỗ thiếu ở 6.2 | Đã sửa thế nào | Còn lại |
+|---|---|---|
+| Hóa đơn bán: mã khách hàng | Custom Field `Customer.ckklt_ma_misa` (nhãn "Mã MISA", duy nhất); báo cáo xuất cột **Mã khách hàng** và giữ **Tên khách hàng** | Mã thử `KH-<tên không dấu>` (**Giả định G-K9-3**, điền bởi `k9_du_lieu.py`, chạy lại an toàn); kế toán ghi đè bằng mã MISA thật |
+| Hóa đơn bán: mã hàng MISA | Cột **Mã hàng** = `Item.ckklt_ma_misa` (đã có từ trước, dùng lại, không thêm trường); mã ERPNext đổi tên thành "Mã hàng ERPNext" | Mã thử `MS-<mã>` |
+| Hóa đơn bán: % thuế GTGT | Cột **% thuế GTGT** = Σ `rate` các dòng thuế "On Net Total" của hóa đơn (đọc từ `Sales Taxes and Charges`); cột tiền thuế đổi tên "Tiền thuế GTGT" | Thuế theo hóa đơn, không theo từng mặt hàng; hóa đơn không có dòng thuế ra 0 (không phân biệt "0%" với "không chịu thuế") |
+| Hóa đơn bán: "Kiêm phiếu xuất kho", Số chứng từ | **Kiêm phiếu xuất kho** = `update_stock` của hóa đơn (hiện toàn "Không" vì xuất kho qua phiếu giao riêng); **Số chứng từ** = cột "Hóa đơn bán (nội bộ)" (mã ERPNext); "Số phiếu xuất" = cột Phiếu giao | |
+| Hóa đơn bán: TK giá vốn, TK Nợ/Có, Hình thức thanh toán | **Không thêm** | ERPNext không có sẵn trong chứng từ theo cách MISA cần; **kế toán chọn khi ghép cột** (không bịa tài khoản) |
+| Hóa đơn mua: gộp Qua kho / Không qua kho | Bộ lọc Select **Hình thức mua** (mặc định "Qua kho", chọn thêm "Không qua kho"): mỗi lần xuất một file một loại | Kế toán chạy hai lần, nhập hai file |
+| Hóa đơn mua: mã NCC MISA, % thuế | Custom Field `Supplier.ckklt_ma_misa`; cột **Mã nhà cung cấp**, **Tên nhà cung cấp**, **Mã hàng**, **% thuế GTGT**, **Tiền thuế GTGT** | Mã thử `NCC-<tên không dấu>` (Giả định G-K9-3) |
+| Xuất vật tư: mã kho, lý do xuất, TK Nợ/Có | **Chưa sửa** | Cần tệp mẫu "Xuất kho" thật mới đặt đúng cột |
+| Bảng lương: TK Nợ/Có | **Không đổi** (cố ý, G-K9-2) | Kế toán chọn khi lập NVK |
+
+Cơ chế chống xuất trùng giữ nguyên (ô số hóa đơn MISA / `ckklt_da_xuat_misa`). Nghiệm thu sau sửa: `k9_nghiem_thu.py` **58/58** (46 cũ + 12 phép kiểm mới: mã khách / mã hàng không trống, % thuế, kiêm phiếu xuất kho, hai phần mua không trùng dòng, Σ hai phần = Σ `net_total`, số dòng, hình thức đúng từng phần, mã NCC không trống); `k9_nghiem_thu_c3.py` **13/13**; `luong_tron.py k9` (chỉ chạy báo cáo, điền rồi xóa ô thử trên chứng từ có sẵn) **16/16**. File mẫu: `mau/hoa-don-mua-thang-11-qua-kho.xlsx`, `mau/hoa-don-mua-thang-11-khong-qua-kho.xlsx` (thay `hoa-don-mua-thang-11.xlsx` cũ).
+**Vẫn chưa thử nhập vào MISA thật, chưa có tệp mẫu thật.**

@@ -114,11 +114,11 @@ Chuyển ý: *"Đơn này em đã cho chạy hết các bước sản xuất, mu
 
 ### Bước 4 — Kế toán xuất Excel sang MISA, không xuất trùng (2 phút) · cửa sổ `ketoan@`
 
-1. Ô tìm kiếm gõ **CKKLT Xuất Excel cho MISA - Hóa đơn bán** → Từ ngày **07/12/2026**, Đến ngày **10/12/2026** (gõ theo định dạng ô ngày đang hiện) → thấy **2 dòng** (tủ 6N, phụ phí), thuế GTGT 22.478.400.
+1. Ô tìm kiếm gõ **CKKLT Xuất Excel cho MISA - Hóa đơn bán** → Từ ngày **07/12/2026**, Đến ngày **10/12/2026** (gõ theo định dạng ô ngày đang hiện) → thấy **2 dòng** (tủ 6N, phụ phí), có cột **Mã khách hàng** (`KH-BENH-VIEN-D`), **Mã hàng** (MISA), **% thuế GTGT** (10), tiền thuế GTGT 22.478.400.
 2. Nút **⋯ (Menu) → Export** → Excel → mở file vừa tải. Nói (đúng theo trợ giúp MISA SME 2026, chi tiết + nguồn ở `docs/3-module/K9-dong-bo-misa/trien-khai.md` mục 6):
    - *"Sổ sách, thuế, hóa đơn điện tử vẫn ở MISA vì ERPNext không có chuẩn kế toán Việt Nam. MISA SME có chức năng **Tệp → Nhập khẩu từ Excel** cho chứng từ bán hàng, mua hàng, xuất kho và chứng từ nghiệp vụ khác; kế toán chọn file này, **ghép cột**, kiểm tra rồi nhập."*
    - *"Chứng từ nhập vào MISA ở trạng thái **chưa ghi sổ**, kế toán vẫn duyệt lần cuối. MISA không tự chặn nhập trùng, nên bên ERPNext phải đánh dấu hóa đơn đã chuyển — đó là bước tiếp theo."*
-   - **Nói thật nếu thầy hỏi "nhập được ngay chưa":** *"Chưa thử trên MISA thật. File hiện có đủ số liệu, nhưng còn thiếu mã khách hàng và mã hàng theo danh mục MISA, % thuế; kế toán thêm khi ghép cột. Bước tiếp là tải tệp mẫu thật trong MISA để đặt đúng tên cột."*
+   - **Nói thật nếu thầy hỏi "nhập được ngay chưa":** *"Chưa thử trên MISA thật. File đã có cột mã khách hàng, mã hàng, % thuế đặt theo tên cột trong trợ giúp MISA, nhưng mã đang là mã thử của em (danh mục MISA thật của xưởng chưa có) và tên cột chưa đối chiếu với tệp mẫu tải từ MISA; tài khoản Nợ/Có kế toán tự chọn khi ghép cột. Bước tiếp là tải tệp mẫu thật trong MISA để đối chiếu."*
 3. Mở `sales-invoice/ACC-SINV-2026-00008` → điền **Số hóa đơn MISA** = `DEMO-0001`, **Ngày hóa đơn MISA** = hôm nay → Ctrl + S.
 4. Quay lại báo cáo, bấm chạy lại → **0 dòng**. Nói: *hóa đơn đã sang MISA thì không xuất lần hai.*
 5. **Dọn sau demo (bắt buộc):** xóa 2 ô vừa điền ở bước 3 → Ctrl + S → báo cáo trở lại 2 dòng.
@@ -250,14 +250,14 @@ Báo giá thử này **dừng ở đây**, không tạo đơn bán (nên không 
 
 | Bước | User | Bấm | Thấy |
 |---|---|---|---|
-| 10.1 | `ketoan@` | Báo cáo **CKKLT Xuất Excel cho MISA - Hóa đơn bán**, từ 07/12 đến 10/12/2026 | **2 dòng** (tủ, phụ phí), Σ thành tiền 224.784.000, thuế GTGT 22.478.400 |
+| 10.1 | `ketoan@` | Báo cáo **CKKLT Xuất Excel cho MISA - Hóa đơn bán**, từ 07/12 đến 10/12/2026 | **2 dòng** (tủ, phụ phí), Σ thành tiền 224.784.000, tiền thuế GTGT 22.478.400, % thuế GTGT 10, có Mã khách hàng / Mã hàng MISA |
 | 10.2 | | Nút **⋯ / Menu → Export** → chọn Excel → mở file tải về | File `.xlsx` cùng 2 dòng (mẫu đối chiếu: `docs/3-module/K9-dong-bo-misa/mau/luong-tron-hoa-don-ban.xlsx`) |
 | 10.3 | | Mở hóa đơn `ACC-SINV-2026-00008` → điền **Số hóa đơn MISA** (vd. `DEMO-0001`) và **Ngày hóa đơn MISA** → Lưu | Lưu được dù hóa đơn đã Submit. Nói: *hóa đơn điện tử thật phát hành ở MISA, kế toán chép số về đây* |
 | 10.4 | | Chạy lại báo cáo 10.1 | **0 dòng** — hóa đơn đã chuyển sang MISA không xuất lần hai |
 | 10.5 | | **Dọn sau demo:** xóa hai ô vừa điền ở 10.3 → Lưu | Báo cáo trở lại 2 dòng (để lần sau demo lại được) |
 
 Hai báo cáo cùng kiểu (mở nếu còn giờ, cùng kỳ 07–10/12): **CKKLT Xuất vật tư tháng cho MISA** → 14 dòng nguyên vật liệu, Σ 105.555.370, không có thân / cánh ·
-**CKKLT Xuất Excel cho MISA - Hóa đơn mua** → 13 dòng, cước xe thuê xếp "Không qua kho".
+**CKKLT Xuất Excel cho MISA - Hóa đơn mua** → bộ lọc **Hình thức mua**: "Qua kho" 12 dòng, "Không qua kho" 1 dòng (cước xe thuê); MISA nhập mỗi loại một file, nên xuất hai lần.
 
 ### Kịch bản phụ P — Máy hỏng và sửa máy [Xem] (K5)
 

@@ -228,3 +228,7 @@ SOP_KICH_BAN = [
         ],
     },
 ]
+
+for _s in SOP_KICH_BAN:
+    _s.setdefault("phien_ban", PHIEN_BAN)
+    _s.setdefault("ngay_soan", NGAY_SOAN)

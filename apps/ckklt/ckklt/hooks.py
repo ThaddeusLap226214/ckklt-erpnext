@@ -263,6 +263,8 @@ app_license = "mit"
 # ignore_translatable_strings_from = []
 
 
+from ckklt.quyen_fixtures import TEN_CUSTOM_DOCPERM
+
 # Fixtures: cấu hình làm trên giao diện -> `bench --site ckklt.localhost export-fixtures --app ckklt`
 # Doctype có trường `module` lọc theo module "CKKLT"; doctype không có thì lọc theo tiền tố tên "CKKLT"
 # (đặt tên Workflow, Workflow State, Workflow Action Master, Role bắt đầu bằng "CKKLT").
@@ -274,7 +276,7 @@ fixtures = [
 	{"dt": "Workflow Action Master", "filters": [["name", "like", "CKKLT%"]]},
 	{"dt": "Notification", "filters": [["module", "=", "CKKLT"]]},
 	{"dt": "Role", "filters": [["name", "like", "CKKLT%"]]},
-	{"dt": "Custom DocPerm"},  # không có trường module; site chỉ chứa phân quyền do nhóm tự thêm
+	{"dt": "Custom DocPerm", "filters": [["name", "in", TEN_CUSTOM_DOCPERM]]},  # chỉ quyền nhóm tự thêm (danh sách ở quyen_fixtures.py), bỏ quyền hrms tự sinh
 	{"dt": "Report", "filters": [["module", "=", "CKKLT"], ["is_standard", "=", "No"]]},  # báo cáo chuẩn nằm thẳng trong app (ckklt/ckklt/report)
 	{"dt": "Server Script", "filters": [["name", "like", "CKKLT%"]]},  # K6: trần tăng ca, tăng ca vào đơn, ngày có mặt (cần server_script_enabled)
 ]

@@ -11,6 +11,120 @@
   "filters": [
    {
     "default": null,
+    "fieldname": "den_ngay",
+    "fieldtype": "Date",
+    "label": "Tính đến ngày",
+    "mandatory": 1,
+    "options": null,
+    "wildcard_filter": 0
+   }
+  ],
+  "is_standard": "No",
+  "javascript": null,
+  "json": null,
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-10 09:09:59.051501",
+  "module": "CKKLT",
+  "name": "CKKLT Tăng ca lũy kế",
+  "prepared_report": 0,
+  "query": "SELECT\n  e.name AS `Mã NV:Link/Employee:100`,\n  e.employee_name AS `Họ tên:Data:200`,\n  IFNULL(t.gio, 0) AS `Giờ tháng:Float:90`,\n  40 - IFNULL(t.gio, 0) AS `Còn trong tháng (trần 40):Float:150`,\n  IFNULL(e.ckklt_tang_ca_dau_nam, 0) AS `Cộng dồn đầu kỳ:Float:120`,\n  IFNULL(e.ckklt_tang_ca_dau_nam, 0) + IFNULL(n.gio, 0) AS `Giờ năm:Float:90`,\n  200 - IFNULL(e.ckklt_tang_ca_dau_nam, 0) - IFNULL(n.gio, 0) AS `Còn trong năm (trần 200):Float:150`,\n  CASE\n    WHEN IFNULL(t.gio, 0) > 40 OR IFNULL(e.ckklt_tang_ca_dau_nam, 0) + IFNULL(n.gio, 0) > 200 THEN 'Vượt trần'\n    WHEN IFNULL(t.gio, 0) >= 32 OR IFNULL(e.ckklt_tang_ca_dau_nam, 0) + IFNULL(n.gio, 0) >= 160 THEN 'Từ 80%% trần (cảnh báo vàng)'\n    ELSE ''\n  END AS `Cảnh báo:Data:200`\nFROM `tabEmployee` e\nLEFT JOIN (SELECT employee, SUM(actual_overtime_duration) AS gio FROM `tabAttendance`\n           WHERE docstatus = 1 AND attendance_date BETWEEN DATE_SUB(%(den_ngay)s, INTERVAL DAYOFMONTH(%(den_ngay)s) - 1 DAY) AND LAST_DAY(%(den_ngay)s)\n           GROUP BY employee) t ON t.employee = e.name\nLEFT JOIN (SELECT employee, SUM(actual_overtime_duration) AS gio FROM `tabAttendance`\n           WHERE docstatus = 1 AND attendance_date BETWEEN MAKEDATE(YEAR(%(den_ngay)s), 1) AND LAST_DAY(%(den_ngay)s)\n           GROUP BY employee) n ON n.employee = e.name\nWHERE e.status = 'Active'\nORDER BY e.name",
+  "ref_doctype": "Attendance",
+  "reference_report": null,
+  "report_name": "CKKLT Tăng ca lũy kế",
+  "report_script": null,
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "HR User"
+   },
+   {
+    "role": "HR Manager"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "System Manager"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [
+   {
+    "default": null,
+    "fieldname": "tu_ngay",
+    "fieldtype": "Date",
+    "label": "Từ ngày",
+    "mandatory": 1,
+    "options": null,
+    "wildcard_filter": 0
+   },
+   {
+    "default": null,
+    "fieldname": "den_ngay",
+    "fieldtype": "Date",
+    "label": "Đến ngày",
+    "mandatory": 1,
+    "options": null,
+    "wildcard_filter": 0
+   },
+   {
+    "default": "Chỉ phiếu lương chưa xuất",
+    "fieldname": "da_xuat",
+    "fieldtype": "Select",
+    "label": "Phiếu lương đã xuất",
+    "mandatory": 1,
+    "options": "Chỉ phiếu lương chưa xuất\nGồm cả phiếu lương đã xuất",
+    "wildcard_filter": 0
+   }
+  ],
+  "is_standard": "No",
+  "javascript": null,
+  "json": null,
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-10 09:09:57.292091",
+  "module": "CKKLT",
+  "name": "CKKLT Xuất Excel cho MISA - Bảng lương",
+  "prepared_report": 0,
+  "query": "SELECT\n  ss.end_date AS `Ngày hạch toán:Date:110`,\n  ss.name AS `Số phiếu lương:Link/Salary Slip:150`,\n  ss.employee AS `Mã NV:Link/Employee:100`,\n  ss.employee_name AS `Họ tên:Data:200`,\n  IFNULL(ss.department, '') AS `Bộ phận:Data:150`,\n  ss.gross_pay AS `Lương gộp:Currency:130`,\n  ss.total_deduction AS `Khấu trừ:Currency:120`,\n  ss.net_pay AS `Thực lĩnh:Currency:130`,\n  CONCAT('Lương tháng ', MONTH(ss.end_date), '/', YEAR(ss.end_date), ' - ', ss.employee_name) AS `Diễn giải:Data:300`\nFROM `tabSalary Slip` ss\nWHERE ss.docstatus = 1\n  AND ss.start_date >= %(tu_ngay)s AND ss.end_date <= %(den_ngay)s\n  AND (%(da_xuat)s = 'Gồm cả phiếu lương đã xuất' OR ss.ckklt_da_xuat_misa IS NULL)\nORDER BY ss.end_date, ss.employee",
+  "ref_doctype": "Salary Slip",
+  "reference_report": null,
+  "report_name": "CKKLT Xuất Excel cho MISA - Bảng lương",
+  "report_script": null,
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "System Manager"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [
+   {
+    "default": null,
     "fieldname": "tu_ngay",
     "fieldtype": "Date",
     "label": "Từ ngày",

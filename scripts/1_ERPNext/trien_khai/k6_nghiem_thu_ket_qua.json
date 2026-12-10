@@ -1,0 +1,964 @@
+{
+ "ngay": "2026-12-10",
+ "tong": 76,
+ "khop": 76,
+ "ket_qua": [
+  {
+   "kb": "0",
+   "muc": "App hrms có trong site (bench list-apps)",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "hrms 16.20.1",
+   "khop": true
+  },
+  {
+   "kb": "0",
+   "muc": "Các khối khác vẫn mở được qua REST: Sales Order, Work Order, Asset, Purchase Invoice (đọc 1 bản ghi)",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "0",
+   "muc": "Ba Server Script CKKLT đang bật",
+   "mong_doi": 3,
+   "may_ra": 3,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "0",
+   "muc": "Workflow 'CKKLT Duyệt tăng ca' đang bật, gắn Shift Assignment, 3 trạng thái, 3 bước chuyển",
+   "mong_doi": [
+    1,
+    "Shift Assignment",
+    3,
+    3
+   ],
+   "may_ra": [
+    1,
+    "Shift Assignment",
+    3,
+    3
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "0",
+   "muc": "Hai Notification (hạn hợp đồng 30 ngày trước, ngày nghỉ việc 7 ngày trước)",
+   "mong_doi": [
+    30,
+    7
+   ],
+   "may_ra": [
+    30,
+    7
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "0",
+   "muc": "Overtime Type: trần ngày 4, hệ số 1,5, tính theo thành phần Lương công, ra Tiền tăng ca",
+   "mong_doi": [
+    4.0,
+    1.5,
+    "Salary Component Based",
+    "Tiền tăng ca"
+   ],
+   "may_ra": [
+    4.0,
+    1.5,
+    "Salary Component Based",
+    "Tiền tăng ca"
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "0",
+   "muc": "Ca 1 tăng ca (07:30–16:30) chỉ ca này bật tăng ca",
+   "mong_doi": [
+    true,
+    false,
+    false
+   ],
+   "may_ra": [
+    true,
+    false,
+    false
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "0",
+   "muc": "Loại phép năm 12 ngày (Giả định G-K6-2), 12 nhân viên ở dữ liệu mẫu (tên = mã NV)",
+   "mong_doi": [
+    12.0,
+    11
+   ],
+   "may_ra": [
+    12.0,
+    11
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "0",
+   "muc": "Cấu trúc lương: lương KHÔNG theo Timesheet (H3 không tính hai lần); 2 khoản thu, 1 khoản trừ",
+   "mong_doi": [
+    0,
+    2,
+    1
+   ],
+   "may_ra": [
+    0,
+    2,
+    1
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "C2",
+   "muc": "hanhchinh@ ghi người nộp hồ sơ (Job Applicant, Accepted); nút Tạo → Nhân viên điền sẵn tên",
+   "mong_doi": [
+    "Ứng viên thay NV-041 (mẫu)",
+    "Ứng viên thay NV-041 (mẫu)"
+   ],
+   "may_ra": [
+    "Ứng viên thay NV-041 (mẫu)",
+    "Ứng viên thay NV-041 (mẫu)"
+   ],
+   "chung_tu": "ungvien.mau@example.com",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Thử vượt năm: NV-014 cộng dồn 198 (minh họa) + 4 giờ = 202 > 200 → không lưu",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "POST /api/resource/Shift%20Assignment -> HTTP 417\n{\"exception\":\"frappe.exceptions.ValidationError: Không lưu được phiếu tăng ca của Thợ CNC 014 (mẫu) ngày 2026-",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Câu báo nêu 'còn được thêm 2 giờ'",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "POST /api/resource/Shift%20Assignment -> HTTP 417\n{\"exception\":\"frappe.exceptions.ValidationError: Không lưu được phiếu tăng ca của Thợ CNC 014 (mẫu) ngày 2026-11-21: năm 2026 đã có 198 giờ + 4 > trần",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Báo cáo Tăng ca lũy kế tô cảnh báo cho 198 giờ (≥ 160 = 80% trần năm)",
+   "mong_doi": "Từ 80% trần (cảnh báo vàng)",
+   "may_ra": "Từ 80% trần (cảnh báo vàng)",
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Thử vượt ngày: 5 giờ > 4 giờ/ngày → không lưu",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "POST /api/resource/Shift%20Assignment -> HTTP 417\n{\"exception\":\"frappe.exceptions.ValidationError: Không lưu được phiếu tăng ca của Thợ CNC 014 (mẫu) ngày 2026-",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Thử trần tháng: 9 dòng x 4 giờ rồi dòng thứ 10 → 40 giờ vừa đủ, lưu được",
+   "mong_doi": 10,
+   "may_ra": 10,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Dòng thứ 11 → 44 giờ > 40 giờ/tháng → không lưu, báo còn được thêm 0",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "POST /api/resource/Shift%20Assignment -> HTTP 417\n{\"exception\":\"frappe.exceptions.ValidationError: Không lưu được phiếu tăng ca của Thợ CNC 014 (mẫu) ngày 2026-11-13: tháng 11 đã có 40 giờ + 4 > trần ",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Dòng nhiều ngày (14–15/11) bị từ chối, mỗi dòng một ngày",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "POST /api/resource/Shift%20Assignment -> HTTP 417\n{\"exception\":\"frappe.exceptions.ValidationError: Phiếu tăng ca: mỗi dòng chỉ một ngày (Từ ngày = Đến ngày). Tá",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Phiếu nháp thử đã xóa, NV-014 không còn phiếu nào",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "10 dòng phiếu đã lưu (mỗi người một dòng, mỗi dòng 4 giờ, gắn Đơn 3)",
+   "mong_doi": 10,
+   "may_ra": 10,
+   "chung_tu": "mới tạo 0",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Tổng giờ-người của phiếu = 10 x 4",
+   "mong_doi": 40,
+   "may_ra": 40.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Sau giamdoc@ Duyệt: 10 dòng đã duyệt (docstatus 1, 'CKKLT Tăng ca đã duyệt')",
+   "mong_doi": [
+    1,
+    "CKKLT Tăng ca đã duyệt",
+    1,
+    "CKKLT Tăng ca đã duyệt",
+    1,
+    "CKKLT Tăng ca đã duyệt",
+    1,
+    "CKKLT Tăng ca đã duyệt",
+    1,
+    "CKKLT Tăng ca đã duyệt",
+    1,
+    "CKKLT Tăng ca đã duyệt",
+    1,
+    "CKKLT Tăng ca đã duyệt",
+    1,
+    "CKKLT Tăng ca đã duyệt",
+    1,
+    "CKKLT Tăng ca đã duyệt",
+    1,
+    "CKKLT Tăng ca đã duyệt"
+   ],
+   "may_ra": [
+    1,
+    "CKKLT Tăng ca đã duyệt",
+    1,
+    "CKKLT Tăng ca đã duyệt",
+    1,
+    "CKKLT Tăng ca đã duyệt",
+    1,
+    "CKKLT Tăng ca đã duyệt",
+    1,
+    "CKKLT Tăng ca đã duyệt",
+    1,
+    "CKKLT Tăng ca đã duyệt",
+    1,
+    "CKKLT Tăng ca đã duyệt",
+    1,
+    "CKKLT Tăng ca đã duyệt",
+    1,
+    "CKKLT Tăng ca đã duyệt",
+    1,
+    "CKKLT Tăng ca đã duyệt"
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "K2: quandoc@ lọc danh sách tăng ca đã duyệt 17–21/11: 10 dòng",
+   "mong_doi": 10,
+   "may_ra": 10,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "K2: năng lực thêm = 10 dòng x 4 giờ",
+   "mong_doi": 40,
+   "may_ra": 40.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "NV-022 ngày 19/11: giờ làm (07:30 → 20:30 = 13 giờ)",
+   "mong_doi": 13.0,
+   "may_ra": 13.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "NV-022 ngày 19/11: giờ chuẩn của ca (16:30 − 07:30)",
+   "mong_doi": 9.0,
+   "may_ra": 9.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "NV-022 ngày 19/11: giờ tăng ca thực = 13 − 9",
+   "mong_doi": 4.0,
+   "may_ra": 4.0,
+   "chung_tu": "Attendance HR-ATT-2026-00077",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Cả 10 người có giờ tăng ca thực 4",
+   "mong_doi": [
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0
+   ],
+   "may_ra": [
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "H3: mỗi người một Timesheet 4 giờ x 76.000",
+   "mong_doi": [
+    304000.0,
+    304000.0,
+    304000.0,
+    304000.0,
+    304000.0,
+    304000.0,
+    304000.0,
+    304000.0,
+    304000.0,
+    304000.0
+   ],
+   "may_ra": [
+    304000.0,
+    304000.0,
+    304000.0,
+    304000.0,
+    304000.0,
+    304000.0,
+    304000.0,
+    304000.0,
+    304000.0,
+    304000.0
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "H3: tổng 10 người = 40 x 76.000",
+   "mong_doi": 3040000,
+   "may_ra": 3040000.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Chi phí hồ sơ đơn thử PROJ-0015 tăng 3.040.000 (khớp K7 kịch bản B 'Trừ tăng ca')",
+   "mong_doi": 3040000,
+   "may_ra": 3040000.0,
+   "chung_tu": "PROJ-0015",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Tăng ca chung (phiếu không ghi đơn): Attendance vẫn có 4 giờ thực",
+   "mong_doi": 4.0,
+   "may_ra": 4.0,
+   "chung_tu": "Attendance HR-ATT-2026-00087",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Tăng ca chung: không sinh Timesheet",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Hồ sơ đơn không đổi sau tăng ca chung",
+   "mong_doi": 3040000,
+   "may_ra": 3040000.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Báo cáo Tăng ca lũy kế: giờ tháng 11 của 10 người",
+   "mong_doi": [
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0
+   ],
+   "may_ra": [
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Báo cáo: còn trong tháng (40 − 4)",
+   "mong_doi": [
+    36.0,
+    36.0,
+    36.0,
+    36.0,
+    36.0,
+    36.0,
+    36.0,
+    36.0,
+    36.0,
+    36.0
+   ],
+   "may_ra": [
+    36.0,
+    36.0,
+    36.0,
+    36.0,
+    36.0,
+    36.0,
+    36.0,
+    36.0,
+    36.0,
+    36.0
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Báo cáo: giờ năm sau phiếu = cộng dồn + 4",
+   "mong_doi": [
+    35,
+    28,
+    22,
+    44,
+    16,
+    26,
+    19,
+    13,
+    40,
+    24
+   ],
+   "may_ra": [
+    35.0,
+    28.0,
+    22.0,
+    44.0,
+    16.0,
+    26.0,
+    19.0,
+    13.0,
+    40.0,
+    24.0
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Báo cáo: còn trong năm (200 − giờ năm)",
+   "mong_doi": [
+    165,
+    172,
+    178,
+    156,
+    184,
+    174,
+    181,
+    187,
+    160,
+    176
+   ],
+   "may_ra": [
+    165.0,
+    172.0,
+    178.0,
+    156.0,
+    184.0,
+    174.0,
+    181.0,
+    187.0,
+    160.0,
+    176.0
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Báo cáo: không ai bị cảnh báo (cao nhất NV-025 = 44 giờ)",
+   "mong_doi": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "may_ra": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "A",
+   "muc": "Quyền: giamdoc@ mở được báo cáo Tăng ca lũy kế; quandoc@ (chỉ xem phiếu đã duyệt, không xem công) bị chặn",
+   "mong_doi": [
+    true,
+    true
+   ],
+   "may_ra": [
+    true,
+    true
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "C4: đơn nghỉ phép NV-031 23–24/11 do quandoc@ duyệt (Approved, đã Submit), 2 ngày",
+   "mong_doi": [
+    "Approved",
+    2.0
+   ],
+   "may_ra": [
+    "Approved",
+    2.0
+   ],
+   "chung_tu": "HR-LAP-2026-00001",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "C4: duyệt xong tự có công 'On Leave' 23 và 24/11 (phép năm)",
+   "mong_doi": [
+    "On Leave",
+    "On Leave"
+   ],
+   "may_ra": [
+    "On Leave",
+    "On Leave"
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "C4: sổ phép NV-031: 12 − 2 = 10 ngày còn",
+   "mong_doi": 10.0,
+   "may_ra": 10.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "C3: sau sửa, NV-031 ngày 03/11 là Present (hanhchinh@ hủy bản Absent, tạo lại)",
+   "mong_doi": "Present",
+   "may_ra": "Present",
+   "chung_tu": "HR-ATT-2026-00097",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "C3: ngày 03/11 chỉ có lượt vào → máy đã gộp thành Absent, giờ làm 0; bản đó đã hủy (docstatus 2), không bị xóa",
+   "mong_doi": [
+    "Absent",
+    0.0
+   ],
+   "may_ra": [
+    "Absent",
+    0.0
+   ],
+   "chung_tu": "HR-ATT-2026-00051",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "C3: có ghi chú (Comment) ai xác nhận trên ngày công vừa sửa",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "C7: công tháng 11 (Present, On Leave, giờ tăng ca) NV-014 · NV-022 · NV-031",
+   "mong_doi": [
+    [
+     25,
+     0,
+     0.0
+    ],
+    [
+     25,
+     0,
+     4.0
+    ],
+    [
+     23,
+     2,
+     4.0
+    ]
+   ],
+   "may_ra": [
+    [
+     25,
+     0,
+     0
+    ],
+    [
+     25,
+     0,
+     4.0
+    ],
+    [
+     23,
+     2,
+     4.0
+    ]
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "C7: báo cáo Monthly Attendance Sheet (hanhchinh@) đọc đúng số ngày Present của 3 người",
+   "mong_doi": [
+    25,
+    25,
+    23
+   ],
+   "may_ra": [
+    25.0,
+    25.0,
+    23.0
+   ],
+   "chung_tu": "Monthly Attendance Sheet tháng 11/2026",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "C8: Payroll Entry kỳ 01–30/11 do ketoan@ lập, đã Submit",
+   "mong_doi": 1,
+   "may_ra": 1,
+   "chung_tu": "HR-PRUN-2026-00001",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "C8: phiếu tăng ca (Overtime Slip) đã Submit cho NV-022 và NV-031, 4 giờ mỗi người, không có NV-014",
+   "mong_doi": [
+    [
+     "NV-022",
+     4.0
+    ],
+    [
+     "NV-031",
+     4.0
+    ]
+   ],
+   "may_ra": [
+    [
+     "NV-022",
+     4.0
+    ],
+    [
+     "NV-031",
+     4.0
+    ]
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "C8: Payroll Entry tạo phiếu lương cho đúng 3 người",
+   "mong_doi": [
+    true,
+    true,
+    true
+   ],
+   "may_ra": [
+    true,
+    true,
+    true
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-014: payment_days (25 ngày làm; phép có lương không trừ)",
+   "mong_doi": 25.0,
+   "may_ra": 25.0,
+   "chung_tu": "Sal Slip/NV-014/00001",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-014: số ngày có mặt (ăn ca)",
+   "mong_doi": 25.0,
+   "may_ra": 25.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-014: Lương công = base ÷ 26 x 25",
+   "mong_doi": 11057692,
+   "may_ra": 11057692.0,
+   "chung_tu": "Sal Slip/NV-014/00001",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-014: Tiền tăng ca (lương công ÷ 25 ÷ 8 x 1,5 x 4 giờ)",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "Additional Salary từ Overtime Slip",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-014: Ăn ca = 25.000 x ngày có mặt",
+   "mong_doi": 625000,
+   "may_ra": 625000.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-014: Bảo hiểm NLĐ 10,5% x base",
+   "mong_doi": 1207500,
+   "may_ra": 1207500.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-014: Thực lĩnh",
+   "mong_doi": 10475192,
+   "may_ra": 10475192.0,
+   "chung_tu": "Sal Slip/NV-014/00001",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-022: payment_days (25 ngày làm; phép có lương không trừ)",
+   "mong_doi": 25.0,
+   "may_ra": 25.0,
+   "chung_tu": "Sal Slip/NV-022/00001",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-022: số ngày có mặt (ăn ca)",
+   "mong_doi": 25.0,
+   "may_ra": 25.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-022: Lương công = base ÷ 26 x 25",
+   "mong_doi": 10500000,
+   "may_ra": 10500000.0,
+   "chung_tu": "Sal Slip/NV-022/00001",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-022: Tiền tăng ca (lương công ÷ 25 ÷ 8 x 1,5 x 4 giờ)",
+   "mong_doi": 315000,
+   "may_ra": 315000.0,
+   "chung_tu": "Additional Salary từ Overtime Slip",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-022: Ăn ca = 25.000 x ngày có mặt",
+   "mong_doi": 625000,
+   "may_ra": 625000.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-022: Bảo hiểm NLĐ 10,5% x base",
+   "mong_doi": 1146600,
+   "may_ra": 1146600.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-022: Thực lĩnh",
+   "mong_doi": 10293400,
+   "may_ra": 10293400.0,
+   "chung_tu": "Sal Slip/NV-022/00001",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-031: payment_days (25 ngày làm; phép có lương không trừ)",
+   "mong_doi": 25.0,
+   "may_ra": 25.0,
+   "chung_tu": "Sal Slip/NV-031/00001",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-031: số ngày có mặt (ăn ca)",
+   "mong_doi": 23.0,
+   "may_ra": 23.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-031: Lương công = base ÷ 26 x 25",
+   "mong_doi": 9134615,
+   "may_ra": 9134615.0,
+   "chung_tu": "Sal Slip/NV-031/00001",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-031: Tiền tăng ca (lương công ÷ 25 ÷ 8 x 1,5 x 4 giờ)",
+   "mong_doi": 274038,
+   "may_ra": 274038.45,
+   "chung_tu": "Additional Salary từ Overtime Slip",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-031: Ăn ca = 25.000 x ngày có mặt",
+   "mong_doi": 575000,
+   "may_ra": 575000.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-031: Bảo hiểm NLĐ 10,5% x base",
+   "mong_doi": 997500,
+   "may_ra": 997500.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "NV-031: Thực lĩnh",
+   "mong_doi": 8986153,
+   "may_ra": 8986153.45,
+   "chung_tu": "Sal Slip/NV-031/00001",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "C8: cộng 3 người thực lĩnh (khớp mục 5 thiết kế, đã sửa 09/12)",
+   "mong_doi": 29754745,
+   "may_ra": 29754745.45,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "C8: giamdoc@ mở Salary Register: có 3 dòng (kiểm tổng)",
+   "mong_doi": 3,
+   "may_ra": 3,
+   "chung_tu": "Salary Register 01–30/11/2026",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "C8: giamdoc@ Salary Register: tổng thực lĩnh các dòng",
+   "mong_doi": 29754745,
+   "may_ra": 29754745,
+   "chung_tu": "Salary Register 01–30/11/2026",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "C8: giamdoc@ Submit phiếu lương 3 người",
+   "mong_doi": [
+    1,
+    1,
+    1
+   ],
+   "may_ra": [
+    1,
+    1,
+    1
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "B",
+   "muc": "Quyền: kinhdoanh@ (Sales User) không đọc được phiếu lương",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  }
+ ],
+ "ghi_chu": []
+}

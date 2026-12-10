@@ -30,6 +30,8 @@ CHUA_XUAT = "Chỉ phiếu chưa xuất"
 GOM_DA_XUAT = "Gồm cả phiếu đã xuất"
 CHUA_PH = "Chỉ hóa đơn chưa có số MISA"
 GOM_DA_PH = "Gồm cả hóa đơn đã có số MISA"
+QUA_KHO = "Qua kho"
+KHONG_QUA_KHO = "Không qua kho"
 
 TRUONG = [
     {"dt": "Stock Entry", "fieldname": "ckklt_da_xuat_misa", "fieldtype": "Date", "label": "Ngày đã xuất sang MISA", "insert_after": "project",
@@ -43,6 +45,13 @@ TRUONG = [
 TRUONG_LUONG = {"dt": "Salary Slip", "fieldname": "ckklt_da_xuat_misa", "fieldtype": "Date", "label": "Ngày đã xuất sang MISA", "insert_after": "posting_date",
                 "allow_on_submit": 1, "no_copy": 1, "read_only_depends_on": "eval:doc.ckklt_da_xuat_misa",
                 "description": "Kế toán điền sau khi nhập file Excel vào MISA; báo cáo bảng lương bỏ qua phiếu đã có ngày (chống nhập trùng)."}
+
+TRUONG_MA = [
+    {"dt": "Customer", "fieldname": "ckklt_ma_misa", "fieldtype": "Data", "label": "Mã MISA", "insert_after": "customer_name", "unique": 1,
+     "description": "Mã khách hàng trong danh mục MISA; báo cáo hóa đơn bán xuất cột này (MISA tìm đối tượng theo mã)."},
+    {"dt": "Supplier", "fieldname": "ckklt_ma_misa", "fieldtype": "Data", "label": "Mã MISA", "insert_after": "supplier_name", "unique": 1,
+     "description": "Mã nhà cung cấp trong danh mục MISA; báo cáo hóa đơn mua xuất cột này."},
+]
 
 LOC_KY = [
     {"fieldname": "tu_ngay", "label": "Từ ngày", "fieldtype": "Date", "mandatory": 1},
@@ -77,43 +86,53 @@ SQL_MUA = f"""SELECT
   IFNULL(pi.bill_no, '') AS `Số hóa đơn NCC:Data:120`,
   pi.name AS `Chứng từ nội bộ:Link/Purchase Invoice:150`,
   pi.posting_date AS `Ngày hạch toán:Date:100`,
-  pi.supplier_name AS `Nhà cung cấp:Data:200`,
+  IFNULL(s.ckklt_ma_misa, '') AS `Mã nhà cung cấp:Data:130`,
+  pi.supplier_name AS `Tên nhà cung cấp:Data:200`,
   IFNULL(pi.tax_id, '') AS `Mã số thuế:Data:110`,
-  pii.item_code AS `Mã hàng:Link/Item:130`,
-  IFNULL(i.ckklt_ma_misa, '') AS `Mã MISA:Data:120`,
+  IFNULL(i.ckklt_ma_misa, '') AS `Mã hàng:Data:120`,
+  pii.item_code AS `Mã hàng ERPNext:Link/Item:130`,
   pii.item_name AS `Tên hàng:Data:220`,
   IF(i.is_stock_item = 1, 'Qua kho', 'Không qua kho') AS `Hình thức MISA:Data:110`,
   pii.uom AS `ĐVT:Data:60`,
-  pii.qty AS `SL:Float:80`,
+  pii.qty AS `Số lượng:Float:80`,
   pii.rate AS `Đơn giá:Currency:110`,
   pii.net_amount AS `Thành tiền:Currency:130`,
-  ROUND(pi.total_taxes_and_charges * pii.net_amount / NULLIF(pi.net_total, 0)) AS `Thuế GTGT:Currency:110`
+  IFNULL((SELECT SUM(t.rate) FROM `tabPurchase Taxes and Charges` t WHERE t.parent = pi.name AND t.charge_type = 'On Net Total'), 0) AS `%% thuế GTGT:Float:90`,
+  ROUND(pi.total_taxes_and_charges * pii.net_amount / NULLIF(pi.net_total, 0)) AS `Tiền thuế GTGT:Currency:120`
 FROM `tabPurchase Invoice` pi
 JOIN `tabPurchase Invoice Item` pii ON pii.parent = pi.name
 JOIN `tabItem` i ON i.name = pii.item_code
+JOIN `tabSupplier` s ON s.name = pi.supplier
 WHERE pi.docstatus = 1
   AND pi.posting_date BETWEEN %(tu_ngay)s AND %(den_ngay)s
+  AND IF(i.is_stock_item = 1, '{QUA_KHO}', '{KHONG_QUA_KHO}') = %(hinh_thuc)s
   AND (%(da_xuat)s = '{GOM_DA_XUAT}' OR pi.ckklt_da_xuat_misa IS NULL)
 ORDER BY pi.posting_date, pi.name, pii.idx"""
 
 SQL_BAN = f"""SELECT
-  si.posting_date AS `Ngày:Date:95`,
+  si.posting_date AS `Ngày hạch toán:Date:95`,
   si.name AS `Hóa đơn bán (nội bộ):Link/Sales Invoice:150`,
   IFNULL(si.ckklt_so_hoa_don_misa, '') AS `Số hóa đơn MISA:Data:120`,
   si.ckklt_ngay_hoa_don_misa AS `Ngày hóa đơn MISA:Date:110`,
+  IF(si.update_stock = 1, 'Có', 'Không') AS `Kiêm phiếu xuất kho:Data:90`,
   sii.delivery_note AS `Phiếu giao:Link/Delivery Note:150`,
   dn.posting_date AS `Ngày giao:Date:95`,
-  si.customer_name AS `Khách hàng:Data:220`,
+  IFNULL(c.ckklt_ma_misa, '') AS `Mã khách hàng:Data:130`,
+  si.customer_name AS `Tên khách hàng:Data:220`,
   IFNULL(si.tax_id, '') AS `Mã số thuế:Data:110`,
-  sii.item_code AS `Mã hàng:Link/Item:120`,
+  IFNULL(i.ckklt_ma_misa, '') AS `Mã hàng:Data:120`,
+  sii.item_code AS `Mã hàng ERPNext:Link/Item:120`,
   sii.item_name AS `Tên hàng:Data:220`,
   sii.qty AS `SL:Float:70`,
   sii.uom AS `ĐVT:Data:60`,
   sii.rate AS `Đơn giá:Currency:120`,
   sii.net_amount AS `Thành tiền:Currency:130`,
-  ROUND(si.total_taxes_and_charges * sii.net_amount / NULLIF(si.net_total, 0)) AS `Thuế GTGT:Currency:120`
+  IFNULL((SELECT SUM(t.rate) FROM `tabSales Taxes and Charges` t WHERE t.parent = si.name AND t.charge_type = 'On Net Total'), 0) AS `%% thuế GTGT:Float:90`,
+  ROUND(si.total_taxes_and_charges * sii.net_amount / NULLIF(si.net_total, 0)) AS `Tiền thuế GTGT:Currency:120`
 FROM `tabSales Invoice` si
 JOIN `tabSales Invoice Item` sii ON sii.parent = si.name
+JOIN `tabItem` i ON i.name = sii.item_code
+JOIN `tabCustomer` c ON c.name = si.customer
 LEFT JOIN `tabDelivery Note` dn ON dn.name = sii.delivery_note
 WHERE si.docstatus = 1
   AND si.posting_date BETWEEN %(tu_ngay)s AND %(den_ngay)s
@@ -163,7 +182,7 @@ def c3(erp):
 def main():
     erp = ERPNext()
     print("\n=== C1, C4: ô đánh dấu đã xuất MISA (Custom Field) ===")
-    for t in TRUONG:
+    for t in TRUONG + TRUONG_MA:
         erp.tao("Custom Field", {"doctype": "Custom Field", "module": MODULE, **t}, khoa=f"{t['dt']}-{t['fieldname']}")
     print("\n=== Quyền: kế toán xuất Excel được 3 loại chứng từ; Stock Entry thêm ghi + Gửi (Frappe đòi quyền Gửi khi sửa ô cho phép sửa sau Submit) để điền ô đánh dấu ===")
     quyen(erp, "Stock Entry", "Accounts User", bat=["read", "write", "submit", "report", "export"])
@@ -173,7 +192,7 @@ def main():
     print("\n=== C1 #1 Xuất vật tư tháng · C4 #1 Hóa đơn mua · C2 #1 Hóa đơn bán (thêm lọc kỳ + chống trùng) ===")
     bao_cao(erp, TEN_VT, "Stock Entry", SQL_VAT_TU,
             LOC_KY + [loc("tong_hop", "Cách xuất", [CHI_TIET, TONG_HOP]), loc("da_xuat", "Phiếu đã xuất", [CHUA_XUAT, GOM_DA_XUAT])])
-    bao_cao(erp, TEN_MUA, "Purchase Invoice", SQL_MUA, LOC_KY + [loc("da_xuat", "Hóa đơn đã xuất", [CHUA_XUAT.replace("phiếu", "hóa đơn"), GOM_DA_XUAT.replace("phiếu", "hóa đơn")])])
+    bao_cao(erp, TEN_MUA, "Purchase Invoice", SQL_MUA, LOC_KY + [loc("hinh_thuc", "Hình thức mua", [QUA_KHO, KHONG_QUA_KHO]), loc("da_xuat", "Hóa đơn đã xuất", [CHUA_XUAT.replace("phiếu", "hóa đơn"), GOM_DA_XUAT.replace("phiếu", "hóa đơn")])])
     bao_cao(erp, TEN_BAN, "Sales Invoice", SQL_BAN, LOC_KY + [loc("da_ph", "Hóa đơn đã phát hành", [CHUA_PH, GOM_DA_PH])])
     c3(erp)
     print("\nXong K9 cấu hình.")

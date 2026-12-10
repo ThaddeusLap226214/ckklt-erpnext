@@ -2,7 +2,7 @@
 
 Ngày làm: 10/12/2026 · nhánh `feat/trien-khai-k4-k3-k7` · site `ckklt.localhost` (ERPNext/Frappe v16.35.0).
 Thiết kế gốc: `thiet-ke.md`. Tổng hợp cho nhóm (Kim, Tuấn Anh): `../../../rag/THAY-DOI-2026-12-10.md`. Nhật ký thao tác: `../../4-trien-khai/NhatKy_ThucHien.md` mục "10/12/2026 — Hoàn thiện K10".
-**Trạng thái: phần không cần khóa Gemini đã xong và đã đo; phần hỏi đáp thật (cần `GEMINI_API_KEY`) CHƯA chạy.** Số ở bảng dưới là **đo thật** trừ chỗ ghi "chưa chạy".
+**Trạng thái (cập nhật tối 10/12/2026): đã chấm 122 câu bằng Gemini thật (104/106 truy hồi đúng); nạp tài liệu chạy trong ERPNext bằng job nền, cache kho vector trong Redis đã làm. Còn 26/45 tài liệu chưa nạp xong vì hết hạn mức embedding ngày của gói miễn phí (xem mục 7). Chi tiết số liệu: `../../../rag/THAY-DOI-2026-12-10.md` mục 11.** Các bảng mục 1–5 dưới đây là kết quả buổi sáng (44 câu, 526 đoạn, vector giả); mục 7 là bản mới nhất.
 
 ## 1. Yêu cầu ← bằng chứng
 
@@ -20,7 +20,7 @@ Thiết kế gốc: `thiet-ke.md`. Tổng hợp cho nhóm (Kim, Tuấn Anh): `..
 | Khóa không lộ | `rag_api.py` đọc `frappe.conf["gemini_api_key"]`; khóa ở `site_config.json` (gitignore) / `rag/.env`; thiếu khóa thì báo "Chưa cấu hình khóa Gemini…" (đã gặp thật khi hỏi), không in khóa; `LoiGemini` không chứa khóa (khóa nằm ở header, không ở URL) | Khớp |
 | Nạp kho đoạn chạy lại không nhân đôi | `nap_vao_erpnext.py` lần 1: 21 `Tai Lieu Xuong` + 526 `Doan Tai Lieu` tạo; lần 2: "tạo 0, sửa 0, giữ nguyên 526" (vector giả; sau đó đã xóa 526 đoạn giả) | Khớp |
 | Plumbing hỏi đáp (không gọi Gemini) | Thay `_goi` bằng bản giả trong container: `kinhdoanh@` nhận nguồn chỉ từ tài liệu `Tat ca`; `totruong@` nhận cả manual; Guest → `PermissionError`; kết quả không có khóa `da_truy_hoi` | Khớp (chỉ kiểm đường ống, không kiểm chất lượng) |
-| **Hỏi có thông tin → có nguồn; ngoài quyền → bị chặn; điểm trước / sau** | Cần Gemini | **Chưa chạy** (chưa có khóa) |
+| Hỏi có thông tin → có nguồn; ngoài quyền → bị chặn | Nghiệm thu REST 17:17: `totruong@` có nguồn, `kinhdoanh@` hỏi luật có nguồn, hỏi manual bị chặn; chấm 122 câu: 104/106, chặn 3/4 | Khớp (mục 7); điểm "trước" trên cùng 122 câu: chưa có |
 
 **Chỗ còn nghi**
 1. **Chưa đo chất lượng truy hồi / trả lời** với bộ câu hỏi mới. Tham số chia đoạn 200 từ, k = 6, SOP chia theo mục, thêm tiêu đề, prompt mới là **giả thuyết** rút từ đọc văn bản, chưa chứng minh tốt hơn bản PR #3.
@@ -88,10 +88,58 @@ Không thêm Custom Field, Role, Workflow, Notification, hook; **không** có g�
 
 | Việc | Ai | Ghi chú |
 |---|---|---|
-| Đặt `GEMINI_API_KEY` vào `rag/.env`, chạy `rag/chay_mot_phat.ps1` (nạp, chấm, nạp ERPNext, nghiệm thu) | Lập | Ra điểm trước / sau, hai mục hỏi đáp thật |
-| Chỉnh tham số theo điểm; ghi bảng trước / sau vào `rag/danh_gia/KET-QUA.md` | Claude + Kim, Tuấn Anh | |
-| `docker compose up -d` để mount `rag/` | Lập | Hiện dùng bản `docker cp` |
+| Sau 15:00 ngày 11/12: `python -X utf8 nap_vao_erpnext.py --cho` để nạp 26 tài liệu còn lại (Chưa nạp / Lỗi) | Claude hoặc Lập | Đoạn đã có vector không gọi lại Gemini |
+| Chấm lại câu 41 (đã thay câu hỏi), chạy lại `nghiem_thu_erpnext.py` trọn bộ | Claude | Cần hạn mức ngày |
+| Quyết định có cắt thêm ~150 đoạn văn bản pháp quy để ≤500 đoạn | Lập quyết | Hiện 648 |
 | Manual máy đột CNC; SDS epoxy-polyester; SDS tiếng Việt | Nhóm | Không tìm được bản gốc tải công khai |
 | Tách vai trò thợ chấn / thợ đột | Lập quyết | Thêm Role + fixtures |
 | Đối chiếu hiệu lực 3 QCVN | Nhóm | |
-| Chụp màn hình mục 4 | Lập | |
+| Chụp màn hình mục 4 (đã có khóa, kho nạp một phần) | Lập | Làm sau khi nạp đủ |
+
+## 7. Nạp tự động trong ERPNext, cache kho, kiểm VECTOR (tối 10/12/2026)
+
+### 7.1. Luồng nạp (thay dòng C3 #1 ở mục 2; thay L1 ở mục 5)
+
+```
+lưu / sửa Tai Lieu Xuong (đổi tệp, trang_nap, doan_nap, vai trò, khâu, tiêu đề)
+  → ckklt.rag_nap.yeu_cau_nap (trạng thái Đang nạp) → frappe.enqueue(queue="long", deduplicate)
+  → chay_nap: rag_core.nap.doan_tu_tep (trích chữ, chọn trang, chia đoạn; mã đọc qua ckklt_rag_path, không chép)
+  → vector: tra Doan Tai Lieu.khoa_cache; thiếu thì gọi Gemini (khúc 60 đoạn, thử lại 3 lần cách 60 giây)
+  → chỉ khi đủ vector: ghi / sửa / xóa Doan Tai Lieu → commit → xóa cache Redis → trạng thái Xong (+ thông báo "N đoạn gọi Gemini, M lấy từ bộ đệm")
+```
+
+| Thành phần | Nằm ở đâu |
+|---|---|
+| Job, nút Nạp lại (`nap_lai`, cần quyền sửa), xóa đoạn khi xóa tài liệu | `apps/ckklt/ckklt/rag_nap.py` |
+| Trường mới: `trang_nap`, `doan_nap`, `trang_thai_nap`, `so_doan`, `nap_luc`, `thong_bao_nap`; Select `loai` thêm TDS, PhapQuy | `tai_lieu_xuong/` (json, py, js: nút, chấm màu trạng thái, realtime `k10_nap`) |
+| Trường mới `khoa_cache` (bộ đệm vector trong CSDL, có chỉ mục) | `doan_tai_lieu/` |
+| Đồng bộ danh mục lên ERPNext (không còn đọc `kho_doan.json`) | `rag/nap_vao_erpnext.py` |
+| Lỗi 429 ngày: báo Lỗi ngay khi `retryDelay` > 300 giây | `rag/rag_core/gemini.py`, `rag_nap._embedding_co_thu_lai` |
+
+**Việc (b) đã làm** (bỏ dòng "(b) chưa làm, chờ Lập"). Môi trường: `python-docx` cài vào bench (container thiếu), thêm `pypdf`, `python-docx` vào `pyproject.toml`; `bench migrate`; **không có gì để `export-fixtures`** (DocType của app, không Custom Field / Role mới).
+
+### 7.2. Nghiệm thu nạp tự động (REST, `nghiem_thu_erpnext.py`, 17:17)
+
+| Kiểm | Mong đợi | Máy ra | Khớp? |
+|---|---|---|---|
+| Bỏ trang 21 khỏi `trang_nap` SH-12010 | job tự chạy, số đoạn giảm | 19 → 16, CSDL 16 bản ghi | Khớp |
+| Đoạn không đổi có gọi lại Gemini? | 0 lần | "16 đoạn: 0 gọi Gemini, 16 lấy từ bộ đệm" | Khớp |
+| Hết hạn mức ngày giữa lúc nạp | Lỗi, đoạn cũ nguyên | trạng thái Lỗi, 16 đoạn còn nguyên | Khớp |
+| Tổ trưởng bấm Nạp lại | bị chặn | 403 | Khớp |
+| Hỏi đáp sau khi nạp lại | có nguồn | HTTP 417 (429) | **Chưa kiểm** |
+| Khôi phục `trang_nap` → 19 đoạn, chỉ 3 đoạn gọi Gemini | | cần hạn mức | **Chưa kiểm** |
+| Nút Nạp lại → 0 lần gọi | | phụ thuộc dòng trên | **Chưa kiểm** (script đã sửa để ghi "bỏ qua") |
+
+Tổng: 20 đạt · 1 không đạt (lỗi kịch bản vừa nêu) · 2 bỏ qua.
+
+### 7.3. Cache kho vector (việc a)
+
+`rag_api._doc_kho_doan`: ma trận numpy trong `frappe.cache`, dấu mốc = (số bản ghi, lần sửa cuối) của `Doan Tai Lieu` và `Tai Lieu Xuong`; xóa ở `on_update` / `on_trash` của `Doan Tai Lieu` và sau job nạp. Đo trong bench, 274 đoạn: lần 1 1,054 s, lần 2 0,002 s, lần 3 0,001 s. Chưa đo hai lần hỏi REST liên tiếp (429 lúc đó).
+
+### 7.4. Số liệu hiện tại
+
+`Tai Lieu Xuong`: Xong 19 (258 đoạn) · Lỗi 9 · Chưa nạp 17; `Doan Tai Lieu` 274. Chấm 122 câu (kho cục bộ 648 đoạn): truy hồi 104/106, căn cứ 105/106, chính xác 104/106, từ chối 12/12, chặn ngoài quyền 3/4 (câu 41 thiết kế sai, đã thay). `kiem_dap_an`: 0 lỗi.
+
+### 7.5. Kiểm VECTOR của MariaDB
+
+MariaDB **11.8.10**; trong CSDL tạm (root container, đã DROP): `VECTOR(3)`, `VECTOR INDEX`, `VEC_DISTANCE_COSINE` chạy được. Site dev **có** hỗ trợ; Frappe Cloud: **chưa kiểm**.

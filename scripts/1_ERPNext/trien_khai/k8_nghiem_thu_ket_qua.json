@@ -1,5 +1,5 @@
 {
- "ngay": "2026-12-09",
+ "ngay": "2026-12-10",
  "tong": 65,
  "khop": 65,
  "ket_qua": [
@@ -276,16 +276,16 @@
   {
    "kb": "2",
    "muc": "Nợ nhà cung cấp = Σ outstanding_amount hóa đơn mua",
-   "mong_doi": 51900420.0,
-   "may_ra": 51900420.0,
+   "mong_doi": 95886817.0,
+   "may_ra": 95886817.0,
    "chung_tu": "Purchase Invoice",
    "khop": true
   },
   {
    "kb": "2",
    "muc": "Tiền thu trong tháng (từ 2026-12-01) = Σ phiếu thu",
-   "mong_doi": 401801400.0,
-   "may_ra": 401801400.0,
+   "mong_doi": 649063800.0,
+   "may_ra": 649063800.0,
    "chung_tu": "Payment Entry",
    "khop": true
   },
@@ -300,8 +300,8 @@
   {
    "kb": "2",
    "muc": "Giá trị hàng tồn = Σ stock_value các Bin",
-   "mong_doi": 1512781414.09,
-   "may_ra": 1512781414.09,
+   "mong_doi": 1441759188.77,
+   "may_ra": 1441759188.77,
    "chung_tu": "Bin",
    "khop": true
   },
@@ -348,8 +348,8 @@
   {
    "kb": "2",
    "muc": "Tồn chậm luân chuyển: số mặt hàng có tồn",
-   "mong_doi": 19,
-   "may_ra": 19,
+   "mong_doi": 14,
+   "may_ra": 14,
    "chung_tu": "",
    "khop": true
   },
@@ -364,16 +364,16 @@
   {
    "kb": "3",
    "muc": "Số đơn bán trong quý (từ 2026-10-01)",
-   "mong_doi": 14,
-   "may_ra": 14.0,
+   "mong_doi": 15,
+   "may_ra": 15.0,
    "chung_tu": "Sales Order",
    "khop": true
   },
   {
    "kb": "3",
    "muc": "Doanh thu bán trong quý = Σ base_net_total hóa đơn",
-   "mong_doi": 689096160.0,
-   "may_ra": 689096160.0,
+   "mong_doi": 913880160.0,
+   "may_ra": 913880160.0,
    "chung_tu": "Sales Invoice",
    "khop": true
   },
@@ -412,8 +412,8 @@
   {
    "kb": "3",
    "muc": "CKKLT Doanh thu theo mẫu tủ: tổng quý 4 (cộng các dòng lá, bỏ dòng cha của cây)",
-   "mong_doi": 2055758400.0,
-   "may_ra": 2055758400.0,
+   "mong_doi": 2280542400.0,
+   "may_ra": 2280542400.0,
    "chung_tu": "Sales Order",
    "khop": true
   },
@@ -428,14 +428,14 @@
   {
    "kb": "3",
    "muc": "CKKLT Doanh thu theo kênh: tổng quý 4 (cộng các dòng lá, bỏ dòng cha của cây)",
-   "mong_doi": 2055758400.0,
-   "may_ra": 2055758400.0,
+   "mong_doi": 2280542400.0,
+   "may_ra": 2280542400.0,
    "chung_tu": "Sales Order",
    "khop": true
   },
   {
    "kb": "3",
-   "muc": "Giao hàng trễ hẹn: số ngày trễ = ngày giao thật − ngày hẹn (6 dòng)",
+   "muc": "Giao hàng trễ hẹn: số ngày trễ = ngày giao thật − ngày hẹn (7 dòng)",
    "mong_doi": [],
    "may_ra": [],
    "chung_tu": "Delayed Order Report",
@@ -443,7 +443,7 @@
   },
   {
    "kb": "3",
-   "muc": "NCC giao trễ: số ngày trễ từng dòng phiếu nhập khớp tính tay từ ngày cần hàng của đơn mua (19 dòng)",
+   "muc": "NCC giao trễ: số ngày trễ từng dòng phiếu nhập khớp tính tay từ ngày cần hàng của đơn mua (31 dòng)",
    "mong_doi": {
     "MAT-PRE-2026-00005/NVL-BANLE": 0,
     "MAT-PRE-2026-00005/NVL-DINHRUT": 0,
@@ -463,7 +463,19 @@
     "MAT-PRE-2026-00011/NVL-THEP-06": 0,
     "MAT-PRE-2026-00012/NVL-KHOA": 0,
     "MAT-PRE-2026-00013/NVL-KHOA": 16,
-    "MAT-PRE-2026-00014/NVL-KHOA": 16
+    "MAT-PRE-2026-00014/NVL-KHOA": 16,
+    "MAT-PRE-2026-00015/NVL-DAYHAN": 0,
+    "MAT-PRE-2026-00015/NVL-KHOA": 0,
+    "MAT-PRE-2026-00015/NVL-BANLE": 0,
+    "MAT-PRE-2026-00015/NVL-TAIKHOA": 0,
+    "MAT-PRE-2026-00015/NVL-DINHRUT": 0,
+    "MAT-PRE-2026-00015/NVL-NHAN": 0,
+    "MAT-PRE-2026-00015/NVL-CHANDE": 0,
+    "MAT-PRE-2026-00015/NVL-BOTSON": 0,
+    "MAT-PRE-2026-00015/NVL-THUNG": 0,
+    "MAT-PRE-2026-00015/NVL-XOP": 0,
+    "MAT-PRE-2026-00015/NVL-TEM": 0,
+    "MAT-PRE-2026-00015/NVL-TIEUHAO": 0
    },
    "may_ra": {
     "MAT-PRE-2026-00013/NVL-KHOA": 16,
@@ -472,19 +484,31 @@
     "MAT-PRE-2026-00011/NVL-THEP-06": 0,
     "MAT-PRE-2026-00012/NVL-KHOA": 0,
     "MAT-PRE-2026-00010/NVL-THEP-06": 0,
-    "MAT-PRE-2026-00005/NVL-KHOA": 0,
     "MAT-PRE-2026-00005/NVL-BANLE": 0,
     "MAT-PRE-2026-00005/NVL-CHANDE": 0,
     "MAT-PRE-2026-00005/NVL-TAIKHOA": 0,
     "MAT-PRE-2026-00005/NVL-NHAN": 0,
     "MAT-PRE-2026-00005/NVL-DINHRUT": 0,
+    "MAT-PRE-2026-00005/NVL-KHOA": 0,
     "MAT-PRE-2026-00006/NVL-THEP-06": 0,
     "MAT-PRE-2026-00007/NVL-BOTSON": 0,
     "MAT-PRE-2026-00007/NVL-DAYHAN": 0,
     "MAT-PRE-2026-00007/NVL-TIEUHAO": 0,
-    "MAT-PRE-2026-00008/NVL-XOP": 0,
     "MAT-PRE-2026-00008/NVL-TEM": 0,
-    "MAT-PRE-2026-00008/NVL-THUNG": 0
+    "MAT-PRE-2026-00008/NVL-THUNG": 0,
+    "MAT-PRE-2026-00008/NVL-XOP": 0,
+    "MAT-PRE-2026-00015/NVL-TIEUHAO": 0,
+    "MAT-PRE-2026-00015/NVL-BANLE": 0,
+    "MAT-PRE-2026-00015/NVL-NHAN": 0,
+    "MAT-PRE-2026-00015/NVL-THUNG": 0,
+    "MAT-PRE-2026-00015/NVL-TAIKHOA": 0,
+    "MAT-PRE-2026-00015/NVL-KHOA": 0,
+    "MAT-PRE-2026-00015/NVL-CHANDE": 0,
+    "MAT-PRE-2026-00015/NVL-XOP": 0,
+    "MAT-PRE-2026-00015/NVL-DINHRUT": 0,
+    "MAT-PRE-2026-00015/NVL-DAYHAN": 0,
+    "MAT-PRE-2026-00015/NVL-BOTSON": 0,
+    "MAT-PRE-2026-00015/NVL-TEM": 0
    },
    "chung_tu": "Purchase Receipt",
    "khop": true
@@ -516,7 +540,7 @@
    "muc": "Job Card Summary: có dữ liệu (K2 chạy)",
    "mong_doi": true,
    "may_ra": true,
-   "chung_tu": "794 phiếu công đoạn",
+   "chung_tu": "872 phiếu công đoạn",
    "khop": true
   },
   {
@@ -554,8 +578,8 @@
   {
    "kb": "4",
    "muc": "Kế hoạch năm: sản lượng (giá trị) theo mẫu cả năm = Σ đơn bán năm 2026",
-   "mong_doi": 2055758400.0,
-   "may_ra": 2055758400.0,
+   "mong_doi": 2280542400.0,
+   "may_ra": 2280542400.0,
    "chung_tu": "Sales Order",
    "khop": true
   },

@@ -1,0 +1,1126 @@
+{
+ "ngay": "2026-12-10",
+ "tong": 96,
+ "khop": 96,
+ "ket_qua": [
+  {
+   "khoi": "K1",
+   "user": "kinhdoanh@",
+   "chung_tu": "SAL-QTN-2026-00011",
+   "muc": "Đơn giá sau giảm kênh dự án (niêm yết 2.230.000 − 10%)",
+   "ky_vong": 2007000,
+   "thuc_te": 2007000.0,
+   "nguon": "KichBan_Thang11.md ⑦ + K7 thiết kế mục 2 C4 (công thức) + K1 nghiệm thu A, nhân từ 80 lên 100 tủ",
+   "khop": true
+  },
+  {
+   "khoi": "K1",
+   "user": "kinhdoanh@",
+   "chung_tu": "SAL-QTN-2026-00011",
+   "muc": "Tiền hàng trước phụ phí (100 × 2.007.000)",
+   "ky_vong": 200700000,
+   "thuc_te": 200700000.0,
+   "nguon": "KichBan_Thang11.md ⑦ + K7 thiết kế mục 2 C4 (công thức) + K1 nghiệm thu A, nhân từ 80 lên 100 tủ",
+   "khop": true
+  },
+  {
+   "khoi": "K1",
+   "user": "kinhdoanh@",
+   "chung_tu": "SAL-QTN-2026-00011",
+   "muc": "Giá thành đầy đủ × SL (100 × 1.939.530,495)",
+   "ky_vong": 193953049.5,
+   "thuc_te": 193953049.5,
+   "nguon": "K7 trien-khai A1",
+   "khop": true
+  },
+  {
+   "khoi": "K1",
+   "user": "kinhdoanh@",
+   "chung_tu": "SAL-QTN-2026-00011",
+   "muc": "Lãi theo bảng = doanh thu − giá thành đầy đủ",
+   "ky_vong": 6746950.5,
+   "thuc_te": 6746950.5,
+   "nguon": "KichBan_Thang11.md ⑦ + K7 thiết kế mục 2 C4 (công thức) + K1 nghiệm thu A, nhân từ 80 lên 100 tủ",
+   "khop": true
+  },
+  {
+   "khoi": "K1",
+   "user": "kinhdoanh@",
+   "chung_tu": "SAL-QTN-2026-00011",
+   "muc": "Lãi không phụ phí = lãi bảng − tăng ca 3.040.000 − xe 6.000.000",
+   "ky_vong": -2293049.5,
+   "thuc_te": -2293049.5,
+   "nguon": "KichBan_Thang11.md ⑦ + K7 thiết kế mục 2 C4 (công thức) + K1 nghiệm thu A, nhân từ 80 lên 100 tủ",
+   "khop": true
+  },
+  {
+   "khoi": "K1",
+   "user": "kinhdoanh@",
+   "chung_tu": "SAL-QTN-2026-00011",
+   "muc": "Phụ phí hòa vốn (%) = lỗ ÷ doanh thu",
+   "ky_vong": 1.14,
+   "thuc_te": 1.14,
+   "nguon": "KichBan_Thang11.md ⑦ + K7 thiết kế mục 2 C4 (công thức) + K1 nghiệm thu A, nhân từ 80 lên 100 tủ",
+   "khop": true
+  },
+  {
+   "khoi": "K1",
+   "user": "giamdoc@",
+   "chung_tu": "SAL-QTN-2026-00011",
+   "muc": "Trạng thái báo giá sau Workflow giám đốc duyệt",
+   "ky_vong": "CKKLT Đã duyệt",
+   "thuc_te": "CKKLT Đã duyệt",
+   "nguon": "K1 thiết kế (Workflow duyệt đơn gấp)",
+   "khop": true
+  },
+  {
+   "khoi": "K1",
+   "user": "giamdoc@",
+   "chung_tu": "SAL-QTN-2026-00011",
+   "muc": "Dòng phụ phí 12% = 12% × 200.700.000",
+   "ky_vong": 24084000,
+   "thuc_te": 24084000.0,
+   "nguon": "KichBan_Thang11.md ⑦ + K7 thiết kế mục 2 C4 (công thức) + K1 nghiệm thu A, nhân từ 80 lên 100 tủ",
+   "khop": true
+  },
+  {
+   "khoi": "K1",
+   "user": "giamdoc@",
+   "chung_tu": "SAL-QTN-2026-00011",
+   "muc": "Lãi dự kiến cuối = lãi không phụ phí + phụ phí",
+   "ky_vong": 21790950.5,
+   "thuc_te": 21790950.5,
+   "nguon": "KichBan_Thang11.md ⑦ + K7 thiết kế mục 2 C4 (công thức) + K1 nghiệm thu A, nhân từ 80 lên 100 tủ",
+   "khop": true
+  },
+  {
+   "khoi": "K1",
+   "user": "giamdoc@",
+   "chung_tu": "SAL-QTN-2026-00011",
+   "muc": "Tổng cộng báo giá có VAT 10% (= đơn MVP 100 tủ cùng giá)",
+   "ky_vong": 247262400,
+   "thuc_te": 247262400.0,
+   "nguon": "BAO-CAO-LuongMVP.md (SAL-ORD-2026-00002)",
+   "khop": true
+  },
+  {
+   "khoi": "K1",
+   "user": "kinhdoanh@",
+   "chung_tu": "SAL-ORD-2026-00027",
+   "muc": "Tổng đơn bán",
+   "ky_vong": 247262400,
+   "thuc_te": 247262400.0,
+   "nguon": "K1 nghiệm thu A (mẫu thanh toán Cọc 30% – 70%)",
+   "khop": true
+  },
+  {
+   "khoi": "K1",
+   "user": "kinhdoanh@",
+   "chung_tu": "SAL-ORD-2026-00027",
+   "muc": "Cọc 30% (dòng 1 lịch thanh toán)",
+   "ky_vong": 74178720,
+   "thuc_te": 74178720.0,
+   "nguon": "K1 nghiệm thu A (mẫu thanh toán Cọc 30% – 70%)",
+   "khop": true
+  },
+  {
+   "khoi": "K1",
+   "user": "kinhdoanh@",
+   "chung_tu": "SAL-ORD-2026-00027",
+   "muc": "Hồ sơ lãi đơn (Project) tự mở khi Submit",
+   "ky_vong": "có",
+   "thuc_te": "có",
+   "nguon": "K1/K7 `du_an.tu_tao_project`",
+   "khop": true
+  },
+  {
+   "khoi": "K1",
+   "user": "ketoan@",
+   "chung_tu": "ACC-PAY-2026-00007",
+   "muc": "advance_paid của đơn sau thu cọc",
+   "ky_vong": 74178720,
+   "thuc_te": 74178720.0,
+   "nguon": "K1 nghiệm thu A (mẫu thanh toán Cọc 30% – 70%)",
+   "khop": true
+  },
+  {
+   "khoi": "K2",
+   "user": "quandoc@",
+   "chung_tu": "MFG-PP-2026-00047",
+   "muc": "Kế hoạch gắn đơn bán: số dòng sản phẩm · số dòng bán thành phẩm (thân, cánh)",
+   "ky_vong": [
+    1,
+    2
+   ],
+   "thuc_te": [
+    1,
+    2
+   ],
+   "nguon": "K2 thiết kế (kế hoạch theo đơn)",
+   "khop": true
+  },
+  {
+   "khoi": "K2",
+   "user": "quandoc@",
+   "chung_tu": "MFG-WO-2026-00046",
+   "muc": "Work Order THAN-01: số lượng",
+   "ky_vong": 100,
+   "thuc_te": 100.0,
+   "nguon": "BOM 3 cấp: 6N = THAN-01 × 1 + CANH-01 × 6 + phụ kiện (CLAUDE.md, K2 thiết kế)",
+   "khop": true
+  },
+  {
+   "khoi": "K2",
+   "user": "quandoc@",
+   "chung_tu": "MFG-WO-2026-00047",
+   "muc": "Work Order CANH-01: số lượng",
+   "ky_vong": 600,
+   "thuc_te": 600.0,
+   "nguon": "BOM 3 cấp: 6N = THAN-01 × 1 + CANH-01 × 6 + phụ kiện (CLAUDE.md, K2 thiết kế)",
+   "khop": true
+  },
+  {
+   "khoi": "K2",
+   "user": "quandoc@",
+   "chung_tu": "MFG-WO-2026-00045",
+   "muc": "Work Order LOCKER-6N: số lượng",
+   "ky_vong": 100,
+   "thuc_te": 100.0,
+   "nguon": "BOM 3 cấp: 6N = THAN-01 × 1 + CANH-01 × 6 + phụ kiện (CLAUDE.md, K2 thiết kế)",
+   "khop": true
+  },
+  {
+   "khoi": "K2",
+   "user": "quandoc@",
+   "chung_tu": "MFG-PP-2026-00047",
+   "muc": "Lệnh sản xuất gắn Project của đơn (để chi phí dồn về một hồ sơ)",
+   "ky_vong": "PROJ-0016",
+   "thuc_te": "PROJ-0016",
+   "nguon": "K7 thiết kế C5 (Project gắn đơn)",
+   "khop": true
+  },
+  {
+   "khoi": "K4",
+   "user": "kho@",
+   "chung_tu": "MAT-MR-2026-00005",
+   "muc": "Đề nghị mua: số mặt hàng thiếu (thép đủ tồn nên không mua)",
+   "ky_vong": 12,
+   "thuc_te": 12,
+   "nguon": "BOM 6N × 100 − tồn Kho nguyên vật liệu (nút Get Raw Materials for Purchase của Production Plan)",
+   "khop": true
+  },
+  {
+   "khoi": "K4",
+   "user": "kho@",
+   "chung_tu": "MAT-MR-2026-00005",
+   "muc": "Đề nghị mua không có dòng thép (tồn 13.027 kg ≥ nhu cầu 2.257 kg)",
+   "ky_vong": false,
+   "thuc_te": false,
+   "nguon": "BOM 6N × 100 − tồn Kho nguyên vật liệu (nút Get Raw Materials for Purchase của Production Plan)",
+   "khop": true
+  },
+  {
+   "khoi": "K4",
+   "user": "ketoan@",
+   "chung_tu": "DH-26-1210-01",
+   "muc": "Đơn mua: thành tiền = Σ SL × giá bảng 'Standard Buying'",
+   "ky_vong": 34533088.0,
+   "thuc_te": 34533088.0,
+   "nguon": "K4 thiết kế (giá mua)",
+   "khop": true
+  },
+  {
+   "khoi": "K4",
+   "user": "giamdoc@",
+   "chung_tu": "DH-26-1210-01",
+   "muc": "Đơn mua đã qua giám đốc duyệt (docstatus 1)",
+   "ky_vong": 1,
+   "thuc_te": 1,
+   "nguon": "K4 Workflow 'CKKLT Duyệt đơn mua'",
+   "khop": true
+  },
+  {
+   "khoi": "K4",
+   "user": "kho@",
+   "chung_tu": "MAT-PRE-2026-00015",
+   "muc": "Phiếu nhập vật tư: giá trị = đơn mua",
+   "ky_vong": 34533088.0,
+   "thuc_te": 34533088.0,
+   "nguon": "K4 (nhận đủ theo đơn)",
+   "khop": true
+  },
+  {
+   "khoi": "K4",
+   "user": "ketoan@",
+   "chung_tu": "ACC-PINV-2026-00011",
+   "muc": "Hóa đơn mua vật tư: thành tiền = phiếu nhập",
+   "ky_vong": 34533088.0,
+   "thuc_te": 34533088.0,
+   "nguon": "K4",
+   "khop": true
+  },
+  {
+   "khoi": "K4",
+   "user": "ketoan@",
+   "chung_tu": "ACC-PINV-2026-00011",
+   "muc": "Hóa đơn vật tư không gắn Project (chi phí vật tư đi qua giá vốn xuất kho, không cộng hai lần)",
+   "ky_vong": null,
+   "thuc_te": null,
+   "nguon": "K7 thiết kế C5 (vật tư tính một lần, qua giá vốn)",
+   "khop": true
+  },
+  {
+   "khoi": "K4",
+   "user": "ketoan@",
+   "chung_tu": "ACC-PINV-2026-00012",
+   "muc": "Hóa đơn xe thuê (không qua đơn mua), gắn Project: thành tiền",
+   "ky_vong": 6000000,
+   "thuc_te": 6000000.0,
+   "nguon": "K6 kịch bản (2 × 3.000.000)",
+   "khop": true
+  },
+  {
+   "khoi": "K4",
+   "user": "ketoan@",
+   "chung_tu": "ACC-PINV-2026-00012",
+   "muc": "Project của đơn: total_purchase_cost = tiền xe",
+   "ky_vong": 6000000,
+   "thuc_te": 6000000.0,
+   "nguon": "K4 trien-khai (Project nhận hóa đơn mua có project)",
+   "khop": true
+  },
+  {
+   "khoi": "K3",
+   "user": "kho@",
+   "chung_tu": "MAT-STE-2026-00056",
+   "muc": "Lĩnh vật tư cho lệnh THAN-01: phiếu Material Transfer for Manufacture đã nộp (docstatus 1)",
+   "ky_vong": 1,
+   "thuc_te": 1,
+   "nguon": "K3 thiết kế (lĩnh theo lệnh)",
+   "khop": true
+  },
+  {
+   "khoi": "K3",
+   "user": "kho@",
+   "chung_tu": "MAT-STE-2026-00057",
+   "muc": "Lĩnh vật tư cho lệnh CANH-01: phiếu Material Transfer for Manufacture đã nộp (docstatus 1)",
+   "ky_vong": 1,
+   "thuc_te": 1,
+   "nguon": "K3 thiết kế (lĩnh theo lệnh)",
+   "khop": true
+  },
+  {
+   "khoi": "K2",
+   "user": "totruong@",
+   "chung_tu": "MFG-WO-2026-00046",
+   "muc": "Job Card THAN-01: tất cả đã nộp (36 thẻ, 6 công đoạn × SL lệnh)",
+   "ky_vong": true,
+   "thuc_te": true,
+   "nguon": "K2 thiết kế C3 (Job Card chia lô)",
+   "khop": true
+  },
+  {
+   "khoi": "K5",
+   "user": "totruong@",
+   "chung_tu": "MFG-WO-2026-00046",
+   "muc": "Job Card THAN-01: mọi thẻ có trạm (Workstation) từ K5",
+   "ky_vong": true,
+   "thuc_te": true,
+   "nguon": "K5 trien-khai (Workstation)",
+   "khop": true
+  },
+  {
+   "khoi": "K2",
+   "user": "totruong@",
+   "chung_tu": "MFG-WO-2026-00047",
+   "muc": "Job Card CANH-01: tất cả đã nộp (18 thẻ, 3 công đoạn × SL lệnh)",
+   "ky_vong": true,
+   "thuc_te": true,
+   "nguon": "K2 thiết kế C3 (Job Card chia lô)",
+   "khop": true
+  },
+  {
+   "khoi": "K5",
+   "user": "totruong@",
+   "chung_tu": "MFG-WO-2026-00047",
+   "muc": "Job Card CANH-01: mọi thẻ có trạm (Workstation) từ K5",
+   "ky_vong": true,
+   "thuc_te": true,
+   "nguon": "K5 trien-khai (Workstation)",
+   "khop": true
+  },
+  {
+   "khoi": "K3",
+   "user": "kho@",
+   "chung_tu": "MAT-STE-2026-00058",
+   "muc": "Nhập bán thành phẩm THAN-01: lệnh produced_qty",
+   "ky_vong": 100,
+   "thuc_te": 100.0,
+   "nguon": "K3 thiết kế (nhập BTP theo lệnh)",
+   "khop": true
+  },
+  {
+   "khoi": "K3",
+   "user": "kho@",
+   "chung_tu": "MAT-STE-2026-00059",
+   "muc": "Nhập bán thành phẩm CANH-01: lệnh produced_qty",
+   "ky_vong": 600,
+   "thuc_te": 600.0,
+   "nguon": "K3 thiết kế (nhập BTP theo lệnh)",
+   "khop": true
+  },
+  {
+   "khoi": "K6",
+   "user": "hanhchinh@ + giamdoc@",
+   "chung_tu": "10 Shift Assignment",
+   "muc": "10 phiếu đã duyệt (docstatus 1), gắn Project của đơn",
+   "ky_vong": 10,
+   "thuc_te": 10,
+   "nguon": "KichBan_Thang11.md ⑦ Bước 2 (10 người × 4 giờ), K6 thiết kế C5",
+   "khop": true
+  },
+  {
+   "khoi": "K6",
+   "user": "quandoc@",
+   "chung_tu": "10 Shift Assignment",
+   "muc": "K2: quản đốc lọc được phiếu đã duyệt của đơn = 40 giờ-người",
+   "ky_vong": 40,
+   "thuc_te": 40.0,
+   "nguon": "KichBan_Thang11.md ⑦ Bước 2 (10 người × 4 giờ), K6 thiết kế C5",
+   "khop": true
+  },
+  {
+   "khoi": "K6",
+   "user": "hệ thống (máy chấm công)",
+   "chung_tu": "Attendance",
+   "muc": "10 người có giờ tăng ca thực = 4 (13 giờ làm − 9 giờ chuẩn)",
+   "ky_vong": [
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0
+   ],
+   "thuc_te": [
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0
+   ],
+   "nguon": "K6 nghiệm thu A (H3)",
+   "khop": true
+  },
+  {
+   "khoi": "K6",
+   "user": "hệ thống (server script K6)",
+   "chung_tu": "TS-2026-00023 … TS-2026-00032",
+   "muc": "Timesheet vào Project: 10 Timesheet (mỗi người một)",
+   "ky_vong": 10,
+   "thuc_te": 10,
+   "nguon": "K6 H3",
+   "khop": true
+  },
+  {
+   "khoi": "K6",
+   "user": "hệ thống",
+   "chung_tu": "Timesheet",
+   "muc": "Chi phí tăng ca của Project = 40 giờ × 76.000",
+   "ky_vong": 3040000,
+   "thuc_te": 3040000.0,
+   "nguon": "K8 (76.000 đ/giờ, Giả định)",
+   "khop": true
+  },
+  {
+   "khoi": "K6",
+   "user": "hệ thống",
+   "chung_tu": "PROJ-0016",
+   "muc": "Project.total_costing_amount = tăng ca",
+   "ky_vong": 3040000,
+   "thuc_te": 3040000.0,
+   "nguon": "K6 H3 (kiểm Project)",
+   "khop": true
+  },
+  {
+   "khoi": "K3",
+   "user": "kho@",
+   "chung_tu": "MAT-STE-2026-00060",
+   "muc": "Lĩnh thân + cánh + phụ kiện cho lệnh tủ: phiếu đã nộp",
+   "ky_vong": 1,
+   "thuc_te": 1,
+   "nguon": "K3 thiết kế",
+   "khop": true
+  },
+  {
+   "khoi": "K2",
+   "user": "totruong@",
+   "chung_tu": "MFG-WO-2026-00045",
+   "muc": "Job Card tủ: tất cả đã nộp (24 thẻ)",
+   "ky_vong": true,
+   "thuc_te": true,
+   "nguon": "K2 thiết kế C3",
+   "khop": true
+  },
+  {
+   "khoi": "K5",
+   "user": "totruong@",
+   "chung_tu": "MFG-WO-2026-00045",
+   "muc": "Job Card tủ: mọi thẻ có trạm",
+   "ky_vong": true,
+   "thuc_te": true,
+   "nguon": "K5 trien-khai",
+   "khop": true
+  },
+  {
+   "khoi": "K3",
+   "user": "kho@",
+   "chung_tu": "MAT-STE-2026-00061",
+   "muc": "Nhập kho thành phẩm 100 tủ 6N: produced_qty",
+   "ky_vong": 100,
+   "thuc_te": 100.0,
+   "nguon": "K3 thiết kế (nhập kho theo lệnh)",
+   "khop": true
+  },
+  {
+   "khoi": "K3",
+   "user": "kho@",
+   "chung_tu": "MAT-STE-2026-00061",
+   "muc": "Lệnh tủ ở trạng thái Completed",
+   "ky_vong": "Completed",
+   "thuc_te": "Completed",
+   "nguon": "ERPNext Work Order",
+   "khop": true
+  },
+  {
+   "khoi": "K3",
+   "user": "kho@",
+   "chung_tu": "MAT-STE-2026-00061",
+   "muc": "Giá nhập kho 1 tủ (FIFO + giờ trạm theo BOM) so giá thành BOM 1.487.544,5",
+   "ky_vong": 1487544.495,
+   "thuc_te": 1487544.5045,
+   "nguon": "K2 nghiệm thu KB-2 (giá nhập = giá thành BOM); lệch nếu lớp tồn thép/vật tư có giá khác bảng giá",
+   "khop": true
+  },
+  {
+   "khoi": "K3",
+   "user": "kinhdoanh@ → ketoan@ → kho@",
+   "chung_tu": "MAT-DN-2026-00014",
+   "muc": "Đợt 1 (60 tủ, xe công ty): trạng thái sau 'Ghi xuất kho'",
+   "ky_vong": "CKKLT Đã ghi xuất",
+   "thuc_te": "CKKLT Đã ghi xuất",
+   "nguon": "K3 thiết kế C9 (thủ kho ghi xuất); KichBan ⑦: 3 chuyến xe công ty + 2 chuyến xe thuê",
+   "khop": true
+  },
+  {
+   "khoi": "K3",
+   "user": "kinhdoanh@ → ketoan@ → kho@",
+   "chung_tu": "MAT-DN-2026-00015",
+   "muc": "Đợt 2 (40 tủ, xe thuê): trạng thái sau 'Ghi xuất kho'",
+   "ky_vong": "CKKLT Đã ghi xuất",
+   "thuc_te": "CKKLT Đã ghi xuất",
+   "nguon": "K3 thiết kế C9 (thủ kho ghi xuất); KichBan ⑦: 3 chuyến xe công ty + 2 chuyến xe thuê",
+   "khop": true
+  },
+  {
+   "khoi": "K3",
+   "user": "kho@",
+   "chung_tu": "MAT-DN-2026-00014, MAT-DN-2026-00015",
+   "muc": "Tổng tủ giao = 100 (dòng phụ phí là dịch vụ, không ra kho)",
+   "ky_vong": 100,
+   "thuc_te": 100.0,
+   "nguon": "K3 thiết kế C9 (thủ kho ghi xuất); KichBan ⑦: 3 chuyến xe công ty + 2 chuyến xe thuê",
+   "khop": true
+  },
+  {
+   "khoi": "K3",
+   "user": "hệ thống",
+   "chung_tu": "SAL-ORD-2026-00027",
+   "muc": "Đơn bán sau giao đủ 2 đợt: trạng thái Completed (phụ phí nằm ở phiếu đợt 1)",
+   "ky_vong": "Completed",
+   "thuc_te": "Completed",
+   "nguon": "ERPNext Sales Order; sửa 10/12 (K7 L7)",
+   "khop": true
+  },
+  {
+   "khoi": "K3",
+   "user": "hệ thống",
+   "chung_tu": "MAT-DN-2026-00014, MAT-DN-2026-00015",
+   "muc": "Giá vốn xuất kho 100 tủ (sổ kho) so BOM 100 × 1.487.544,5",
+   "ky_vong": 148754449.5,
+   "thuc_te": 148754393.77,
+   "nguon": "K2 giá thành BOM; lệch = giá FIFO thực của lớp tồn 6N",
+   "khop": true
+  },
+  {
+   "khoi": "K1",
+   "user": "ketoan@",
+   "chung_tu": "ACC-SINV-2026-00008",
+   "muc": "Hóa đơn bán: tổng có VAT",
+   "ky_vong": 247262400,
+   "thuc_te": 247262400.0,
+   "nguon": "K1 nghiệm thu A/C",
+   "khop": true
+  },
+  {
+   "khoi": "K1",
+   "user": "ketoan@",
+   "chung_tu": "ACC-SINV-2026-00008",
+   "muc": "Cọc 30% tự trừ (total_advance)",
+   "ky_vong": 74178720,
+   "thuc_te": 74178720.0,
+   "nguon": "K1 nghiệm thu A/C",
+   "khop": true
+  },
+  {
+   "khoi": "K1",
+   "user": "ketoan@",
+   "chung_tu": "ACC-PAY-2026-00008",
+   "muc": "Thu 70% (sau nghiệm thu): còn nợ của hóa đơn",
+   "ky_vong": 0,
+   "thuc_te": 0.0,
+   "nguon": "K1 nghiệm thu A/C",
+   "khop": true
+  },
+  {
+   "khoi": "K1",
+   "user": "ketoan@",
+   "chung_tu": "ACC-PAY-2026-00008",
+   "muc": "Trạng thái hóa đơn bán",
+   "ky_vong": "Paid",
+   "thuc_te": "Paid",
+   "nguon": "K1 nghiệm thu A/C",
+   "khop": true
+  },
+  {
+   "khoi": "K1",
+   "user": "ketoan@",
+   "chung_tu": "ACC-PAY-2026-00008",
+   "muc": "Số 70% thu = tổng − cọc",
+   "ky_vong": 173083680,
+   "thuc_te": 173083680.0,
+   "nguon": "K1 nghiệm thu A/C",
+   "khop": true
+  },
+  {
+   "khoi": "K7",
+   "user": "giamdoc@",
+   "chung_tu": "PROJ-0016",
+   "muc": "Doanh thu = 200.700.000 + phụ phí 24.084.000",
+   "ky_vong": 224784000,
+   "thuc_te": 224784000.0,
+   "nguon": "K7 thiết kế C5 #7 + trien-khai mục 3 B",
+   "khop": true
+  },
+  {
+   "khoi": "K7",
+   "user": "giamdoc@",
+   "chung_tu": "PROJ-0016",
+   "muc": "Giá vốn xuất kho = giá vốn trong sổ kho của 2 phiếu giao (đối chiếu độc lập; Gross Profit làm tròn từng dòng)",
+   "ky_vong": 148754393.77,
+   "thuc_te": 148754396.01,
+   "nguon": "K7 thiết kế C5 #7 + trien-khai mục 3 B",
+   "khop": true
+  },
+  {
+   "khoi": "K7",
+   "user": "giamdoc@",
+   "chung_tu": "PROJ-0016",
+   "muc": "Xe thuê = hóa đơn mua có project",
+   "ky_vong": 6000000.0,
+   "thuc_te": 6000000.0,
+   "nguon": "K7 thiết kế C5 #7 + trien-khai mục 3 B",
+   "khop": true
+  },
+  {
+   "khoi": "K7",
+   "user": "giamdoc@",
+   "chung_tu": "PROJ-0016",
+   "muc": "Tăng ca = 40 giờ × 76.000 (Timesheet từ K6)",
+   "ky_vong": 3040000,
+   "thuc_te": 3040000.0,
+   "nguon": "K7 thiết kế C5 #7 + trien-khai mục 3 B",
+   "khop": true
+  },
+  {
+   "khoi": "K7",
+   "user": "giamdoc@",
+   "chung_tu": "PROJ-0016",
+   "muc": "Làm lại, bảo hành = 0",
+   "ky_vong": 0,
+   "thuc_te": 0.0,
+   "nguon": "K7 thiết kế C5 #7 + trien-khai mục 3 B",
+   "khop": true
+  },
+  {
+   "khoi": "K7",
+   "user": "giamdoc@",
+   "chung_tu": "PROJ-0016",
+   "muc": "Phụ phí ngoài SX = 100 × 248.357",
+   "ky_vong": 24835700,
+   "thuc_te": 24835700.0,
+   "nguon": "K7 thiết kế C5 #7 + trien-khai mục 3 B",
+   "khop": true
+  },
+  {
+   "khoi": "K7",
+   "user": "giamdoc@",
+   "chung_tu": "PROJ-0016",
+   "muc": "Phụ phí công suất = 100 × 203.629",
+   "ky_vong": 20362900,
+   "thuc_te": 20362900.0,
+   "nguon": "K7 thiết kế C5 #7 + trien-khai mục 3 B",
+   "khop": true
+  },
+  {
+   "khoi": "K7",
+   "user": "giamdoc@",
+   "chung_tu": "PROJ-0016",
+   "muc": "Lãi thực = doanh thu − giá vốn − xe − tăng ca − 2 phụ phí (tính tay từ các chứng từ)",
+   "ky_vong": 21791006.23,
+   "thuc_te": 21791003.99000001,
+   "nguon": "K7 thiết kế C5 #7 + trien-khai mục 3 B",
+   "khop": true
+  },
+  {
+   "khoi": "K7",
+   "user": "giamdoc@",
+   "chung_tu": "PROJ-0016",
+   "muc": "Lãi dự kiến của báo giá (K1) hiển thị trong báo cáo",
+   "ky_vong": 21790950.5,
+   "thuc_te": 21790950.5,
+   "nguon": "K7 thiết kế C5 #7 + trien-khai mục 3 B",
+   "khop": true
+  },
+  {
+   "khoi": "K7",
+   "user": "giamdoc@",
+   "chung_tu": "PROJ-0016",
+   "muc": "Chênh lãi thực − lãi dự kiến ≈ 0 khi giá vốn thực = giá thành BOM (lệch làm tròn)",
+   "ky_vong": 0,
+   "thuc_te": 53.49,
+   "nguon": "K7 trien-khai mục 3 B (+39,97 do làm tròn)",
+   "khop": true
+  },
+  {
+   "khoi": "K7",
+   "user": "kinhdoanh@",
+   "chung_tu": "PROJ-0016",
+   "muc": "kinhdoanh@ mở 'Lãi đơn' bị chặn (chỉ giám đốc, kế toán)",
+   "ky_vong": true,
+   "thuc_te": true,
+   "nguon": "K7 thiết kế (quyền)",
+   "khop": true
+  },
+  {
+   "khoi": "K8",
+   "user": "giamdoc@",
+   "chung_tu": "CKKLT Số đơn bán trong quý",
+   "muc": "Thẻ 'Số đơn bán trong quý' = số đơn đã Submit từ 01/10",
+   "ky_vong": 15,
+   "thuc_te": 15,
+   "nguon": "K8 trien-khai C2/C3 (thẻ số = tổng độc lập từ chứng từ)",
+   "khop": true
+  },
+  {
+   "khoi": "K8",
+   "user": "giamdoc@",
+   "chung_tu": "CKKLT Doanh thu bán trong quý",
+   "muc": "Thẻ doanh thu quý = Σ base_net_total hóa đơn bán từ 01/10 (có hóa đơn 224.784.000 của đơn)",
+   "ky_vong": 913880160.0,
+   "thuc_te": 913880160.0,
+   "nguon": "K8 trien-khai C2/C3 (thẻ số = tổng độc lập từ chứng từ)",
+   "khop": true
+  },
+  {
+   "khoi": "K8",
+   "user": "giamdoc@",
+   "chung_tu": "ACC-SINV-2026-00008",
+   "muc": "Hóa đơn của đơn nằm trong tổng của thẻ doanh thu quý",
+   "ky_vong": true,
+   "thuc_te": true,
+   "nguon": "K8 trien-khai C2/C3 (thẻ số = tổng độc lập từ chứng từ)",
+   "khop": true
+  },
+  {
+   "khoi": "K8",
+   "user": "giamdoc@",
+   "chung_tu": "CKKLT Tiền thu trong tháng",
+   "muc": "Thẻ tiền thu tháng 12 = Σ phiếu thu (gồm cọc và 70% của đơn)",
+   "ky_vong": 649063800.0,
+   "thuc_te": 649063800.0,
+   "nguon": "K8 trien-khai C2/C3 (thẻ số = tổng độc lập từ chứng từ)",
+   "khop": true
+  },
+  {
+   "khoi": "K8",
+   "user": "giamdoc@",
+   "chung_tu": "ACC-PAY-2026-00007, ACC-PAY-2026-00008",
+   "muc": "Hai phiếu thu của đơn đã nằm trong thẻ tiền thu tháng (cọc + 70%)",
+   "ky_vong": 247262400,
+   "thuc_te": 247262400.0,
+   "nguon": "K8 trien-khai C2/C3 (thẻ số = tổng độc lập từ chứng từ)",
+   "khop": true
+  },
+  {
+   "khoi": "K8",
+   "user": "giamdoc@",
+   "chung_tu": "CKKLT Lệnh sản xuất đang chạy",
+   "muc": "Thẻ lệnh đang chạy = số lệnh chưa xong (3 lệnh của đơn đã Completed nên không tính)",
+   "ky_vong": 16,
+   "thuc_te": 16,
+   "nguon": "K8 trien-khai C2/C3 (thẻ số = tổng độc lập từ chứng từ)",
+   "khop": true
+  },
+  {
+   "khoi": "K8",
+   "user": "giamdoc@",
+   "chung_tu": "MFG-WO-2026-00045, MFG-WO-2026-00046, MFG-WO-2026-00047",
+   "muc": "3 lệnh của đơn đều Completed (không còn trong thẻ 'đang chạy')",
+   "ky_vong": [
+    "Completed",
+    "Completed",
+    "Completed"
+   ],
+   "thuc_te": [
+    "Completed",
+    "Completed",
+    "Completed"
+   ],
+   "nguon": "K8 trien-khai C2/C3 (thẻ số = tổng độc lập từ chứng từ)",
+   "khop": true
+  },
+  {
+   "khoi": "K8",
+   "user": "giamdoc@",
+   "chung_tu": "CKKLT Công nợ khách tóm tắt",
+   "muc": "Công nợ Bệnh viện D ngày 2026-12-10 = Σ còn nợ các hóa đơn của khách; hóa đơn của đơn mới đã thu đủ nên không góp nợ (nợ còn là 70% Đơn 3 cũ)",
+   "ky_vong": 138466944.0,
+   "thuc_te": 138466944.0,
+   "nguon": "K8 trien-khai C2/C3 (thẻ số = tổng độc lập từ chứng từ)",
+   "khop": true
+  },
+  {
+   "khoi": "K8",
+   "user": "ketoan@",
+   "chung_tu": "ACC-SINV-2026-00008",
+   "muc": "Hóa đơn bán của đơn: tuổi nợ — đã thanh toán đủ, không còn trong công nợ",
+   "ky_vong": 0,
+   "thuc_te": 0.0,
+   "nguon": "K8 trien-khai C2/C3 (thẻ số = tổng độc lập từ chứng từ)",
+   "khop": true
+  },
+  {
+   "khoi": "K8",
+   "user": "giamdoc@",
+   "chung_tu": "Workspace 'CKKLT Tổng kết quý' → Lãi đơn",
+   "muc": "Báo cáo Lãi đơn (liên kết trong workspace quý) liệt kê Project của đơn",
+   "ky_vong": "PROJ-0016",
+   "thuc_te": "PROJ-0016",
+   "nguon": "K8 trien-khai C2/C3 (thẻ số = tổng độc lập từ chứng từ)",
+   "khop": true
+  },
+  {
+   "khoi": "K8",
+   "user": "giamdoc@",
+   "chung_tu": "Workspace 'CKKLT Tổng kết quý'",
+   "muc": "Có liên kết 'Lãi đơn' (giám đốc mở thấy)",
+   "ky_vong": true,
+   "thuc_te": true,
+   "nguon": "K8 trien-khai C2/C3 (thẻ số = tổng độc lập từ chứng từ)",
+   "khop": true
+  },
+  {
+   "khoi": "K9",
+   "user": "ketoan@",
+   "chung_tu": "ACC-SINV-2026-00008",
+   "muc": "Hóa đơn bán: số dòng = số dòng hàng (tủ + phụ phí)",
+   "ky_vong": 2,
+   "thuc_te": 2,
+   "nguon": "K9 thiết kế (báo cáo xuất Excel, ô 'đã xuất')",
+   "khop": true
+  },
+  {
+   "khoi": "K9",
+   "user": "ketoan@",
+   "chung_tu": "ACC-SINV-2026-00008",
+   "muc": "Hóa đơn bán: Σ Thành tiền = net_total 224.784.000",
+   "ky_vong": 224784000.0,
+   "thuc_te": 224784000.0,
+   "nguon": "K9 thiết kế (báo cáo xuất Excel, ô 'đã xuất')",
+   "khop": true
+  },
+  {
+   "khoi": "K9",
+   "user": "ketoan@",
+   "chung_tu": "ACC-SINV-2026-00008",
+   "muc": "Hóa đơn bán: Σ Thuế GTGT = 22.478.400",
+   "ky_vong": 22478400.0,
+   "thuc_te": 22478400.0,
+   "nguon": "K9 thiết kế (báo cáo xuất Excel, ô 'đã xuất')",
+   "khop": true
+  },
+  {
+   "khoi": "K9",
+   "user": "ketoan@",
+   "chung_tu": "ACC-SINV-2026-00008",
+   "muc": "Excel hóa đơn bán tải về: số dòng khớp báo cáo",
+   "ky_vong": 2,
+   "thuc_te": 2,
+   "nguon": "K9 thiết kế (báo cáo xuất Excel, ô 'đã xuất')",
+   "khop": true
+  },
+  {
+   "khoi": "K9",
+   "user": "ketoan@",
+   "chung_tu": "ACC-SINV-2026-00008",
+   "muc": "Chống xuất trùng: sau khi chép số hóa đơn MISA, báo cáo không còn hóa đơn này",
+   "ky_vong": 0,
+   "thuc_te": 0,
+   "nguon": "K9 thiết kế (báo cáo xuất Excel, ô 'đã xuất')",
+   "khop": true
+  },
+  {
+   "khoi": "K9",
+   "user": "ketoan@",
+   "chung_tu": "ACC-SINV-2026-00008",
+   "muc": "Sau dọn số thử: hóa đơn trở lại báo cáo (để Lập tự bấm khi demo)",
+   "ky_vong": 2,
+   "thuc_te": 2,
+   "nguon": "K9 thiết kế (báo cáo xuất Excel, ô 'đã xuất')",
+   "khop": true
+  },
+  {
+   "khoi": "K9",
+   "user": "ketoan@",
+   "chung_tu": "MAT-STE-2026-00056, MAT-STE-2026-00057, MAT-STE-2026-00060",
+   "muc": "Xuất vật tư: số dòng = số dòng nguyên vật liệu của 3 phiếu lĩnh theo lệnh (bỏ thân, cánh)",
+   "ky_vong": 14,
+   "thuc_te": 14,
+   "nguon": "K9 thiết kế (báo cáo xuất Excel, ô 'đã xuất')",
+   "khop": true
+  },
+  {
+   "khoi": "K9",
+   "user": "ketoan@",
+   "chung_tu": "MAT-STE-2026-00056, MAT-STE-2026-00057, MAT-STE-2026-00060",
+   "muc": "Xuất vật tư: Σ Thành tiền = Σ amount các phiếu (đọc từ chứng từ)",
+   "ky_vong": 105555370.0,
+   "thuc_te": 105555370.0,
+   "nguon": "K9 thiết kế (báo cáo xuất Excel, ô 'đã xuất')",
+   "khop": true
+  },
+  {
+   "khoi": "K9",
+   "user": "ketoan@",
+   "chung_tu": "MAT-STE-2026-00056, MAT-STE-2026-00057, MAT-STE-2026-00060",
+   "muc": "Xuất vật tư: Σ nguyên vật liệu = 100 tủ × vật tư 1.055.554 (K7 A1, tài liệu DinhMuc_CongDoan_7Mau mục 5.1), không đếm thân, cánh hai lần",
+   "ky_vong": 105555400,
+   "thuc_te": 105555370.0,
+   "nguon": "K7 trien-khai A1",
+   "khop": true
+  },
+  {
+   "khoi": "K9",
+   "user": "ketoan@",
+   "chung_tu": "MAT-STE-2026-00056, MAT-STE-2026-00057, MAT-STE-2026-00060",
+   "muc": "Xuất vật tư: không dòng nào thiếu mã vật tư MISA",
+   "ky_vong": 0,
+   "thuc_te": 0,
+   "nguon": "K9 thiết kế (báo cáo xuất Excel, ô 'đã xuất')",
+   "khop": true
+  },
+  {
+   "khoi": "K9",
+   "user": "ketoan@",
+   "chung_tu": "Excel xuất vật tư",
+   "muc": "Excel xuất vật tư tải về: số dòng khớp báo cáo",
+   "ky_vong": 14,
+   "thuc_te": 14,
+   "nguon": "K9 thiết kế (báo cáo xuất Excel, ô 'đã xuất')",
+   "khop": true
+  },
+  {
+   "khoi": "K9",
+   "user": "ketoan@",
+   "chung_tu": "MAT-STE-2026-00056, MAT-STE-2026-00057, MAT-STE-2026-00060",
+   "muc": "Chống xuất trùng: sau điền ô 'đã xuất', báo cáo không còn 3 phiếu này",
+   "ky_vong": 0,
+   "thuc_te": 0,
+   "nguon": "K9 thiết kế (báo cáo xuất Excel, ô 'đã xuất')",
+   "khop": true
+  },
+  {
+   "khoi": "K9",
+   "user": "ketoan@",
+   "chung_tu": "ACC-PINV-2026-00011, ACC-PINV-2026-00012",
+   "muc": "Hóa đơn mua: số dòng = Σ dòng hàng của 2 hóa đơn (vật tư, xe thuê)",
+   "ky_vong": 13,
+   "thuc_te": 13,
+   "nguon": "K9 thiết kế (báo cáo xuất Excel, ô 'đã xuất')",
+   "khop": true
+  },
+  {
+   "khoi": "K9",
+   "user": "ketoan@",
+   "chung_tu": "ACC-PINV-2026-00011, ACC-PINV-2026-00012",
+   "muc": "Hóa đơn mua: Σ Thành tiền = Σ net_total",
+   "ky_vong": 40533088.0,
+   "thuc_te": 40533088.0,
+   "nguon": "K9 thiết kế (báo cáo xuất Excel, ô 'đã xuất')",
+   "khop": true
+  },
+  {
+   "khoi": "K9",
+   "user": "ketoan@",
+   "chung_tu": "ACC-PINV-2026-00012",
+   "muc": "Cước xe thuê xếp 'Không qua kho' (mẫu MISA mua hàng không qua kho)",
+   "ky_vong": true,
+   "thuc_te": true,
+   "nguon": "K9 thiết kế (báo cáo xuất Excel, ô 'đã xuất')",
+   "khop": true
+  },
+  {
+   "khoi": "K9",
+   "user": "ketoan@",
+   "chung_tu": "ACC-PINV-2026-00011, ACC-PINV-2026-00012",
+   "muc": "Chống xuất trùng: sau điền ô 'đã xuất', báo cáo không còn hóa đơn mua của đơn",
+   "ky_vong": 0,
+   "thuc_te": 0,
+   "nguon": "K9 thiết kế (báo cáo xuất Excel, ô 'đã xuất')",
+   "khop": true
+  }
+ ],
+ "chu_y": [
+  "Bảng lương: tăng ca của đơn vào lương tháng 12 (kỳ lương 12 chưa chạy, K9.C3 chạy theo tháng); không có dòng nào để xuất lúc này"
+ ],
+ "trang_thai": {
+  "bao_gia": "SAL-QTN-2026-00011",
+  "lai_du_kien": 21790950.5,
+  "don": "SAL-ORD-2026-00027",
+  "project": "PROJ-0016",
+  "coc": "ACC-PAY-2026-00007",
+  "ke_hoach": "MFG-PP-2026-00047",
+  "lenh": {
+   "LOCKER-6N": "MFG-WO-2026-00045",
+   "THAN-01": "MFG-WO-2026-00046",
+   "CANH-01": "MFG-WO-2026-00047"
+  },
+  "thieu": [
+   [
+    "NVL-DAYHAN",
+    3.0,
+    0.0,
+    3.0
+   ],
+   [
+    "NVL-KHOA",
+    600.0,
+    200.0,
+    400.0
+   ],
+   [
+    "NVL-BANLE",
+    1200.0,
+    0.0,
+    1200.0
+   ],
+   [
+    "NVL-TAIKHOA",
+    600.0,
+    0.0,
+    600.0
+   ],
+   [
+    "NVL-DINHRUT",
+    3600.0,
+    0.0,
+    3600.0
+   ],
+   [
+    "NVL-NHAN",
+    600.0,
+    0.0,
+    600.0
+   ],
+   [
+    "NVL-CHANDE",
+    400.0,
+    144.0,
+    256.0
+   ],
+   [
+    "NVL-BOTSON",
+    120.0,
+    89.6,
+    31.0
+   ],
+   [
+    "NVL-THUNG",
+    100.0,
+    36.0,
+    64.0
+   ],
+   [
+    "NVL-XOP",
+    100.0,
+    36.0,
+    64.0
+   ],
+   [
+    "NVL-TEM",
+    100.0,
+    36.0,
+    64.0
+   ],
+   [
+    "NVL-TIEUHAO",
+    100.0,
+    36.0,
+    64.0
+   ]
+  ],
+  "mr": "MAT-MR-2026-00005",
+  "po": "DH-26-1210-01",
+  "pr": "MAT-PRE-2026-00015",
+  "pi": "ACC-PINV-2026-00011",
+  "pi_xe": "ACC-PINV-2026-00012",
+  "linh_THAN-01": "MAT-STE-2026-00056",
+  "so_linh": {
+   "THAN-01": {
+    "NVL-THEP-06": 1911.1,
+    "NVL-DAYHAN": 3.0
+   },
+   "CANH-01": {
+    "NVL-THEP-06": 346.2,
+    "NVL-KHOA": 600.0,
+    "NVL-BANLE": 1200.0,
+    "NVL-TAIKHOA": 600.0,
+    "NVL-DINHRUT": 3600.0,
+    "NVL-NHAN": 600.0
+   }
+  },
+  "linh_CANH-01": "MAT-STE-2026-00057",
+  "nhap_THAN-01": "MAT-STE-2026-00058",
+  "nhap_CANH-01": "MAT-STE-2026-00059",
+  "linh_LOCKER-6N": "MAT-STE-2026-00060",
+  "nhap_LOCKER-6N": "MAT-STE-2026-00061",
+  "gia_nhap_tu": 1487544.5045,
+  "hd_ban": "ACC-SINV-2026-00008",
+  "thu_70": "ACC-PAY-2026-00008",
+  "lai_thuc": 21791003.99000001,
+  "chenh": 53.49000000953674,
+  "dn1": "MAT-DN-2026-00014",
+  "dn2": "MAT-DN-2026-00015",
+  "gia_von_phieu_giao": 148754393.76999998
+ }
+}

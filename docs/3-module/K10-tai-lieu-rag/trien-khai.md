@@ -143,3 +143,44 @@ Tổng: 20 đạt · 1 không đạt (lỗi kịch bản vừa nêu) · 2 bỏ q
 ### 7.5. Kiểm VECTOR của MariaDB
 
 MariaDB **11.8.10**; trong CSDL tạm (root container, đã DROP): `VECTOR(3)`, `VECTOR INDEX`, `VEC_DISTANCE_COSINE` chạy được. Site dev **có** hỗ trợ; Frappe Cloud: **chưa kiểm**.
+
+## 8. 11/12/2026: xếp hạng lại, kiểm câu 22 / 30 / 107, nạp ghi bộ đệm theo lô
+
+### 8.1. Bảng ①–⑥
+
+| Việc | Làm gì | Bằng chứng (kiểm cái gì, số thật) | Trạng thái |
+|---|---|---|---|
+| ① Xếp hạng lại | `rag_core/truy_hoi.py`: lọc vai trò → 20 đoạn theo cosine → 1 lượt Gemini chấm 0–10 (JSON) → tối đa 3 đoạn mỗi tài liệu → 6 đoạn. Lỗi / hết hạn mức / JSON sai → lùi về cosine như cũ. `hoi.tra_loi` dùng chung nên ERPNext (`rag_api.py`) không cần sửa | Chạy thật câu 22: SOP_TayDauPhosphat_XuLyBeMat (đúng nguồn) vào top 6 với điểm 5, trước đó không có. 3 kiểm thử máy (cap mỗi tài liệu; lỗi → cosine; đoạn ngoài quyền không vào ứng viên) | **Mã xong. Điểm 122 câu chưa đo được** (mục 8.3) |
+| ② Câu 22, 30, 107 | Mục 8.2 | Trích nguyên văn từng trang | Xong; 107 sửa từ khóa + đáp án mẫu, 30 sửa mã nhận trích dẫn |
+| ③ Chấm lại 122 câu + nghiệm thu ERPNext | Mốc "trước" đã chấm; "sau" bị chặn | Mục 8.3 | **Chưa xong** |
+| ④ Query Augmentation | Không làm | Ghi ở `thiet-ke.md` mục 8, kèm lý do | Xong |
+| ⑤ Thiết kế K10 | Bảng khối RAG chuẩn → có / không + ghi nhận lệch chuẩn | `thiet-ke.md` mục 7, 8; nguồn giáo trình 10.4.2–10.4.3 trang 63–64 đã mở đọc cả chữ lẫn Hình 10.3, 10.4 | Xong |
+| ⑥ Nạp ghi bộ đệm theo lô | `rag_core/bo_dem_vector.py` + `nap.tao_vector_con_thieu` (callback sau từng lô 20 đoạn); `rag_nap.py` ghi `private/k10_bo_dem_vector.jsonl` của site; `nap.py` máy cũng lưu sau từng lô | `rag/kiem_thu/test_nap_theo_lo.py` 6/6 đạt: giả lập 429 ngày ở lô 3 → 40 vector còn trong file, lần sau chỉ gửi 10 văn bản; lỗi tạm thời → thử lại không gửi lại lô đã xong; dòng cuối bị cắt khi tắt giữa chừng thì bỏ qua. **Chưa chạy trong ERPNext** (cần worker nạp lại mã) | Mã + kiểm thử xong |
+
+### 8.2. Câu 22, 30, 107 — mở đúng trang, trích nguyên văn
+
+| Câu | Trang nêu trong bộ câu hỏi | Nguyên văn trong trang | Kết luận: sai ở đâu |
+|---|---|---|---|
+| 22 "khu bể hóa chất, treo khung tủ bằng cầu trục có được đứng dưới tải không?" | `SOP_TayDauPhosphat_XuLyBeMat.docx` trang 1 (mục 7) | "Không đứng dưới tải đang treo trên cầu trục" | **Đáp án mẫu ĐÚNG**, không sửa. Lỗi ở **truy hồi**: lần 10/12 đoạn này không vào top 6; trang `SOP_AnToan_NoiQuyChungVaBaoHo.docx` cũng có câu "Không đứng dưới tải đang treo" nên câu trả lời đúng nội dung nhưng dẫn nguồn khác. Đo offline: đoạn đúng đứng hạng 8 cosine, trong 20 ứng viên; chạy thật có rerank thì vào top 6. Chấm "truoc-rerank" vẫn sai (đúng như mong đợi vì tắt rerank) |
+| 30 "máy chấn BP-3305CNC dừng máy ngay khi nguy hiểm bằng cách nào?" | `Manual_ChanCNC_Baileigh-BP3305CNC.pdf` trang 9 | "In the event of incorrect operation or dangerous conditions, the machine can be stopped immediately by pressing the E-STOP button" (tr. 27, 28 lặp lại) | **Đáp án mẫu ĐÚNG, truy hồi ĐÚNG, câu trả lời ĐÚNG** ("nhấn nút dừng khẩn cấp (E-STOP)"). Lỗi ở **cách nhận trích dẫn**: mô hình viết `[file.pdf tr.9, tr.27, tr.28]`, biểu thức chính quy cũ chỉ nhận "trang N" nên coi là không trích dẫn. Sửa `hoi.tach_trich_dan` (nhận `tr.`, danh sách nhiều trang); lỗi này cũng làm bước chọn nguồn hiển thị trong ERPNext rơi về toàn bộ đoạn. Sau sửa: câu 30 đạt |
+| 107 "Khu đột ồn quá có bắt buộc đeo nút tai không?" | `ATLD_TiengOn_QCVN-24-2016-BYT.pdf` trang 6 | "nếu chưa thực hiện được các giải pháp giảm mức áp suất âm xuống dưới 85 dBA thì phải thực hiện chế độ bảo vệ thính lực cho người lao động" | Đáp án mẫu **đúng nhưng thiếu**: nguồn thứ hai `SOP_AnToan_NoiQuyChungVaBaoHo.docx` mục 4 ghi "Đột CNC: nút tai chống ồn, kính bảo hộ". Hệ thống trả lời "Có, bắt buộc … nút tai" dẫn SOP: đúng với quy định xưởng, nhưng từ khóa chỉ nhận "85 / thính lực" nên chấm sai. Sửa: thêm vào đáp án mẫu ý SOP và từ khóa `nút tai`. **Đây là việc nới cách chấm, có căn cứ nguyên văn, không phải nới để lên điểm**: truy hồi vẫn đòi đúng QCVN trang 6; điểm 104/106 → 105/106 chủ yếu do câu 30 và 107 |
+
+Điểm lưu ý: câu trả lời cho 107 không nêu điều kiện luật (85 dBA); nếu cần trả lời đủ cả hai nguồn thì sửa chỉ dẫn hệ thống, chưa làm.
+
+### 8.3. Điểm chấm 122 câu
+
+| Lần | Truy hồi đúng | Có căn cứ | Chính xác | Từ chối | Chặn ngoài quyền | Giây / câu |
+|---|---|---|---|---|---|---|
+| 10/12 `sau` (mã cũ) | 104/106 | 105/106 | 104/106 | 12/12 | 4/4 | không đo |
+| 11/12 `truoc-rerank` (tắt rerank, đã sửa trích dẫn + từ khóa 107) | 104/106 | 106/106 | 105/106 | 12/12 | 4/4 | **3,4** |
+| 11/12 `rerank` | **chưa có** | | | | | |
+
+Câu sai ở `truoc-rerank`: 22 (truy hồi) và 117 (truy hồi + chính xác). Không câu nào đổi đúng → sai vì sửa mã.
+
+**Vì sao chưa có lần `rerank`:** lượt chạy đầu dừng ở câu 110/122 (không ghi file nên mất kết quả của 110 câu: `cham.py` cũ chỉ ghi cuối). Lượt chạy lại báo `429 … generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite … per day … retry in 4h44m` (lúc 10:25). Nguyên nhân là **hết hạn mức ngày sinh văn bản (500 yêu cầu)**: hôm nay đã dùng 122 câu chấm mốc + khoảng 110 câu × 2 lượt gọi (rerank + trả lời) + thử nghiệm. Đã sửa `cham.py` để ghi từng câu và chạy tiếp. **Nghiệm thu ERPNext (23/23) chưa chạy lại**: cần hạn mức và cần phiên chính cho khởi động lại web để nạp mã mới. Tác động tới hạn mức: rerank thêm 1 lượt sinh văn bản cho mỗi câu hỏi, nên mỗi câu tốn 2 trong 500 yêu cầu/ngày (gói miễn phí); thời gian trả lời sẽ cao hơn 3,4 giây (chưa đo).
+
+### 8.4. Việc còn lại sau 15:00 11/12
+
+1. `cd rag; python -X utf8 -m danh_gia.cham --nhan rerank` (chạy tiếp được), rồi `--bao-cao`, ghi vào bảng 8.3.
+2. Phiên chính cho phép khởi động lại web và worker, rồi `python -X utf8 nghiem_thu_erpnext.py` (cần mật khẩu trong `dev/.env`).
+3. Chưa có phép đo rerank cho 117: nếu vẫn sai thì xem điểm rerank của đoạn Thông tư 36 trang 3 trong `ket_qua_rerank.json` (`da_truy_hoi` ở bản chạy lẻ).

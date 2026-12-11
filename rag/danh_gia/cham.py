@@ -134,6 +134,15 @@ def tom_tat(ds: list) -> dict:
     }
 
 
+GHI_CHU_11_12 = [
+    "**Ghi chú 11/12/2026.** Các lần chấm: `sau` (10/12, bản gốc, trước khi sửa cách nhận trích dẫn) · `truoc-rerank` (11/12, tắt xếp hạng lại, "
+    "đã sửa cách nhận trích dẫn dạng `tr.9, tr.27` và từ khóa câu 107; là **mốc so sánh**) · `rerank` (bật xếp hạng lại).",
+    "Lần `rerank` **chưa có kết quả**: lượt chạy đầu chết ở câu 110/122 và lượt chạy lại bị Gemini báo 429 hạn mức NGÀY "
+    "(`gemini-3.5-flash-lite`, 500 yêu cầu sinh văn bản/ngày, gói miễn phí; chờ khoảng 4 giờ 44 phút từ 10:25). Khi có hạn mức chạy lại đúng lệnh "
+    "`python -X utf8 -m danh_gia.cham --nhan rerank` (từ thư mục `rag/`): câu đã chấm được ghi từng câu vào `dang_cham_rerank.jsonl` và chạy tiếp từ chỗ dừng; xong thì `--bao-cao`.",
+]
+
+
 def thong_tin_rerank(lan: dict) -> list:
     t, kq = lan["tham_so"], lan["ket_qua"]
     giay = [x["giay"] for x in kq if "giay" in x]
@@ -153,7 +162,7 @@ def bao_cao() -> None:
     cac_lan = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(THU_MUC.glob("ket_qua_*.json"))]
     if not cac_lan:
         raise SystemExit("Chưa có ket_qua_*.json. Chạy: python -X utf8 -m danh_gia.cham --nhan sau")
-    dong = ["# Kết quả đánh giá phân hệ RAG (K10)", ""]
+    dong = ["# Kết quả đánh giá phân hệ RAG (K10)", "", *GHI_CHU_11_12, ""]
     for lan in cac_lan:
         t, s = lan["tham_so"], tom_tat(lan["ket_qua"])
         dong += [f"## Lần chấm `{lan['nhan']}` ({lan['luc']})", "",

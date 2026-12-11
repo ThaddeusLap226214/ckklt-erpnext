@@ -68,3 +68,46 @@ Demo: `totruong@` (Tổ trưởng) hỏi 1 câu có thông tin (vd vành chắn 
   - Khóa Gemini chỉ ở `site_config.json` / `rag/.env`: xong (quy tắc cứng 4).
 - Claude quyết (10/12): xưởng chưa có vai trò "Kỹ thuật / Quản đốc / Thợ chấn" riêng → dùng `Manufacturing Manager`, `CKKLT Tổ trưởng`, `Manufacturing User`; tách thợ chấn / đột là việc thêm Role, chưa làm.
 - Tài liệu hóa chất, manual là **bản "tương đương"** (không phải sản phẩm thật của xưởng); manual máy đột CNC chưa có.
+
+## 7. Đối chiếu sơ đồ RAG chuẩn và ghi nhận thiết kế ban đầu lệch chuẩn (11/12/2026)
+
+**Thẳng thắn:** thiết kế K10 ban đầu (09/12) **không đối chiếu với sơ đồ RAG chuẩn** của giáo trình (`ca-nhan/TaiLieuMonHoc/GiaoTrinh_HTTTDN.pdf`, mục 10.4.2–10.4.3, trang 63–64, Hình 10.3 và 10.4). Đó là lỗi của khâu thiết kế, không phải của người viết mã; lần rà 09/12 cũng không bắt được. Hậu quả đo được, không phải lý thuyết:
+
+| Chỗ lệch chuẩn | Hậu quả | Đã sửa chưa |
+|---|---|---|
+| **Thiếu xếp hạng lại (reranking)**: giáo trình viết "Hệ thống thực tế thường tăng cường bằng tìm kiếm lai kết hợp từ khóa với ngữ nghĩa và bước xếp hạng lại (re-ranking)" | Câu 117 ("Bình khí nén có phải kiểm định không?") sai khi chấm 10/12: truy hồi chỉ theo cosine, đoạn đúng (Thông tư 36/2019 trang 3) không lọt top 6. Đo offline 11/12: đoạn đó đứng **hạng 9** theo cosine, tức nằm trong 20 ứng viên, nên xếp hạng lại có thể đưa lên | **Đã thêm mã 11/12** (`truy_hoi.py`); **chưa đo được tác dụng thật** vì hết hạn mức ngày Gemini, xem `trien-khai.md` mục 8 |
+| Mỗi câu hỏi **đọc lại toàn bộ vector** từ CSDL | Chậm (1,05 giây/câu chỉ để dựng kho) | Đã sửa 10/12: ma trận vector giữ trong cache Redis (0,002 giây) |
+| **Nạp là script ngoài hệ thống** (`python -m rag_core.nap`), tài liệu mới phải chạy tay | Không đúng tinh thần "tài liệu đổi thì kho cập nhật": mất đồng bộ giữa ERPNext và kho | Đã sửa 10/12: job nền `rag_nap.py`, `Tai Lieu Xuong` là nguồn chuẩn |
+| Nạp dở mà hết hạn mức thì **mất vector đã tạo** trong job ERPNext | Tốn lại lượt Gemini (hạn mức ngày 1.000) | **Đã sửa 11/12**: ghi bộ đệm sau từng lô (mục 8 `trien-khai.md`) |
+| **Không có tìm kiếm lai** (từ khóa + ngữ nghĩa) | Chưa đo ảnh hưởng; các câu sai còn lại không thuộc kiểu "thiếu từ khóa" | **Còn**, ghi ở Hướng phát triển |
+| **Không có bước mở rộng câu hỏi (Query Augmentation)** | Chưa đo ảnh hưởng | **Còn**, cố ý không làm: xem lý do ở dưới |
+| Vector lưu dạng chuỗi JSON, so cosine bằng numpy trong bộ nhớ, không dùng CSDL vector | Đủ cho 648 đoạn; không mở rộng tới hàng trăm nghìn đoạn | **Còn**; MariaDB 11.8 trên site dev có kiểu `VECTOR` (kiểm 10/12), chưa dùng |
+| PDF là ảnh quét: không có OCR | Tài liệu ảnh quét không nạp được (chỉ làm tệp đính kèm) | **Còn** |
+
+### Bảng đối chiếu từng khối
+
+Nguồn các khối: giáo trình mục 10.4.2 (nạp, 4 bước) và 10.4.3 (truy vấn), Hình 10.3 ("Nguồn tài liệu DN → Thu nạp và làm sạch → Chia đoạn → Mô hình embedding → Vector và siêu dữ liệu → CSDL vector") và Hình 10.4 (người dùng → chatbot → CSDL vector → LLM). Hình 10.4 **không vẽ** xếp hạng lại; chữ trong mục 10.4.3 mới nhắc.
+
+| Khối trong sơ đồ RAG chuẩn | Có / không | Nằm ở file nào | Lý do |
+|---|---|---|---|
+| Thu nạp kèm siêu dữ liệu (vai trò được xem, khâu, ngày ban hành) | Có | DocType `Tai Lieu Xuong`; `apps/ckklt/ckklt/rag_nap.py` | Siêu dữ liệu quyền là yêu cầu cứng (giáo trình 10.4.1: "kiểm soát quyền truy cập") |
+| Làm sạch | **Một phần** | `rag/rag_core/trich.py` | Chỉ trích chữ (pypdf, python-docx) và báo trang rỗng; không bỏ đầu trang / số trang, không OCR |
+| Chia đoạn | Có | `rag/rag_core/chia_doan.py` (200 từ, chồng 40; SOP chia theo mục) | Chốt sau phân tích 6 câu lệch nguồn (`rag/THAY-DOI-2026-12-10.md` mục 4) |
+| Mô hình embedding | Có | `rag/rag_core/gemini.py` (`gemini-embedding-001`, 768 chiều) | Quyết định dịch vụ AI: `rag/QUYET-DINH.md` |
+| Vector + siêu dữ liệu trong CSDL vector | **Một phần** | `Doan Tai Lieu.vector_json`; cosine ở `rag_core/truy_hoi.py`; ma trận trong cache Redis (`rag_api._doc_kho_doan`) | Không dùng CSDL vector thật: 648 đoạn, so bằng numpy chỉ vài mili giây |
+| Vector hóa câu hỏi bằng đúng model đã nạp | Có | `rag_core/truy_hoi.py` (`vector_cau_hoi`, loại `RETRIEVAL_QUERY`) | Theo 10.4.3 |
+| Lọc quyền trước khi truy hồi | Có (ngoài sơ đồ) | `truy_hoi.loc_theo_vai_tro`; `rag_api._doc_kho_doan` (lọc lần hai) | Yêu cầu K10: đoạn ngoài quyền không bao giờ đến tay mô hình |
+| Truy hồi k đoạn gần nghĩa | Có | `rag_core/truy_hoi.py`: lấy 20 đoạn theo cosine | Theo 10.4.3 |
+| Tìm kiếm lai (từ khóa + ngữ nghĩa) | **Không** | — | Giáo trình chỉ nói "thường tăng cường". Hai câu truy hồi còn sai (22, 117) có đoạn đúng nằm trong 20 ứng viên đầu theo cosine (hạng 8 và 9, đo offline), nên không phải kiểu "ngữ nghĩa bỏ lỡ từ khóa"; thêm BM25 là thêm một thành phần phải bảo trì. Hướng phát triển |
+| Xếp hạng lại (re-ranking) | **Có từ 11/12** | `rag_core/truy_hoi.py` (`xep_hang_lai`, `chon_sau_xep_hang`); dùng chung cho máy và ERPNext (`rag_api.py` gọi `tra_loi`) | Sửa lỗi câu 117; lỗi / hết hạn mức thì lùi về thứ tự cosine |
+| Ghép prompt + chỉ dẫn hệ thống | Có | `rag_core/hoi.py` (`SYSTEM_PROMPT`: chỉ trả lời theo đoạn, "KHÔNG TÌM THẤY" khi không có) | 10.4.4: ràng buộc "chỉ trả lời theo tài liệu" |
+| LLM sinh câu trả lời kèm trích dẫn nguồn | Có | `rag_core/hoi.py`; `rag_api.hoi_tai_lieu` | Theo 10.4.3 |
+| Đánh giá trên bộ câu hỏi kiểm định (truy hồi, có căn cứ, chính xác) | Có | `rag/danh_gia/` (122 câu) | Theo 10.4.5 |
+| Mở rộng câu hỏi (Query Augmentation) | **Không** | — | Xem mục 8 |
+
+## 8. Hướng phát triển
+
+- **Query Augmentation (mở rộng / viết lại câu hỏi): không làm ở bản này.** Tôi không tìm thấy khái niệm này trong giáo trình trang 63–64 (chữ và hình); nó được Lập nêu ngày 10/12 là một khối của sơ đồ RAG chuẩn, nguồn đó tôi chưa mở được. Lý do không làm: (1) nó tốn thêm một lượt gọi Gemini cho **mỗi** câu hỏi (cộng thêm độ trễ và hạn mức; gói miễn phí đã cạn hạn mức ngày hôm qua); (2) hai câu truy hồi còn sai (22, 117) có đoạn đúng đứng hạng 8 và 9 theo cosine, nghĩa là câu hỏi đã đủ gần tài liệu; chỗ sai là **thứ tự**, việc của xếp hạng lại; (3) chưa có phép đo nào cho thấy cách diễn đạt câu hỏi làm truy hồi bỏ sót đoạn, nên không có căn cứ để biết bước này có giúp hay không. Khi nào làm: nếu bộ câu hỏi thật của thợ (câu cụt, tiếng lóng) cho thấy truy hồi sai theo kiểu đó thì thêm bước viết lại câu hỏi và đo trước / sau trên cùng bộ 122 câu.
+- Tìm kiếm lai (BM25 + vector): làm khi có câu sai vì mã số, tên riêng, số hiệu (ví dụ "SH-12010") mà ngữ nghĩa bỏ lỡ.
+- CSDL vector thật (`VECTOR` của MariaDB 11.8) khi số đoạn vượt vài nghìn.
+- OCR cho tài liệu PDF ảnh quét.

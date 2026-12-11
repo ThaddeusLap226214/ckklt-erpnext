@@ -407,3 +407,10 @@ Gỡ: hủy được bằng cách xóa `Doan Tai Lieu` của tài liệu đó (h
 |---|---|---|---|---|
 | 1 | `[Giao diện]` | Bấm tự động Phần A + mở chứng từ Phần B trên Chrome (`_luu-tru/kiem-giao-dien/demo_phan_a.py`, ngoài repo) | `python -X utf8 demo_phan_a.py` | Không để lại dữ liệu: báo giá thử `SAL-QTN-2026-00013` đã xóa, hai ô MISA của `ACC-SINV-2026-00008` trả về trống |
 | 2 | `[API]` | Ba trang "CKKLT Họp tuần", "Họp tháng", "Tổng kết quý": thẻ số không hiện vì khối thẻ trỏ theo tên, Frappe dò theo nhãn | gọi `workspace()` trong `k8_cau_hinh.py` | `Workspace.content` của 3 trang; khôi phục: chạy lại bản cũ của `k8_cau_hinh.py` |
+
+## 11/12/2026 sáng — K10: xếp hạng lại, ghi bộ đệm theo lô
+
+| # | Loại | Việc | Lệnh / API | Thay đổi gì, ở đâu |
+|---|---|---|---|---|
+| 1 | — | Mã mới `rag_core/truy_hoi.py` (xếp hạng lại), `rag_nap.py` (ghi bộ đệm theo lô) | sửa file, commit | **Không thao tác nào trên site**: không migrate, restart, ghi DB. Mã mới chỉ chạy khi web / worker nạp lại (chưa) |
+| 2 | `[Gemini]` | Chấm mốc 122 câu (tắt rerank); chấm có rerank dừng vì 429 hạn mức ngày | `python -X utf8 -m danh_gia.cham …` | Ghi `rag/danh_gia/ket_qua_truoc-rerank.json`; bộ đệm vector câu hỏi `rag/du_lieu/cache_vector_cau_hoi.json` (không commit). Khôi phục: xóa file |

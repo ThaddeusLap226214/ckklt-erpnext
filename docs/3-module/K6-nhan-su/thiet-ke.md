@@ -4,7 +4,7 @@
 |---|---|
 | ① Phân rã | Claude làm 09/12 — **chờ Lập duyệt** |
 | Tiêu chí chấp nhận · ② · ③ · ④ | Claude làm 09/12 — **chờ Claude rà, rồi Lập duyệt** (mục 6: M1–M3, Đ1–Đ10) |
-| Triển khai · nghiệm thu | chưa làm |
+| Triển khai · nghiệm thu | Dựng và nghiệm thu 10/12 (K6 76/76 mục khớp): `trien-khai.md`; **sửa thiết kế 10/12** ghi ở cuối mục 6 |
 
 Nguồn: `../../2-kien-truc-tong-the/KienTruc_TongThe.md` mục 3.3 (khâu Nhân sự), mục 4 (dòng K6) · `../../1-ho-so-doanh-nghiep/BoChungTu/BoChungTu.md` mục 2.1, 2.6 · `NhuCau.md` (3.1, 4.1, 4.3).
 
@@ -156,7 +156,7 @@ Khi bảo vệ, **Demo** chạy hai chuỗi: *tăng ca Đơn 3* (C5 → C6, ngà
 ## 3. ③ Tin học hóa + fit-gap tinh
 
 Đi đúng luồng màn hình có sẵn (nút **Tạo →**, nhập file bằng `Data Import`), không thêm bước người thật không làm. `Mức` ghi mức cao nhất mà bước đó cần (Có sẵn → Thêm trường → Cấu hình → Code).
-Bằng chứng: `E/` = `ma-nguon-doc/erpnext/erpnext/` (v16.35.0) · `H/` = `ma-nguon-doc/hrms/hrms/` (app `hrms` 16.52.0 — **chưa cài trên site**, cài khi dựng; sao lưu site trước) · `F/` = `ma-nguon-doc/frappe/frappe/` (nhánh develop — chỉ để hiểu cơ chế). Mọi dòng đều **[mới]** (chưa dựng).
+Bằng chứng: `E/` = `ma-nguon-doc/erpnext/erpnext/` (v16.35.0) · `H/` = `ma-nguon-doc/hrms/hrms/` (đọc ở bản 16.52.0; **site cài tag `v16.49.0`**, xem mục 6 "Sửa 10/12") · `F/` = `ma-nguon-doc/frappe/frappe/` (nhánh develop — chỉ để hiểu cơ chế). Mọi dòng đều **[mới]** (chưa dựng).
 Quyết định gốc: **tăng ca không có chứng từ "đề nghị" riêng trong Frappe HR** — nó là một **ca làm (`Shift Type`) có bật tăng ca**, gán cho người trong ngày được duyệt; giờ thực tính từ máy (`H/hr/doctype/employee_checkin/employee_checkin.py:328-352`: giờ làm − (giờ kết thúc ca − giờ bắt đầu ca)). Vì vậy phiếu NS5 trên hệ thống = một nhóm `Shift Assignment` (mỗi người, mỗi ngày một dòng).
 
 | Việc con | # | Bước trên hệ thống | DocType | Trường / kiểm tra | Trạng thái / duyệt | Vai trò | Mức |
@@ -219,7 +219,7 @@ Quyết định gốc: **tăng ca không có chứng từ "đề nghị" riêng 
 | Kế toán | `Accounts Manager` + quyền thêm trên Payroll Entry, Overtime Slip, Salary Slip | Bảng lương |
 | Người lao động | `Employee` | Xem phiếu lương, đơn phép của mình |
 
-Tổng: **4 Custom Field** (`ckklt_gio_tang_ca_du_kien`, `ckklt_project` trên Shift Assignment · `ckklt_tang_ca_dau_nam` trên Employee · `ckklt_ngay_co_mat` trên Salary Slip), **2 Server Script**, 1 Workflow, 2 Notification, 1 báo cáo; không DocType mới.
+Tổng: **4 Custom Field** (`ckklt_gio_tang_ca_du_kien`, `ckklt_project` trên Shift Assignment · `ckklt_tang_ca_dau_nam` trên Employee · `ckklt_ngay_co_mat` trên Salary Slip), **3 Server Script** (trần tăng ca, tăng ca vào đơn, đếm ngày có mặt; bản 09/12 ghi 2 do bỏ sót cái thứ ba của C8 #2), 1 Workflow, 2 Notification, 1 báo cáo, **1 đoạn mã trong app** (`ckklt.tang_ca.dat_gio_chuan`, giờ chuẩn 8 giờ — M1); không DocType mới. K9.C3 thêm Custom Field `Salary Slip.ckklt_da_xuat_misa`.
 
 ## 4. ④ Luồng chứng từ của khối
 
@@ -351,3 +351,13 @@ Số **đo thật** ghi vào `trien-khai.md` sau khi dựng; nếu máy ra khác
   - Đ3 số ngày phép năm → 12 ngày làm việc/năm cho công việc bình thường (BLLĐ 2019 điều 113 — theo hiểu biết, chưa mở văn bản) — **Giả định** cho `Leave Type`.
 - **Sửa sau phản biện 09/12 (thay dòng M1 "cấu hình ca 8 giờ" ở trên):** Frappe lấy giờ chuẩn = giờ kết thúc − giờ bắt đầu ca (`employee_checkin.py:340-342`) → không cấu hình được 8 giờ mà vẫn giữ ca 07:30–16:30. **Quyết:** giữ ca thật; tiền tăng ca chia cho 8 giờ bằng **mã nhỏ trong app `ckklt`** (tính lại đơn giá giờ khi lập `Overtime Slip`) — mức **Code**, kiểm khi dựng. Mục 5 đã đổi sang số NS8.
   - Thứ tự dựng: **cài `hrms` trước** mọi việc K6 (và trước K7 kịch bản B, vì tăng ca vào `Project` qua `Timesheet`). Giám đốc duyệt nhiều phiếu gán ca: duyệt hàng loạt ở màn hình danh sách.
+
+**Sửa 10/12 sau khi dựng** (chi tiết lý do: `trien-khai.md` mục 5):
+- **Phiên bản:** site cài `hrms` tag `v16.49.0` (file ghi 16.20.1), không phải 16.52.0 — bản 16.52.0 đòi `frappe >= 16.50.0`, site là 16.35.0. Đường dẫn mã tăng ca là `hrms/hr/doctype/overtime_slip` (không phải `payroll/`).
+- **Lịch nghỉ** gán bằng `Holiday List Assignment` (công ty), không qua ô trên `Employee`; tên nhân viên = mã NV nhờ `HR Settings.emp_created_by` = "Employee Number".
+- **M1 đã dựng:** hàm `ckklt.tang_ca.dat_gio_chuan` (hook `validate` của `Overtime Slip`) đặt giờ chuẩn mỗi dòng = 8: NV-022 315.000, NV-031 274.038 (máy ra 274.038,45 — máy giữ 2 số lẻ; mục 5 vẫn là số làm tròn đồng, nghiệm thu dung sai 1 đ).
+- **Cột "Cảnh báo"** chữ thay cho "tô vàng"; báo cáo Tăng ca lũy kế mở cho HR User, HR Manager, Accounts Manager (quản đốc không xem công, chỉ xem `Shift Assignment`).
+- **Thử vượt năm** (mục 5 kịch bản A) nên dùng người không có phiếu nào (NV-014), vì NV-033 còn dòng 20/11 đã tính: 198 + 4 (phiếu) + 4 = 206.
+- **Tài khoản `Payroll Payable - CKKLT`** phải loại Payable để Payroll Entry Submit được.
+- Dữ liệu mẫu 11 người (không 47); H3 nghiệm thu trên dự án thử `PROJ-0015` vì `PROJ-0002` đã có `Timesheet` thử của K7.
+

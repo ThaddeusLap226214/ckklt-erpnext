@@ -19,6 +19,11 @@ if [ ! -d apps/erpnext ]; then
   bench get-app --branch v16.35.0 --resolve-deps erpnext https://github.com/frappe/erpnext
 fi
 
+# Frappe HR (hrms) cho K6. Tag v16.49.0 khai tương thích frappe >=16.0 (v16.50 trở lên đòi frappe >=16.50, site đang v16.35.0)
+if [ ! -d apps/hrms ]; then
+  bench get-app --branch v16.49.0 hrms https://github.com/frappe/hrms
+fi
+
 # App ckklt: mã nguồn nằm trong repo dự án (bind mount ở /home/frappe/ckklt-src)
 SRC=/home/frappe/ckklt-src
 if [ ! -e apps/ckklt ]; then

@@ -1,0 +1,512 @@
+[
+ {
+  "kb": "A",
+  "muc": "Báo cáo xuất thép 26–31/10 (kg)",
+  "mong_doi": 5695,
+  "may_ra": 5695.0,
+  "chung_tu": "Item Wise Consumption",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Đề nghị mua (kg)",
+  "mong_doi": 5695,
+  "may_ra": 5695.0,
+  "chung_tu": "MAT-MR-2026-00003",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Purchase User tự Submit đơn nháp (qua REST) bị chặn",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "DH-26-1209-02",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Hành động kế toán thấy ở 'Chờ giám đốc duyệt'",
+  "mong_doi": [],
+  "may_ra": [],
+  "chung_tu": "DH-26-1209-02",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Hành động giám đốc thấy ở 'Chờ giám đốc duyệt'",
+  "mong_doi": [
+   "CKKLT Duyệt đơn mua",
+   "CKKLT Trả lại đơn mua"
+  ],
+  "may_ra": [
+   "CKKLT Duyệt đơn mua",
+   "CKKLT Trả lại đơn mua"
+  ],
+  "chung_tu": "DH-26-1209-02",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Giám đốc 'Trả lại' → đơn về nháp",
+  "mong_doi": "CKKLT Đơn mua nháp",
+  "may_ra": "CKKLT Đơn mua nháp",
+  "chung_tu": "DH-26-1209-02",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Số đơn mua tự sinh theo ngày lập thực (DH-YY-MMDD-nn)",
+  "mong_doi": "DH-26-1209-",
+  "may_ra": "DH-26-1209-",
+  "chung_tu": "DH-26-1209-02",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Đơn giá tự hiện (Item Price)",
+  "mong_doi": 22900,
+  "may_ra": 22900.0,
+  "chung_tu": "DH-26-1209-02",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Đơn mua: thành tiền",
+  "mong_doi": 130415500,
+  "may_ra": 130415500.0,
+  "chung_tu": "DH-26-1209-02",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Đơn mua: VAT",
+  "mong_doi": 13041550,
+  "may_ra": 13041550.0,
+  "chung_tu": "DH-26-1209-02",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Đơn mua: cộng",
+  "mong_doi": 143457050,
+  "may_ra": 143457050.0,
+  "chung_tu": "DH-26-1209-02",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Mẫu thanh toán lấy từ NCC",
+  "mong_doi": "Nợ 11 ngày",
+  "may_ra": "Nợ 11 ngày",
+  "chung_tu": "DH-26-1209-02",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Đơn mua sau duyệt: docstatus",
+  "mong_doi": 1,
+  "may_ra": 1,
+  "chung_tu": "DH-26-1209-02",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Đơn mua không gắn dự án",
+  "mong_doi": null,
+  "may_ra": null,
+  "chung_tu": "DH-26-1209-02",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Giám đốc nhận thông báo đơn chờ duyệt",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "DH-26-1209-02",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "In đơn mua ra được (có tên NCC)",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "DH-26-1209-02",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Phiếu nhập: giá trị hàng (5.702 × 22.900)",
+  "mong_doi": 130575800,
+  "may_ra": 130575800.0,
+  "chung_tu": "MAT-PRE-2026-00009",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Phiếu nhập: SL nhận (kg)",
+  "mong_doi": 5702,
+  "may_ra": 5702.0,
+  "chung_tu": "MAT-PRE-2026-00009",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Tồn thép kho NVL sau nhập − trước (chỉ đo khi chạy lần đầu)",
+  "mong_doi": 5702,
+  "may_ra": 5702.0,
+  "chung_tu": "MAT-PRE-2026-00009",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Hóa đơn mua: thành tiền",
+  "mong_doi": 130575800,
+  "may_ra": 130575800.0,
+  "chung_tu": "ACC-PINV-2026-00003",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Hóa đơn mua: VAT",
+  "mong_doi": 13057580,
+  "may_ra": 13057580.0,
+  "chung_tu": "ACC-PINV-2026-00003",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Hóa đơn mua: cộng",
+  "mong_doi": 143633380,
+  "may_ra": 143633380.0,
+  "chung_tu": "ACC-PINV-2026-00003",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Hóa đơn: hạn thanh toán (06/11 + 11 ngày)",
+  "mong_doi": "2026-11-17",
+  "may_ra": "2026-11-17",
+  "chung_tu": "ACC-PINV-2026-00003",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Hóa đơn: không xuất kho (update_stock tắt)",
+  "mong_doi": 0,
+  "may_ra": 0,
+  "chung_tu": "ACC-PINV-2026-00003",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Hóa đơn: số hóa đơn NCC",
+  "mong_doi": "HD-A-0441",
+  "may_ra": "HD-A-0441",
+  "chung_tu": "ACC-PINV-2026-00003",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Chênh hóa đơn so với đơn (trước thuế)",
+  "mong_doi": 160300,
+  "may_ra": 160300.0,
+  "chung_tu": "ACC-PINV-2026-00003",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Hóa đơn nối đơn mua và phiếu nhập",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "ACC-PINV-2026-00003",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Mẫu in 05-TT ra đủ NCC, số hóa đơn, số tiền",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "ACC-PINV-2026-00003",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Hóa đơn không nối đơn/phiếu: bị chặn 'Purchase Order Required'",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "(máy chặn ngay khi lưu nháp)",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Công nợ NCC Thép tấm A ngày 12/11 (Accounts Payable)",
+  "mong_doi": 143633380,
+  "may_ra": 143633380.0,
+  "chung_tu": "Accounts Payable",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Sau trả tiền: còn nợ",
+  "mong_doi": 0,
+  "may_ra": 0.0,
+  "chung_tu": "ACC-PAY-2026-00006",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Sau trả tiền: trạng thái hóa đơn",
+  "mong_doi": "Paid",
+  "may_ra": "Paid",
+  "chung_tu": "ACC-PAY-2026-00006",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Công nợ ngày 17/11 sau thanh toán (số dòng còn nợ của hóa đơn A)",
+  "mong_doi": 0,
+  "may_ra": 0,
+  "chung_tu": "Accounts Payable",
+  "khop": true
+ },
+ {
+  "kb": "A",
+  "muc": "Purchase Order Analysis có dòng của đơn (SL đặt 5.695, nhận 5.702)",
+  "mong_doi": [
+   5695,
+   5702
+  ],
+  "may_ra": [
+   5695.0,
+   5702.0
+  ],
+  "chung_tu": "DH-26-1209-02",
+  "khop": true
+ },
+ {
+  "kb": "B",
+  "muc": "Đề nghị mua (kg), không gắn dự án",
+  "mong_doi": [
+   1316,
+   null
+  ],
+  "may_ra": [
+   1316.0,
+   null
+  ],
+  "chung_tu": "MAT-MR-2026-00004",
+  "khop": true
+ },
+ {
+  "kb": "B",
+  "muc": "Đơn mua: thành tiền",
+  "mong_doi": 30136400,
+  "may_ra": 30136400.0,
+  "chung_tu": "DH-26-1209-03",
+  "khop": true
+ },
+ {
+  "kb": "B",
+  "muc": "Đơn mua: VAT",
+  "mong_doi": 3013640,
+  "may_ra": 3013640.0,
+  "chung_tu": "DH-26-1209-03",
+  "khop": true
+ },
+ {
+  "kb": "B",
+  "muc": "Đơn mua: cộng",
+  "mong_doi": 33150040,
+  "may_ra": 33150040.0,
+  "chung_tu": "DH-26-1209-03",
+  "khop": true
+ },
+ {
+  "kb": "B",
+  "muc": "Phiếu nhập: giá trị (1.318 × 22.900)",
+  "mong_doi": 30182200,
+  "may_ra": 30182200.0,
+  "chung_tu": "MAT-PRE-2026-00010",
+  "khop": true
+ },
+ {
+  "kb": "B",
+  "muc": "Hóa đơn mua: thành tiền",
+  "mong_doi": 30182200,
+  "may_ra": 30182200.0,
+  "chung_tu": "ACC-PINV-2026-00004",
+  "khop": true
+ },
+ {
+  "kb": "B",
+  "muc": "Hóa đơn mua: cộng",
+  "mong_doi": 33200420,
+  "may_ra": 33200420.0,
+  "chung_tu": "ACC-PINV-2026-00004",
+  "khop": true
+ },
+ {
+  "kb": "B",
+  "muc": "Hóa đơn: hạn thanh toán (21/11 + 11 ngày)",
+  "mong_doi": "2026-12-02",
+  "may_ra": "2026-12-02",
+  "chung_tu": "ACC-PINV-2026-00004",
+  "khop": true
+ },
+ {
+  "kb": "B",
+  "muc": "Hóa đơn thép không có project",
+  "mong_doi": null,
+  "may_ra": null,
+  "chung_tu": "ACC-PINV-2026-00004",
+  "khop": true
+ },
+ {
+  "kb": "B",
+  "muc": "Project Đơn 3: total_purchase_cost không tăng sau hóa đơn thép",
+  "mong_doi": 0.0,
+  "may_ra": 0.0,
+  "chung_tu": "PROJ-0002",
+  "khop": true
+ },
+ {
+  "kb": "B",
+  "muc": "Hóa đơn xe thuê (không qua đơn mua) Submit được; thành tiền",
+  "mong_doi": 6000000,
+  "may_ra": 6000000.0,
+  "chung_tu": "ACC-PINV-2026-00005",
+  "khop": true
+ },
+ {
+  "kb": "B",
+  "muc": "Project Đơn 3: total_purchase_cost tăng đúng tiền xe thuê (đo lúc chạy lần đầu)",
+  "mong_doi": 6000000,
+  "may_ra": 6000000.0,
+  "chung_tu": "PROJ-0002",
+  "khop": true
+ },
+ {
+  "kb": "B",
+  "muc": "Hóa đơn NCC trùng số bị chặn (check_supplier_invoice_uniqueness)",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "Hãng xe thuê (mẫu)",
+  "khop": true
+ },
+ {
+  "kb": "B",
+  "muc": "Thời gian đặt → hàng về (ngày)",
+  "mong_doi": 4,
+  "may_ra": 4,
+  "chung_tu": "DH-26-1209-03",
+  "khop": true
+ },
+ {
+  "kb": "B",
+  "muc": "Công nợ NCC Thép tấm A ngày 30/11 (chỉ hóa đơn B)",
+  "mong_doi": 33200420,
+  "may_ra": 33200420.0,
+  "chung_tu": "Accounts Payable",
+  "khop": true
+ },
+ {
+  "kb": "B",
+  "muc": "Hạn trả trên báo cáo",
+  "mong_doi": [
+   "2026-12-02"
+  ],
+  "may_ra": [
+   "2026-12-02"
+  ],
+  "chung_tu": "Accounts Payable",
+  "khop": true
+ },
+ {
+  "kb": "C1",
+  "muc": "Kế toán tạo NCC mới: chưa duyệt (disabled = 1; đọc bằng Administrator vì ô này ẩn với Purchase User)",
+  "mong_doi": 1,
+  "may_ra": 1,
+  "chung_tu": "NCC thử K4 (xóa được)",
+  "khop": true
+ },
+ {
+  "kb": "C1",
+  "muc": "Lập đơn mua cho NCC chưa duyệt bị chặn (PartyDisabled)",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "NCC thử K4 (xóa được)",
+  "khop": true
+ },
+ {
+  "kb": "C1",
+  "muc": "Hành động kế toán thấy ở NCC nháp",
+  "mong_doi": [
+   "CKKLT Gửi giám đốc duyệt NCC"
+  ],
+  "may_ra": [
+   "CKKLT Gửi giám đốc duyệt NCC"
+  ],
+  "chung_tu": "NCC thử K4 (xóa được)",
+  "khop": true
+ },
+ {
+  "kb": "C1",
+  "muc": "Hành động kế toán thấy ở 'Chờ giám đốc duyệt'",
+  "mong_doi": [],
+  "may_ra": [],
+  "chung_tu": "NCC thử K4 (xóa được)",
+  "khop": true
+ },
+ {
+  "kb": "C1",
+  "muc": "Hành động giám đốc thấy",
+  "mong_doi": [
+   "CKKLT Duyệt NCC mới",
+   "CKKLT Trả lại NCC"
+  ],
+  "may_ra": [
+   "CKKLT Duyệt NCC mới",
+   "CKKLT Trả lại NCC"
+  ],
+  "chung_tu": "NCC thử K4 (xóa được)",
+  "khop": true
+ },
+ {
+  "kb": "C1",
+  "muc": "Sau giám đốc duyệt: disabled và trạng thái",
+  "mong_doi": [
+   0,
+   "CKKLT NCC đã duyệt"
+  ],
+  "may_ra": [
+   0,
+   "CKKLT NCC đã duyệt"
+  ],
+  "chung_tu": "NCC thử K4 (xóa được)",
+  "khop": true
+ },
+ {
+  "kb": "C1",
+  "muc": "Kế toán tạo NCC với disabled = 0: máy vẫn giữ chưa duyệt (ô chỉ giám đốc sửa)",
+  "mong_doi": 1,
+  "may_ra": 1,
+  "chung_tu": "NCC thử K4 ép duyệt (xóa được)",
+  "khop": true
+ },
+ {
+  "kb": "C1",
+  "muc": "Thủ kho không sửa được NCC (PermissionError)",
+  "mong_doi": true,
+  "may_ra": true,
+  "chung_tu": "NCC Thép tấm A",
+  "khop": true
+ },
+ {
+  "kb": "C1",
+  "muc": "NCC thép: Payment Terms Template",
+  "mong_doi": "Nợ 11 ngày",
+  "may_ra": "Nợ 11 ngày",
+  "chung_tu": "NCC Thép tấm A",
+  "khop": true
+ }
+]

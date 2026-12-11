@@ -1,0 +1,120 @@
+{
+ "bao_gia": "SAL-QTN-2026-00011",
+ "lai_du_kien": 21790950.5,
+ "don": "SAL-ORD-2026-00027",
+ "project": "PROJ-0016",
+ "coc": "ACC-PAY-2026-00007",
+ "ke_hoach": "MFG-PP-2026-00047",
+ "lenh": {
+  "LOCKER-6N": "MFG-WO-2026-00045",
+  "THAN-01": "MFG-WO-2026-00046",
+  "CANH-01": "MFG-WO-2026-00047"
+ },
+ "thieu": [
+  [
+   "NVL-DAYHAN",
+   3.0,
+   0.0,
+   3.0
+  ],
+  [
+   "NVL-KHOA",
+   600.0,
+   200.0,
+   400.0
+  ],
+  [
+   "NVL-BANLE",
+   1200.0,
+   0.0,
+   1200.0
+  ],
+  [
+   "NVL-TAIKHOA",
+   600.0,
+   0.0,
+   600.0
+  ],
+  [
+   "NVL-DINHRUT",
+   3600.0,
+   0.0,
+   3600.0
+  ],
+  [
+   "NVL-NHAN",
+   600.0,
+   0.0,
+   600.0
+  ],
+  [
+   "NVL-CHANDE",
+   400.0,
+   144.0,
+   256.0
+  ],
+  [
+   "NVL-BOTSON",
+   120.0,
+   89.6,
+   31.0
+  ],
+  [
+   "NVL-THUNG",
+   100.0,
+   36.0,
+   64.0
+  ],
+  [
+   "NVL-XOP",
+   100.0,
+   36.0,
+   64.0
+  ],
+  [
+   "NVL-TEM",
+   100.0,
+   36.0,
+   64.0
+  ],
+  [
+   "NVL-TIEUHAO",
+   100.0,
+   36.0,
+   64.0
+  ]
+ ],
+ "mr": "MAT-MR-2026-00005",
+ "po": "DH-26-1210-01",
+ "pr": "MAT-PRE-2026-00015",
+ "pi": "ACC-PINV-2026-00011",
+ "pi_xe": "ACC-PINV-2026-00012",
+ "linh_THAN-01": "MAT-STE-2026-00056",
+ "so_linh": {
+  "THAN-01": {
+   "NVL-THEP-06": 1911.1,
+   "NVL-DAYHAN": 3.0
+  },
+  "CANH-01": {
+   "NVL-THEP-06": 346.2,
+   "NVL-KHOA": 600.0,
+   "NVL-BANLE": 1200.0,
+   "NVL-TAIKHOA": 600.0,
+   "NVL-DINHRUT": 3600.0,
+   "NVL-NHAN": 600.0
+  }
+ },
+ "linh_CANH-01": "MAT-STE-2026-00057",
+ "nhap_THAN-01": "MAT-STE-2026-00058",
+ "nhap_CANH-01": "MAT-STE-2026-00059",
+ "linh_LOCKER-6N": "MAT-STE-2026-00060",
+ "nhap_LOCKER-6N": "MAT-STE-2026-00061",
+ "gia_nhap_tu": 1487544.5045,
+ "hd_ban": "ACC-SINV-2026-00008",
+ "thu_70": "ACC-PAY-2026-00008",
+ "lai_thuc": 21791003.99000001,
+ "chenh": 53.49000000953674,
+ "dn1": "MAT-DN-2026-00014",
+ "dn2": "MAT-DN-2026-00015",
+ "gia_von_phieu_giao": 148754393.76999998
+}

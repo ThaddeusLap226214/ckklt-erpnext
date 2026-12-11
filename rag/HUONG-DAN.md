@@ -40,7 +40,8 @@ TRUY VẤN (mỗi câu hỏi)
 Ba quyết định thiết kế (căn cứ: `docs/2-kien-truc-tong-the/KienTruc_TongThe.md` mục 5.1–5.2):
 
 1. **Không dùng CSDL vector riêng.** Kho tài liệu của xưởng nhỏ (cỡ vài trăm đoạn); vector lưu như dữ liệu thường và tính độ tương đồng cosine bằng Python.
-   Lý do: MariaDB bản đang phổ biến trên dịch vụ lưu trữ Frappe chưa có kiểu vector, và ràng buộc chi phí của doanh nghiệp. Giai đoạn phát triển lưu kho đoạn ra file JSON; khi tích hợp, chuyển vào DocType của ERPNext.
+   Lý do: MariaDB bản đang phổ biến trên dịch vụ lưu trữ Frappe chưa có kiểu vector, và ràng buộc chi phí của doanh nghiệp. Giai đoạn phát triển lưu kho đoạn ra file JSON (chỉ để chấm điểm ngoài hệ thống); khi tích hợp, DocType của ERPNext là nguồn chuẩn duy nhất (mục 9).
+   Kiểm 10/12/2026: MariaDB 11.8.10 của site dev **có** kiểu `VECTOR`; câu về MariaDB trên Frappe Cloud chưa kiểm được.
 2. **Lọc phân quyền trước khi truy hồi**, không lọc sau khi LLM đã đọc đoạn văn.
 3. **Thư viện tối thiểu** (Python chuẩn, `numpy`, thư viện đọc PDF/DOCX, SDK của nhà cung cấp AI). Không dùng LangChain/LlamaIndex: mã cuối cùng chạy trong môi trường Python của ERPNext, phụ thuộc nặng dễ xung đột phiên bản.
 
@@ -92,8 +93,9 @@ File `rag/danh_muc_tai_lieu.csv`, mỗi tài liệu một dòng:
 | `so_hieu`, `ngay_ban_hanh` | Số hiệu văn bản; ngày ban hành hoặc phiên bản |
 | `nguon` | URL hoặc nơi phát hành; "nội bộ" với SOP |
 | `ngon_ngu` | vi / en |
-| `vai_tro_duoc_xem` | Danh sách vai trò, ví dụ `Tat ca` cho tài liệu an toàn; `Ky thuat;Quan doc;Tho Chan` cho bản vẽ, chương trình CNC |
-| `trong_repo` | co / khong (tài liệu không được phân phối công khai) |
+| `vai_tro_duoc_xem` | Tên **vai trò thật trên site ERPNext** cách nhau bởi `;` (vd. `Manufacturing Manager;CKKLT Tổ trưởng` cho bản vẽ, SOP đột / chấn); `Tat ca` = mọi người dùng nội bộ đã đăng nhập |
+| `trong_repo` | co / khong (tài liệu không được phân phối công khai; file `khong` đặt ở thư mục ngoài repo, đường dẫn `RAG_TAI_LIEU_NGOAI_REPO`, mặc định `_luu-tru/tai-lieu-rag-ngoai-repo` cạnh thư mục repo) |
+| `ghi_chu` | (thêm 10/12) vd. "tương đương", giới hạn của tài liệu |
 
 ## 5. Chuỗi công việc
 
@@ -118,7 +120,8 @@ các bước mã nguồn dùng trước 3 văn bản QCVN đang có trong `TaiLi
 ## 6. Giao diện hàm (điểm nối giữa mã RAG và ERPNext)
 
 ```python
-def tra_loi(cau_hoi: str, vai_tro: list[str], k: int = 5) -> dict:
+def tra_loi(cau_hoi: str, vai_tro: list[str], k: int | None = None, kho_doan=None, khoa=None) -> dict:
+    # k mặc định theo rag_core/cau_hinh.py; kho_doan, khoa do ERPNext truyền vào (đoạn đọc từ DocType, khóa từ site_config.json)
     # trả về:
     # {
     #   "tra_loi": str,
@@ -130,6 +133,24 @@ def tra_loi(cau_hoi: str, vai_tro: list[str], k: int = 5) -> dict:
 Mỗi đoạn trong kho có tối thiểu các khóa: `id`, `tai_lieu`, `trang`, `van_ban`, `vector`, `vai_tro_duoc_xem`, `khau`.
 Giữ nguyên giao diện này thì bước 11 chỉ cần gọi lại hàm, không viết lại logic.
 
+## 9. Đường nạp thật trong ERPNext (từ 10/12/2026)
+
+`Tai Lieu Xuong` là nguồn chuẩn duy nhất; `kho_doan.json` và `rag_core.nap` (không `--chi-doc`) chỉ còn để chấm điểm ngoài hệ thống (`danh_gia.cham`).
+
+```
+lưu / sửa Tai Lieu Xuong (đổi tệp, trang_nap, doan_nap, vai trò, khâu, tiêu đề)
+  → ckklt.rag_nap.yeu_cau_nap  → frappe.enqueue (hàng đợi long)  → chay_nap
+  → rag_core.nap.doan_tu_tep (trích chữ, chọn trang, chia đoạn)
+  → vector lấy từ bộ đệm `Doan Tai Lieu.khoa_cache` (đoạn không đổi: không gọi Gemini), thiếu thì gọi Gemini
+  → ghi / xóa Doan Tai Lieu → xóa cache kho trong Redis (ckklt.rag_api.xoa_cache_kho)
+```
+
+- Trạng thái (Chưa nạp / Đang nạp / Xong / Lỗi), số đoạn, thông báo hiện trên form `Tai Lieu Xuong`; nút **Nạp lại** gọi `ckklt.rag_nap.nap_lai`.
+- Lỗi (kể cả hết hạn mức Gemini): đoạn cũ giữ nguyên; bấm **Nạp lại** khi hết lỗi.
+- Đưa danh mục lên ERPNext: `python -X utf8 nap_vao_erpnext.py --cho` (tạo / cập nhật `Tai Lieu Xuong` từ `danh_muc_tai_lieu.csv`, yêu cầu nạp bản ghi chưa nạp; chạy lại an toàn).
+- Cột `trang_nap` (PDF) và `doan_nap` (DOCX, số thứ tự đoạn) trong danh mục chọn phần cần nhúng để giảm số lần gọi embedding.
+- Hỏi đáp: `rag_api` giữ ma trận vector trong cache Redis của Frappe, chỉ dựng lại khi `Doan Tai Lieu` / `Tai Lieu Xuong` đổi.
+
 ## 7. Cấu trúc thư mục `rag/`
 
 ```
@@ -139,7 +160,9 @@ rag/
 ├── danh_muc_tai_lieu.csv   siêu dữ liệu tài liệu (mục 4.4)
 ├── requirements.txt
 ├── .env.example            mẫu biến môi trường (khóa API để trống)
-├── rag_core/               trich.py · chia_doan.py · nap.py · truy_hoi.py · hoi.py
+├── rag_core/               trich.py · chia_doan.py · nap.py · truy_hoi.py · hoi.py · gemini.py · cau_hinh.py
+├── nap_vao_erpnext.py      đưa danh mục lên Tai Lieu Xuong (ERPNext tự nạp đoạn trong job nền)
+├── nghiem_thu_erpnext.py   nghiệm thu REST
 ├── danh_gia/               bo_cau_hoi.csv · cham.py · KET-QUA.md
 └── du_lieu/                kho_doan.json (sinh ra khi nạp — không commit)
 ```

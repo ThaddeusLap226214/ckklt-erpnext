@@ -1,18 +1,30 @@
 {
  "actions": [],
- "autoname": "hash",
+ "autoname": "field:ma_doan",
  "creation": "2026-12-04 13:30:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "ma_doan",
   "tai_lieu",
   "trang",
   "khau",
   "vai_tro_duoc_xem",
   "van_ban",
-  "vector_json"
+  "vector_json",
+  "dau_van_tay",
+  "khoa_cache"
  ],
  "fields": [
+  {
+   "fieldname": "ma_doan",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Mã đoạn",
+   "reqd": 1,
+   "unique": 1,
+   "description": "Mã ổn định do mã nạp sinh (tên file + trang + số thứ tự): nạp lại thì cập nhật đúng đoạn, không nhân đôi"
+  },
   {
    "fieldname": "tai_lieu",
    "fieldtype": "Link",
@@ -47,11 +59,26 @@
    "fieldname": "vector_json",
    "fieldtype": "Long Text",
    "label": "Vector Embedding (JSON)"
+  },
+  {
+   "fieldname": "dau_van_tay",
+   "fieldtype": "Data",
+   "label": "Dấu vân tay nội dung",
+   "read_only": 1,
+   "description": "Băm nội dung đoạn; nạp lại thấy không đổi thì bỏ qua"
+  },
+  {
+   "fieldname": "khoa_cache",
+   "fieldtype": "Data",
+   "label": "Khóa bộ đệm vector",
+   "read_only": 1,
+   "search_index": 1,
+   "description": "Băm (model, số chiều, văn bản đem embedding): đoạn có cùng khóa thì dùng lại vector, không gọi lại Gemini"
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-04 13:30:00.000000",
+ "modified": "2026-12-10 17:00:00.000000",
  "modified_by": "Administrator",
  "module": "CKKLT",
  "name": "Doan Tai Lieu",
@@ -63,10 +90,6 @@
    "read": 1,
    "role": "System Manager",
    "write": 1
-  },
-  {
-   "read": 1,
-   "role": "All"
   }
  ],
  "sort_field": "modified",

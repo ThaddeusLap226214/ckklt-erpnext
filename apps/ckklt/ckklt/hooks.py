@@ -263,6 +263,8 @@ app_license = "mit"
 # ignore_translatable_strings_from = []
 
 
+from ckklt.quyen_fixtures import TEN_CUSTOM_DOCPERM
+
 # Fixtures: cấu hình làm trên giao diện -> `bench --site ckklt.localhost export-fixtures --app ckklt`
 # Doctype có trường `module` lọc theo module "CKKLT"; doctype không có thì lọc theo tiền tố tên "CKKLT"
 # (đặt tên Workflow, Workflow State, Workflow Action Master, Role bắt đầu bằng "CKKLT").
@@ -274,8 +276,9 @@ fixtures = [
 	{"dt": "Workflow Action Master", "filters": [["name", "like", "CKKLT%"]]},
 	{"dt": "Notification", "filters": [["module", "=", "CKKLT"]]},
 	{"dt": "Role", "filters": [["name", "like", "CKKLT%"]]},
-	{"dt": "Custom DocPerm"},  # không có trường module; site chỉ chứa phân quyền do nhóm tự thêm
+	{"dt": "Custom DocPerm", "filters": [["name", "in", TEN_CUSTOM_DOCPERM]]},  # chỉ quyền nhóm tự thêm (danh sách ở quyen_fixtures.py), bỏ quyền hrms tự sinh
 	{"dt": "Report", "filters": [["module", "=", "CKKLT"], ["is_standard", "=", "No"]]},  # báo cáo chuẩn nằm thẳng trong app (ckklt/ckklt/report)
+	{"dt": "Server Script", "filters": [["name", "like", "CKKLT%"]]},  # K6: trần tăng ca, tăng ca vào đơn, ngày có mặt (cần server_script_enabled)
 ]
 
 
@@ -284,13 +287,16 @@ doctype_js = {"Quotation": "public/js/quotation.js"}
 
 doc_events = {
 	"Quotation": {"validate": "ckklt.bao_gia.tinh_lai_du_kien"},
+	"Sales Order": {"on_submit": "ckklt.du_an.tu_tao_project"},
 	"Item": {"validate": "ckklt.gia_thanh.cap_nhat_tu_item"},
+	"Overtime Slip": {"validate": "ckklt.tang_ca.dat_gio_chuan"},
 	"BOM": {
 		"on_submit": "ckklt.gia_thanh.cap_nhat_tu_bom",
 		"on_update_after_submit": "ckklt.gia_thanh.cap_nhat_tu_bom",
 	},
-	"Stock Entry": {"validate": "ckklt.kho.bo_du_an_dong_ban_thanh_pham"},
-	"Work Order": {"validate": "ckklt.san_xuat.gan_du_an_cho_lenh"},
 }
+
+# Job Card chia lô theo ngày xếp lịch theo giờ của lô (K2 C3.2)
+extend_doctype_class = {"Work Order": ["ckklt.san_xuat.LenhSanXuatMixin"]}
 
 scheduler_events = {"daily": ["ckklt.gia_thanh.cap_nhat_tat_ca"]}

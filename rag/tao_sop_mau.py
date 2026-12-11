@@ -204,68 +204,75 @@ DANH_SACH_SOP = [
         "tieu_de": "QUY TRÌNH THAO TÁC CHUẨN: LẮP RÁP VÀ ĐÓNG GÓI LOCKER-6N",
         "khau": "LapRap",
         "vai_tro": "Tat ca",
+        "phien_ban": "v1.1",
+        "ngay_soan": "10/12/2026 (v1.0 ngày 04/12/2026; v1.1 thêm mục kiểm phụ kiện)",
         "muc_dich": "Lắp hoàn chỉnh cánh cửa, khóa, phụ kiện cho tủ LOCKER-6N và đóng gói giao hàng.",
         "pham_vi": "Áp dụng tại tổ Lắp ráp – Đóng gói, xưởng CKKLT.",
-        "nguoi_thuc_hien": "Công nhân lắp ráp.",
-        "thiet_bi": "Súng bắn đinh rút (rivet), tua vít, ổ khóa locker (6 bộ/tủ), tay nắm, màng PE, bìa carton góc.",
+        "nguoi_thuc_hien": "Công nhân lắp ráp; tổ trưởng và thủ kho nhận báo khi phụ kiện lỗi.",
+        "thiet_bi": "Súng bắn đinh rút (rivet), tua vít, ổ khóa locker (6 bộ/tủ), tay nắm, màng PE, bìa carton góc, khu \"chờ trả\" cho phụ kiện lỗi.",
         "cac_buoc": [
             "1. Kiểm tra đủ 1 thân tủ (THAN-01) và 6 cánh cửa (CANH-01) không trầy xước sơn.",
-            "2. Lắp chốt bản lề cho 6 cánh cửa vào khung tủ.",
-            "3. Lắp ổ khóa và chìa khóa tương ứng cho từng ngăn (mỗi ngăn 2 chìa).",
-            "4. Kiểm tra đóng mở nhẹ nhàng cả 6 cánh, khóa ăn khớp.",
-            "5. Bọc góc carton, quấn màng PE và dán tem mã hàng LOCKER-6N.",
+            "2. Kiểm phụ kiện trước khi lắp: với mỗi ổ khóa, cắm chìa vào xoay thử một vòng; lõi khóa phải xoay trơn, không kẹt, lưỡi cam thò thụt đúng.",
+            "3. Khóa kẹt lõi: không lắp lên tủ và không lắp tiếp bằng cách cố xoay. Để khóa lỗi riêng ở khu \"chờ trả\", không để lẫn với khóa tốt. Báo tổ trưởng và thủ kho ngay; thợ lấy tạm khóa tốt từ tồn trong tháng để lắp tiếp.",
+            "4. Thủ kho thử lại các khóa cùng thùng, cùng lô nhập (sự việc 23/11/2026: thử 40 khóa cùng thùng, lô PN-26/1110-02, 5 khóa kẹt). Quản đốc kết luận không đạt thì lập biên bản kiểm nghiệm (KHO6); kế toán báo nhà cung cấp phụ kiện kèm ảnh để đổi.",
+            "5. Nhà cung cấp giao khóa đổi, thủ kho nhận lại khóa lỗi từ khu chờ trả và ghi \"đổi hàng\" (tồn không đổi).",
+            "6. Lắp chốt bản lề cho 6 cánh cửa vào khung tủ.",
+            "7. Lắp ổ khóa và chìa khóa tương ứng cho từng ngăn (mỗi ngăn 2 chìa).",
+            "8. Kiểm tra đóng mở nhẹ nhàng cả 6 cánh, khóa ăn khớp.",
+            "9. Bọc góc carton, quấn màng PE và dán tem mã hàng LOCKER-6N.",
         ],
-        "thong_so": "1 tủ LOCKER-6N gồm: 1 thân + 6 cánh + 6 ổ khóa + 12 chìa khóa.",
+        "thong_so": "1 tủ LOCKER-6N gồm: 1 thân + 6 cánh + 6 ổ khóa + 12 chìa khóa. Khóa kiểm 100% bằng cách xoay thử bằng chìa trước khi lắp.",
         "an_toan": "Đeo găng tay vải sạch để tránh làm xước hoặc bẩn bề mặt sơn thành phẩm.",
-        "kiem_tra": "6 cánh đóng mở êm, khe hở đều, đủ 12 chìa khóa, bao bì nguyên vẹn.",
-        "su_co": "Cánh cửa bị kẹt khóa: chỉnh lại lẫy khóa hoặc bản lề.",
-        "tham_chieu": "Tài liệu nội bộ do nhóm soạn (v1.0, 04/12/2026). Tham chiếu: BOM LOCKER-6N.",
+        "kiem_tra": "6 cánh đóng mở êm, khe hở đều, đủ 12 chìa khóa, bao bì nguyên vẹn; không còn khóa lỗi lẫn trong khu lắp.",
+        "su_co": "Cánh cửa bị kẹt khóa: kiểm lẫy khóa và bản lề; nếu chính lõi khóa kẹt thì làm theo bước 3 (để khu chờ trả, báo tổ trưởng và thủ kho). Khóa kẹt phát hiện sau khi bán thì xử lý như bảo hành (BH10): lĩnh khóa thay, ghi xuất \"bảo hành\".",
+        "tham_chieu": "Tài liệu nội bộ do nhóm soạn (v1.1, 10/12/2026). Tham chiếu: BOM LOCKER-6N; KichBan_Thang11.md ngày ⑩ (23/11/2026: 5 khóa kẹt lõi, KHO6; 26/11/2026: bảo hành, BH10).",
     },
 ]
 
 
-def tao_tat_ca_sop() -> None:
+def _viet(doc, nhom, noi_dung):
+    doc.add_heading(nhom, level=2)
+    if isinstance(noi_dung, str):
+        noi_dung = [noi_dung]
+    for doan in noi_dung:
+        doc.add_paragraph(doan)
+
+
+def ghi_mot_sop(sop: dict) -> Path:
+    doc = Document()
+    doc.add_heading(sop["tieu_de"], level=1)
+    phien_ban = sop.get("phien_ban", "v1.0")
+    ngay = sop.get("ngay_soan", "04/12/2026")
+    doc.add_paragraph(f"Tài liệu nội bộ do nhóm soạn | Phiên bản: {phien_ban} | Ngày soạn: {ngay}")
+    _viet(doc, "1. Mục đích", sop["muc_dich"])
+    _viet(doc, "2. Phạm vi áp dụng", sop["pham_vi"])
+    _viet(doc, "3. Người thực hiện", sop["nguoi_thuc_hien"])
+    _viet(doc, "4. Thiết bị, vật tư", sop["thiet_bi"])
+    _viet(doc, "5. Các bước thao tác", sop["cac_buoc"])
+    _viet(doc, "6. Thông số vận hành", sop["thong_so"])
+    _viet(doc, "7. An toàn và trang bị bảo hộ", sop["an_toan"])
+    _viet(doc, "8. Kiểm tra chất lượng đầu ra", sop["kiem_tra"])
+    _viet(doc, "9. Xử lý sự cố thường gặp", sop["su_co"])
+    _viet(doc, "10. Tài liệu tham chiếu", sop["tham_chieu"])
+    duong_dan = THU_MUC_SOP / sop["ten_file"]
+    doc.save(str(duong_dan))
+    return duong_dan
+
+
+def tao_tat_ca_sop(chi: list[str] | None = None) -> None:
+    """chi=None: tạo lại cả 10 SOP gốc (ghi đè); chi=[tên file,...]: chỉ tạo các file đó (kể cả SOP theo kịch bản)."""
+    from sop_kich_ban import SOP_KICH_BAN
+
     THU_MUC_SOP.mkdir(parents=True, exist_ok=True)
-    for sop in DANH_SACH_SOP:
-        doc = Document()
-        doc.add_heading(sop["tieu_de"], level=1)
-        doc.add_paragraph("Tài liệu nội bộ do nhóm soạn | Phiên bản: v1.0 | Ngày soạn: 04/12/2026")
-
-        doc.add_heading("1. Mục đích", level=2)
-        doc.add_paragraph(sop["muc_dich"])
-
-        doc.add_heading("2. Phạm vi áp dụng", level=2)
-        doc.add_paragraph(sop["pham_vi"])
-
-        doc.add_heading("3. Người thực hiện", level=2)
-        doc.add_paragraph(sop["nguoi_thuc_hien"])
-
-        doc.add_heading("4. Thiết bị, vật tư", level=2)
-        doc.add_paragraph(sop["thiet_bi"])
-
-        doc.add_heading("5. Các bước thao tác", level=2)
-        for buoc in sop["cac_buoc"]:
-            doc.add_paragraph(buoc)
-
-        doc.add_heading("6. Thông số vận hành", level=2)
-        doc.add_paragraph(sop["thong_so"])
-
-        doc.add_heading("7. An toàn và trang bị bảo hộ", level=2)
-        doc.add_paragraph(sop["an_toan"])
-
-        doc.add_heading("8. Kiểm tra chất lượng đầu ra", level=2)
-        doc.add_paragraph(sop["kiem_tra"])
-
-        doc.add_heading("9. Xử lý sự cố thường gặp", level=2)
-        doc.add_paragraph(sop["su_co"])
-
-        doc.add_heading("10. Tài liệu tham chiếu", level=2)
-        doc.add_paragraph(sop["tham_chieu"])
-
-        duong_dan = THU_MUC_SOP / sop["ten_file"]
-        doc.save(str(duong_dan))
-        print(f"Đã tạo: {duong_dan.name}")
+    tat_ca = DANH_SACH_SOP + SOP_KICH_BAN
+    chon = tat_ca if chi is None else [s for s in tat_ca if s["ten_file"] in chi]
+    if chi is None:
+        chon = DANH_SACH_SOP
+    for sop in chon:
+        print(f"Đã tạo: {ghi_mot_sop(sop).name}")
 
 
 if __name__ == "__main__":
-    tao_tat_ca_sop()
+    import sys
+
+    tao_tat_ca_sop(sys.argv[1:] or None)

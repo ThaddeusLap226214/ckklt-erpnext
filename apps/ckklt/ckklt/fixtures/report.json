@@ -8,16 +8,158 @@
   "docstatus": 0,
   "doctype": "Report",
   "doctype_to_sync": [],
-  "filters": [],
+  "filters": [
+   {
+    "default": null,
+    "fieldname": "den_ngay",
+    "fieldtype": "Date",
+    "label": "Tính đến ngày",
+    "mandatory": 1,
+    "options": null,
+    "wildcard_filter": 0
+   }
+  ],
   "is_standard": "No",
   "javascript": null,
   "json": null,
   "letter_head": "Company Letterhead - Grey",
-  "modified": "2026-12-04 11:17:46.682828",
+  "modified": "2026-12-10 09:09:59.051501",
+  "module": "CKKLT",
+  "name": "CKKLT Tăng ca lũy kế",
+  "prepared_report": 0,
+  "query": "SELECT\n  e.name AS `Mã NV:Link/Employee:100`,\n  e.employee_name AS `Họ tên:Data:200`,\n  IFNULL(t.gio, 0) AS `Giờ tháng:Float:90`,\n  40 - IFNULL(t.gio, 0) AS `Còn trong tháng (trần 40):Float:150`,\n  IFNULL(e.ckklt_tang_ca_dau_nam, 0) AS `Cộng dồn đầu kỳ:Float:120`,\n  IFNULL(e.ckklt_tang_ca_dau_nam, 0) + IFNULL(n.gio, 0) AS `Giờ năm:Float:90`,\n  200 - IFNULL(e.ckklt_tang_ca_dau_nam, 0) - IFNULL(n.gio, 0) AS `Còn trong năm (trần 200):Float:150`,\n  CASE\n    WHEN IFNULL(t.gio, 0) > 40 OR IFNULL(e.ckklt_tang_ca_dau_nam, 0) + IFNULL(n.gio, 0) > 200 THEN 'Vượt trần'\n    WHEN IFNULL(t.gio, 0) >= 32 OR IFNULL(e.ckklt_tang_ca_dau_nam, 0) + IFNULL(n.gio, 0) >= 160 THEN 'Từ 80%% trần (cảnh báo vàng)'\n    ELSE ''\n  END AS `Cảnh báo:Data:200`\nFROM `tabEmployee` e\nLEFT JOIN (SELECT employee, SUM(actual_overtime_duration) AS gio FROM `tabAttendance`\n           WHERE docstatus = 1 AND attendance_date BETWEEN DATE_SUB(%(den_ngay)s, INTERVAL DAYOFMONTH(%(den_ngay)s) - 1 DAY) AND LAST_DAY(%(den_ngay)s)\n           GROUP BY employee) t ON t.employee = e.name\nLEFT JOIN (SELECT employee, SUM(actual_overtime_duration) AS gio FROM `tabAttendance`\n           WHERE docstatus = 1 AND attendance_date BETWEEN MAKEDATE(YEAR(%(den_ngay)s), 1) AND LAST_DAY(%(den_ngay)s)\n           GROUP BY employee) n ON n.employee = e.name\nWHERE e.status = 'Active'\nORDER BY e.name",
+  "ref_doctype": "Attendance",
+  "reference_report": null,
+  "report_name": "CKKLT Tăng ca lũy kế",
+  "report_script": null,
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "HR User"
+   },
+   {
+    "role": "HR Manager"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "System Manager"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [
+   {
+    "default": null,
+    "fieldname": "tu_ngay",
+    "fieldtype": "Date",
+    "label": "Từ ngày",
+    "mandatory": 1,
+    "options": null,
+    "wildcard_filter": 0
+   },
+   {
+    "default": null,
+    "fieldname": "den_ngay",
+    "fieldtype": "Date",
+    "label": "Đến ngày",
+    "mandatory": 1,
+    "options": null,
+    "wildcard_filter": 0
+   },
+   {
+    "default": "Chỉ phiếu lương chưa xuất",
+    "fieldname": "da_xuat",
+    "fieldtype": "Select",
+    "label": "Phiếu lương đã xuất",
+    "mandatory": 1,
+    "options": "Chỉ phiếu lương chưa xuất\nGồm cả phiếu lương đã xuất",
+    "wildcard_filter": 0
+   }
+  ],
+  "is_standard": "No",
+  "javascript": null,
+  "json": null,
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-10 16:30:24.909539",
+  "module": "CKKLT",
+  "name": "CKKLT Xuất Excel cho MISA - Bảng lương",
+  "prepared_report": 0,
+  "query": "SELECT\n  ss.end_date AS `Ngày hạch toán:Date:110`,\n  ss.name AS `Số phiếu lương:Link/Salary Slip:150`,\n  ss.employee AS `Mã NV:Link/Employee:100`,\n  ss.employee_name AS `Họ tên:Data:200`,\n  IFNULL(ss.department, '') AS `Bộ phận:Data:150`,\n  ss.gross_pay AS `Lương gộp:Currency:130`,\n  ss.total_deduction AS `Khấu trừ:Currency:120`,\n  ss.net_pay AS `Thực lĩnh:Currency:130`,\n  CONCAT('Lương tháng ', MONTH(ss.end_date), '/', YEAR(ss.end_date), ' - ', ss.employee_name) AS `Diễn giải:Data:300`\nFROM `tabSalary Slip` ss\nWHERE ss.docstatus = 1\n  AND ss.start_date >= %(tu_ngay)s AND ss.end_date <= %(den_ngay)s\n  AND (%(da_xuat)s = 'Gồm cả phiếu lương đã xuất' OR ss.ckklt_da_xuat_misa IS NULL)\nORDER BY ss.end_date, ss.employee",
+  "ref_doctype": "Salary Slip",
+  "reference_report": null,
+  "report_name": "CKKLT Xuất Excel cho MISA - Bảng lương",
+  "report_script": null,
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "System Manager"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [
+   {
+    "default": null,
+    "fieldname": "tu_ngay",
+    "fieldtype": "Date",
+    "label": "Từ ngày",
+    "mandatory": 1,
+    "options": null,
+    "wildcard_filter": 0
+   },
+   {
+    "default": null,
+    "fieldname": "den_ngay",
+    "fieldtype": "Date",
+    "label": "Đến ngày",
+    "mandatory": 1,
+    "options": null,
+    "wildcard_filter": 0
+   },
+   {
+    "default": "Chỉ hóa đơn chưa có số MISA",
+    "fieldname": "da_ph",
+    "fieldtype": "Select",
+    "label": "Hóa đơn đã phát hành",
+    "mandatory": 1,
+    "options": "Chỉ hóa đơn chưa có số MISA\nGồm cả hóa đơn đã có số MISA",
+    "wildcard_filter": 0
+   }
+  ],
+  "is_standard": "No",
+  "javascript": null,
+  "json": null,
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-10 16:30:24.839960",
   "module": "CKKLT",
   "name": "CKKLT Xuất Excel cho MISA - Hóa đơn bán",
   "prepared_report": 0,
-  "query": "SELECT\n  si.posting_date AS `Ngày:Date:95`,\n  si.name AS `Hóa đơn bán (nội bộ):Link/Sales Invoice:150`,\n  IFNULL(si.ckklt_so_hoa_don_misa, '') AS `Số hóa đơn MISA:Data:120`,\n  si.ckklt_ngay_hoa_don_misa AS `Ngày hóa đơn MISA:Date:110`,\n  sii.delivery_note AS `Phiếu giao:Link/Delivery Note:150`,\n  dn.posting_date AS `Ngày giao:Date:95`,\n  si.customer_name AS `Khách hàng:Data:220`,\n  IFNULL(si.tax_id, '') AS `Mã số thuế:Data:110`,\n  sii.item_code AS `Mã hàng:Link/Item:120`,\n  sii.item_name AS `Tên hàng:Data:220`,\n  sii.qty AS `SL:Float:70`,\n  sii.uom AS `ĐVT:Data:60`,\n  sii.rate AS `Đơn giá:Currency:120`,\n  sii.net_amount AS `Thành tiền:Currency:130`,\n  ROUND(si.total_taxes_and_charges * sii.net_amount / NULLIF(si.net_total, 0)) AS `Thuế GTGT:Currency:120`\nFROM `tabSales Invoice` si\nJOIN `tabSales Invoice Item` sii ON sii.parent = si.name\nLEFT JOIN `tabDelivery Note` dn ON dn.name = sii.delivery_note\nWHERE si.docstatus = 1\nORDER BY si.posting_date DESC, si.name, sii.idx",
+  "query": "SELECT\n  si.posting_date AS `Ngày hạch toán:Date:95`,\n  si.name AS `Hóa đơn bán (nội bộ):Link/Sales Invoice:150`,\n  IFNULL(si.ckklt_so_hoa_don_misa, '') AS `Số hóa đơn MISA:Data:120`,\n  si.ckklt_ngay_hoa_don_misa AS `Ngày hóa đơn MISA:Date:110`,\n  IF(si.update_stock = 1, 'Có', 'Không') AS `Kiêm phiếu xuất kho:Data:90`,\n  sii.delivery_note AS `Phiếu giao:Link/Delivery Note:150`,\n  dn.posting_date AS `Ngày giao:Date:95`,\n  IFNULL(c.ckklt_ma_misa, '') AS `Mã khách hàng:Data:130`,\n  si.customer_name AS `Tên khách hàng:Data:220`,\n  IFNULL(si.tax_id, '') AS `Mã số thuế:Data:110`,\n  IFNULL(i.ckklt_ma_misa, '') AS `Mã hàng:Data:120`,\n  sii.item_code AS `Mã hàng ERPNext:Link/Item:120`,\n  sii.item_name AS `Tên hàng:Data:220`,\n  sii.qty AS `SL:Float:70`,\n  sii.uom AS `ĐVT:Data:60`,\n  sii.rate AS `Đơn giá:Currency:120`,\n  sii.net_amount AS `Thành tiền:Currency:130`,\n  IFNULL((SELECT SUM(t.rate) FROM `tabSales Taxes and Charges` t WHERE t.parent = si.name AND t.charge_type = 'On Net Total'), 0) AS `%% thuế GTGT:Float:90`,\n  ROUND(si.total_taxes_and_charges * sii.net_amount / NULLIF(si.net_total, 0)) AS `Tiền thuế GTGT:Currency:120`\nFROM `tabSales Invoice` si\nJOIN `tabSales Invoice Item` sii ON sii.parent = si.name\nJOIN `tabItem` i ON i.name = sii.item_code\nJOIN `tabCustomer` c ON c.name = si.customer\nLEFT JOIN `tabDelivery Note` dn ON dn.name = sii.delivery_note\nWHERE si.docstatus = 1\n  AND si.posting_date BETWEEN %(tu_ngay)s AND %(den_ngay)s\n  AND (%(da_ph)s = 'Gồm cả hóa đơn đã có số MISA' OR IFNULL(si.ckklt_so_hoa_don_misa, '') = '')\nORDER BY si.posting_date, si.name, sii.idx",
   "ref_doctype": "Sales Invoice",
   "reference_report": null,
   "report_name": "CKKLT Xuất Excel cho MISA - Hóa đơn bán",
@@ -52,16 +194,104 @@
   "filters": [],
   "is_standard": "No",
   "javascript": null,
+  "json": "{\"filters\": [[\"Job Card\", \"expected_start_date\", \"Timespan\", \"today\"], [\"Job Card\", \"docstatus\", \"<\", 2]], \"fields\": [[\"workstation\", \"Job Card\"], [\"operation\", \"Job Card\"], [\"work_order\", \"Job Card\"], [\"production_item\", \"Job Card\"], [\"for_quantity\", \"Job Card\"], [\"total_completed_qty\", \"Job Card\"], [\"status\", \"Job Card\"], [\"name\", \"Job Card\"]], \"order_by\": \"`tabJob Card`.`workstation` asc, `tabJob Card`.`expected_start_date` asc\", \"add_totals_row\": 0, \"page_length\": 100, \"column_widths\": {}, \"group_by\": null}",
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-09 15:57:40.261688",
+  "module": "CKKLT",
+  "name": "CKKLT Việc ngày theo trạm",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "Job Card",
+  "reference_report": null,
+  "report_name": "CKKLT Việc ngày theo trạm",
+  "report_script": null,
+  "report_type": "Report Builder",
+  "roles": [
+   {
+    "role": "Manufacturing User"
+   },
+   {
+    "role": "Manufacturing Manager"
+   },
+   {
+    "role": "Stock User"
+   },
+   {
+    "role": "System Manager"
+   },
+   {
+    "role": "CKKLT Tổ trưởng"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"filters\": [[\"Job Card\", \"status\", \"in\", [\"Open\", \"Work In Progress\", \"On Hold\"]], [\"Job Card\", \"docstatus\", \"=\", 0], [\"Job Card\", \"remarks\", \"is\", \"set\"]], \"fields\": [[\"workstation\", \"Job Card\"], [\"operation\", \"Job Card\"], [\"work_order\", \"Job Card\"], [\"production_item\", \"Job Card\"], [\"for_quantity\", \"Job Card\"], [\"total_completed_qty\", \"Job Card\"], [\"remarks\", \"Job Card\"], [\"modified\", \"Job Card\"], [\"name\", \"Job Card\"]], \"order_by\": \"`tabJob Card`.`modified` desc\", \"add_totals_row\": 0, \"page_length\": 100, \"column_widths\": {}, \"group_by\": null}",
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-09 15:57:40.409122",
+  "module": "CKKLT",
+  "name": "CKKLT Giao ca - việc dở",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "Job Card",
+  "reference_report": null,
+  "report_name": "CKKLT Giao ca - việc dở",
+  "report_script": null,
+  "report_type": "Report Builder",
+  "roles": [
+   {
+    "role": "Manufacturing User"
+   },
+   {
+    "role": "Manufacturing Manager"
+   },
+   {
+    "role": "Stock User"
+   },
+   {
+    "role": "System Manager"
+   },
+   {
+    "role": "CKKLT Tổ trưởng"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
   "json": null,
   "letter_head": "Company Letterhead - Grey",
-  "modified": "2026-12-04 11:23:58.380196",
+  "modified": "2026-12-09 20:21:24.615916",
   "module": "CKKLT",
-  "name": "Lãi đơn",
+  "name": "CKKLT Giá và lãi theo kênh",
   "prepared_report": 0,
-  "query": "SELECT\n  t.don AS `Đơn bán:Link/Sales Order:150`,\n  t.du_an AS `Dự án:Link/Project:110`,\n  t.khach AS `Khách hàng:Data:210`,\n  t.doanh_thu AS `Doanh thu (chưa thuế):Currency:140`,\n  t.vat_tu AS `Vật tư:Currency:130`,\n  t.chuyen_doi AS `Chuyển đổi tại xưởng:Currency:140`,\n  t.cp_don AS `Chi phí đơn (xe, cước, tăng ca):Currency:150`,\n  t.cp_chung AS `Phụ phí ngoài SX và công suất:Currency:150`,\n  t.lai_du_kien AS `Lãi dự kiến (báo giá):Currency:140`,\n  t.doanh_thu - t.vat_tu - t.chuyen_doi - t.cp_don - t.cp_chung AS `Lãi thực:Currency:130`,\n  t.doanh_thu - t.vat_tu - t.chuyen_doi - t.cp_don - t.cp_chung - t.lai_du_kien AS `Chênh (thực - dự kiến):Currency:150`,\n  ROUND((t.doanh_thu - t.vat_tu - t.chuyen_doi - t.cp_don - t.cp_chung) * 100 / NULLIF(t.doanh_thu, 0), 2) AS `Lãi thực (phần trăm):Percent:110`,\n  t.lai_gop_erpnext AS `Lãi gộp ERPNext (Project):Currency:150`\nFROM (\n  SELECT\n    p.sales_order AS don,\n    p.name AS du_an,\n    p.customer AS khach,\n    p.total_billed_amount AS doanh_thu,\n    p.total_consumed_material_cost - (\n      SELECT IFNULL(SUM(lc.base_amount), 0) FROM `tabStock Entry` se\n      JOIN `tabLanded Cost Taxes and Charges` lc ON lc.parent = se.name\n      WHERE se.docstatus = 1 AND se.project = p.name AND se.purpose = 'Manufacture') AS vat_tu,\n    (SELECT IFNULL(SUM(lc.base_amount), 0) FROM `tabStock Entry` se\n      JOIN `tabLanded Cost Taxes and Charges` lc ON lc.parent = se.name\n      WHERE se.docstatus = 1 AND se.project = p.name AND se.purpose = 'Manufacture') AS chuyen_doi,\n    p.total_purchase_cost + p.total_costing_amount AS cp_don,\n    (SELECT IFNULL(SUM(sii.qty * (IFNULL(i.ckklt_phu_phi_ngoai_sx, 0) + IFNULL(i.ckklt_phu_phi_cong_suat, 0))), 0)\n      FROM `tabSales Invoice` si\n      JOIN `tabSales Invoice Item` sii ON sii.parent = si.name\n      JOIN `tabItem` i ON i.name = sii.item_code\n      WHERE si.docstatus = 1 AND si.project = p.name) AS cp_chung,\n    (SELECT q.ckklt_lai_du_kien FROM `tabQuotation` q\n      WHERE q.name = (SELECT soi.prevdoc_docname FROM `tabSales Order Item` soi\n                      WHERE soi.parent = p.sales_order AND soi.prevdoc_docname IS NOT NULL LIMIT 1)) AS lai_du_kien,\n    p.gross_margin AS lai_gop_erpnext\n  FROM `tabProject` p\n  WHERE p.sales_order IS NOT NULL AND p.sales_order != ''\n) t\nORDER BY t.don",
-  "ref_doctype": "Project",
+  "query": "SELECT\n  t.ma AS `Mẫu tủ:Link/Item:120`,\n  t.niem_yet AS `Niêm yết:Currency:120`,\n  t.gia_thanh AS `Giá thành đầy đủ:Currency:140`,\n  t.niem_yet AS `Giá lẻ dưới 5 tủ:Currency:130`,\n  ROUND(t.niem_yet * (1 - t.g_le / 100)) AS `Giá lẻ từ 5 tủ:Currency:130`,\n  ROUND(t.niem_yet * (1 - t.g_dl / 100)) AS `Giá đại lý:Currency:120`,\n  ROUND(t.niem_yet * (1 - t.g_da / 100)) AS `Giá dự án:Currency:120`,\n  t.niem_yet - t.gia_thanh AS `Lãi/tủ lẻ dưới 5 tủ:Currency:140`,\n  ROUND(t.niem_yet * (1 - t.g_le / 100)) - t.gia_thanh AS `Lãi/tủ lẻ từ 5 tủ:Currency:140`,\n  ROUND(t.niem_yet * (1 - t.g_dl / 100)) - t.gia_thanh AS `Lãi/tủ đại lý:Currency:130`,\n  ROUND(t.niem_yet * (1 - t.g_da / 100)) - t.gia_thanh AS `Lãi/tủ dự án:Currency:130`\nFROM (\n  SELECT i.name AS ma,\n    (SELECT ip.price_list_rate FROM `tabItem Price` ip WHERE ip.item_code = i.name AND ip.price_list = 'Niêm yết' AND ip.selling = 1\n       ORDER BY ip.valid_from DESC LIMIT 1) AS niem_yet,\n    i.ckklt_gia_thanh_day_du AS gia_thanh,\n    (SELECT pr.discount_percentage FROM `tabPricing Rule` pr WHERE pr.customer_group = 'Khách lẻ' AND pr.selling = 1 AND pr.disable = 0 LIMIT 1) AS g_le,\n    (SELECT pr.discount_percentage FROM `tabPricing Rule` pr WHERE pr.customer_group = 'Đại lý' AND pr.selling = 1 AND pr.disable = 0 LIMIT 1) AS g_dl,\n    (SELECT pr.discount_percentage FROM `tabPricing Rule` pr WHERE pr.customer_group = 'Dự án' AND pr.selling = 1 AND pr.disable = 0 LIMIT 1) AS g_da\n  FROM `tabItem` i\n  WHERE i.default_bom IS NOT NULL AND i.disabled = 0 AND i.item_group = 'Thành phẩm'\n) t\nORDER BY t.ma",
+  "ref_doctype": "Item",
   "reference_report": null,
-  "report_name": "Lãi đơn",
+  "report_name": "CKKLT Giá và lãi theo kênh",
   "report_script": null,
   "report_type": "Query Report",
   "roles": [
@@ -75,13 +305,885 @@
     "role": "Sales Manager"
    },
    {
-    "role": "Projects Manager"
+    "role": "CKKLT Kế toán giá thành"
+   },
+   {
+    "role": "System Manager"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": null,
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-09 20:33:25.792769",
+  "module": "CKKLT",
+  "name": "CKKLT Xe còn trống",
+  "prepared_report": 0,
+  "query": "SELECT DATE(dt.departure_time) AS `Ngày:Date:100`,\n dt.vehicle AS `Xe:Link/Vehicle:140`,\n COUNT(DISTINCT dt.name) AS `Số chuyến:Int:90`,\n IFNULL(SUM(ds.ckklt_so_luong), 0) AS `Số tủ:Int:80`,\n MAX(v.ckklt_chuyen_moi_ngay) AS `Chuyến tối đa/ngày:Float:140`,\n ROUND(MAX(v.ckklt_chuyen_moi_ngay) - COUNT(DISTINCT dt.name), 1) AS `Chuyến còn trống:Float:130`,\n CASE WHEN COUNT(DISTINCT dt.name) > MAX(v.ckklt_chuyen_moi_ngay) THEN 'Vượt'\n      WHEN COUNT(DISTINCT dt.name) = MAX(v.ckklt_chuyen_moi_ngay) THEN 'Kín' ELSE 'Còn trống' END AS `Tình trạng:Data:100`\nFROM `tabDelivery Trip` dt\nLEFT JOIN `tabDelivery Stop` ds ON ds.parent = dt.name\nLEFT JOIN `tabVehicle` v ON v.name = dt.vehicle\nWHERE dt.docstatus < 2\nGROUP BY DATE(dt.departure_time), dt.vehicle\nORDER BY 1, 2",
+  "ref_doctype": "Delivery Trip",
+  "reference_report": null,
+  "report_name": "CKKLT Xe còn trống",
+  "report_script": null,
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Stock User"
+   },
+   {
+    "role": "Sales User"
+   },
+   {
+    "role": "Delivery User"
+   },
+   {
+    "role": "Fleet Manager"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": null,
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-09 20:33:25.856758",
+  "module": "CKKLT",
+  "name": "CKKLT Chuyến xe theo đơn",
+  "prepared_report": 0,
+  "query": "SELECT COALESCE(dn.project, (SELECT pii.project FROM `tabPurchase Invoice Item` pii\n   WHERE pii.parent = dt.ckklt_hoa_don_xe AND pii.project IS NOT NULL LIMIT 1)) AS `Dự án:Link/Project:110`,\n dt.name AS `Chuyến:Link/Delivery Trip:130`,\n DATE(dt.departure_time) AS `Ngày:Date:100`,\n dt.vehicle AS `Xe:Link/Vehicle:130`,\n ds.delivery_note AS `Phiếu giao:Link/Delivery Note:150`,\n ds.ckklt_so_luong AS `Số tủ:Int:80`,\n dt.ckklt_phi_chuyen AS `Phí chuyến:Currency:110`,\n dt.ckklt_hoa_don_xe AS `Hóa đơn xe thuê:Link/Purchase Invoice:160`\nFROM `tabDelivery Trip` dt\nJOIN `tabDelivery Stop` ds ON ds.parent = dt.name\nLEFT JOIN `tabDelivery Note` dn ON dn.name = ds.delivery_note\nWHERE dt.docstatus < 2\nORDER BY 3, 2",
+  "ref_doctype": "Delivery Trip",
+  "reference_report": null,
+  "report_name": "CKKLT Chuyến xe theo đơn",
+  "report_script": null,
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Stock User"
+   },
+   {
+    "role": "Delivery User"
+   },
+   {
+    "role": "Fleet Manager"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": null,
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-09 21:06:45.326003",
+  "module": "CKKLT",
+  "name": "CKKLT Sửa chữa theo máy",
+  "prepared_report": 0,
+  "query": "SELECT\n  r.asset AS `Máy:Link/Asset:130`,\n  a.ckklt_tram AS `Trạm:Link/Workstation:170`,\n  r.name AS `Yêu cầu sửa:Link/Asset Repair:150`,\n  r.failure_date AS `Lúc hỏng:Datetime:150`,\n  r.completion_date AS `Lúc giao máy:Datetime:150`,\n  r.downtime AS `Dừng liền:Data:100`,\n  r.repair_cost AS `Tiền mua phụ tùng:Currency:140`,\n  r.consumed_items_cost AS `Phụ tùng lấy kho:Currency:130`,\n  r.total_repair_cost AS `Tổng chi phí sửa:Currency:140`,\n  r.repair_status AS `Trạng thái:Data:100`\nFROM `tabAsset Repair` r\nLEFT JOIN `tabAsset` a ON a.name = r.asset\nWHERE r.docstatus < 2\nORDER BY r.failure_date DESC",
+  "ref_doctype": "Asset Repair",
+  "reference_report": null,
+  "report_name": "CKKLT Sửa chữa theo máy",
+  "report_script": null,
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Manufacturing Manager"
+   },
+   {
+    "role": "Manufacturing User"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "System Manager"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [
+   {
+    "default": null,
+    "fieldname": "tu_ngay",
+    "fieldtype": "Date",
+    "label": "Từ ngày",
+    "mandatory": 1,
+    "options": null,
+    "wildcard_filter": 0
+   },
+   {
+    "default": null,
+    "fieldname": "den_ngay",
+    "fieldtype": "Date",
+    "label": "Đến ngày",
+    "mandatory": 1,
+    "options": null,
+    "wildcard_filter": 0
+   },
+   {
+    "default": "Chi tiết theo phiếu",
+    "fieldname": "tong_hop",
+    "fieldtype": "Select",
+    "label": "Cách xuất",
+    "mandatory": 1,
+    "options": "Chi tiết theo phiếu\nTổng hợp theo vật tư",
+    "wildcard_filter": 0
+   },
+   {
+    "default": "Chỉ phiếu chưa xuất",
+    "fieldname": "da_xuat",
+    "fieldtype": "Select",
+    "label": "Phiếu đã xuất",
+    "mandatory": 1,
+    "options": "Chỉ phiếu chưa xuất\nGồm cả phiếu đã xuất",
+    "wildcard_filter": 0
+   }
+  ],
+  "is_standard": "No",
+  "javascript": null,
+  "json": null,
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-10 16:30:24.728101",
+  "module": "CKKLT",
+  "name": "CKKLT Xuất vật tư tháng cho MISA",
+  "prepared_report": 0,
+  "query": "SELECT\n  IF(%(tong_hop)s = 'Tổng hợp theo vật tư', %(den_ngay)s, MAX(se.posting_date)) AS `Ngày hạch toán:Date:100`,\n  IF(%(tong_hop)s = 'Tổng hợp theo vật tư', '', MAX(se.name)) AS `Số phiếu kho:Link/Stock Entry:150`,\n  IFNULL(MAX(i.ckklt_ma_misa), '') AS `Mã vật tư MISA:Data:130`,\n  sed.item_code AS `Mã vật tư:Link/Item:130`,\n  MAX(sed.item_name) AS `Tên vật tư:Data:230`,\n  sed.uom AS `ĐVT:Data:60`,\n  SUM(sed.qty) AS `Số lượng:Float:90`,\n  ROUND(SUM(sed.basic_amount) / NULLIF(SUM(sed.qty), 0), 2) AS `Đơn giá:Currency:110`,\n  SUM(sed.amount) AS `Thành tiền:Currency:130`,\n  IF(%(tong_hop)s = 'Tổng hợp theo vật tư', '', IFNULL(MAX(se.project), '')) AS `Mã đơn (dự án):Link/Project:110`,\n  IF(%(tong_hop)s = 'Tổng hợp theo vật tư', '', MAX(se.stock_entry_type)) AS `Loại phiếu:Data:200`\nFROM `tabStock Entry` se\nJOIN `tabStock Entry Detail` sed ON sed.parent = se.name\nJOIN `tabItem` i ON i.name = sed.item_code\nWHERE se.docstatus = 1\n  AND se.posting_date BETWEEN %(tu_ngay)s AND %(den_ngay)s\n  AND se.stock_entry_type IN ('Material Transfer for Manufacture', 'Material Issue')\n  AND i.item_group <> 'Bán thành phẩm'\n  AND (%(da_xuat)s = 'Gồm cả phiếu đã xuất' OR se.ckklt_da_xuat_misa IS NULL)\nGROUP BY sed.item_code, sed.uom, IF(%(tong_hop)s = 'Tổng hợp theo vật tư', '', sed.name)\nORDER BY 1, 2, sed.item_code",
+  "ref_doctype": "Stock Entry",
+  "reference_report": null,
+  "report_name": "CKKLT Xuất vật tư tháng cho MISA",
+  "report_script": null,
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Accounts Manager"
    },
    {
     "role": "CKKLT Kế toán giá thành"
    },
    {
     "role": "System Manager"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [
+   {
+    "default": null,
+    "fieldname": "tu_ngay",
+    "fieldtype": "Date",
+    "label": "Từ ngày",
+    "mandatory": 1,
+    "options": null,
+    "wildcard_filter": 0
+   },
+   {
+    "default": null,
+    "fieldname": "den_ngay",
+    "fieldtype": "Date",
+    "label": "Đến ngày",
+    "mandatory": 1,
+    "options": null,
+    "wildcard_filter": 0
+   },
+   {
+    "default": "Qua kho",
+    "fieldname": "hinh_thuc",
+    "fieldtype": "Select",
+    "label": "Hình thức mua",
+    "mandatory": 1,
+    "options": "Qua kho\nKhông qua kho",
+    "wildcard_filter": 0
+   },
+   {
+    "default": "Chỉ hóa đơn chưa xuất",
+    "fieldname": "da_xuat",
+    "fieldtype": "Select",
+    "label": "Hóa đơn đã xuất",
+    "mandatory": 1,
+    "options": "Chỉ hóa đơn chưa xuất\nGồm cả hóa đơn đã xuất",
+    "wildcard_filter": 0
+   }
+  ],
+  "is_standard": "No",
+  "javascript": null,
+  "json": null,
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-10 16:30:24.792206",
+  "module": "CKKLT",
+  "name": "CKKLT Xuất Excel cho MISA - Hóa đơn mua",
+  "prepared_report": 0,
+  "query": "SELECT\n  pi.bill_date AS `Ngày hóa đơn NCC:Date:110`,\n  IFNULL(pi.bill_no, '') AS `Số hóa đơn NCC:Data:120`,\n  pi.name AS `Chứng từ nội bộ:Link/Purchase Invoice:150`,\n  pi.posting_date AS `Ngày hạch toán:Date:100`,\n  IFNULL(s.ckklt_ma_misa, '') AS `Mã nhà cung cấp:Data:130`,\n  pi.supplier_name AS `Tên nhà cung cấp:Data:200`,\n  IFNULL(pi.tax_id, '') AS `Mã số thuế:Data:110`,\n  IFNULL(i.ckklt_ma_misa, '') AS `Mã hàng:Data:120`,\n  pii.item_code AS `Mã hàng ERPNext:Link/Item:130`,\n  pii.item_name AS `Tên hàng:Data:220`,\n  IF(i.is_stock_item = 1, 'Qua kho', 'Không qua kho') AS `Hình thức MISA:Data:110`,\n  pii.uom AS `ĐVT:Data:60`,\n  pii.qty AS `Số lượng:Float:80`,\n  pii.rate AS `Đơn giá:Currency:110`,\n  pii.net_amount AS `Thành tiền:Currency:130`,\n  IFNULL((SELECT SUM(t.rate) FROM `tabPurchase Taxes and Charges` t WHERE t.parent = pi.name AND t.charge_type = 'On Net Total'), 0) AS `%% thuế GTGT:Float:90`,\n  ROUND(pi.total_taxes_and_charges * pii.net_amount / NULLIF(pi.net_total, 0)) AS `Tiền thuế GTGT:Currency:120`\nFROM `tabPurchase Invoice` pi\nJOIN `tabPurchase Invoice Item` pii ON pii.parent = pi.name\nJOIN `tabItem` i ON i.name = pii.item_code\nJOIN `tabSupplier` s ON s.name = pi.supplier\nWHERE pi.docstatus = 1\n  AND pi.posting_date BETWEEN %(tu_ngay)s AND %(den_ngay)s\n  AND IF(i.is_stock_item = 1, 'Qua kho', 'Không qua kho') = %(hinh_thuc)s\n  AND (%(da_xuat)s = 'Gồm cả phiếu đã xuất' OR pi.ckklt_da_xuat_misa IS NULL)\nORDER BY pi.posting_date, pi.name, pii.idx",
+  "ref_doctype": "Purchase Invoice",
+  "reference_report": null,
+  "report_name": "CKKLT Xuất Excel cho MISA - Hóa đơn mua",
+  "report_script": null,
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "CKKLT Kế toán giá thành"
+   },
+   {
+    "role": "System Manager"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": null,
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-09 21:06:45.398948",
+  "module": "CKKLT",
+  "name": "CKKLT Bảo trì định kỳ theo máy",
+  "prepared_report": 0,
+  "query": "SELECT\n  l.asset_name AS `Tài sản:Link/Asset:140`,\n  a.asset_name AS `Mã máy:Data:120`,\n  a.ckklt_tram AS `Trạm:Link/Workstation:170`,\n  SUM(CASE WHEN l.maintenance_status = 'Completed' AND l.docstatus = 1 THEN 1 ELSE 0 END) AS `Đã làm:Int:80`,\n  SUM(CASE WHEN l.maintenance_status = 'Overdue' THEN 1 ELSE 0 END) AS `Quá hạn chưa làm:Int:130`,\n  MAX(l.completion_date) AS `Lần làm gần nhất:Date:130`,\n  MIN(CASE WHEN l.maintenance_status IN ('Planned', 'Overdue') THEN l.due_date END) AS `Hạn đang chờ:Date:120`\nFROM `tabAsset Maintenance Log` l\nLEFT JOIN `tabAsset` a ON a.name = l.asset_name\nWHERE l.maintenance_status != 'Cancelled'\nGROUP BY l.asset_name, a.asset_name, a.ckklt_tram\nORDER BY a.asset_name",
+  "ref_doctype": "Asset Maintenance Log",
+  "reference_report": null,
+  "report_name": "CKKLT Bảo trì định kỳ theo máy",
+  "report_script": null,
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Manufacturing Manager"
+   },
+   {
+    "role": "Manufacturing User"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "System Manager"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"filters\": {\"company\": \"Cơ khí Kim loại tấm\", \"fiscal_year\": \"2026\", \"party_type\": \"Customer\"}, \"columns\": []}",
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-09 21:15:12.261965",
+  "module": "CKKLT",
+  "name": "CKKLT Số dư công nợ khách theo kỳ",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "GL Entry",
+  "reference_report": "Trial Balance for Party",
+  "report_name": "CKKLT Số dư công nợ khách theo kỳ",
+  "report_script": null,
+  "report_type": "Custom Report",
+  "roles": [
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Auditor"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"filters\": {\"company\": \"Cơ khí Kim loại tấm\", \"group_by\": \"Group by Voucher (Consolidated)\", \"account\": [\"Cash - CKKLT\"]}, \"columns\": []}",
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-09 21:15:12.357225",
+  "module": "CKKLT",
+  "name": "CKKLT Tiền mặt thu chi theo kỳ",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "GL Entry",
+  "reference_report": "General Ledger",
+  "report_name": "CKKLT Tiền mặt thu chi theo kỳ",
+  "report_script": null,
+  "report_type": "Custom Report",
+  "roles": [
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Auditor"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"filters\": {\"company\": \"Cơ khí Kim loại tấm\", \"doc_type\": \"Sales Order\", \"tree_type\": \"Item\", \"value_quantity\": \"Value\", \"range\": \"Quarterly\", \"from_date\": \"2026-01-01\", \"to_date\": \"2026-12-31\"}, \"columns\": []}",
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-09 21:15:12.404050",
+  "module": "CKKLT",
+  "name": "CKKLT Doanh thu theo mẫu tủ",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "Sales Order",
+  "reference_report": "Sales Analytics",
+  "report_name": "CKKLT Doanh thu theo mẫu tủ",
+  "report_script": null,
+  "report_type": "Custom Report",
+  "roles": [
+   {
+    "role": "Sales User"
+   },
+   {
+    "role": "Sales Manager"
+   },
+   {
+    "role": "Maintenance User"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Stock User"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"filters\": [[\"Warranty Claim\", \"docstatus\", \"<\", 2]], \"fields\": [[\"name\", \"Warranty Claim\"], [\"customer\", \"Warranty Claim\"], [\"item_code\", \"Warranty Claim\"], [\"complaint_date\", \"Warranty Claim\"], [\"status\", \"Warranty Claim\"], [\"resolution_date\", \"Warranty Claim\"], [\"ckklt_hoa_don\", \"Warranty Claim\"]], \"order_by\": \"`tabWarranty Claim`.`complaint_date` desc\", \"add_totals_row\": 0, \"page_length\": 100, \"column_widths\": {}, \"group_by\": null}",
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-09 21:15:12.657517",
+  "module": "CKKLT",
+  "name": "CKKLT Bảo hành",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "Warranty Claim",
+  "reference_report": null,
+  "report_name": "CKKLT Bảo hành",
+  "report_script": null,
+  "report_type": "Report Builder",
+  "roles": [
+   {
+    "role": "Sales Manager"
+   },
+   {
+    "role": "Sales Master Manager"
+   },
+   {
+    "role": "Sales User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "System Manager"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": null,
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-09 20:21:24.572021",
+  "module": "CKKLT",
+  "name": "CKKLT Giá thành 7 mẫu",
+  "prepared_report": 0,
+  "query": "SELECT\n  i.name AS `Mẫu tủ:Link/Item:120`,\n  i.item_name AS `Tên:Data:210`,\n  i.default_bom AS `Định mức:Link/BOM:160`,\n  IFNULL(e.vat_tu, 0) AS `Vật tư:Currency:120`,\n  i.ckklt_gia_thanh_san_xuat - IFNULL(e.vat_tu, 0) AS `Chuyển đổi tại xưởng:Currency:140`,\n  i.ckklt_gia_thanh_san_xuat AS `Giá thành sản xuất (giá tồn kho):Currency:170`,\n  i.ckklt_phu_phi_ngoai_sx AS `Phụ phí ngoài sản xuất:Currency:150`,\n  i.ckklt_phu_phi_cong_suat AS `Phụ phí công suất chưa dùng:Currency:170`,\n  i.ckklt_gia_thanh_day_du AS `Giá thành đầy đủ (báo giá, lãi):Currency:170`\nFROM `tabItem` i\nLEFT JOIN (SELECT parent, SUM(amount) AS vat_tu FROM `tabBOM Explosion Item` GROUP BY parent) e ON e.parent = i.default_bom\nWHERE i.default_bom IS NOT NULL AND i.disabled = 0 AND i.item_group = 'Thành phẩm'\nORDER BY i.name",
+  "ref_doctype": "BOM",
+  "reference_report": null,
+  "report_name": "CKKLT Giá thành 7 mẫu",
+  "report_script": null,
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Sales Manager"
+   },
+   {
+    "role": "CKKLT Kế toán giá thành"
+   },
+   {
+    "role": "System Manager"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"filters\": {\"company\": \"Cơ khí Kim loại tấm\", \"ageing_based_on\": \"Due Date\", \"age_as_on\": \"Report Date\", \"range\": \"30, 60, 90, 120\"}, \"columns\": []}",
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-09 21:15:12.062648",
+  "module": "CKKLT",
+  "name": "CKKLT Công nợ khách theo tuổi nợ",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "Sales Invoice",
+  "reference_report": "Accounts Receivable",
+  "report_name": "CKKLT Công nợ khách theo tuổi nợ",
+  "report_script": null,
+  "report_type": "Custom Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"filters\": {\"company\": \"Cơ khí Kim loại tấm\", \"fiscal_year\": \"2026\", \"party_type\": \"Supplier\"}, \"columns\": []}",
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-09 21:15:12.309249",
+  "module": "CKKLT",
+  "name": "CKKLT Số dư công nợ NCC theo kỳ",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "GL Entry",
+  "reference_report": "Trial Balance for Party",
+  "report_name": "CKKLT Số dư công nợ NCC theo kỳ",
+  "report_script": null,
+  "report_type": "Custom Report",
+  "roles": [
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Auditor"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"filters\": {\"company\": \"Cơ khí Kim loại tấm\", \"based_on\": \"Delivery Note\"}, \"columns\": []}",
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-09 21:15:12.570003",
+  "module": "CKKLT",
+  "name": "CKKLT Giao hàng trễ hẹn",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "Delivery Note",
+  "reference_report": "Delayed Order Report",
+  "report_name": "CKKLT Giao hàng trễ hẹn",
+  "report_script": null,
+  "report_type": "Custom Report",
+  "roles": [
+   {
+    "role": "Delivery Manager"
+   },
+   {
+    "role": "Stock User"
+   },
+   {
+    "role": "Sales User"
+   },
+   {
+    "role": "Stock Manager"
+   },
+   {
+    "role": "Delivery User"
+   },
+   {
+    "role": "Accounts User"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [
+   {
+    "default": null,
+    "fieldname": "tu_ngay",
+    "fieldtype": "Date",
+    "label": "Từ ngày",
+    "mandatory": 1,
+    "options": null,
+    "wildcard_filter": 0
+   },
+   {
+    "default": null,
+    "fieldname": "den_ngay",
+    "fieldtype": "Date",
+    "label": "Đến ngày",
+    "mandatory": 1,
+    "options": null,
+    "wildcard_filter": 0
+   }
+  ],
+  "is_standard": "No",
+  "javascript": null,
+  "json": null,
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-09 21:15:12.610249",
+  "module": "CKKLT",
+  "name": "CKKLT NCC giao trễ",
+  "prepared_report": 0,
+  "query": "SELECT\n  pr.supplier_name AS `Nhà cung cấp:Data:200`,\n  pri.purchase_order AS `Đơn mua:Link/Purchase Order:150`,\n  pr.name AS `Phiếu nhập:Link/Purchase Receipt:150`,\n  poi.schedule_date AS `Ngày cần hàng:Date:110`,\n  pr.posting_date AS `Ngày nhận:Date:100`,\n  GREATEST(DATEDIFF(pr.posting_date, poi.schedule_date), 0) AS `Trễ (ngày):Int:90`,\n  pri.item_code AS `Mã hàng:Link/Item:130`,\n  pri.qty AS `SL nhận:Float:90`\nFROM `tabPurchase Receipt` pr\nJOIN `tabPurchase Receipt Item` pri ON pri.parent = pr.name\nJOIN `tabPurchase Order Item` poi ON poi.name = pri.purchase_order_item\nWHERE pr.docstatus = 1 AND pr.posting_date BETWEEN %(tu_ngay)s AND %(den_ngay)s\nORDER BY 6 DESC, pr.posting_date, pr.name",
+  "ref_doctype": "Purchase Receipt",
+  "reference_report": null,
+  "report_name": "CKKLT NCC giao trễ",
+  "report_script": null,
+  "report_type": "Query Report",
+  "roles": [
+   {
+    "role": "Purchase Manager"
+   },
+   {
+    "role": "Purchase User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "System Manager"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"filters\": {\"company\": \"Cơ khí Kim loại tấm\", \"ageing_based_on\": \"Due Date\", \"age_as_on\": \"Report Date\", \"range\": \"30, 60, 90, 120\"}, \"columns\": []}",
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-09 21:15:12.112803",
+  "module": "CKKLT",
+  "name": "CKKLT Công nợ khách tóm tắt",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "Sales Invoice",
+  "reference_report": "Accounts Receivable Summary",
+  "report_name": "CKKLT Công nợ khách tóm tắt",
+  "report_script": null,
+  "report_type": "Custom Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"filters\": {\"company\": \"Cơ khí Kim loại tấm\", \"ageing_based_on\": \"Due Date\", \"age_as_on\": \"Report Date\", \"range\": \"30, 60, 90, 120\"}, \"columns\": []}",
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-09 21:15:12.167848",
+  "module": "CKKLT",
+  "name": "CKKLT Công nợ NCC theo tuổi nợ",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "Purchase Invoice",
+  "reference_report": "Accounts Payable",
+  "report_name": "CKKLT Công nợ NCC theo tuổi nợ",
+  "report_script": null,
+  "report_type": "Custom Report",
+  "roles": [
+   {
+    "role": "Auditor"
+   },
+   {
+    "role": "Purchase User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"filters\": {\"company\": \"Cơ khí Kim loại tấm\", \"doc_type\": \"Sales Order\", \"tree_type\": \"Customer Group\", \"value_quantity\": \"Value\", \"range\": \"Quarterly\", \"from_date\": \"2026-01-01\", \"to_date\": \"2026-12-31\"}, \"columns\": []}",
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-09 21:15:12.468046",
+  "module": "CKKLT",
+  "name": "CKKLT Doanh thu theo kênh",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "Sales Order",
+  "reference_report": "Sales Analytics",
+  "report_name": "CKKLT Doanh thu theo kênh",
+  "report_script": null,
+  "report_type": "Custom Report",
+  "roles": [
+   {
+    "role": "Sales User"
+   },
+   {
+    "role": "Sales Manager"
+   },
+   {
+    "role": "Maintenance User"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Stock User"
+   }
+  ],
+  "snapshot_report": 0,
+  "timeout": 0
+ },
+ {
+  "add_total_row": 0,
+  "add_translate_data": 0,
+  "columns": [],
+  "disable_prepared_report_automation": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "doctype_to_sync": [],
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"filters\": {\"company\": \"Cơ khí Kim loại tấm\", \"ageing_based_on\": \"Due Date\", \"age_as_on\": \"Report Date\", \"range\": \"30, 60, 90, 120\"}, \"columns\": []}",
+  "letter_head": "Company Letterhead - Grey",
+  "modified": "2026-12-09 21:15:12.214066",
+  "module": "CKKLT",
+  "name": "CKKLT Công nợ NCC tóm tắt",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "Purchase Invoice",
+  "reference_report": "Accounts Payable Summary",
+  "report_name": "CKKLT Công nợ NCC tóm tắt",
+  "report_script": null,
+  "report_type": "Custom Report",
+  "roles": [
+   {
+    "role": "Auditor"
+   },
+   {
+    "role": "Purchase User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
    }
   ],
   "snapshot_report": 0,

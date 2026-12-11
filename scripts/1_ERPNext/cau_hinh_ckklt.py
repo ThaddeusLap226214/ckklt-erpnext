@@ -2,7 +2,7 @@
 
 Làm: Custom Field (Item, Quotation, Sales Invoice) · vai trò CKKLT · nhóm khách + Pricing Rule giảm theo kênh ·
 mẫu thuế VAT · mặt hàng dịch vụ (phụ phí, xe thuê, cước) · Workflow duyệt báo giá đơn gấp · user mẫu ·
-báo cáo K9 (xuất Excel cho MISA).
+báo cáo K9 (xuất Excel cho MISA). Báo cáo "Lãi đơn" (K7) là Script Report trong app, không tạo ở đây.
 Mọi bản ghi có module "CKKLT" hoặc tên bắt đầu "CKKLT" để `export-fixtures --app ckklt` đưa vào git.
 
     $env:ERP_PASSWORD = "<ADMIN_PASSWORD trong dev/.env>"
@@ -135,7 +135,7 @@ def tao_workflow(erp):
     ten_wf = "CKKLT Duyệt báo giá đơn gấp"
     for s, kieu in [("CKKLT Nháp", "Warning"), ("CKKLT Chờ GĐ duyệt", "Primary"), ("CKKLT Đã duyệt", "Success")]:
         erp.tao("Workflow State", {"doctype": "Workflow State", "workflow_state_name": s, "style": kieu}, khoa=s)
-    for a in ["CKKLT Gửi giám đốc duyệt", "CKKLT Duyệt (đơn thường)", "CKKLT Giám đốc duyệt", "CKKLT Trả lại kinh doanh"]:
+    for a in ["CKKLT Gửi giám đốc duyệt", "CKKLT Gửi khách", "CKKLT Giám đốc duyệt", "CKKLT Trả lại kinh doanh"]:
         erp.tao("Workflow Action Master", {"doctype": "Workflow Action Master", "workflow_action_name": a}, khoa=a)
     erp.tao("Workflow", {
         "doctype": "Workflow", "workflow_name": ten_wf, "document_type": "Quotation", "is_active": 1,
@@ -148,7 +148,7 @@ def tao_workflow(erp):
         "transitions": [
             {"state": "CKKLT Nháp", "action": "CKKLT Gửi giám đốc duyệt", "next_state": "CKKLT Chờ GĐ duyệt",
              "allowed": "Sales User", "allow_self_approval": 1, "condition": "doc.ckklt_don_gap == 1"},
-            {"state": "CKKLT Nháp", "action": "CKKLT Duyệt (đơn thường)", "next_state": "CKKLT Đã duyệt",
+            {"state": "CKKLT Nháp", "action": "CKKLT Gửi khách", "next_state": "CKKLT Đã duyệt",
              "allowed": "Sales User", "allow_self_approval": 1, "condition": "not doc.ckklt_don_gap"},
             {"state": "CKKLT Chờ GĐ duyệt", "action": "CKKLT Giám đốc duyệt", "next_state": "CKKLT Đã duyệt",
              "allowed": "Sales Manager", "allow_self_approval": 1},
@@ -235,58 +235,6 @@ def gan_tai_khoan_chi_phi_tram(erp, viet_tat):
                 {"company": CONG_TY["ten"], "expense_account": f"Expenses Included In Valuation - {viet_tat}"}]})
 
 
-SQL_LAI_DON = """SELECT
-  t.don AS `Đơn bán:Link/Sales Order:150`,
-  t.du_an AS `Dự án:Link/Project:110`,
-  t.khach AS `Khách hàng:Data:210`,
-  t.doanh_thu AS `Doanh thu (chưa thuế):Currency:140`,
-  t.vat_tu AS `Vật tư:Currency:130`,
-  t.chuyen_doi AS `Chuyển đổi tại xưởng:Currency:140`,
-  t.cp_don AS `Chi phí đơn (xe, cước, tăng ca):Currency:150`,
-  t.cp_chung AS `Phụ phí ngoài SX và công suất:Currency:150`,
-  t.lai_du_kien AS `Lãi dự kiến (báo giá):Currency:140`,
-  t.doanh_thu - t.vat_tu - t.chuyen_doi - t.cp_don - t.cp_chung AS `Lãi thực:Currency:130`,
-  t.doanh_thu - t.vat_tu - t.chuyen_doi - t.cp_don - t.cp_chung - t.lai_du_kien AS `Chênh (thực - dự kiến):Currency:150`,
-  ROUND((t.doanh_thu - t.vat_tu - t.chuyen_doi - t.cp_don - t.cp_chung) * 100 / NULLIF(t.doanh_thu, 0), 2) AS `Lãi thực (phần trăm):Percent:110`,
-  t.lai_gop_erpnext AS `Lãi gộp ERPNext (Project):Currency:150`
-FROM (
-  SELECT
-    p.sales_order AS don,
-    p.name AS du_an,
-    p.customer AS khach,
-    p.total_billed_amount AS doanh_thu,
-    p.total_consumed_material_cost - (
-      SELECT IFNULL(SUM(lc.base_amount), 0) FROM `tabStock Entry` se
-      JOIN `tabLanded Cost Taxes and Charges` lc ON lc.parent = se.name
-      WHERE se.docstatus = 1 AND se.project = p.name AND se.purpose = 'Manufacture') AS vat_tu,
-    (SELECT IFNULL(SUM(lc.base_amount), 0) FROM `tabStock Entry` se
-      JOIN `tabLanded Cost Taxes and Charges` lc ON lc.parent = se.name
-      WHERE se.docstatus = 1 AND se.project = p.name AND se.purpose = 'Manufacture') AS chuyen_doi,
-    p.total_purchase_cost + p.total_costing_amount AS cp_don,
-    (SELECT IFNULL(SUM(sii.qty * (IFNULL(i.ckklt_phu_phi_ngoai_sx, 0) + IFNULL(i.ckklt_phu_phi_cong_suat, 0))), 0)
-      FROM `tabSales Invoice` si
-      JOIN `tabSales Invoice Item` sii ON sii.parent = si.name
-      JOIN `tabItem` i ON i.name = sii.item_code
-      WHERE si.docstatus = 1 AND si.project = p.name) AS cp_chung,
-    (SELECT q.ckklt_lai_du_kien FROM `tabQuotation` q
-      WHERE q.name = (SELECT soi.prevdoc_docname FROM `tabSales Order Item` soi
-                      WHERE soi.parent = p.sales_order AND soi.prevdoc_docname IS NOT NULL LIMIT 1)) AS lai_du_kien,
-    p.gross_margin AS lai_gop_erpnext
-  FROM `tabProject` p
-  WHERE p.sales_order IS NOT NULL AND p.sales_order != ''
-) t
-ORDER BY t.don"""
-
-
-def tao_bao_cao_lai_don(erp):
-    erp.tao("Report", {
-        "doctype": "Report", "report_name": "Lãi đơn", "ref_doctype": "Project",
-        "report_type": "Query Report", "is_standard": "No", "module": MODULE, "query": SQL_LAI_DON,
-        "roles": [{"role": r} for r in ["Accounts User", "Accounts Manager", "Sales Manager", "Projects Manager",
-                                        "CKKLT Kế toán giá thành", "System Manager"]],
-    }, khoa="Lãi đơn")
-
-
 def main():
     erp = ERPNext()
     viet_tat = erp.lay("Company", CONG_TY["ten"])["abbr"]
@@ -306,7 +254,6 @@ def main():
     tao_user(erp)
     print("\n=== Báo cáo K9 ===")
     tao_bao_cao_misa(erp)
-    tao_bao_cao_lai_don(erp)
 
 
 if __name__ == "__main__":

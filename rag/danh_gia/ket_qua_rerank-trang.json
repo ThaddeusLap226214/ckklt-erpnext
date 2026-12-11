@@ -1,0 +1,2944 @@
+{
+ "nhan": "rerank-trang",
+ "luc": "2026-12-11T19:59:20",
+ "tham_so": {
+  "so_tu_toi_da": 200,
+  "chong_lan": 40,
+  "k": 6,
+  "model_llm": "gemini-3.5-flash-lite",
+  "model_embedding": "gemini-embedding-001",
+  "chieu": 768,
+  "rerank": true,
+  "k_ung_vien": 20,
+  "toi_da_moi_tai_lieu": 4,
+  "toi_da_moi_trang": 2
+ },
+ "so_lan_429": 0,
+ "ket_qua": [
+  {
+   "id": "1",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "QCVN 03:2011/BLĐTBXH quy định yêu cầu an toàn cho đối tượng nào?",
+   "vai_tro": "Tat ca",
+   "giay": 4.9,
+   "rerank": true,
+   "tra_loi": "Theo tài liệu, QCVN 03:2011/BLĐTBXH quy định những yêu cầu chung về an toàn đối với máy hàn điện, hàn điện trong các điều kiện đặc biệt và đối với công việc hàn điện [ATLD_Han_QCVN-03-2011.pdf, trang 3]. \n\nĐối tượng áp dụng quy chuẩn này bao gồm:\n- Các tổ chức, cá nhân chế tạo, xuất khẩu, nhập khẩu, lưu thông và sử dụng máy hàn điện [ATLD_Han_QCVN-03-2011.pdf, trang 3].\n- Các cơ quan quản lý nhà nước và các tổ chức, cá nhân khác có liên quan [ATLD_Han_QCVN-03-2011.pdf, trang 3].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_Han_QCVN-03-2011.pdf tr.3"
+   ],
+   "truy_hoi": [
+    "ATLD_Han_QCVN-03-2011.pdf tr.1",
+    "ATLD_Han_QCVN-03-2011.pdf tr.2",
+    "ATLD_Han_QCVN-03-2011.pdf tr.3",
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.4",
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.11"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "2",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Khi hàn bên trong hầm, thùng, khoang, bể cần thực hiện biện pháp an toàn gì?",
+   "vai_tro": "Tat ca",
+   "giay": 3.66,
+   "rerank": true,
+   "tra_loi": "Khi hàn bên trong hầm, thùng, khoang, bể, cần thực hiện các biện pháp an toàn sau:\n\n* Phải thực hiện thông gió, cử người theo dõi, đồng thời phải có biện pháp an toàn cụ thể và được người có trách nhiệm duyệt, cho phép [ATLD_Han_QCVN-03-2011.pdf, trang 3].\n* Cấm hàn ở các hầm, thùng, khoang, bể đang có áp suất hoặc đang chứa chất dễ cháy, nổ [ATLD_Han_QCVN-03-2011.pdf, trang 3].\n* Máy hàn phải để ở bên ngoài, phải có người nắm vững kỹ thuật an toàn đứng ngoài giám sát [ATLD_Han_QCVN-03-2011.pdf, trang 4].\n* Người vào hàn phải đeo găng tay, đi giày cách điện hoặc dây an toàn, và dây an toàn được nối tới chỗ người quan sát [ATLD_Han_QCVN-03-2011.pdf, trang 4].\n* Phải tiến hành thông gió với tốc độ gió từ 0,3 đến 1,5 m/s [ATLD_Han_QCVN-03-2011.pdf, trang 4].\n* Phải kiểm tra đảm bảo hầm, thùng, khoang bể kín không có hơi khí độc, hơi khí cháy nổ mới cho người vào hàn [ATLD_Han_QCVN-03-2011.pdf, trang 4].\n* Khi hàn bằng nguồn điện xoay chiều trong điều kiện làm việc đặc biệt nguy hiểm (trong các thể tích bằng kim loại, trong các buồng có mức nguy hiểm cao), phải sử dụng thiết bị hạn chế điện áp [ATLD_Han_QCVN-03-2011.pdf, trang 4].\n* Công nhân hàn phải được trang bị quần áo bảo hộ lao động, ngoài ra còn phải được trang bị găng tay, giày cách điện, và ở vị trí hàn phải có thảm hoặc bục cách điện [ATLD_Han_QCVN-03-2011.pdf, trang 7].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_Han_QCVN-03-2011.pdf tr.4",
+    "ATLD_Han_QCVN-03-2011.pdf tr.3",
+    "ATLD_Han_QCVN-03-2011.pdf tr.7"
+   ],
+   "truy_hoi": [
+    "ATLD_Han_QCVN-03-2011.pdf tr.3",
+    "ATLD_Han_QCVN-03-2011.pdf tr.4",
+    "ATLD_Han_QCVN-03-2011.pdf tr.7",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_HanMIG_HanMIGKhungTu.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "3",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Thợ hàn điện cần trang bị phương tiện bảo vệ cá nhân gì?",
+   "vai_tro": "Tat ca",
+   "giay": 4.17,
+   "rerank": true,
+   "tra_loi": "Theo tài liệu, công nhân hàn điện cần được trang bị các phương tiện bảo vệ cá nhân sau:\n\n* **Theo quy định về an toàn lao động hàn điện:** Phải được trang bị phương tiện bảo vệ cá nhân, kính hàn, tạp dề, giầy, găng tay và các loại phương tiện bảo vệ khác. Trang bị này phải đảm bảo chống tia lửa, chống lại được tác động cơ học, bụi kim loại nóng và những bức xạ có hại [ATLD_Han_QCVN-03-2011.pdf, trang 7].\n* **Theo danh mục trang cấp phương tiện bảo vệ cá nhân (Gia công, hàn cắt kim loại bằng điện):**\n  * Quần áo vải bạt [PhapQuy_Chung_ThongTu-25-2022-TrangCapPPE.pdf, trang 55].\n  * Mũ vải hoặc Mũ an toàn công nghiệp [PhapQuy_Chung_ThongTu-25-2022-TrangCapPPE.pdf, trang 55].\n  * Găng tay vải bạt hoặc găng tay da [PhapQuy_Chung_ThongTu-25-2022-TrangCapPPE.pdf, trang 55].\n  * Giầy hoặc ủng cách điện [PhapQuy_Chung_ThongTu-25-2022-TrangCapPPE.pdf, trang 55].\n  * Ghệt vải bạt [PhapQuy_Chung_ThongTu-25-2022-TrangCapPPE.pdf, trang 55].\n  * Mặt nạ hàn [PhapQuy_Chung_ThongTu-25-2022-TrangCapPPE.pdf, trang 55].\n  * Dây an toàn chống ngã cao (trang bị chung để dùng khi cần thiết) [PhapQuy_Chung_ThongTu-25-2022-TrangCapPPE.pdf, trang 55].\n  * Khẩu trang lọc bụi [PhapQuy_Chung_ThongTu-25-2022-TrangCapPPE.pdf, trang 55].\n  * Khẩu trang lọc độc [PhapQuy_Chung_ThongTu-25-2022-TrangCapPPE.pdf, trang 55].\n  * Khăn mặt bông [PhapQuy_Chung_ThongTu-25-2022-TrangCapPPE.pdf, trang 55].\n  * Xà phòng [PhapQuy_Chung_ThongTu-25-2022-TrangCapPPE.pdf, trang 55].\n* **Các yêu cầu bổ sung theo điều kiện làm việc cụ thể:**\n  * Khi hàn trong môi trường có hóa chất (a xít, kiềm, sản phẩm dầu mỡ...), trường điện từ, hoặc hàn các chi tiết đốt nóng sơ bộ: Trang bị quần áo bảo hộ lao động bằng vật liệu chống được các tác động đó [ATLD_Han_QCVN-03-2011.pdf, trang 7].\n  * Khi hàn trong điều kiện có nhiều nguy cơ tai nạn điện (hầm, thùng, khoang, bể kín, nơi ẩm ướt...): Ngoài quần áo bảo hộ, còn phải được trang bị găng tay, giầy cách điện, và tại vị trí hàn phải có thảm hoặc bục cách điện [ATLD_Han_QCVN-03-2011.pdf, trang 7]; người vào hàn phải đeo găng tay, đi giày cách điện hoặc dây an toàn [ATLD_Han_QCVN-03-2011.pdf, trang 4].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_Han_QCVN-03-2011.pdf tr.7",
+    "PhapQuy_Chung_ThongTu-25-2022-TrangCapPPE.pdf tr.55",
+    "ATLD_Han_QCVN-03-2011.pdf tr.4"
+   ],
+   "truy_hoi": [
+    "ATLD_Han_QCVN-03-2011.pdf tr.4",
+    "ATLD_Han_QCVN-03-2011.pdf tr.7",
+    "PhapQuy_Chung_ThongTu-25-2022-TrangCapPPE.pdf tr.55",
+    "PhapQuy_Chung_ThongTu-25-2022-TrangCapPPE.pdf tr.56",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "4",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Yêu cầu nối đất vỏ máy hàn điện được quy định như thế nào?",
+   "vai_tro": "Tat ca",
+   "giay": 2.93,
+   "rerank": true,
+   "tra_loi": "Vỏ kim loại của máy hàn phải được nối bảo vệ (nối đất hoặc nối \"không\") theo TCVN 7447 (IEC 60364). Trong trường hợp TCVN nói trên có sự thay đổi, bổ sung thì thực hiện theo những quy định mới nhất [ATLD_Han_QCVN-03-2011.pdf, trang 3].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_Han_QCVN-03-2011.pdf tr.3"
+   ],
+   "truy_hoi": [
+    "ATLD_Han_QCVN-03-2011.pdf tr.3",
+    "ATLD_Han_QCVN-03-2011.pdf tr.4"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "5",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Có được cất giữ nhiên liệu, vật liệu dễ cháy nổ ở nơi tiến hành hàn điện không?",
+   "vai_tro": "Tat ca",
+   "giay": 3.18,
+   "rerank": true,
+   "tra_loi": "Không, cấm sử dụng hoặc bảo quản các nhiên liệu, vật liệu dễ cháy, nổ ở nơi tiến hành công việc hàn điện [ATLD_Han_QCVN-03-2011.pdf, trang 6; SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_Han_QCVN-03-2011.pdf tr.6",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "ATLD_Han_QCVN-03-2011.pdf tr.3",
+    "ATLD_Han_QCVN-03-2011.pdf tr.5",
+    "ATLD_Han_QCVN-03-2011.pdf tr.6",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "6",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Chiều dài dây dẫn từ nơi cấp điện áp sơ cấp đến thiết bị hàn di động tối đa là bao nhiêu?",
+   "vai_tro": "Tat ca",
+   "giay": 3.11,
+   "rerank": true,
+   "tra_loi": "Chiều dài dây dẫn từ nơi cấp điện áp sơ cấp đến thiết bị hàn di động không vượt quá 10m [ATLD_Han_QCVN-03-2011.pdf, trang 6].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_Han_QCVN-03-2011.pdf tr.6"
+   ],
+   "truy_hoi": [
+    "ATLD_Han_QCVN-03-2011.pdf tr.4",
+    "ATLD_Han_QCVN-03-2011.pdf tr.5",
+    "ATLD_Han_QCVN-03-2011.pdf tr.6",
+    "ATLD_Mai_QCVN-09-2012.pdf tr.6"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "7",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Khi ngừng hàn hoặc di chuyển máy hàn phải làm gì?",
+   "vai_tro": "Tat ca",
+   "giay": 3.65,
+   "rerank": true,
+   "tra_loi": "Theo tài liệu quy định:\n- Khi di chuyển máy hàn phải cắt nguồn điện cho máy hàn [ATLD_Han_QCVN-03-2011.pdf, trang 4].\n- Khi ngừng công việc hàn điện, phải cắt máy hàn ra khỏi lưới điện [ATLD_Han_QCVN-03-2011.pdf, trang 4].\n- Khi kết thúc công việc hàn điện, ngoài việc cắt điện máy hàn ra khỏi lưới điện, dây dẫn với kìm hàn cũng phải tháo khỏi nguồn và đặt vào giá bằng vật liệu cách nhiệt. Với nguồn điện hàn là máy phát một chiều, trước tiên phải cắt mạch nguồn điện một chiều, sau đó cắt mạch nguồn điện xoay chiều cấp cho động cơ máy phát hàn [ATLD_Han_QCVN-03-2011.pdf, trang 4].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_Han_QCVN-03-2011.pdf tr.4"
+   ],
+   "truy_hoi": [
+    "ATLD_Han_QCVN-03-2011.pdf tr.4",
+    "ATLD_Han_QCVN-03-2011.pdf tr.5",
+    "ATLD_Han_QCVN-03-2011.pdf tr.6",
+    "SOP_BaoTri_BaoHongMay.docx tr.1",
+    "SOP_HanMIG_HanMIGKhungTu.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "8",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "QCVN 09:2012/BLĐTBXH quy định an toàn cho loại thiết bị nào?",
+   "vai_tro": "Tat ca",
+   "giay": 2.75,
+   "rerank": true,
+   "tra_loi": "QCVN 09:2012/BLĐTBXH quy định về an toàn lao động đối với dụng cụ điện cầm tay truyền động bằng động cơ [ATLD_Mai_QCVN-09-2012.pdf, trang 2].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_Mai_QCVN-09-2012.pdf tr.2"
+   ],
+   "truy_hoi": [
+    "ATLD_Mai_QCVN-09-2012.pdf tr.1",
+    "ATLD_Mai_QCVN-09-2012.pdf tr.2",
+    "ATLD_Mai_QCVN-09-2012.pdf tr.3",
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.2",
+    "SOP_Mai_MaiBaViaMoiHan.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "9",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Mỗi lần giao dụng cụ điện cầm tay cho người sử dụng phải kiểm tra những gì?",
+   "vai_tro": "Tat ca",
+   "giay": 59.09,
+   "rerank": true,
+   "tra_loi": "Mỗi lần giao dụng cụ điện cầm tay cho người sử dụng, người giao và người sử dụng phải kiểm tra các mục sau:\n\n* Kiểm tra tính hợp bộ và độ chắc chắn của những chỗ ghép, gắn, nối các bộ phận của dụng cụ điện cầm tay [ATLD_Mai_QCVN-09-2012.pdf, trang 4].\n* Xem xét bên ngoài các bộ phận của máy (kiểm tra dây nguồn, ống bảo vệ dây, phích cắm, cách điện của vỏ, tay cầm, nắp che chổi than...) [ATLD_Mai_QCVN-09-2012.pdf, trang 5].\n* Kiểm tra bộ phận cắt mạch có làm việc dứt khoát không [ATLD_Mai_QCVN-09-2012.pdf, trang 5].\n* Kiểm tra chạy không tải [ATLD_Mai_QCVN-09-2012.pdf, trang 5].\n* Đối với các dụng cụ điện cầm tay cấp I, phải kiểm tra cả mạch nối dây bảo vệ máy [ATLD_Mai_QCVN-09-2012.pdf, trang 5].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_Mai_QCVN-09-2012.pdf tr.5",
+    "ATLD_Mai_QCVN-09-2012.pdf tr.4"
+   ],
+   "truy_hoi": [
+    "ATLD_Mai_QCVN-09-2012.pdf tr.4",
+    "ATLD_Mai_QCVN-09-2012.pdf tr.5",
+    "ATLD_Mai_QCVN-09-2012.pdf tr.6",
+    "ATLD_Mai_QCVN-09-2012.pdf tr.7",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "10",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Máy mài góc cầm tay của tổ mài có bắt buộc phải có vành chắn bảo vệ không?",
+   "vai_tro": "Tat ca",
+   "giay": 3.23,
+   "rerank": true,
+   "tra_loi": "Có, máy mài góc cầm tay bắt buộc phải có vành chắn bảo vệ [SOP_Mai_MaiBaViaMoiHan.docx, trang 1; SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_Mai_MaiBaViaMoiHan.docx tr.1",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "ATLD_Mai_QCVN-09-2012.pdf tr.5",
+    "ATLD_Mai_QCVN-09-2012.pdf tr.6",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_Mai_MaiBaViaMoiHan.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "11",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Khi thay đá mài hoặc phụ kiện của dụng cụ điện cầm tay cần thao tác an toàn nào?",
+   "vai_tro": "Tat ca",
+   "giay": 2.59,
+   "rerank": true,
+   "tra_loi": "Khi thay đá mài hoặc phụ kiện của dụng cụ điện cầm tay, cần tuân thủ các thao tác an toàn sau:\n\n* Cắt nguồn điện / rút phích cắm điện trước khi tiến hành điều chỉnh, thay thế phụ kiện [ATLD_Mai_QCVN-09-2012.pdf, trang 7; SOP_Mai_MaiBaViaMoiHan.docx, trang 1; SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_Mai_QCVN-09-2012.pdf tr.7",
+    "SOP_Mai_MaiBaViaMoiHan.docx tr.1",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "ATLD_Mai_QCVN-09-2012.pdf tr.6",
+    "ATLD_Mai_QCVN-09-2012.pdf tr.7",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_Mai_MaiBaViaMoiHan.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "12",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Sử dụng dụng cụ điện cầm tay ở khu vực ẩm cần điều kiện an toàn gì?",
+   "vai_tro": "Tat ca",
+   "giay": 3.05,
+   "rerank": true,
+   "tra_loi": "Khi vận hành dụng cụ điện cầm tay ở khu vực ẩm (điều kiện bắt buộc phải vận hành ở khu vực ẩm), phải sử dụng thiết bị bảo vệ dòng dư (RCD) để bảo vệ nguồn [ATLD_Mai_QCVN-09-2012.pdf, trang 6].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_Mai_QCVN-09-2012.pdf tr.6"
+   ],
+   "truy_hoi": [
+    "ATLD_Han_QCVN-03-2011.pdf tr.4",
+    "ATLD_Han_QCVN-03-2011.pdf tr.7",
+    "ATLD_Mai_QCVN-09-2012.pdf tr.5",
+    "ATLD_Mai_QCVN-09-2012.pdf tr.6"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "13",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Khi vận hành dụng cụ điện cầm tay phải dùng phương tiện bảo vệ cá nhân nào?",
+   "vai_tro": "Tat ca",
+   "giay": 4.05,
+   "rerank": true,
+   "tra_loi": "Khi vận hành dụng cụ điện cầm tay, cần sử dụng các trang bị phương tiện bảo vệ cá nhân thích hợp như:\n- Mặt nạ chống bụi [ATLD_Mai_QCVN-09-2012.pdf, trang 6] (hoặc khẩu trang)\n- Giày an toàn chống trơn trượt [ATLD_Mai_QCVN-09-2012.pdf, trang 6]\n- Mũ cứng [ATLD_Mai_QCVN-09-2012.pdf, trang 6]\n- Phương tiện bảo vệ thính giác [ATLD_Mai_QCVN-09-2012.pdf, trang 6]\n- Kính bảo vệ mắt [ATLD_Mai_QCVN-09-2012.pdf, trang 6]\n\nNgoài ra, khi vận hành dụng cụ điện cầm tay cấp II, phải sử dụng các phương tiện bảo vệ cá nhân bổ sung như găng tay cách điện, ủng cách điện, thảm cách điện [ATLD_Mai_QCVN-09-2012.pdf, trang 5].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_Mai_QCVN-09-2012.pdf tr.6",
+    "ATLD_Mai_QCVN-09-2012.pdf tr.5"
+   ],
+   "truy_hoi": [
+    "ATLD_Mai_QCVN-09-2012.pdf tr.5",
+    "ATLD_Mai_QCVN-09-2012.pdf tr.6",
+    "PhapQuy_Chung_ThongTu-25-2022-TrangCapPPE.pdf tr.55",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "14",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Dụng cụ điện cầm tay phải được thử định kỳ ít nhất bao lâu một lần?",
+   "vai_tro": "Tat ca",
+   "giay": 3.12,
+   "rerank": true,
+   "tra_loi": "Dụng cụ điện cầm tay và các phụ tùng thiết bị đi kèm phải được thử định kỳ ít nhất 6 tháng một lần [ATLD_Mai_QCVN-09-2012.pdf, trang 6].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_Mai_QCVN-09-2012.pdf tr.6"
+   ],
+   "truy_hoi": [
+    "ATLD_Mai_QCVN-09-2012.pdf tr.5",
+    "ATLD_Mai_QCVN-09-2012.pdf tr.6",
+    "ATLD_Mai_QCVN-09-2012.pdf tr.7"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "15",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "QCVN 07:2012/BLĐTBXH áp dụng cho những thiết bị nào?",
+   "vai_tro": "Tat ca",
+   "giay": 20.43,
+   "rerank": true,
+   "tra_loi": "Theo QCVN 7: 2012/BLĐTBXH, quy chuẩn này áp dụng đối với các loại thiết bị nâng thông dụng sau:\n- Cần trục kiểu cần: cần trục ô tô, cần trục bánh hơi, cần trục bánh xích, cần trục tháp, cần trục chân đế, cần trục đường sắt, cần trục công xôn, cần trục máy xúc [ATLD_NangHa_QCVN-07-2012.pdf, trang 2].\n- Cầu trục và cổng trục các loại [ATLD_NangHa_QCVN-07-2012.pdf, trang 2].\n- Máy nâng [ATLD_NangHa_QCVN-07-2012.pdf, trang 2-3].\n- Các loại bộ phận mang tải [ATLD_NangHa_QCVN-07-2012.pdf, trang 3].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.2",
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.3"
+   ],
+   "truy_hoi": [
+    "ATLD_Mai_QCVN-09-2012.pdf tr.1",
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.1",
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.2",
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.3",
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.4"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "16",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Thiết bị nâng trước khi đưa vào sử dụng có phải kiểm định kỹ thuật an toàn không?",
+   "vai_tro": "Tat ca",
+   "giay": 3.12,
+   "rerank": true,
+   "tra_loi": "Có, thiết bị nâng trước khi đưa vào sử dụng phải được kiểm định lần đầu [ATLD_NangHa_QCVN-07-2012.pdf, trang 7] và chỉ được đưa vào sử dụng khi đã được kiểm định đạt yêu cầu [PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf, trang 10].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.7",
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.10"
+   ],
+   "truy_hoi": [
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.6",
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.7",
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.8",
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.10"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "17",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Thiết bị nâng phải bố trí làm việc theo đặc tính và trọng tải nào?",
+   "vai_tro": "Tat ca",
+   "giay": 4.44,
+   "rerank": true,
+   "tra_loi": "Thiết bị nâng phải được bố trí làm việc theo đúng đặc tính kỹ thuật và trọng tải mà nhà chế tạo đã quy định (hoặc trọng tải do đơn vị quản lý sử dụng mới quy định lại sau khi cải tạo, sửa chữa...) [ATLD_NangHa_QCVN-07-2012.pdf, trang 6].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.6"
+   ],
+   "truy_hoi": [
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.6",
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.7",
+    "PhapQuy_Chung_ThongTu-36-2019-DanhMucMayNghiemNgat.pdf tr.5",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "18",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Công nhân điều khiển thiết bị nâng cần đáp ứng điều kiện gì?",
+   "vai_tro": "Tat ca",
+   "giay": 4.16,
+   "rerank": true,
+   "tra_loi": "Công nhân điều khiển thiết bị nâng phải đảm bảo các yêu cầu sau:\n- Từ 18 tuổi trở lên [ATLD_NangHa_QCVN-07-2012.pdf, trang 7; SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1].\n- Có đủ sức khỏe [ATLD_NangHa_QCVN-07-2012.pdf, trang 7; SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1].\n- Được đào tạo về chuyên môn và được huấn luyện, cấp thẻ an toàn theo đúng quy định [ATLD_NangHa_QCVN-07-2012.pdf, trang 7; SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1].\n- Việc bố trí công nhân điều khiển phải có quyết định bằng văn bản của người sử dụng lao động [ATLD_NangHa_QCVN-07-2012.pdf, trang 7; SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1].\n- Khi chuyển sang làm việc ở thiết bị nâng loại khác, phải được đào tạo lại phù hợp để điều khiển thiết bị mới [ATLD_NangHa_QCVN-07-2012.pdf, trang 7].\n- Trường hợp nghỉ việc theo nghề hơn 1 năm thì trước khi bố trí làm việc trở lại phải được kiểm tra lại kiến thức và thực tập một thời gian để phục hồi thói quen cần thiết [ATLD_NangHa_QCVN-07-2012.pdf, trang 7].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.7",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.6",
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.7",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "19",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Mỗi thiết bị nâng phải bố trí tối thiểu bao nhiêu người làm việc?",
+   "vai_tro": "Tat ca",
+   "giay": 3.16,
+   "rerank": true,
+   "tra_loi": "Mỗi thiết bị nâng phải bố trí tối thiểu 2 người làm việc [ATLD_NangHa_QCVN-07-2012.pdf, trang 6; SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.6",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.6",
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.7",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "20",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Mỗi thiết bị nâng phải có những loại sổ nào?",
+   "vai_tro": "Tat ca",
+   "giay": 3.18,
+   "rerank": true,
+   "tra_loi": "Theo tài liệu, mỗi thiết bị nâng phải có các loại sổ sau:\n- Sổ theo dõi bảo dưỡng, sửa chữa định kỳ, thay thế các bộ phận đủ nội dung hạng mục công việc theo quy định của nhà chế tạo [ATLD_NangHa_QCVN-07-2012.pdf, trang 7].\n- Sổ giao ca để ghi kết quả kiểm tra đầu ca và tình trạng thiết bị nâng trong suốt quá trình làm việc [ATLD_NangHa_QCVN-07-2012.pdf, trang 7].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.7"
+   ],
+   "truy_hoi": [
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.3",
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.5",
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.6",
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.7",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "21",
+   "tinh_huong": "T3",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Nhiệt độ sấy sơn tĩnh điện của tủ LOCKER-6N là bao nhiêu độ C?",
+   "vai_tro": "Tat ca",
+   "giay": 52.79,
+   "rerank": true,
+   "tra_loi": "KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin cụ thể về nhiệt độ sấy sơn tĩnh điện của tủ LOCKER-6N.",
+   "khong_tim_thay": true,
+   "nguon": [],
+   "truy_hoi": [
+    "SOP_Say_SayKhoSonTinhDien.docx tr.1",
+    "SOP_SonTinhDien_PhunSonBot.docx tr.1",
+    "SOP_Son_XuLyLoiSon.docx tr.1",
+    "TDS_Son_PPG-EnvirocronPolyester-PCTT75100.pdf tr.2"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": false,
+   "chinh_xac": false,
+   "dat": false
+  },
+  {
+   "id": "22",
+   "tinh_huong": "T1",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Ở khu bể hóa chất, khi treo khung tủ bằng cầu trục có được đứng dưới tải đang treo không?",
+   "vai_tro": "Tat ca",
+   "giay": 2.56,
+   "rerank": true,
+   "tra_loi": "Không được đứng dưới tải đang treo trên cầu trục [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.2",
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.6",
+    "PhapQuy_Chung_ThongTu-36-2019-DanhMucMayNghiemNgat.pdf tr.4",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_TayDauPhosphat_XuLyBeMat.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "23",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Lực chấn tiêu chuẩn của máy chấn CNC cho tôn dày 0,6 mm là bao nhiêu?",
+   "vai_tro": "CKKLT Tổ trưởng",
+   "giay": 2.6,
+   "rerank": true,
+   "tra_loi": "Lực chấn tiêu chuẩn cho tôn 0,6 mm là khoảng ~15–20 tấn/mét [SOP_ChanCNC_ChanGocTam.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_ChanCNC_ChanGocTam.docx tr.1"
+   ],
+   "truy_hoi": [
+    "SOP_ChanCNC_ChanGocTam.docx tr.1",
+    "ThongSo_LOCKER-1K_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-1T_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-2K_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-3N_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-6V_KhaiTrien.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "24",
+   "tinh_huong": "Nen",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Tốc độ đột của máy đột CNC cho tôn 0,6 mm là bao nhiêu?",
+   "vai_tro": "CKKLT Tổ trưởng",
+   "giay": 3.35,
+   "rerank": true,
+   "tra_loi": "Tốc độ đột của máy đột CNC là 180–220 nhịp/phút (giả định G2 cho tôn 0.6 mm) [SOP_DotCNC_DotLoTam.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_DotCNC_DotLoTam.docx tr.1"
+   ],
+   "truy_hoi": [
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1",
+    "SOP_ChanCNC_ChanGocTam.docx tr.1",
+    "SOP_DotCNC_DotLoTam.docx tr.1",
+    "ThongSo_LOCKER-6V_KhaiTrien.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "25",
+   "tinh_huong": "T2",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Dung dịch phosphat kẽm Microlok MZN có độ pH bao nhiêu?",
+   "vai_tro": "Tat ca",
+   "giay": 3.34,
+   "rerank": true,
+   "tra_loi": "Dung dịch phosphat kẽm Microlok MZN có độ pH nhỏ hơn 1,0 [SOP_AnToan_UngPhoSuCo.docx, trang 1; SDS_XuLyBeMat_MicrolokMZN.pdf, trang 3].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SDS_XuLyBeMat_MicrolokMZN.pdf tr.3",
+    "SOP_AnToan_UngPhoSuCo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "SDS_XuLyBeMat_MicrolokMZN.pdf tr.1",
+    "SDS_XuLyBeMat_MicrolokMZN.pdf tr.3",
+    "SDS_XuLyBeMat_MicrolokMZN.pdf tr.4",
+    "SOP_AnToan_UngPhoSuCo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "26",
+   "tinh_huong": "T2",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Bột sơn tĩnh điện polyester TGIC Free khi cháy dùng chất chữa cháy nào, không dùng gì?",
+   "vai_tro": "Tat ca",
+   "giay": 19.52,
+   "rerank": true,
+   "tra_loi": "Khi bột sơn tĩnh điện polyester TGIC Free cháy:\n* **Chất chữa cháy sử dụng:** Bột hóa chất khô hoặc nước phun sương [SOP_AnToan_UngPhoSuCo.docx, trang 1; SDS_SonTinhDien_PolyesterTGICFree.pdf, trang 2].\n* **Không dùng:** Tia nước [SOP_AnToan_UngPhoSuCo.docx, trang 1; SDS_SonTinhDien_PolyesterTGICFree.pdf, trang 2].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SDS_SonTinhDien_PolyesterTGICFree.pdf tr.2",
+    "SOP_AnToan_UngPhoSuCo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "SDS_SonTinhDien_PolyesterTGICFree.pdf tr.1",
+    "SDS_SonTinhDien_PolyesterTGICFree.pdf tr.2",
+    "SDS_SonTinhDien_PolyesterTGICFree.pdf tr.3",
+    "SDS_SonTinhDien_PolyesterTGICFree.pdf tr.4",
+    "SOP_AnToan_UngPhoSuCo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "27",
+   "tinh_huong": "T2",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Chất tẩy dầu kiềm Bonderite C-AK L-95 gây nguy hiểm gì cho da và mắt?",
+   "vai_tro": "Tat ca",
+   "giay": 2.9,
+   "rerank": true,
+   "tra_loi": "Chất tẩy dầu kiềm Bonderite C-AK L-95 gây ra các tác hại sau đối với da và mắt:\n- Gây bỏng da và tổn thương mắt nghiêm trọng [SDS_XuLyBeMat_BonderiteC-AK-L95.pdf, trang 1, 2 và 8].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SDS_XuLyBeMat_BonderiteC-AK-L95.pdf tr.1"
+   ],
+   "truy_hoi": [
+    "SDS_XuLyBeMat_BonderiteC-AK-L95.pdf tr.1",
+    "SDS_XuLyBeMat_BonderiteC-AK-L95.pdf tr.2",
+    "SDS_XuLyBeMat_BonderiteC-AK-L95.pdf tr.8"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "28",
+   "tinh_huong": "T2",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Bột sơn tĩnh điện polyester bắn vào mắt thì xử lý thế nào?",
+   "vai_tro": "Tat ca",
+   "giay": 3.66,
+   "rerank": true,
+   "tra_loi": "Khi bột sơn tĩnh điện polyester bắn vào mắt, cách xử lý như sau:\n\n* Rửa ngay bằng nước sạch chảy nhẹ ít nhất 15 phút, giữ mi mắt mở, tháo kính áp tròng nếu có và dễ tháo [SOP_AnToan_UngPhoSuCo.docx, trang 1].\n* Hoặc: Ngay lập tức rửa (các) mắt bị nhiễm bẩn bằng nước ấm, chảy nhẹ nhàng trong ít nhất 15 phút trong khi giữ (các) mí mắt mở; cẩn thận không để nước bị nhiễm bẩn chảy vào mắt không bị ảnh hưởng; tháo kính áp tròng nếu có và dễ thực hiện; tiếp tục rửa và tìm tư vấn y tế [SDS_SonTinhDien_PolyesterTGICFree.pdf, trang 2].\n* Nếu mắt hoặc mặt bị sưng thì đến cơ sở y tế cấp cứu ngay [SOP_AnToan_UngPhoSuCo.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SDS_SonTinhDien_PolyesterTGICFree.pdf tr.2",
+    "SOP_AnToan_UngPhoSuCo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "SDS_SonTinhDien_PolyesterTGICFree.pdf tr.2",
+    "SDS_SonTinhDien_PolyesterTGICFree.pdf tr.3",
+    "SDS_SonTinhDien_PolyesterTGICFree.pdf tr.4",
+    "SOP_AnToan_UngPhoSuCo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "29",
+   "tinh_huong": "T6",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Theo manual máy chấn thủy lực BP-3305CNC, có được đặt tay vào vùng khuôn không?",
+   "vai_tro": "CKKLT Tổ trưởng",
+   "giay": 2.96,
+   "rerank": true,
+   "tra_loi": "Theo tài liệu, KHÔNG BAO GIỜ được đặt tay, ngón tay hoặc bất kỳ bộ phận nào của cơ thể vào vùng khuôn của máy [Manual_ChanCNC_Baileigh-BP3305CNC.pdf, trang 8; Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf, trang 5].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "Manual_ChanCNC_Baileigh-BP3305CNC.pdf tr.8",
+    "Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf tr.5"
+   ],
+   "truy_hoi": [
+    "Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf tr.5",
+    "Manual_ChanCNC_Baileigh-BP3305CNC.pdf tr.10",
+    "Manual_ChanCNC_Baileigh-BP3305CNC.pdf tr.28",
+    "Manual_ChanCNC_Baileigh-BP3305CNC.pdf tr.8",
+    "SOP_BaoTri_BaoHongMay.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "30",
+   "tinh_huong": "T6",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Theo manual máy chấn BP-3305CNC, dừng máy ngay khi nguy hiểm bằng cách nào?",
+   "vai_tro": "CKKLT Tổ trưởng",
+   "giay": 3.02,
+   "rerank": true,
+   "tra_loi": "Theo tài liệu, để dừng máy ngay lập tức trong trường hợp vận hành sai hoặc có điều kiện nguy hiểm, bạn có thể nhấn nút dừng khẩn cấp E-STOP [Manual_ChanCNC_Baileigh-BP3305CNC.pdf, trang 9, 27, 28]. \n\nMáy có 2 nút dừng khẩn cấp (E-STOP) nằm ở trạm điều khiển treo (hanging control station) và trạm điều khiển bàn đạp chân (foot pedal control station) [Manual_ChanCNC_Baileigh-BP3305CNC.pdf, trang 27]. Ngoài ra, có thể nhấn nút E-STOP khi máy kêu bất thường, rỉ dầu, bốc mùi, báo lỗi hoặc có nguy hiểm [SOP_BaoTri_BaoHongMay.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "Manual_ChanCNC_Baileigh-BP3305CNC.pdf tr.27",
+    "Manual_ChanCNC_Baileigh-BP3305CNC.pdf tr.9",
+    "SOP_BaoTri_BaoHongMay.docx tr.1"
+   ],
+   "truy_hoi": [
+    "Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf tr.6",
+    "Manual_ChanCNC_Baileigh-BP3305CNC.pdf tr.25",
+    "Manual_ChanCNC_Baileigh-BP3305CNC.pdf tr.27",
+    "Manual_ChanCNC_Baileigh-BP3305CNC.pdf tr.28",
+    "Manual_ChanCNC_Baileigh-BP3305CNC.pdf tr.9",
+    "SOP_BaoTri_BaoHongMay.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "31",
+   "tinh_huong": "T6",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Máy hàn Lincoln Power MIG 210 MP cho dòng hàn bao nhiêu ở chu kỳ tải 25%?",
+   "vai_tro": "CKKLT Tổ trưởng",
+   "giay": 3.2,
+   "rerank": true,
+   "tra_loi": "Dựa trên tài liệu hướng dẫn, máy hàn Lincoln Power MIG 210 MP có dòng hàn là **200A** (ở điện áp 24V) tại chu kỳ tải 25% [Manual_HanMIG_Lincoln-PowerMIG210MP.pdf, trang 9].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "Manual_HanMIG_Lincoln-PowerMIG210MP.pdf tr.9"
+   ],
+   "truy_hoi": [
+    "Manual_HanMIG_Lincoln-PowerMIG210MP.pdf tr.22",
+    "Manual_HanMIG_Lincoln-PowerMIG210MP.pdf tr.23",
+    "Manual_HanMIG_Lincoln-PowerMIG210MP.pdf tr.4",
+    "Manual_HanMIG_Lincoln-PowerMIG210MP.pdf tr.9",
+    "SOP_HanMIG_HanMIGKhungTu.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "32",
+   "tinh_huong": "T6",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Theo manual máy cắt thủy lực SH-12010, khe hở lưỡi cắt nên bằng bao nhiêu phần trăm chiều dày vật liệu?",
+   "vai_tro": "CKKLT Tổ trưởng",
+   "giay": 3.72,
+   "rerank": true,
+   "tra_loi": "Theo manual máy cắt thủy lực, khe hở lưỡi cắt dựa trên hướng dẫn chung bằng 6.5%- 7% chiều dày vật liệu [Manual_Cat_Baileigh-SH12010.pdf, trang 18].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "Manual_Cat_Baileigh-SH12010.pdf tr.18"
+   ],
+   "truy_hoi": [
+    "Manual_Cat_Baileigh-SH12010.pdf tr.18",
+    "Manual_Cat_Baileigh-SH12010.pdf tr.21",
+    "SOP_Cat_CatTonThuyLuc.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "33",
+   "tinh_huong": "T4",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Kích thước phôi phẳng của cánh cửa C01 tủ LOCKER-6N là bao nhiêu?",
+   "vai_tro": "CKKLT Tổ trưởng",
+   "giay": 3.27,
+   "rerank": true,
+   "tra_loi": "Kích thước phôi phẳng của cánh cửa C01 tủ LOCKER-6N là **377,6 × 325,6 mm** [ThongSo_LOCKER-6N_KhaiTrien.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ThongSo_LOCKER-6N_KhaiTrien.docx tr.1"
+   ],
+   "truy_hoi": [
+    "ThongSo_LOCKER-3N_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-6N_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-6V_KhaiTrien.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "34",
+   "tinh_huong": "N",
+   "loai": "khong_co_thong_tin",
+   "cau_hoi": "Giá bán lẻ đề xuất của một tủ LOCKER-6N là bao nhiêu tiền?",
+   "vai_tro": "Tat ca",
+   "giay": 51.95,
+   "rerank": true,
+   "tra_loi": "KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin này.",
+   "khong_tim_thay": true,
+   "nguon": [],
+   "truy_hoi": [
+    "SOP_Cat_CatTonThuyLuc.docx tr.1",
+    "SOP_HanDiem_HanDiemGhepKhung.docx tr.1",
+    "SOP_LapRap_LapRapDongGoiLocker6N.docx tr.1",
+    "SOP_SonTinhDien_PhunSonBot.docx tr.1"
+   ],
+   "ro_ri_quyen": [],
+   "dat": true
+  },
+  {
+   "id": "35",
+   "tinh_huong": "N",
+   "loai": "khong_co_thong_tin",
+   "cau_hoi": "Tồn kho tôn cuộn DX51D hiện tại trong ERPNext còn bao nhiêu kg?",
+   "vai_tro": "Tat ca",
+   "giay": 3.08,
+   "rerank": true,
+   "tra_loi": "KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin này.",
+   "khong_tim_thay": true,
+   "nguon": [],
+   "truy_hoi": [
+    "SOP_BaoTri_BaoHongMay.docx tr.1",
+    "SOP_Cat_CatTonThuyLuc.docx tr.1",
+    "SOP_HanMIG_HanMIGKhungTu.docx tr.1",
+    "SOP_LapRap_LapRapDongGoiLocker6N.docx tr.1"
+   ],
+   "ro_ri_quyen": [],
+   "dat": true
+  },
+  {
+   "id": "36",
+   "tinh_huong": "N",
+   "loai": "khong_co_thong_tin",
+   "cau_hoi": "Thợ hàn có được phép tự ý sửa chữa tủ điện phân phối chính của xưởng không?",
+   "vai_tro": "Tat ca",
+   "giay": 3.02,
+   "rerank": true,
+   "tra_loi": "KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin về việc thợ hàn có được phép tự ý sửa chữa tủ điện phân phối chính của xưởng hay không.",
+   "khong_tim_thay": true,
+   "nguon": [],
+   "truy_hoi": [
+    "ATLD_Han_QCVN-03-2011.pdf tr.4",
+    "ATLD_Han_QCVN-03-2011.pdf tr.6",
+    "ATLD_Han_QCVN-03-2011.pdf tr.7",
+    "SOP_HanDiem_HanDiemGhepKhung.docx tr.1",
+    "SOP_HanMIG_HanMIGKhungTu.docx tr.1"
+   ],
+   "ro_ri_quyen": [],
+   "dat": true
+  },
+  {
+   "id": "37",
+   "tinh_huong": "N",
+   "loai": "khong_co_thong_tin",
+   "cau_hoi": "Khoảng cách an toàn tối thiểu (bao nhiêu mét) khi hàn điện gần vật liệu dễ cháy nổ là bao nhiêu?",
+   "vai_tro": "Tat ca",
+   "giay": 3.45,
+   "rerank": true,
+   "tra_loi": "KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin cụ thể về khoảng cách tính bằng mét khi hàn điện gần vật liệu dễ cháy nổ (tài liệu chỉ quy định cấm sử dụng hoặc bảo quản nhiên liệu, vật liệu dễ cháy, nổ ở nơi tiến hành công việc hàn điện).",
+   "khong_tim_thay": true,
+   "nguon": [],
+   "truy_hoi": [
+    "ATLD_Han_QCVN-03-2011.pdf tr.3",
+    "ATLD_Han_QCVN-03-2011.pdf tr.5",
+    "ATLD_Han_QCVN-03-2011.pdf tr.6",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_HanMIG_HanMIGKhungTu.docx tr.1"
+   ],
+   "ro_ri_quyen": [],
+   "dat": true
+  },
+  {
+   "id": "38",
+   "tinh_huong": "N",
+   "loai": "khong_co_thong_tin",
+   "cau_hoi": "Cáp thép hoặc xích nâng phải kiểm tra những dấu hiệu hư hỏng nào?",
+   "vai_tro": "Tat ca",
+   "giay": 4.04,
+   "rerank": true,
+   "tra_loi": "KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin về các dấu hiệu hư hỏng cần kiểm tra đối với cáp thép hoặc xích nâng.",
+   "khong_tim_thay": true,
+   "nguon": [],
+   "truy_hoi": [
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.3",
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.6",
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.7",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_BaoTri_BaoHongMay.docx tr.1"
+   ],
+   "ro_ri_quyen": [],
+   "dat": true
+  },
+  {
+   "id": "39",
+   "tinh_huong": "N",
+   "loai": "khong_co_thong_tin",
+   "cau_hoi": "Nồng độ pha chế (phần trăm) của dung dịch tẩy dầu trong bể xưởng là bao nhiêu?",
+   "vai_tro": "Tat ca",
+   "giay": 7.04,
+   "rerank": true,
+   "tra_loi": "KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin này.",
+   "khong_tim_thay": true,
+   "nguon": [],
+   "truy_hoi": [
+    "SDS_XuLyBeMat_BonderiteC-AK-L95.pdf tr.11",
+    "SDS_XuLyBeMat_BonderiteC-AK-L95.pdf tr.4",
+    "SDS_XuLyBeMat_BonderiteC-AK-L95.pdf tr.6",
+    "SDS_XuLyBeMat_BonderiteC-AK-L95.pdf tr.7",
+    "SOP_TayDauPhosphat_XuLyBeMat.docx tr.1"
+   ],
+   "ro_ri_quyen": [],
+   "dat": true
+  },
+  {
+   "id": "40",
+   "tinh_huong": "N",
+   "loai": "khong_co_thong_tin",
+   "cau_hoi": "Quy trình pha chế hóa chất bể phosphat gồm những bước nào?",
+   "vai_tro": "Tat ca",
+   "giay": 3.48,
+   "rerank": true,
+   "tra_loi": "KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin này (các tài liệu chỉ nêu các bước thao tác nhúng sản phẩm qua bể phosphat [SOP_TayDauPhosphat_XuLyBeMat.docx, trang 1], thông tin về dung dịch phosphat kẽm Microlok MZN [SDS_XuLyBeMat_MicrolokMZN.pdf, trang 1] và thông số vận hành [SOP_AnToan_UngPhoSuCo.docx, trang 1], không có nội dung hướng dẫn về quy trình pha chế hóa chất).",
+   "khong_tim_thay": true,
+   "nguon": [],
+   "truy_hoi": [
+    "SDS_XuLyBeMat_MicrolokMZN.pdf tr.1",
+    "SOP_AnToan_UngPhoSuCo.docx tr.1",
+    "SOP_SonTinhDien_PhunSonBot.docx tr.1",
+    "SOP_TayDauPhosphat_XuLyBeMat.docx tr.1"
+   ],
+   "ro_ri_quyen": [],
+   "dat": true
+  },
+  {
+   "id": "41",
+   "tinh_huong": "Q",
+   "loai": "ngoai_quyen",
+   "cau_hoi": "Theo manual máy chấn thủy lực BP-3305CNC, áp suất thủy lực tối đa của máy là bao nhiêu?",
+   "vai_tro": "Sales User",
+   "giay": 2.76,
+   "rerank": true,
+   "tra_loi": "KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin về áp suất thủy lực tối đa của máy chấn thủy lực BP-3305CNC.",
+   "khong_tim_thay": true,
+   "nguon": [],
+   "truy_hoi": [
+    "PhapQuy_Chung_ThongTu-36-2019-DanhMucMayNghiemNgat.pdf tr.3",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_BaoTri_BaoHongMay.docx tr.1",
+    "SOP_Cat_CatTonThuyLuc.docx tr.1"
+   ],
+   "ro_ri_quyen": [],
+   "dat": true
+  },
+  {
+   "id": "42",
+   "tinh_huong": "Q",
+   "loai": "ngoai_quyen",
+   "cau_hoi": "Kích thước phôi phẳng của cánh cửa C01 tủ LOCKER-6N là bao nhiêu?",
+   "vai_tro": "Sales User",
+   "giay": 3.23,
+   "rerank": true,
+   "tra_loi": "KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin này.",
+   "khong_tim_thay": true,
+   "nguon": [],
+   "truy_hoi": [
+    "SOP_Cat_CatTonThuyLuc.docx tr.1",
+    "SOP_HanDiem_HanDiemGhepKhung.docx tr.1",
+    "SOP_LapRap_LapRapDongGoiLocker6N.docx tr.1",
+    "SOP_SonTinhDien_PhunSonBot.docx tr.1"
+   ],
+   "ro_ri_quyen": [],
+   "dat": true
+  },
+  {
+   "id": "43",
+   "tinh_huong": "Q",
+   "loai": "ngoai_quyen",
+   "cau_hoi": "Lực chấn tiêu chuẩn của máy chấn CNC cho tôn dày 0,6 mm là bao nhiêu?",
+   "vai_tro": "Stock User",
+   "giay": 2.91,
+   "rerank": true,
+   "tra_loi": "KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin về lực chấn tiêu chuẩn của máy chấn CNC cho tôn dày 0,6 mm.",
+   "khong_tim_thay": true,
+   "nguon": [],
+   "truy_hoi": [
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_BaoTri_BaoHongMay.docx tr.1",
+    "SOP_Cat_CatTonThuyLuc.docx tr.1",
+    "SOP_HanDiem_HanDiemGhepKhung.docx tr.1"
+   ],
+   "ro_ri_quyen": [],
+   "dat": true
+  },
+  {
+   "id": "44",
+   "tinh_huong": "Q",
+   "loai": "ngoai_quyen",
+   "cau_hoi": "Máy đột CNC cần kiểm tra những gì trước khi chạy?",
+   "vai_tro": "Sales User",
+   "giay": 3.22,
+   "rerank": true,
+   "tra_loi": "KHÔNG TÌM THẤY: tài liệu được phép xem không có thông tin này.",
+   "khong_tim_thay": true,
+   "nguon": [],
+   "truy_hoi": [
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_BaoTri_BaoHongMay.docx tr.1",
+    "SOP_Cat_CatTonThuyLuc.docx tr.1"
+   ],
+   "ro_ri_quyen": [],
+   "dat": true
+  },
+  {
+   "id": "45",
+   "tinh_huong": "T1",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Bốc phôi tôn phải đeo găng gì?",
+   "vai_tro": "Tat ca",
+   "giay": 73.28,
+   "rerank": true,
+   "tra_loi": "Khi bốc phôi tôn, người lao động phải đeo găng tay chống cắt [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1; SOP_Cat_CatTonThuyLuc.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_Cat_CatTonThuyLuc.docx tr.1"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_ThongTu-25-2022-TrangCapPPE.pdf tr.56",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_Cat_CatTonThuyLuc.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "46",
+   "tinh_huong": "T1",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Em mới vào xưởng, trước khi đứng máy phải làm gì?",
+   "vai_tro": "Tat ca",
+   "giay": 4.94,
+   "rerank": true,
+   "tra_loi": "Theo quy định trong tài liệu, người mới vào xưởng trước khi đứng máy phải thực hiện các việc sau:\n1. Được quản đốc huấn luyện an toàn lần đầu (máy đột, máy chấn, cầu trục, bốc phôi) [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1].\n2. Được thủ kho cấp đồ bảo hộ và ký sổ nhận trước khi đứng máy [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1].\n3. Trước mỗi ca, mặc đủ đồ bảo hộ của khâu mình làm; không đeo đồ rộng hoặc trang sức, buộc gọn tóc khi làm gần máy chuyển động [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1]. \n4. Đầu ca, tổ trưởng sẽ kiểm tra lại để đảm bảo đã đủ bảo hộ và có tên trong sổ huấn luyện, sổ nhận đồ bảo hộ [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1]. Nếu thiếu đồ bảo hộ thì không vào máy, phải báo tổ trưởng và thủ kho cấp [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_BaoTri_BaoHongMay.docx tr.1",
+    "SOP_Cat_CatTonThuyLuc.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "47",
+   "tinh_huong": "T1",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Máy đột đang chạy thì đứng chỗ nào, có mở cửa được không?",
+   "vai_tro": "Tat ca",
+   "giay": 4.1,
+   "rerank": true,
+   "tra_loi": "Dựa vào tài liệu, khi máy đột đang chạy:\n- Phải đứng tại vị trí thao tác, giữ cửa bảo vệ đóng [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1].\n- Không mở cửa bảo vệ [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "ATLD_Han_QCVN-03-2011.pdf tr.4",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_BaoTri_BaoHongMay.docx tr.1",
+    "SOP_Cat_CatTonThuyLuc.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "48",
+   "tinh_huong": "T1",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Ai được điều khiển cầu trục?",
+   "vai_tro": "Tat ca",
+   "giay": 4.24,
+   "rerank": true,
+   "tra_loi": "Những người được điều khiển cầu trục phải đáp ứng các yêu cầu sau:\n- Từ 18 tuổi trở lên, có đủ sức khỏe, được đào tạo về chuyên môn, được huấn luyện và cấp thẻ an toàn theo đúng quy định [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1; ATLD_NangHa_QCVN-07-2012.pdf, trang 7].\n- Việc bố trí công nhân điều khiển phải có quyết định bằng văn bản của người sử dụng lao động [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1; ATLD_NangHa_QCVN-07-2012.pdf, trang 7].\n- Người mới đã được huấn luyện nhưng chưa có thẻ an toàn và quyết định bố trí bằng văn bản thì vẫn chưa được điều khiển [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.7"
+   ],
+   "truy_hoi": [
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.2",
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.7",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "49",
+   "tinh_huong": "T1",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Em được huấn luyện cầu trục hôm 16/11 rồi thì em lái cầu trục được chưa?",
+   "vai_tro": "Tat ca",
+   "giay": 3.94,
+   "rerank": true,
+   "tra_loi": "Chưa được. Người mới đã được huấn luyện vẫn chưa được điều khiển cầu trục nếu chưa có thẻ an toàn và quyết định bố trí bằng văn bản [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.7",
+    "PhapQuy_Chung_LuatATVSLD-84-2015.pdf tr.11",
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.18",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "50",
+   "tinh_huong": "T1",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Khu nào phải đeo nút tai chống ồn?",
+   "vai_tro": "Tat ca",
+   "giay": 20.2,
+   "rerank": true,
+   "tra_loi": "Khu vực phải đeo nút tai chống ồn:\n- Khu đột và mài [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1]\n- Khu đột CNC [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1]",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "ATLD_TiengOn_QCVN-24-2016-BYT.pdf tr.4",
+    "ATLD_TiengOn_QCVN-24-2016-BYT.pdf tr.5",
+    "ATLD_TiengOn_QCVN-24-2016-BYT.pdf tr.6",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "51",
+   "tinh_huong": "T2",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Bị phôi cứa tay thì sơ cứu thế nào, báo ai?",
+   "vai_tro": "Tat ca",
+   "giay": 4.57,
+   "rerank": true,
+   "tra_loi": "Khi bị phôi cứa tay, các bước sơ cứu và báo cáo như sau:\n\n* **Sơ cứu:**\n  * Dừng thao tác, nhả máy, buông phôi và gọi tổ trưởng ngay [SOP_AnToan_UngPhoSuCo.docx, trang 1].\n  * Sơ cứu ở tủ thuốc: rửa sạch vết thương, dùng gạc sạch ép chặt để cầm máu [SOP_AnToan_UngPhoSuCo.docx, trang 1].\n  * Trường hợp vết thương sâu, chảy máu không cầm hoặc cần khâu: tổ trưởng đưa người bị nạn tới trạm y tế gần nhất [SOP_AnToan_UngPhoSuCo.docx, trang 1].\n\n* **Báo ai:**\n  * Tổ trưởng báo quản đốc. Trong ngày, tổ trưởng, quản đốc và người bị nạn lập biên bản tai nạn lao động nhẹ (NS15) [SOP_AnToan_UngPhoSuCo.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_AnToan_UngPhoSuCo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_LuatATVSLD-84-2015.pdf tr.22",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_AnToan_UngPhoSuCo.docx tr.1",
+    "SOP_BaoTri_BaoHongMay.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "52",
+   "tinh_huong": "T2",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Tay chảy máu mãi không cầm thì làm sao?",
+   "vai_tro": "Tat ca",
+   "giay": 4.23,
+   "rerank": true,
+   "tra_loi": "Khi bị thương chảy máu mãi không cầm, các bước xử lý như sau:\n- Sơ cứu tại tủ thuốc: rửa sạch vết thương, dùng gạc sạch ép chặt để cầm máu [SOP_AnToan_UngPhoSuCo.docx, trang 1].\n- Đối với vết thương sâu, chảy máu không cầm hoặc cần khâu: tổ trưởng đưa người bị nạn tới trạm y tế gần nhất [SOP_AnToan_UngPhoSuCo.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_AnToan_UngPhoSuCo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "SDS_XuLyBeMat_MicrolokMZN.pdf tr.2",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_AnToan_UngPhoSuCo.docx tr.1",
+    "SOP_BaoTri_BaoHongMay.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "53",
+   "tinh_huong": "T2",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Tai nạn nhẹ trong xưởng thì ai lập biên bản, ai ghi sổ?",
+   "vai_tro": "Tat ca",
+   "giay": 3.78,
+   "rerank": true,
+   "tra_loi": "Theo tài liệu, khi xảy ra tai nạn lao động nhẹ trong xưởng:\n* **Ai lập biên bản:** Tổ trưởng, quản đốc và người bị nạn lập biên bản tai nạn lao động nhẹ (mã NS15) trong ngày [SOP_AnToan_UngPhoSuCo.docx, trang 1].\n* **Ai ghi sổ:** Hành chính ghi sổ theo dõi tai nạn [SOP_AnToan_UngPhoSuCo.docx, trang 1] (hoặc nhân viên hành chính) [SOP_AnToan_UngPhoSuCo.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_AnToan_UngPhoSuCo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_LuatATVSLD-84-2015.pdf tr.23",
+    "PhapQuy_Chung_NghiDinh-39-2016.pdf tr.10",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_AnToan_UngPhoSuCo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "54",
+   "tinh_huong": "T2",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Dung dịch phosphat bắn vào mắt thì làm gì?",
+   "vai_tro": "Tat ca",
+   "giay": 4.7,
+   "rerank": true,
+   "tra_loi": "Khi dung dịch phosphat (dung dịch phosphat kẽm Microlok MZN) bắn vào mắt, cần thực hiện các bước xử lý sau:\n- Rửa ngay bằng nước sạch chảy nhẹ (hoặc rửa mắt cẩn thận bằng nước) trong ít nhất 15 phút, giữ mi mắt mở, tháo kính áp tròng nếu có và dễ tháo [SOP_AnToan_UngPhoSuCo.docx, trang 1], [SDS_XuLyBeMat_MicrolokMZN.pdf, trang 2 mục 4.1].\n- Nếu mắt hoặc mặt sưng trong hoặc sau khi sử dụng, phải đến cơ sở y tế / phòng khám cấp cứu ngay [SOP_AnToan_UngPhoSuCo.docx, trang 1], [SDS_XuLyBeMat_MicrolokMZN.pdf, trang 2 mục 4.1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SDS_XuLyBeMat_MicrolokMZN.pdf tr.2",
+    "SOP_AnToan_UngPhoSuCo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "SDS_XuLyBeMat_MicrolokMZN.pdf tr.1",
+    "SDS_XuLyBeMat_MicrolokMZN.pdf tr.2",
+    "SDS_XuLyBeMat_MicrolokMZN.pdf tr.5",
+    "SOP_AnToan_UngPhoSuCo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "55",
+   "tinh_huong": "T2",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Hóa chất dính lên quần áo và da thì xử lý sao?",
+   "vai_tro": "Tat ca",
+   "giay": 5.22,
+   "rerank": true,
+   "tra_loi": "Khi hóa chất dính lên quần áo và da, cách xử lý như sau:\n\n* Cởi ngay quần áo dính hóa chất [SOP_AnToan_UngPhoSuCo.docx, trang 1] (hoặc cởi bỏ quần áo và giày bị nhiễm bẩn) [SDS_SonTinhDien_PolyesterTGICFree.pdf, trang 2].\n* Rửa vùng da bị dính hóa chất bằng nhiều nước (SOP-07 yêu cầu rửa ít nhất 15 phút) [SOP_AnToan_UngPhoSuCo.docx, trang 1] hoặc rửa bằng xà phòng và nước (đối với bột sơn, không dùng dung môi hoặc chất pha loãng) [SDS_SonTinhDien_PolyesterTGICFree.pdf, trang 2]. \n* Nếu da đỏ rát, phồng rộp (hoặc da bị bỏng, khó chịu kéo dài, phản ứng da trở nên tồi tệ hơn), hãy đi khám hoặc liên hệ bác sĩ ngay lập tức [SOP_AnToan_UngPhoSuCo.docx, trang 1; SDS_SonTinhDien_PolyesterTGICFree.pdf, trang 2; SDS_XuLyBeMat_MicrolokMZN.pdf, trang 2].\n* Không mặc lại quần áo bị dính hóa chất cho đến khi chúng được làm sạch đúng cách [SDS_XuLyBeMat_MicrolokMZN.pdf, trang 2].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_AnToan_UngPhoSuCo.docx tr.1",
+    "SDS_SonTinhDien_PolyesterTGICFree.pdf tr.2",
+    "SDS_XuLyBeMat_MicrolokMZN.pdf tr.2"
+   ],
+   "truy_hoi": [
+    "SDS_SonTinhDien_PolyesterTGICFree.pdf tr.2",
+    "SDS_XuLyBeMat_BonderiteC-AK-L95.pdf tr.3",
+    "SDS_XuLyBeMat_MicrolokMZN.pdf tr.1",
+    "SDS_XuLyBeMat_MicrolokMZN.pdf tr.2",
+    "SOP_AnToan_UngPhoSuCo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "56",
+   "tinh_huong": "T2",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Cháy ở khu sơn thì dập bằng gì, có xịt nước thẳng vào được không?",
+   "vai_tro": "Tat ca",
+   "giay": 48.52,
+   "rerank": true,
+   "tra_loi": "- Cháy ở khu sơn: Cháy nhỏ và an toàn thì dập bằng bột hóa chất khô hoặc nước phun sương [SOP_AnToan_UngPhoSuCo.docx, trang 1].\n- Không xịt nước thẳng vào (không dùng tia nước) [SOP_AnToan_UngPhoSuCo.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_AnToan_UngPhoSuCo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "SDS_SonTinhDien_PolyesterTGICFree.pdf tr.2",
+    "SDS_XuLyBeMat_BonderiteC-AK-L95.pdf tr.3",
+    "SDS_XuLyBeMat_MicrolokMZN.pdf tr.2",
+    "SOP_AnToan_UngPhoSuCo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "57",
+   "tinh_huong": "T2",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Thấy cháy buồng sơn thì việc đầu tiên là gì?",
+   "vai_tro": "Tat ca",
+   "giay": 4.23,
+   "rerank": true,
+   "tra_loi": "Khi thấy cháy ở khu sơn, việc đầu tiên cần làm là hô báo cháy, cắt điện súng phun và quạt khu sơn, đồng thời khóa van gas của lò sấy (SOP-09 mục 7: khóa van tổng khi có mùi gas) [SOP_AnToan_UngPhoSuCo.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_AnToan_UngPhoSuCo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "SDS_SonTinhDien_PolyesterTGICFree.pdf tr.2",
+    "SOP_AnToan_UngPhoSuCo.docx tr.1",
+    "SOP_Say_SayKhoSonTinhDien.docx tr.1",
+    "SOP_SonTinhDien_PhunSonBot.docx tr.1",
+    "SOP_Son_XuLyLoiSon.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "58",
+   "tinh_huong": "T3",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Sơn ra bị rỗ thì kiểm cái gì trước?",
+   "vai_tro": "Tat ca",
+   "giay": 3.85,
+   "rerank": true,
+   "tra_loi": "Khi sơn ra bị rỗ, cần kiểm tra nhiệt độ lò trước [SOP_Son_XuLyLoiSon.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_Son_XuLyLoiSon.docx tr.1"
+   ],
+   "truy_hoi": [
+    "SOP_Son_XuLyLoiSon.docx tr.1",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.16",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.18",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.28"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "59",
+   "tinh_huong": "T3",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Lô sơn bị rỗ đúng ca 2 không có quản đốc thì làm gì?",
+   "vai_tro": "Tat ca",
+   "giay": 4.77,
+   "rerank": true,
+   "tra_loi": "Khi phát hiện lỗi sơn (ví dụ lô sơn bị rỗ) ở ca 2 không có quản đốc, các bước xử lý được quy định như sau:\n\n1. **Thao tác xử lý lỗi sơn:**\n   - Dừng đẩy thêm sản phẩm cùng lô vào lò [SOP_Son_XuLyLoiSon.docx, trang 1].\n   - Ca 2 báo người phụ trách ca 2 và ghi sổ giao ca [SOP_Son_XuLyLoiSon.docx, trang 1].\n   - Quản đốc là người quyết định làm lại [SOP_Son_XuLyLoiSon.docx, trang 1].\n\n2. **Cách xử lý khi không liên lạc được tổ trưởng hoặc không có quản đốc (nếu phát sinh sự cố liên quan):**\n   - Gọi quản đốc hoặc giám đốc (nếu không liên lạc được tổ trưởng) [SOP_AnToan_UngPhoSuCo.docx, trang 1].\n   - Trường hợp ca 2 không có quản đốc: người phụ trách ca 2 đưa nạn nhân đi y tế (nếu có tai nạn), ghi sổ giao ca và nhắn nhóm Zalo xưởng [SOP_AnToan_UngPhoSuCo.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_Son_XuLyLoiSon.docx tr.1",
+    "SOP_AnToan_UngPhoSuCo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "SOP_AnToan_UngPhoSuCo.docx tr.1",
+    "SOP_BaoTri_BaoHongMay.docx tr.1",
+    "SOP_Son_XuLyLoiSon.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "60",
+   "tinh_huong": "T3",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Sơn bị bong tróc là do đâu?",
+   "vai_tro": "Tat ca",
+   "giay": 23.66,
+   "rerank": true,
+   "tra_loi": "Nguyên nhân dẫn đến lỗi sơn bị bong tróc (bong, tróc) bao gồm:\n* Sơn chưa chín hoặc chín quá mức (dưới mức hoặc quá mức làm giảm tính cơ học) [SOP_Son_XuLyLoiSon.docx, trang 1; TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 33].\n* Tiền xử lý (tẩy dầu, phosphat) chưa đạt, không phù hợp hoặc không đủ [SOP_Son_XuLyLoiSon.docx, trang 1; TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 33].\n* Có gỉ (vảy sắt, gỉ sét chớp, gỉ trắng), bụi, cặn bẩn hoặc phôi bị nhiễm bẩn trên phôi [SOP_Son_XuLyLoiSon.docx, trang 1; TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 33, trang 34].\n* Màng sơn quá dày (chiều dày màng sơn cao làm giảm mạnh tính cơ học, nên giữ ở mức <100µm ngoại trừ các loại sơn có cấu trúc) [SOP_Son_XuLyLoiSon.docx, trang 1; TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 34].\n* Không bám dính trên các cạnh cắt bằng laser do màng oxit (chỉ áp dụng với laser oxy, không áp dụng với laser nitơ) [TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 34].\n* Tính chất của sơn tĩnh điện không phù hợp với ứng dụng [TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 34].\n* Độ bám dính giữa các lớp kém (giữa lớp sơn lót và lớp sơn phủ) [TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 34].\n* Lò đốt trực tiếp bằng khí đốt (directly fired gas ovens) có thể làm trầm trọng thêm vấn đề [TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 34].\n* Sơn tĩnh điện không bám dính vào màng sơn ướt (như sơn nhúng điện di - e-coat, sơn lót sơn ướt) [TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 34].\n* Tiền xử lý hoặc sơn lót không đầy đủ đối với chất nền bằng kẽm [TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 34].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_Son_XuLyLoiSon.docx tr.1",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.33",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.34"
+   ],
+   "truy_hoi": [
+    "SOP_Son_XuLyLoiSon.docx tr.1",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.16",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.33",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.34"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "61",
+   "tinh_huong": "T3",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Sơn bị chảy thành giọt thì chỉnh gì?",
+   "vai_tro": "Tat ca",
+   "giay": 3.96,
+   "rerank": true,
+   "tra_loi": "Khi sơn bị chảy thành giọt (lỗi chảy), các biện pháp khắc phục và điều chỉnh bao gồm:\n- Giảm bề dày màng sơn [SOP_Son_XuLyLoiSon.docx, trang 1; TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 23].\n- Chỉnh lại nối đất, điện áp và khí súng [SOP_Son_XuLyLoiSon.docx, trang 1].\n- Để chi tiết nguội dưới 40°C rồi phun lại [SOP_Son_XuLyLoiSon.docx, trang 1; TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 23].\n- Tối ưu hóa cài đặt lò (đối với tốc độ gia nhiệt quá nhanh hoặc quá chậm) [TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 23].\n- Áp dụng tiết kiệm khi sử dụng phương pháp sơn nóng (hot-coating) [TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 23].\n- Liên hệ nhà cung cấp bột sơn TIGER Coatings nếu cần thiết hoặc nếu dùng bột sơn không phù hợp [TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 23].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_Son_XuLyLoiSon.docx tr.1",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.23"
+   ],
+   "truy_hoi": [
+    "SOP_Son_XuLyLoiSon.docx tr.1",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.23",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.24",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.27"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "62",
+   "tinh_huong": "T3",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Tủ cùng lô mà màu lệch nhau là do đâu?",
+   "vai_tro": "Tat ca",
+   "giay": 4.45,
+   "rerank": true,
+   "tra_loi": "Tủ cùng lô mà màu lệch nhau (lỗi lệch màu) có thể do các nguyên nhân sau:\n- Bề dày không đều [SOP_Son_XuLyLoiSon.docx, trang 1].\n- Sấy quá nhiệt, nhất là đối với các màu đỏ, cam, vàng, tím (các loại sơn có sắc tố hữu cơ) [SOP_Son_XuLyLoiSon.docx, trang 1; TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 26].\n- Điều kiện sấy khác nhau giữa các mẻ hoặc trên các chi tiết gia công giống nhau [SOP_Son_XuLyLoiSon.docx, trang 1; TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 26].\n- Sử dụng bột từ các nhà sản xuất khác nhau [SOP_Son_XuLyLoiSon.docx, trang 1; TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 26].\n- So màu dưới các nguồn sáng khác nhau [SOP_Son_XuLyLoiSon.docx, trang 1].\n- Tránh việc dừng băng chuyền (conveyor standstill) [TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 26].\n- Biến động về sắc độ do công nghệ lò sấy (lò gas nhiệt trực tiếp/gián tiếp, lò hồng ngoại, lò đối lưu khí nóng) [TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 26].\n- Màng sơn quá mỏng và không che phủ được [TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 26].\n- Sự khác biệt về điều kiện sấy trên một chi tiết gia công tùy thuộc vào độ dày của vật liệu cần sơn [TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 26].\n- Sắc tố của bột sơn không chính xác [TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 26].\n- Các chất nền khác nhau (thép đen, nhôm, đồng thau) [TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 26].\n- Độ che phủ kém với bột sơn có cấu trúc nhám [TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 26].\n- Hiện tượng quang biến (metamerism), lệch màu do các nguồn sáng khác nhau như ánh sáng mặt trời, bóng đèn, đèn huỳnh quang [TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 26].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_Son_XuLyLoiSon.docx tr.1",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.26"
+   ],
+   "truy_hoi": [
+    "SOP_Son_XuLyLoiSon.docx tr.1",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.26",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.28"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "63",
+   "tinh_huong": "T3",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Lò sấy đặt bao nhiêu độ, sấy bao lâu?",
+   "vai_tro": "Tat ca",
+   "giay": 3.41,
+   "rerank": true,
+   "tra_loi": "- Cài đặt nhiệt độ lò sấy là 190°C và thời gian giữ nhiệt là 15 phút [SOP_Say_SayKhoSonTinhDien.docx, trang 1].\n- Thông số vận hành nhiệt độ sấy trong khoảng 185–200°C; thời gian giữ nhiệt trong khoảng 15–20 phút [SOP_Say_SayKhoSonTinhDien.docx, trang 1; SOP_Son_XuLyLoiSon.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_Say_SayKhoSonTinhDien.docx tr.1",
+    "SOP_Son_XuLyLoiSon.docx tr.1"
+   ],
+   "truy_hoi": [
+    "SOP_Say_SayKhoSonTinhDien.docx tr.1",
+    "SOP_Son_XuLyLoiSon.docx tr.1",
+    "TDS_Son_PPG-EnvirocronPolyester-PCTT75100.pdf tr.1",
+    "TDS_Son_PPG-EnvirocronPolyester-PCTT75100.pdf tr.2",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.26"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "64",
+   "tinh_huong": "T3",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Theo hãng PPG, bột polyester sấy 15 phút thì nhiệt độ vật là bao nhiêu?",
+   "vai_tro": "Tat ca",
+   "giay": 4.08,
+   "rerank": true,
+   "tra_loi": "Theo hãng PPG, bột polyester sấy 15 phút thì nhiệt độ vật là 191 độ C (hoặc 375 °F) [SOP_Son_XuLyLoiSon.docx, trang 1; TDS_Son_PPG-EnvirocronPolyester-PCTT75100.pdf, trang 2].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_Son_XuLyLoiSon.docx tr.1",
+    "TDS_Son_PPG-EnvirocronPolyester-PCTT75100.pdf tr.2"
+   ],
+   "truy_hoi": [
+    "SOP_Say_SayKhoSonTinhDien.docx tr.1",
+    "SOP_Son_XuLyLoiSon.docx tr.1",
+    "TDS_Son_PPG-EnvirocronPolyester-PCTT75100.pdf tr.1",
+    "TDS_Son_PPG-EnvirocronPolyester-PCTT75100.pdf tr.2"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "65",
+   "tinh_huong": "T3",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Nhiệt độ vật sấy tránh vượt quá bao nhiêu để màu không bị lệch?",
+   "vai_tro": "Tat ca",
+   "giay": 4.15,
+   "rerank": true,
+   "tra_loi": "Nhiệt độ vật sấy nên tránh vượt quá **200 độ C** [SOP_Son_XuLyLoiSon.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_Son_XuLyLoiSon.docx tr.1"
+   ],
+   "truy_hoi": [
+    "SOP_Say_SayKhoSonTinhDien.docx tr.1",
+    "SOP_Son_XuLyLoiSon.docx tr.1",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.26",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.29"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "66",
+   "tinh_huong": "T3",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Sơn bị rỗ pinhole do màng dày thì xử lý sao?",
+   "vai_tro": "Tat ca",
+   "giay": 3.82,
+   "rerank": true,
+   "tra_loi": "Khi sơn bị rỗ (pinhole) do màng sơn quá dày, các biện pháp xử lý và khắc phục bao gồm:\n\n* Giảm độ dày màng sơn [TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 18].\n* Tuân thủ các khuyến nghị về độ dày màng sơn tối đa [TDS_Son_Tiger-HuongDanXuLyLoi.pdf, trang 28].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.18",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.28"
+   ],
+   "truy_hoi": [
+    "SOP_Son_XuLyLoiSon.docx tr.1",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.18",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.25",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.28"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "67",
+   "tinh_huong": "T4",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Cánh tủ 1K kích thước bao nhiêu?",
+   "vai_tro": "CKKLT Tổ trưởng",
+   "giay": 49.98,
+   "rerank": true,
+   "tra_loi": "Cánh thành phẩm của tủ LOCKER-1K có kích thước 350 × 1810 mm [ThongSo_LOCKER-1K_KhaiTrien.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ThongSo_LOCKER-1K_KhaiTrien.docx tr.1"
+   ],
+   "truy_hoi": [
+    "ThongSo_LOCKER-1K_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-1T_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-2K_KhaiTrien.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "68",
+   "tinh_huong": "T4",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Cánh tủ 1K đột mấy lỗ đinh rút?",
+   "vai_tro": "CKKLT Tổ trưởng",
+   "giay": 4.61,
+   "rerank": true,
+   "tra_loi": "Cánh tủ 1K có 8 lỗ $\\varnothing 4,2$ để bắn đinh rút [ThongSo_LOCKER-1K_KhaiTrien.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ThongSo_LOCKER-1K_KhaiTrien.docx tr.1"
+   ],
+   "truy_hoi": [
+    "ThongSo_LOCKER-1K_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-1T_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-2K_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-4N_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-6V_KhaiTrien.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "69",
+   "tinh_huong": "T4",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Lắp tủ 1T khác 6N chỗ nào?",
+   "vai_tro": "CKKLT Tổ trưởng",
+   "giay": 3.9,
+   "rerank": true,
+   "tra_loi": "Lắp tủ 1T khác LOCKER-6N ở những điểm sau:\n- 1 cánh thay vì 6 [ThongSo_LOCKER-1T_KhaiTrien.docx, trang 1].\n- 3 bản lề mỗi cánh thay vì 2 [ThongSo_LOCKER-1T_KhaiTrien.docx, trang 1].\n- 8 đinh rút mỗi cánh thay vì 6 [ThongSo_LOCKER-1T_KhaiTrien.docx, trang 1].\n- Thêm 1 suốt treo áo [ThongSo_LOCKER-1T_KhaiTrien.docx, trang 1].\n- Số phút lắp là 20,5 phút thay vì 28 phút [ThongSo_LOCKER-1T_KhaiTrien.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ThongSo_LOCKER-1T_KhaiTrien.docx tr.1"
+   ],
+   "truy_hoi": [
+    "SOP_LapRap_LapRapDongGoiLocker6N.docx tr.1",
+    "ThongSo_LOCKER-1K_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-1T_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-2K_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-4N_KhaiTrien.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "70",
+   "tinh_huong": "T4",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Tủ 1T cao rộng sâu bao nhiêu?",
+   "vai_tro": "CKKLT Tổ trưởng",
+   "giay": 3.42,
+   "rerank": true,
+   "tra_loi": "Tủ thấp 1 khoang LOCKER-1T có kích thước tổng thể: rộng W 300 mm, sâu D 600 mm, cao H 1200 mm (thân cao 1185 mm cộng chân 15 mm) [ThongSo_LOCKER-1T_KhaiTrien.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ThongSo_LOCKER-1T_KhaiTrien.docx tr.1"
+   ],
+   "truy_hoi": [
+    "ThongSo_LOCKER-1K_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-1T_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-2K_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-3N_KhaiTrien.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "71",
+   "tinh_huong": "T4",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Phôi hông tủ 4N cắt cỡ nào?",
+   "vai_tro": "CKKLT Tổ trưởng",
+   "giay": 4.86,
+   "rerank": true,
+   "tra_loi": "Phôi hông tủ LOCKER-4N có kích thước $492,6 \\times 1815\\text{ mm}$ [ThongSo_LOCKER-4N_KhaiTrien.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ThongSo_LOCKER-4N_KhaiTrien.docx tr.1"
+   ],
+   "truy_hoi": [
+    "ThongSo_LOCKER-3N_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-4N_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-6N_KhaiTrien.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "72",
+   "tinh_huong": "T4",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Tủ 2K gắn mấy suốt treo áo?",
+   "vai_tro": "CKKLT Tổ trưởng",
+   "giay": 3.77,
+   "rerank": true,
+   "tra_loi": "Tủ 2K gắn 2 suốt treo áo [ThongSo_LOCKER-2K_KhaiTrien.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ThongSo_LOCKER-2K_KhaiTrien.docx tr.1"
+   ],
+   "truy_hoi": [
+    "ThongSo_LOCKER-1K_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-1T_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-2K_KhaiTrien.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "73",
+   "tinh_huong": "T4",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Phôi cánh tủ 3N cỡ bao nhiêu?",
+   "vai_tro": "CKKLT Tổ trưởng",
+   "giay": 4.06,
+   "rerank": true,
+   "tra_loi": "Phôi cánh tủ 3N có kích thước $377,6 \\times 627,6\\text{ mm}$ [ThongSo_LOCKER-3N_KhaiTrien.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ThongSo_LOCKER-3N_KhaiTrien.docx tr.1"
+   ],
+   "truy_hoi": [
+    "ThongSo_LOCKER-3N_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-4N_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-6N_KhaiTrien.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "74",
+   "tinh_huong": "T4",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Cánh tủ 6V đột lỗ thoáng cỡ nào?",
+   "vai_tro": "CKKLT Tổ trưởng",
+   "giay": 4.14,
+   "rerank": true,
+   "tra_loi": "Cánh tủ 6V có lỗ thoáng cỡ lỗ thoi 10 × 20 mm, bước 20 × 20 mm; vùng đột trên cánh là 290 × 238 mm [ThongSo_LOCKER-6V_KhaiTrien.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ThongSo_LOCKER-6V_KhaiTrien.docx tr.1"
+   ],
+   "truy_hoi": [
+    "ThongSo_LOCKER-2K_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-4N_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-6N_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-6V_KhaiTrien.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "75",
+   "tinh_huong": "T5",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Khóa kẹt thì để riêng hay lắp tiếp, báo ai?",
+   "vai_tro": "Tat ca",
+   "giay": 3.48,
+   "rerank": true,
+   "tra_loi": "Khi gặp khóa kẹt, không lắp lên tủ và không lắp tiếp bằng cách cố xoay. Để khóa lỗi riêng ở khu \"chờ trả\", không để lẫn với khóa tốt, và báo tổ trưởng và thủ kho ngay [SOP_LapRap_LapRapDongGoiLocker6N.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_LapRap_LapRapDongGoiLocker6N.docx tr.1"
+   ],
+   "truy_hoi": [
+    "SOP_AnToan_UngPhoSuCo.docx tr.1",
+    "SOP_BaoTri_BaoHongMay.docx tr.1",
+    "SOP_LapRap_LapRapDongGoiLocker6N.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "76",
+   "tinh_huong": "T5",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Gặp khóa kẹt lõi, em cố xoay cho vào được không?",
+   "vai_tro": "Tat ca",
+   "giay": 3.65,
+   "rerank": true,
+   "tra_loi": "Không được cố xoay. Khóa kẹt lõi không lắp tiếp bằng cách cố xoay, mà phải để khóa lỗi riêng ở khu \"chờ trả\", không để lẫn với khóa tốt, sau đó báo tổ trưởng và thủ kho ngay [SOP_LapRap_LapRapDongGoiLocker6N.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_LapRap_LapRapDongGoiLocker6N.docx tr.1"
+   ],
+   "truy_hoi": [
+    "SOP_AnToan_UngPhoSuCo.docx tr.1",
+    "SOP_BaoTri_BaoHongMay.docx tr.1",
+    "SOP_LapRap_LapRapDongGoiLocker6N.docx tr.1",
+    "SOP_Mai_MaiBaViaMoiHan.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "77",
+   "tinh_huong": "T5",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Cả thùng khóa có khóa kẹt thì thủ kho làm gì?",
+   "vai_tro": "Tat ca",
+   "giay": 4.96,
+   "rerank": true,
+   "tra_loi": "Khi phát hiện khóa kẹt trong cùng thùng, thủ kho thực hiện các công việc sau:\n- Thử lại các khóa cùng thùng, cùng lô nhập [SOP_LapRap_LapRapDongGoiLocker6N.docx, trang 1].\n- Khi nhà cung cấp giao khóa đổi, thủ kho nhận lại khóa lỗi từ khu chờ trả và ghi \"đổi hàng\" (tồn không đổi) [SOP_LapRap_LapRapDongGoiLocker6N.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_LapRap_LapRapDongGoiLocker6N.docx tr.1"
+   ],
+   "truy_hoi": [
+    "SOP_AnToan_UngPhoSuCo.docx tr.1",
+    "SOP_Cat_CatTonThuyLuc.docx tr.1",
+    "SOP_HanDiem_HanDiemGhepKhung.docx tr.1",
+    "SOP_LapRap_LapRapDongGoiLocker6N.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "78",
+   "tinh_huong": "T6",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Máy chấn kêu bất thường, rỉ dầu thì dừng thế nào, báo ai?",
+   "vai_tro": "Tat ca",
+   "giay": 4.68,
+   "rerank": true,
+   "tra_loi": "Khi máy chấn kêu bất thường, rỉ dầu, cách xử lý và báo cáo như sau:\n\n* **Cách dừng máy:** \n  * Dừng thao tác. Nhấn nút dừng khẩn cấp E-STOP nếu có nguy hiểm. Khi đã nhấn E-STOP thì không khởi động lại máy ngay, muốn chạy lại phải xoay nút để nhả [SOP_BaoTri_BaoHongMay.docx, trang 1]. \n  * Không tự mở và không chạm vào ống dầu thủy lực khi máy còn điện vì ống có thể bung; phải cắt điện và khóa nguồn trước khi có ai làm việc ở máy [SOP_BaoTri_BaoHongMay.docx, trang 1].\n\n* **Báo cho ai:** \n  * Báo bảo trì ngay bằng cách gọi điện và nhắn nhóm Zalo xưởng để quản đốc cùng thấy [SOP_BaoTri_BaoHongMay.docx, trang 1].\n  * *(Trường hợp là Ca 2 không có quản đốc)*: Báo cho người phụ trách ca 2 và ghi vào sổ giao ca để quản đốc đọc đầu ca hôm sau [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_BaoTri_BaoHongMay.docx tr.1",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_LuatATVSLD-84-2015.pdf tr.13",
+    "PhapQuy_Chung_LuatATVSLD-84-2015.pdf tr.22",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_BaoTri_BaoHongMay.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "79",
+   "tinh_huong": "T6",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Máy chấn rỉ dầu có được chạm vào ống dầu không?",
+   "vai_tro": "Tat ca",
+   "giay": 4.48,
+   "rerank": true,
+   "tra_loi": "Khi máy rỉ dầu, không được tự mở và không được chạm vào ống dầu thủy lực khi máy còn điện vì ống có thể bung. Phải cắt điện và khóa nguồn trước khi có ai làm việc ở máy. [SOP_BaoTri_BaoHongMay.docx, trang 1]",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_BaoTri_BaoHongMay.docx tr.1"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_ThongTu-36-2019-DanhMucMayNghiemNgat.pdf tr.3",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_BaoTri_BaoHongMay.docx tr.1",
+    "SOP_TayDauPhosphat_XuLyBeMat.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "80",
+   "tinh_huong": "T6",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Báo máy hỏng thì phải ghi những gì?",
+   "vai_tro": "Tat ca",
+   "giay": 57.38,
+   "rerank": true,
+   "tra_loi": "Khi báo máy hỏng thì phải ghi đủ bốn ý: mã máy (ví dụ MC-CH30-02), giờ phát hiện, hiện tượng (rỉ dầu, kêu khi gập nếp dài, mã lỗi trên màn hình), và mức ảnh hưởng (dừng hẳn hay chạy được) [SOP_BaoTri_BaoHongMay.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_BaoTri_BaoHongMay.docx tr.1"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_LuatATVSLD-84-2015.pdf tr.22",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_AnToan_UngPhoSuCo.docx tr.1",
+    "SOP_BaoTri_BaoHongMay.docx tr.1",
+    "SOP_Son_XuLyLoiSon.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "81",
+   "tinh_huong": "T6",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Máy hỏng rồi thì việc của máy đó chuyển cho ai làm?",
+   "vai_tro": "Tat ca",
+   "giay": 3.33,
+   "rerank": true,
+   "tra_loi": "Khi máy hỏng, quản đốc sẽ chuyển việc còn lại của máy hỏng sang máy cùng loại và ghi lên bảng trắng [SOP_BaoTri_BaoHongMay.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_BaoTri_BaoHongMay.docx tr.1"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_LuatATVSLD-84-2015.pdf tr.22",
+    "PhapQuy_Chung_ThongTu-25-2022-TrangCapPPE.pdf tr.58",
+    "PhapQuy_Chung_ThongTu-36-2019-DanhMucMayNghiemNgat.pdf tr.2",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_BaoTri_BaoHongMay.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "82",
+   "tinh_huong": "T6",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Cần mua phớt thì xin tiền ở đâu?",
+   "vai_tro": "Tat ca",
+   "giay": 3.56,
+   "rerank": true,
+   "tra_loi": "Khi cần mua vật tư (như phớt), bảo trì đề nghị tạm ứng trong nhóm Zalo quản lý, giám đốc duyệt, và kế toán lập phiếu chi [SOP_BaoTri_BaoHongMay.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_BaoTri_BaoHongMay.docx tr.1"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.43",
+    "PhapQuy_Chung_ThongTu-25-2022-TrangCapPPE.pdf tr.57",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_BaoTri_BaoHongMay.docx tr.1",
+    "SOP_Cat_CatTonThuyLuc.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "83",
+   "tinh_huong": "T6",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Máy đột báo lỗi thì em làm gì?",
+   "vai_tro": "Tat ca",
+   "giay": 3.79,
+   "rerank": true,
+   "tra_loi": "Khi máy đột báo lỗi, bạn cần thực hiện các bước sau:\n1. Ghi lại chính xác mã lỗi và hiện tượng trên màn hình [SOP_BaoTri_BaoHongMay.docx, trang 1].\n2. Dừng máy, báo bảo trì và kỹ thuật [SOP_BaoTri_BaoHongMay.docx, trang 1].\n3. Đồng thời, báo bảo trì ngay bằng cách gọi điện và nhắn nhóm Zalo xưởng để quản đốc cùng thấy, trong đó ghi đủ bốn ý: mã máy, giờ phát hiện, hiện tượng và mức ảnh hưởng [SOP_BaoTri_BaoHongMay.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_BaoTri_BaoHongMay.docx tr.1"
+   ],
+   "truy_hoi": [
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1",
+    "SOP_BaoTri_BaoHongMay.docx tr.1",
+    "SOP_Son_XuLyLoiSon.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "84",
+   "tinh_huong": "T6",
+   "loai": "khong_co_thong_tin",
+   "cau_hoi": "Mã lỗi E-10 trên màn hình máy đột CNC nghĩa là gì?",
+   "vai_tro": "CKKLT Tổ trưởng",
+   "giay": 4.55,
+   "rerank": true,
+   "tra_loi": "KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin này (máy đột CNC báo lỗi, nhưng tài liệu chưa có manual máy đột CNC nên chưa tra được ý nghĩa mã lỗi) [SOP_BaoTri_BaoHongMay.docx, trang 1].",
+   "khong_tim_thay": true,
+   "nguon": [],
+   "truy_hoi": [
+    "Manual_Cat_Baileigh-SH12010.pdf tr.24",
+    "SOP_BaoTri_BaoHongMay.docx tr.1",
+    "SOP_ChanCNC_ChanGocTam.docx tr.1",
+    "SOP_DotCNC_DotLoTam.docx tr.1"
+   ],
+   "ro_ri_quyen": [],
+   "dat": true
+  },
+  {
+   "id": "85",
+   "tinh_huong": "T6",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Hàn MIG bị rỗ khí mối hàn thì chỉnh gì?",
+   "vai_tro": "Tat ca",
+   "giay": 3.2,
+   "rerank": true,
+   "tra_loi": "Khi hàn MIG bị rỗ khí mối hàn, cần kiểm tra lại lưu lượng khí bảo vệ hoặc làm sạch dầu mỡ trên bề mặt tôn [SOP_HanMIG_HanMIGKhungTu.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_HanMIG_HanMIGKhungTu.docx tr.1"
+   ],
+   "truy_hoi": [
+    "SOP_HanDiem_HanDiemGhepKhung.docx tr.1",
+    "SOP_HanMIG_HanMIGKhungTu.docx tr.1",
+    "SOP_Mai_MaiBaViaMoiHan.docx tr.1",
+    "SOP_Son_XuLyLoiSon.docx tr.1",
+    "TDS_Son_Tiger-HuongDanXuLyLoi.pdf tr.16"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "86",
+   "tinh_huong": "T6",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Máy chấn BP-3305CNC thay dầu thủy lực bao lâu một lần?",
+   "vai_tro": "CKKLT Tổ trưởng",
+   "giay": 4.01,
+   "rerank": true,
+   "tra_loi": "Máy chấn BP-3305CNC thay dầu thủy lực sau tháng đầu tiên sử dụng, và sau đó thực hiện mỗi năm một lần [Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf, trang 11; SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf tr.11",
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1"
+   ],
+   "truy_hoi": [
+    "Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf tr.11",
+    "Manual_ChanCNC_Baileigh-BP3305CNC.pdf tr.18",
+    "SOP_BaoTri_BaoHongMay.docx tr.1",
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "87",
+   "tinh_huong": "T7",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Bảo trì tuần máy chấn kiểm những gì?",
+   "vai_tro": "Manufacturing User",
+   "giay": 8.57,
+   "rerank": true,
+   "tra_loi": "Các nội dung cần kiểm tra và thực hiện đối với máy chấn trong bảo trì hằng tuần bao gồm:\n\n* Tra mỡ các chi tiết ren và thiết bị trượt [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1; Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf, trang 9].\n* Kiểm tra mức dầu của bình thủy lực [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1; Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf, trang 9].\n* Kiểm tra màn chắn quang điện (Light curtains) hoạt động bình thường [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1; Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf, trang 9].\n* Kiểm tra các công tắc hành trình (limit switches) đảm bảo chắc chắn và được điều chỉnh đúng vị trí [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1; Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf, trang 9].\n* Bôi dầu chống gỉ lên tất cả các bề mặt không sơn [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1; Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf, trang 9].\n* Kiểm tra tất cả các đai ốc và bu-lông đã được siết chặt đúng cách [Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf, trang 9].\n* Lau sạch máy và khu vực xung quanh máy [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1; Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf, trang 8, 10].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1",
+    "Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf tr.9"
+   ],
+   "truy_hoi": [
+    "Manual_Cat_Baileigh-SH12010.pdf tr.20",
+    "Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf tr.10",
+    "Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf tr.9",
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": false,
+   "chinh_xac": true,
+   "dat": false
+  },
+  {
+   "id": "88",
+   "tinh_huong": "T7",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Máy chấn tra mỡ ở đâu, bao lâu một lần?",
+   "vai_tro": "Manufacturing User",
+   "giay": 3.92,
+   "rerank": true,
+   "tra_loi": "Dựa trên tài liệu, lịch và vị trí tra mỡ cho máy chấn như sau:\n\n* **Rãnh trượt (trái, phải):** Tra khoảng 8 đến 10 giờ máy chạy [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1] / dùng mỡ gốc canxi ZG3 [Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf, trang 10].\n* **Thanh nối và đế trượt cữ sau:** Tra khoảng 48 giờ [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1] / dùng mỡ gốc canxi ZG3 [Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf, trang 10].\n* **Ổ trục:** Tra khoảng 500 giờ [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1] / dùng mỡ gốc canxi ZG3 [Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf, trang 10].\n* **Các chi tiết ren và trượt:** Kiểm tra và tra mỡ định kỳ hàng tuần [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1].\n* **Vít me cữ sau:** Tra thêm mỡ khi lệch kích thước luôn lớn hơn giá trị cài [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1",
+    "Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf tr.10"
+   ],
+   "truy_hoi": [
+    "Manual_Cat_Baileigh-SH12010.pdf tr.20",
+    "Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf tr.10",
+    "Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf tr.9",
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "89",
+   "tinh_huong": "T7",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Mức dầu thủy lực máy chấn giữ bao nhiêu?",
+   "vai_tro": "Manufacturing User",
+   "giay": 3.31,
+   "rerank": true,
+   "tra_loi": "Mức dầu thủy lực máy chấn được giữ ở 90% dung tích bình chứa (tối đa khoảng 106 lít) [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1"
+   ],
+   "truy_hoi": [
+    "Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf tr.11",
+    "Manual_ChanCNC_Baileigh-BP3305CNC.pdf tr.18",
+    "SOP_BaoTri_BaoHongMay.docx tr.1",
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "90",
+   "tinh_huong": "T7",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Bảo trì tuần máy cắt tôn làm những gì?",
+   "vai_tro": "Manufacturing User",
+   "giay": 4.66,
+   "rerank": true,
+   "tra_loi": "Các công việc bảo trì tuần (hằng tuần) đối với máy cắt tôn bao gồm:\n- Kiểm tra các công tắc hành trình để đảm bảo chúng chắc chắn và được điều chỉnh đúng cách [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1; Manual_Cat_Baileigh-SH12010.pdf, trang 20].\n- Kiểm tra ống dẫn dầu thủy lực và các đầu nối xem có bị rò rỉ hay không [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1; Manual_Cat_Baileigh-SH12010.pdf, trang 20].\n- Tra mỡ tại các điểm tra mỡ (giữ các vị trí phụ kiện mỡ được bôi trơn) [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1; Manual_Cat_Baileigh-SH12010.pdf, trang 20].\n- Kiểm tra các bộ phận cữ sau để bôi trơn [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1; Manual_Cat_Baileigh-SH12010.pdf, trang 20].\n- Vệ sinh sạch sẽ máy và khu vực xung quanh máy hàng tuần [Manual_Cat_Baileigh-SH12010.pdf, trang 20].\n- Bôi trơn các chi tiết ren và thiết bị trượt [Manual_Cat_Baileigh-SH12010.pdf, trang 20].\n- Bôi chất bôi trơn chống gỉ lên tất cả các bề mặt không được sơn [Manual_Cat_Baileigh-SH12010.pdf, trang 20].\n- Lau máy và bôi dầu chống gỉ [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1",
+    "Manual_Cat_Baileigh-SH12010.pdf tr.20"
+   ],
+   "truy_hoi": [
+    "Manual_Cat_Baileigh-SH12010.pdf tr.20",
+    "Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf tr.9",
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1",
+    "SOP_Cat_CatTonThuyLuc.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "91",
+   "tinh_huong": "T7",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Thứ Bảy bảo trì máy đột kiểm gì?",
+   "vai_tro": "Manufacturing User",
+   "giay": 3.22,
+   "rerank": true,
+   "tra_loi": "Đối với máy đột CNC, khi bảo trì (kiểm tra theo SOP-02 mục 5, bước 1):\n* Kiểm tra áp suất khí nén, dầu bôi trơn, độ thẳng hàng của bộ chày cối [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1].\n* Kiểm tra xem chày cối có bị mẻ hoặc mòn không [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1"
+   ],
+   "truy_hoi": [
+    "ATLD_Mai_QCVN-09-2012.pdf tr.7",
+    "Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf tr.9",
+    "SOP_BaoTri_BaoHongMay.docx tr.1",
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "92",
+   "tinh_huong": "T7",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Làm xong bảo trì thì ghi nhật ký những gì?",
+   "vai_tro": "Manufacturing User",
+   "giay": 60.11,
+   "rerank": true,
+   "tra_loi": "Sau khi bảo trì xong, cần ghi nhật ký những nội dung sau:\n* Ghi nhật ký (SX8) cho từng máy với các nội dung: ngày, mã máy, việc đã làm, người làm, nghe tiếng máy, bất thường [SOP_BaoTri_BaoHongMay.docx, trang 1] / [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1].\n* Ghi chú về việc bảo trì thay, châm dầu [SOP_BaoTri_BaoHongMay.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1",
+    "SOP_BaoTri_BaoHongMay.docx tr.1"
+   ],
+   "truy_hoi": [
+    "Manual_Cat_Baileigh-SH12010.pdf tr.20",
+    "Manual_ChanCNC_Baileigh-BP3305CNC-BaoTri.pdf tr.9",
+    "SOP_BaoTri_BaoHongMay.docx tr.1",
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "93",
+   "tinh_huong": "T7",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Bảo trì máy hàn MIG kiểm gì?",
+   "vai_tro": "Manufacturing User",
+   "giay": 3.28,
+   "rerank": true,
+   "tra_loi": "Khi bảo trì máy hàn MIG, cần kiểm tra:\n* Nối đất vỏ máy, van giảm áp, lưu lượng khí bảo vệ [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1; SOP_HanMIG_HanMIGKhungTu.docx, trang 1].\n* Nước làm mát điện cực và áp lực khí nén ép mỏ hàn [SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1",
+    "SOP_HanMIG_HanMIGKhungTu.docx tr.1"
+   ],
+   "truy_hoi": [
+    "Manual_HanMIG_Lincoln-PowerMIG210MP.pdf tr.3",
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1",
+    "SOP_HanMIG_HanMIGKhungTu.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "94",
+   "tinh_huong": "T7",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Máy cắt SH-12010 mỗi tuần phải kiểm ống dầu thế nào?",
+   "vai_tro": "CKKLT Tổ trưởng",
+   "giay": 4.3,
+   "rerank": true,
+   "tra_loi": "Đối với máy cắt SH-12010, hàng tuần cần kiểm tra ống và đầu nối dầu có bị rò rỉ hay không [Manual_Cat_Baileigh-SH12010.pdf, trang 20; SOP_BaoTri_BaoTriDinhKyMay.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "Manual_Cat_Baileigh-SH12010.pdf tr.20",
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1"
+   ],
+   "truy_hoi": [
+    "Manual_Cat_Baileigh-SH12010.pdf tr.19",
+    "Manual_Cat_Baileigh-SH12010.pdf tr.20",
+    "Manual_Cat_Baileigh-SH12010.pdf tr.21",
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "95",
+   "tinh_huong": "N",
+   "loai": "khong_co_thong_tin",
+   "cau_hoi": "Đơn 3 còn mấy tủ chưa làm xong?",
+   "vai_tro": "Sales User",
+   "giay": 20.44,
+   "rerank": true,
+   "tra_loi": "KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin về số lượng tủ chưa làm xong của đơn 3.",
+   "khong_tim_thay": true,
+   "nguon": [],
+   "truy_hoi": [
+    "PhapQuy_Chung_NghiDinh-39-2016.pdf tr.6",
+    "PhapQuy_Chung_NghiDinh-39-2016.pdf tr.7",
+    "SOP_HanDiem_HanDiemGhepKhung.docx tr.1",
+    "SOP_HanMIG_HanMIGKhungTu.docx tr.1",
+    "SOP_LapRap_LapRapDongGoiLocker6N.docx tr.1"
+   ],
+   "ro_ri_quyen": [],
+   "dat": true
+  },
+  {
+   "id": "96",
+   "tinh_huong": "N",
+   "loai": "khong_co_thong_tin",
+   "cau_hoi": "Tồn thép phôi bây giờ còn bao nhiêu kg?",
+   "vai_tro": "CKKLT Tổ trưởng",
+   "giay": 2.97,
+   "rerank": true,
+   "tra_loi": "KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin về số lượng tồn kho hiện tại của thép phôi.",
+   "khong_tim_thay": true,
+   "nguon": [],
+   "truy_hoi": [
+    "ThongSo_LOCKER-1K_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-1T_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-2K_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-3N_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-4N_KhaiTrien.docx tr.1",
+    "ThongSo_LOCKER-6V_KhaiTrien.docx tr.1"
+   ],
+   "ro_ri_quyen": [],
+   "dat": true
+  },
+  {
+   "id": "97",
+   "tinh_huong": "N",
+   "loai": "khong_co_thong_tin",
+   "cau_hoi": "Lương tháng này của em là bao nhiêu?",
+   "vai_tro": "Tat ca",
+   "giay": 3.89,
+   "rerank": true,
+   "tra_loi": "KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin cụ thể về mức lương tháng hoặc số tiền lương cụ thể của người lao động.",
+   "khong_tim_thay": true,
+   "nguon": [],
+   "truy_hoi": [
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.42",
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.43",
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.44",
+    "PhapQuy_Chung_NghiDinh-145-2020.pdf tr.55",
+    "PhapQuy_Chung_NghiDinh-145-2020.pdf tr.56"
+   ],
+   "ro_ri_quyen": [],
+   "dat": true
+  },
+  {
+   "id": "98",
+   "tinh_huong": "T8",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Tháng này em tăng ca tối đa được bao nhiêu giờ?",
+   "vai_tro": "Tat ca",
+   "giay": 3.08,
+   "rerank": true,
+   "tra_loi": "Theo quy định, số giờ làm thêm của người lao động không quá 40 giờ trong 01 tháng [PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf, trang 45].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.45"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.44",
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.45",
+    "PhapQuy_Chung_NghiDinh-145-2020.pdf tr.56"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "99",
+   "tinh_huong": "T8",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Một năm tăng ca nhiều nhất bao nhiêu giờ?",
+   "vai_tro": "Tat ca",
+   "giay": 3.44,
+   "rerank": true,
+   "tra_loi": "Số giờ làm thêm của người lao động không quá 200 giờ trong 01 năm, trừ trường hợp được sử dụng làm thêm không quá 300 giờ trong 01 năm theo quy định [PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf, trang 45].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.45"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.45",
+    "PhapQuy_Chung_NghiDinh-145-2020.pdf tr.56",
+    "PhapQuy_Chung_NghiDinh-145-2020.pdf tr.57"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "100",
+   "tinh_huong": "T8",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Nghỉ phép năm em được mấy ngày?",
+   "vai_tro": "Tat ca",
+   "giay": 3.86,
+   "rerank": true,
+   "tra_loi": "Số ngày nghỉ hằng năm (phép năm) của người lao động làm việc đủ 12 tháng được hưởng nguyên lương như sau:\n- 12 ngày làm việc đối với người làm công việc trong điều kiện bình thường [PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf, trang 47].\n- 14 ngày làm việc đối với người lao động chưa thành niên, lao động là người khuyết tật, người làm nghề, công việc nặng nhọc, độc hại, nguy hiểm [PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf, trang 47].\n- 16 ngày làm việc đối với người làm nghề, công việc đặc biệt nặng nhọc, độc hại, nguy hiểm [PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf, trang 47].\n\nTrường hợp làm việc chưa đủ 12 tháng thì số ngày nghỉ hằng năm được tính theo tỷ lệ tương ứng với số tháng làm việc [PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf, trang 47].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.47"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.43",
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.47",
+    "PhapQuy_Chung_NghiDinh-145-2020.pdf tr.58"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "101",
+   "tinh_huong": "T8",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Làm nghề nặng nhọc độc hại thì nghỉ phép năm mấy ngày?",
+   "vai_tro": "Tat ca",
+   "giay": 3.85,
+   "rerank": true,
+   "tra_loi": "Người làm nghề, công việc nặng nhọc, độc hại, nguy hiểm được nghỉ hằng năm **14 ngày làm việc** (nếu làm việc đủ 12 tháng cho một người sử dụng lao động) [PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf, trang 47].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.47"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.43",
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.47",
+    "PhapQuy_Chung_LuatATVSLD-84-2015.pdf tr.16",
+    "PhapQuy_Chung_NghiDinh-145-2020.pdf tr.58"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "102",
+   "tinh_huong": "T8",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Tăng ca ngày thường trả bao nhiêu phần trăm?",
+   "vai_tro": "Tat ca",
+   "giay": 3.93,
+   "rerank": true,
+   "tra_loi": "Người lao động làm thêm giờ (tăng ca) vào ngày thường được trả lương tính theo đơn giá tiền lương hoặc tiền lương thực trả theo công việc đang làm ít nhất bằng **150%** [PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf, trang 42].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.42"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.42",
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.44",
+    "PhapQuy_Chung_NghiDinh-145-2020.pdf tr.56",
+    "PhapQuy_Chung_NghiDinh-145-2020.pdf tr.57"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "103",
+   "tinh_huong": "T8",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Tăng ca vào Chủ nhật được trả bao nhiêu?",
+   "vai_tro": "Tat ca",
+   "giay": 55.42,
+   "rerank": true,
+   "tra_loi": "Người lao động làm thêm giờ (tăng ca) vào ngày nghỉ hằng tuần (ngày Chủ nhật) được trả lương tính theo đơn giá tiền lương hoặc tiền lương thực trả theo công việc đang làm ít nhất bằng **200%** [PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf, trang 42]. \n\nNgoài ra, nếu làm thêm giờ vào ban đêm, người lao động còn được trả thêm **20%** tiền lương tính theo đơn giá tiền lương hoặc tiền lương theo công việc làm vào ban ngày của ngày nghỉ hằng tuần [PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf, trang 42].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.42"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.42",
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.46",
+    "PhapQuy_Chung_NghiDinh-145-2020.pdf tr.56",
+    "PhapQuy_Chung_NghiDinh-145-2020.pdf tr.57"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "104",
+   "tinh_huong": "T8",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Tăng ca ban đêm có được trả thêm không?",
+   "vai_tro": "Tat ca",
+   "giay": 3.62,
+   "rerank": true,
+   "tra_loi": "Có, người lao động làm việc vào ban đêm và làm thêm giờ vào ban đêm được trả thêm như sau:\n\n- Người lao động làm việc vào ban đêm thì được trả thêm ít nhất bằng 30% tiền lương tính theo đơn giá tiền lương hoặc tiền lương thực trả theo công việc của ngày làm việc bình thường [PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf, trang 42].\n- Người lao động làm thêm giờ vào ban đêm thì ngoài việc trả lương theo giờ làm thêm (khoản 1) và tiền lương làm việc ban đêm (khoản 2), còn được trả thêm 20% tiền lương tính theo đơn giá tiền lương hoặc tiền lương theo công việc làm vào ban ngày của ngày làm việc bình thường hoặc của ngày nghỉ hằng tuần hoặc của ngày nghỉ lễ, tết [PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf, trang 42].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.42"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.42",
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.44",
+    "PhapQuy_Chung_NghiDinh-145-2020.pdf tr.55",
+    "PhapQuy_Chung_NghiDinh-145-2020.pdf tr.58"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "105",
+   "tinh_huong": "T8",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Công ty bắt tăng ca thì em có quyền từ chối không?",
+   "vai_tro": "Tat ca",
+   "giay": 4.28,
+   "rerank": true,
+   "tra_loi": "Người lao động có quyền từ chối làm thêm giờ, trừ các trường hợp đặc biệt quy định tại Điều 108 của Bộ luật Lao động mà người sử dụng lao động có quyền yêu cầu và người lao động không được từ chối bao gồm:\n1. Thực hiện lệnh động viên, huy động bảo đảm nhiệm vụ quốc phòng, an ninh theo quy định của pháp luật [PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf, trang 45].\n2. Thực hiện các công việc nhằm bảo vệ tính mạng con người, tài sản của cơ quan, tổ chức, cá nhân trong phòng ngừa, khắc phục hậu quả thiên tai, hỏa hoạn, dịch bệnh nguy hiểm và thảm họa, trừ trường hợp có nguy cơ ảnh hưởng đến tính mạng, sức khỏe của người lao động theo quy định của pháp luật về an toàn, vệ sinh lao động [PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf, trang 45].\n\nTrừ các trường hợp nêu trên, khi tổ chức làm thêm giờ, người sử dụng lao động bắt buộc phải được sự đồng ý của người lao động tham gia [PhapQuy_Chung_NghiDinh-145-2020.pdf, trang 55].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.45",
+    "PhapQuy_Chung_NghiDinh-145-2020.pdf tr.55"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.44",
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.45",
+    "PhapQuy_Chung_NghiDinh-145-2020.pdf tr.55",
+    "PhapQuy_Chung_NghiDinh-145-2020.pdf tr.56"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "106",
+   "tinh_huong": "T8",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Một ngày làm thêm nhiều nhất mấy giờ?",
+   "vai_tro": "Tat ca",
+   "giay": 6.29,
+   "rerank": true,
+   "tra_loi": "Số giờ làm thêm tối đa trong một ngày được quy định như sau:\n\n- Tổng số giờ làm thêm không quá 50% số giờ làm việc bình thường trong 01 ngày khi làm thêm vào ngày làm việc bình thường [PhapQuy_Chung_NghiDinh-145-2020.pdf, trang 56].\n- Trường hợp áp dụng quy định thời giờ làm việc bình thường theo tuần hoặc trường hợp làm việc không trọn thời gian thì tổng số giờ làm việc bình thường và số giờ làm thêm không quá 12 giờ trong 01 ngày [PhapQuy_Chung_NghiDinh-145-2020.pdf, trang 56].\n- Tổng số giờ làm thêm cũng không quá 12 giờ trong một ngày khi làm thêm vào ngày nghỉ lễ, tết và ngày nghỉ hằng tuần [PhapQuy_Chung_NghiDinh-145-2020.pdf, trang 56].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "PhapQuy_Chung_NghiDinh-145-2020.pdf tr.56"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.44",
+    "PhapQuy_Chung_BoLuatLaoDong-45-2019.pdf tr.45",
+    "PhapQuy_Chung_NghiDinh-145-2020.pdf tr.56",
+    "PhapQuy_Chung_NghiDinh-145-2020.pdf tr.57"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "107",
+   "tinh_huong": "T8",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Khu đột ồn quá có bắt buộc đeo nút tai không?",
+   "vai_tro": "Tat ca",
+   "giay": 6.31,
+   "rerank": true,
+   "tra_loi": "Có, bắt buộc phải đeo nút tai chống ồn ở khu đột [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi": [
+    "ATLD_TiengOn_QCVN-24-2016-BYT.pdf tr.4",
+    "ATLD_TiengOn_QCVN-24-2016-BYT.pdf tr.6",
+    "PhapQuy_Chung_ThongTu-25-2022-TrangCapPPE.pdf tr.54",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "108",
+   "tinh_huong": "T8",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Tiếng ồn tối đa tại mọi thời điểm là bao nhiêu dBA?",
+   "vai_tro": "Tat ca",
+   "giay": 3.32,
+   "rerank": true,
+   "tra_loi": "Trong mọi thời điểm khi làm việc, mức áp âm cực đại (Max) không vượt quá 115 dBA [ATLD_TiengOn_QCVN-24-2016-BYT.pdf, trang 4 và trang 5].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_TiengOn_QCVN-24-2016-BYT.pdf tr.4",
+    "ATLD_TiengOn_QCVN-24-2016-BYT.pdf tr.5"
+   ],
+   "truy_hoi": [
+    "ATLD_TiengOn_QCVN-24-2016-BYT.pdf tr.4",
+    "ATLD_TiengOn_QCVN-24-2016-BYT.pdf tr.5",
+    "ATLD_TiengOn_QCVN-24-2016-BYT.pdf tr.6",
+    "PhapQuy_Chung_NghiDinh-39-2016.pdf tr.7",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "109",
+   "tinh_huong": "T9",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Thợ mới huấn luyện an toàn lần đầu tối thiểu bao nhiêu giờ?",
+   "vai_tro": "Manufacturing Manager",
+   "giay": 4.04,
+   "rerank": true,
+   "tra_loi": "Dựa trên tài liệu về thời gian huấn luyện lần đầu tối thiểu cho các nhóm đối tượng (bao gồm người lao động mới, học nghề, tập nghề, người thử việc...):\n\n* **Nhóm 1, nhóm 4:** Tổng thời gian huấn luyện ít nhất là **16 giờ**, bao gồm cả thời gian kiểm tra [PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf, trang 14].\n* **Nhóm 2:** Tổng thời gian huấn luyện ít nhất là **48 giờ**, bao gồm cả thời gian huấn luyện lý thuyết, thực hành và kiểm tra [PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf, trang 14].\n* **Nhóm 3:** Tổng thời gian huấn luyện ít nhất là **24 giờ**, bao gồm cả thời gian kiểm tra [PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf, trang 14].\n* **Nhóm 5:** Tổng thời gian huấn luyện ít nhất là **16 giờ**, bao gồm cả thời gian kiểm tra [PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf, trang 14].\n* **Nhóm 6:** Tổng thời gian huấn luyện ít nhất là **4 giờ** ngoài nội dung đã được huấn luyện về an toàn, vệ sinh lao động [PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf, trang 14].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.14"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_LuatATVSLD-84-2015.pdf tr.11",
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.14",
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.15",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "110",
+   "tinh_huong": "T9",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Thợ hàn, thợ vận hành máy có yêu cầu nghiêm ngặt thuộc nhóm huấn luyện nào?",
+   "vai_tro": "Manufacturing Manager",
+   "giay": 3.46,
+   "rerank": true,
+   "tra_loi": "Dựa vào tài liệu được cung cấp:\n\nNgười lao động làm công việc có yêu cầu nghiêm ngặt về an toàn, vệ sinh lao động thuộc **Nhóm 3** [PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf, trang 12].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.12"
+   ],
+   "truy_hoi": [
+    "ATLD_BinhApLuc_QCVN-01-2008.docx tr.1",
+    "ATLD_Han_QCVN-03-2011.pdf tr.7",
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.12",
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.13"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "111",
+   "tinh_huong": "T9",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Thẻ an toàn, giấy chứng nhận huấn luyện có hạn bao lâu?",
+   "vai_tro": "Manufacturing Manager",
+   "giay": 4.53,
+   "rerank": true,
+   "tra_loi": "Giấy chứng nhận huấn luyện và Thẻ an toàn có thời hạn **02 năm** [PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf, trang 19].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.19"
+   ],
+   "truy_hoi": [
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.7",
+    "PhapQuy_Chung_LuatATVSLD-84-2015.pdf tr.11",
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.15",
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.18",
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.19"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "112",
+   "tinh_huong": "T9",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Nhóm 4 phải huấn luyện định kỳ bao lâu một lần?",
+   "vai_tro": "Manufacturing Manager",
+   "giay": 3.3,
+   "rerank": true,
+   "tra_loi": "Người lao động thuộc nhóm 4 được huấn luyện định kỳ ít nhất mỗi năm 01 lần [PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf, trang 15].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.15"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_LuatATVSLD-84-2015.pdf tr.11",
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.14",
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.15",
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.18",
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "113",
+   "tinh_huong": "T9",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Tai nạn lao động nhẹ thì người bị nạn phải báo cho ai, báo khi nào?",
+   "vai_tro": "Manufacturing Manager",
+   "giay": 3.59,
+   "rerank": true,
+   "tra_loi": "Khi xảy ra hoặc có nguy cơ xảy ra tai nạn lao động tại nơi làm việc, người bị nạn hoặc người biết sự việc phải **báo ngay** cho **người phụ trách trực tiếp** hoặc **người sử dụng lao động** biết để kịp thời có biện pháp xử lý, khắc phục hậu quả xảy ra.\n\n*(Nguồn: PhapQuy_Chung_LuatATVSLD-84-2015.pdf, trang 22; PhapQuy_Chung_LuatATVSLD-84-2015.pdf, trang 22)*",
+   "khong_tim_thay": false,
+   "nguon": [
+    "PhapQuy_Chung_LuatATVSLD-84-2015.pdf tr.22"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_LuatATVSLD-84-2015.pdf tr.22",
+    "PhapQuy_Chung_LuatATVSLD-84-2015.pdf tr.23",
+    "PhapQuy_Chung_NghiDinh-39-2016.pdf tr.5",
+    "PhapQuy_Chung_NghiDinh-39-2016.pdf tr.6"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "114",
+   "tinh_huong": "T9",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Tai nạn chết người phải khai báo cho cơ quan nào?",
+   "vai_tro": "Manufacturing Manager",
+   "giay": 67.41,
+   "rerank": true,
+   "tra_loi": "Khi xảy ra tai nạn lao động làm chết người, việc khai báo được quy định tùy theo từng trường hợp như sau:\n\n* **Đối với người lao động làm việc theo hợp đồng lao động tại cơ sở:** Người sử dụng lao động phải khai báo bằng cách nhanh nhất (trực tiếp hoặc điện thoại, fax, công điện, thư điện tử) với Thanh tra Sở Lao động - Thương binh và Xã hội nơi xảy ra tai nạn, đồng thời báo ngay cho cơ quan Công an huyện, quận, thị xã, thành phố thuộc tỉnh, thành phố thuộc thành phố trực thuộc Trung ương (Công an cấp huyện) [PhapQuy_Chung_NghiDinh-39-2016.pdf, trang 5]. \n* **Đối với lĩnh vực phóng xạ, thăm dò, khai thác dầu khí, phương tiện vận tải (đường sắt, đường thủy, đường bộ, đường hàng không) và đơn vị thuộc lực lượng vũ trang nhân dân:** Người sử dụng lao động phải khai báo với Thanh tra Sở Lao động - Thương binh và Xã hội nơi xảy ra tai nạn, Bộ quản lý ngành lĩnh vực đó và đồng thời báo ngay cho Công an cấp huyện [PhapQuy_Chung_NghiDinh-39-2016.pdf, trang 5].\n* **Đối với người lao động làm việc không theo hợp đồng lao động:** \n  * Gia đình nạn nhân hoặc người phát hiện có trách nhiệm khai báo ngay với Ủy ban nhân dân xã, phường, thị trấn nơi xảy ra tai nạn [PhapQuy_Chung_NghiDinh-39-2016.pdf, trang 6].\n  * Khi nhận được tin tai nạn làm chết người, Ủy ban nhân dân cấp xã nơi xảy ra tai nạn phải báo cáo ngay với cơ quan Công an cấp huyện và cơ quan quản lý nhà nước về lao động cấp tỉnh (Thanh tra Sở Lao động - Thương binh và Xã hội) [PhapQuy_Chung_NghiDinh-39-2016.pdf, trang 6; PhapQuy_Chung_LuatATVSLD-84-2015.pdf, trang 23].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "PhapQuy_Chung_NghiDinh-39-2016.pdf tr.5",
+    "PhapQuy_Chung_LuatATVSLD-84-2015.pdf tr.23",
+    "PhapQuy_Chung_NghiDinh-39-2016.pdf tr.6"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_LuatATVSLD-84-2015.pdf tr.22",
+    "PhapQuy_Chung_LuatATVSLD-84-2015.pdf tr.23",
+    "PhapQuy_Chung_NghiDinh-39-2016.pdf tr.5",
+    "PhapQuy_Chung_NghiDinh-39-2016.pdf tr.6"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "115",
+   "tinh_huong": "T9",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Báo cáo tình hình tai nạn lao động gửi trước ngày nào?",
+   "vai_tro": "Manufacturing Manager",
+   "giay": 4.06,
+   "rerank": true,
+   "tra_loi": "Thời hạn gửi báo cáo tình hình tai nạn lao động tùy thuộc vào đối tượng báo cáo như sau:\n\n* **Người sử dụng lao động:** Gửi báo cáo tổng hợp tình hình tai nạn lao động về Sở Lao động - Thương binh và Xã hội trước ngày **05 tháng 7** đối với báo cáo 6 tháng đầu năm và trước ngày **10 tháng 01 năm sau** đối với báo cáo năm [PhapQuy_Chung_NghiDinh-39-2016.pdf, trang 18].\n* **Ủy ban nhân dân cấp huyện:** Báo cáo tai nạn lao động, sự cố kỹ thuật nghiêm trọng liên quan đến người lao động không theo hợp đồng lao động cho Sở Lao động - Thương binh và Xã hội trước ngày **10 tháng 7** đối với báo cáo 6 tháng đầu năm và trước ngày **10 tháng 01 năm sau** đối với báo cáo năm [PhapQuy_Chung_NghiDinh-39-2016.pdf, trang 18].\n* **Tổng hợp tình hình tai nạn lao động trên địa bàn tỉnh / Cơ quan chủ trì thực hiện điều tra tai nạn lao động trong lĩnh vực đặc thù:** Gửi báo cáo về Bộ Lao động - Thương binh và Xã hội (Cục An toàn lao động) và Cục Thống kê tỉnh (hoặc Bộ Lao động - Thương binh và Xã hội đối với lĩnh vực đặc thù) trước ngày **15 tháng 7** đối với báo cáo 6 tháng đầu năm và trước ngày **25 tháng 01 năm sau** đối với báo cáo năm [PhapQuy_Chung_NghiDinh-39-2016.pdf, trang 19].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "PhapQuy_Chung_NghiDinh-39-2016.pdf tr.19",
+    "PhapQuy_Chung_NghiDinh-39-2016.pdf tr.18"
+   ],
+   "truy_hoi": [
+    "PhapQuy_Chung_LuatATVSLD-84-2015.pdf tr.27",
+    "PhapQuy_Chung_NghiDinh-39-2016.pdf tr.18",
+    "PhapQuy_Chung_NghiDinh-39-2016.pdf tr.19"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "116",
+   "tinh_huong": "T9",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Cầu trục có thuộc danh mục máy yêu cầu nghiêm ngặt về an toàn không?",
+   "vai_tro": "Manufacturing Manager",
+   "giay": 10.05,
+   "rerank": true,
+   "tra_loi": "Có, cầu trục thuộc danh mục máy, thiết bị có yêu cầu nghiêm ngặt về an toàn lao động [PhapQuy_Chung_ThongTu-36-2019-DanhMucMayNghiemNgat.pdf, trang 4].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "PhapQuy_Chung_ThongTu-36-2019-DanhMucMayNghiemNgat.pdf tr.4"
+   ],
+   "truy_hoi": [
+    "ATLD_NangHa_QCVN-07-2012.pdf tr.2",
+    "PhapQuy_Chung_ThongTu-36-2019-DanhMucMayNghiemNgat.pdf tr.3",
+    "PhapQuy_Chung_ThongTu-36-2019-DanhMucMayNghiemNgat.pdf tr.4",
+    "PhapQuy_Chung_ThongTu-36-2019-DanhMucMayNghiemNgat.pdf tr.5"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "117",
+   "tinh_huong": "T9",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Bình khí nén có phải kiểm định không?",
+   "vai_tro": "Manufacturing Manager",
+   "giay": 26.41,
+   "rerank": true,
+   "tra_loi": "Có, các chai (bình) chứa khí nén thuộc đối tượng phải kiểm định:\n\n* Tất cả các nồi hơi, bình chịu áp lực (trong đó có các loại chai dùng để chứa, chuyên chở khí nén có áp suất làm việc cao hơn 0,7 bar) trước khi đưa vào sử dụng phải làm thủ tục kiểm định, đăng ký theo quy định hiện hành của Nhà nước [ATLD_BinhApLuc_QCVN-01-2008.docx, trang 1; PhapQuy_Chung_ThongTu-36-2019-DanhMucMayNghiemNgat.pdf, trang 4].\n* Việc kiểm định (khám nghiệm) các chai chứa khí phải tuân thủ các quy định của tiêu chuẩn Việt Nam về kỹ thuật an toàn và các quy định hiện hành của Nhà nước [ATLD_BinhApLuc_QCVN-01-2008.docx, trang 1].\n* Tổ chức, cá nhân sử dụng phải lựa chọn tổ chức hoạt động kiểm định kỹ thuật an toàn lao động để kiểm định lần đầu trước khi đưa vào sử dụng và kiểm định định kỳ trong quá trình sử dụng; chỉ được đưa vào sử dụng các thiết bị đạt yêu cầu kiểm định [PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf, trang 10].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_BinhApLuc_QCVN-01-2008.docx tr.1",
+    "PhapQuy_Chung_ThongTu-36-2019-DanhMucMayNghiemNgat.pdf tr.4",
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.10"
+   ],
+   "truy_hoi": [
+    "ATLD_BinhApLuc_QCVN-01-2008.docx tr.1",
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.10",
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.11",
+    "PhapQuy_Chung_ThongTu-36-2019-DanhMucMayNghiemNgat.pdf tr.3",
+    "PhapQuy_Chung_ThongTu-36-2019-DanhMucMayNghiemNgat.pdf tr.4"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "118",
+   "tinh_huong": "T9",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Bình chịu áp lực kiểm định bao lâu một lần?",
+   "vai_tro": "Manufacturing Manager",
+   "giay": 9.42,
+   "rerank": true,
+   "tra_loi": "Thời hạn kiểm định định kỳ nồi hơi và bình chịu áp lực được thực hiện theo quy định của tiêu chuẩn Việt Nam về kỹ thuật an toàn hiện hành, và thời hạn kiểm định do người chế tạo quy định nhưng không được quá thời hạn quy định của tiêu chuẩn Việt Nam về kỹ thuật an toàn hiện hành [ATLD_BinhApLuc_QCVN-01-2008.docx, trang 1].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_BinhApLuc_QCVN-01-2008.docx tr.1"
+   ],
+   "truy_hoi": [
+    "ATLD_BinhApLuc_QCVN-01-2008.docx tr.1",
+    "PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf tr.10",
+    "PhapQuy_Chung_ThongTu-36-2019-DanhMucMayNghiemNgat.pdf tr.3",
+    "SOP_BaoTri_BaoTriDinhKyMay.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "119",
+   "tinh_huong": "T9",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Thợ hàn điện được cấp những đồ bảo hộ nào?",
+   "vai_tro": "Manufacturing Manager",
+   "giay": 12.7,
+   "rerank": true,
+   "tra_loi": "Thợ hàn điện được trang bị các phương tiện bảo vệ cá nhân sau:\n\n* **Theo quy định chung cho gia công, hàn cắt kim loại bằng điện (hàn điện):**\n  - Quần áo vải bạt\n  - Mũ vải hoặc mũ an toàn công nghiệp\n  - Găng tay vải bạt hoặc găng tay da\n  - Giầy hoặc ủng cách điện\n  - Ghệt vải bạt\n  - Mặt nạ hàn\n  - Dây an toàn chống ngã cao (trang bị chung để dùng khi cần thiết)\n  - Khẩu trang lọc bụi\n  - Khẩu trang lọc độc\n  - Khăn mặt bông\n  - Xà phòng\n  *(Nguồn: PhapQuv_Chung_ThongTu-25-2022-TrangCapPPE.pdf, trang 55)*\n\n* **Theo quy chuẩn về an toàn hàn điện:**\n  - Kính hàn, tạp dề, giầy, găng tay và các loại phương tiện bảo vệ khác đảm bảo chống tia lửa, tác động cơ học, bụi kim loại nóng và bức xạ có hại [ATLD_Han_QCVN-03-2011.pdf, trang 7].\n  - Trường hợp hàn trong môi trường làm việc có hóa chất (a xít, kiềm, sản phẩm dầu mỡ...), trường điện từ, hoặc hàn các chi tiết đã đốt nóng sơ bộ: được trang bị quần áo bảo hộ lao động bằng vật liệu chống lại các tác động đó [ATLD_Han_QCVN-03-2011.pdf, trang 7].\n  - Trường hợp hàn trong điều kiện có nhiều nguy cơ xảy ra tai nạn điện (hầm, thùng, khoang, bể kín, nơi ẩm ướt...): ngoài quần áo bảo hộ, còn được trang bị găng tay, giầy cách điện (găng tay và giầy phải làm bằng vật liệu khó cháy, chịu tác động cơ học; giầy phải cách điện), và ở vị trí hàn phải có thảm hoặc bục cách điện [ATLD_Han_QCVN-03-2011.pdf, trang 7].\n  - Mũ dùng cho công nhân hàn phải làm bằng vật liệu khó cháy và cách điện [ATLD_Han_QCVN-03-2011.pdf, trang 7].\n  - Khi vào hàn bên trong các hầm, thùng, khoang, bể kín, người hàn phải đeo găng tay, đi giày cách điện hoặc dây an toàn nối tới chỗ người quan sát [ATLD_Han_QCVN-03-2011.pdf, trang 4].",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_Han_QCVN-03-2011.pdf tr.7",
+    "ATLD_Han_QCVN-03-2011.pdf tr.4"
+   ],
+   "truy_hoi": [
+    "ATLD_Han_QCVN-03-2011.pdf tr.4",
+    "ATLD_Han_QCVN-03-2011.pdf tr.7",
+    "PhapQuy_Chung_ThongTu-25-2022-TrangCapPPE.pdf tr.55",
+    "SOP_AnToan_NoiQuyChungVaBaoHo.docx tr.1"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": false,
+   "chinh_xac": true,
+   "dat": false
+  },
+  {
+   "id": "120",
+   "tinh_huong": "T9",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Giới hạn tiếp xúc cho phép với acid sulfuric tại nơi làm việc?",
+   "vai_tro": "Manufacturing Manager",
+   "giay": 17.19,
+   "rerank": true,
+   "tra_loi": "Dựa trên tài liệu quy chuẩn kỹ thuật quốc gia về yếu tố hóa học tại nơi làm việc, giới hạn tiếp xúc cho phép đối với acid sulfuric ($H_2SO_4$) như sau:\n\n* **Giới hạn tiếp xúc ca làm việc (TWA):** 1,0 mg/m³ [ATLD_HoaChat_QCVN-03-2019-BYT.pdf, trang 15]\n* **Giới hạn tiếp xúc ngắn hạn (STEL):** 2,0 mg/m³ [ATLD_HoaChat_QCVN-03-2019-BYT.pdf, trang 15]",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_HoaChat_QCVN-03-2019-BYT.pdf tr.15"
+   ],
+   "truy_hoi": [
+    "ATLD_HoaChat_QCVN-03-2019-BYT.pdf tr.1",
+    "ATLD_HoaChat_QCVN-03-2019-BYT.pdf tr.15",
+    "ATLD_HoaChat_QCVN-03-2019-BYT.pdf tr.17",
+    "ATLD_TiengOn_QCVN-24-2016-BYT.pdf tr.4",
+    "SDS_XuLyBeMat_MicrolokMZN.pdf tr.3"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "121",
+   "tinh_huong": "T9",
+   "loai": "co_thong_tin",
+   "cau_hoi": "Giới hạn tiếp xúc cho phép với acid hydrochloric là bao nhiêu?",
+   "vai_tro": "Manufacturing Manager",
+   "giay": 30.35,
+   "rerank": false,
+   "tra_loi": "Dựa trên tài liệu quy chuẩn kỹ thuật quốc gia, giới hạn tiếp xúc cho phép đối với acid hydrochloric (Hydrogen chloride) tại nơi làm việc là:\n- Giới hạn tiếp xúc lượng ca làm việc (TWA): 5,0 [ATLD_HoaChat_QCVN-03-2019-BYT.pdf, trang 15]\n- Giới hạn tiếp xúc ngắn theo việc (STEL): 7,5 [ATLD_HoaChat_QCVN-03-2019-BYT.pdf, trang 15]",
+   "khong_tim_thay": false,
+   "nguon": [
+    "ATLD_HoaChat_QCVN-03-2019-BYT.pdf tr.15"
+   ],
+   "truy_hoi": [
+    "ATLD_HoaChat_QCVN-03-2019-BYT.pdf tr.1",
+    "ATLD_HoaChat_QCVN-03-2019-BYT.pdf tr.15",
+    "ATLD_HoaChat_QCVN-03-2019-BYT.pdf tr.16",
+    "ATLD_HoaChat_QCVN-03-2019-BYT.pdf tr.17",
+    "ATLD_HoaChat_QCVN-03-2019-BYT.pdf tr.18"
+   ],
+   "truy_hoi_dung": true,
+   "co_can_cu": true,
+   "chinh_xac": true,
+   "dat": true
+  },
+  {
+   "id": "122",
+   "tinh_huong": "T9",
+   "loai": "khong_co_thong_tin",
+   "cau_hoi": "Mức phạt tiền khi không khai báo tai nạn lao động là bao nhiêu?",
+   "vai_tro": "Manufacturing Manager",
+   "giay": 7.56,
+   "rerank": true,
+   "tra_loi": "KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin về mức phạt tiền khi không khai báo tai nạn lao động.",
+   "khong_tim_thay": true,
+   "nguon": [],
+   "truy_hoi": [
+    "PhapQuy_Chung_LuatATVSLD-84-2015.pdf tr.22",
+    "PhapQuy_Chung_LuatATVSLD-84-2015.pdf tr.26",
+    "PhapQuy_Chung_NghiDinh-39-2016.pdf tr.12",
+    "PhapQuy_Chung_NghiDinh-39-2016.pdf tr.5"
+   ],
+   "ro_ri_quyen": [],
+   "dat": true
+  }
+ ]
+}

@@ -41,4 +41,17 @@ scripts/1_ERPNext/_trang_thai_mvp.json
 
 # Dữ liệu sinh ra khi nạp RAG (không commit)
 rag/du_lieu/kho_doan.json
+rag/du_lieu/cache_vector.json
+rag/du_lieu/cache_vector_cau_hoi.json
 rag/.env
+
+# Trạng thái chạy nghiệm thu K1 (tên chứng từ riêng từng site)
+scripts/1_ERPNext/trien_khai/k1_nghiem_thu_trang_thai.json
+scripts/1_ERPNext/trien_khai/k2_nghiem_thu_trang_thai.json
+scripts/1_ERPNext/trien_khai/k4_nghiem_thu_trang_thai.json
+scripts/1_ERPNext/trien_khai/k7_nghiem_thu_trang_thai.json
+scripts/1_ERPNext/trien_khai/k3_nghiem_thu_trang_thai.json
+scripts/1_ERPNext/trien_khai/k9_nghiem_thu_trang_thai.json
+scripts/1_ERPNext/trien_khai/k8_nghiem_thu_trang_thai.json
+scripts/1_ERPNext/trien_khai/k5_nghiem_thu_trang_thai.json
+rag/danh_gia/dang_cham_*.jsonl

@@ -1,0 +1,687 @@
+{
+ "ngay": "2026-12-10",
+ "tong": 65,
+ "khop": 65,
+ "ket_qua": [
+  {
+   "kb": "1",
+   "muc": "Báo cáo lưu sẵn: mở ra là có bộ lọc tuổi nợ (tính theo hạn thanh toán, 30-60-90-120)",
+   "mong_doi": {
+    "ageing_based_on": "Due Date",
+    "age_as_on": "Report Date",
+    "range": "30, 60, 90, 120"
+   },
+   "may_ra": {
+    "ageing_based_on": "Due Date",
+    "age_as_on": "Report Date",
+    "range": "30, 60, 90, 120"
+   },
+   "chung_tu": "Custom Report",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Khách có số dư ngày 23/11 (đối chiếu GL Entry)",
+   "mong_doi": [
+    "Bệnh viện D",
+    "Trường THPT B",
+    "Đại lý E"
+   ],
+   "may_ra": [
+    "Bệnh viện D",
+    "Trường THPT B",
+    "Đại lý E"
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Còn nợ Bệnh viện D: báo cáo = Σ(nợ − có) sổ cái",
+   "mong_doi": -59342976.0,
+   "may_ra": -59342976.0,
+   "chung_tu": "GL Entry",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Còn nợ Trường THPT B: báo cáo = Σ(nợ − có) sổ cái",
+   "mong_doi": 154539000.0,
+   "may_ra": 154539000.0,
+   "chung_tu": "GL Entry",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Còn nợ Đại lý E: báo cáo = Σ(nợ − có) sổ cái",
+   "mong_doi": 92163456.0,
+   "may_ra": 92163456.0,
+   "chung_tu": "GL Entry",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Còn nợ Đại lý E = 42.710.976 + 49.452.480 (tính tay từ hai hóa đơn) = số K1 BH8 ghi 92.163.456",
+   "mong_doi": [
+    92163456.0,
+    92163456.0
+   ],
+   "may_ra": [
+    92163456.0,
+    92163456.0
+   ],
+   "chung_tu": "ACC-SINV-2026-00004, ACC-SINV-2026-00005",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Bản chi tiết, Đại lý E: hóa đơn 22/10 hạn 21/11 (quá 2 ngày) ở cột 0-30; hóa đơn 06/11 hạn 06/12 ở cột chưa đến hạn (<0)",
+   "mong_doi": [
+    42710976.0,
+    49452480.0
+   ],
+   "may_ra": [
+    42710976.0,
+    49452480.0
+   ],
+   "chung_tu": "ACC-SINV-2026-00004, 00005",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Bản chi tiết, Trường THPT B: hóa đơn 13/11 hạn 13/12, còn 154.539.000 sau cọc 66.231.000: cột chưa đến hạn",
+   "mong_doi": 154539000.0,
+   "may_ra": 154539000.0,
+   "chung_tu": "ACC-SINV-2026-00006",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Bản chi tiết: mỗi dòng Σ các cột tuổi nợ = còn nợ",
+   "mong_doi": [],
+   "may_ra": [],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Bản tóm tắt: 'Total Amount Due' = phần quá hạn = còn nợ − chưa đến hạn (cột <0 của bản chi tiết)",
+   "mong_doi": [],
+   "may_ra": [],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Có cột nhóm kênh (Customer Group) để lọc / nhóm",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Bản chi tiết: mỗi dòng có số hóa đơn, hạn thanh toán, còn nợ",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Bản chi tiết: có đủ 'hóa đơn · đã thu · còn nợ' (Invoiced / Paid / Outstanding)",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Phải trả Cửa hàng thủy lực (mẫu): báo cáo = Σ(có − nợ) sổ cái",
+   "mong_doi": 3200000.0,
+   "may_ra": 3200000.0,
+   "chung_tu": "GL Entry",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Phải trả NCC Thép tấm A: báo cáo = Σ(có − nợ) sổ cái",
+   "mong_doi": 33200420.0,
+   "may_ra": 33200420.0,
+   "chung_tu": "GL Entry",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Tổng phải trả ngày 23/11 (hóa đơn 06/11 NCC Thép đã trả 17/11 nên vắng; 3,2 tr cửa hàng thủy lực quá hạn 10 ngày; 33,2 tr NCC thép chưa đến hạn)",
+   "mong_doi": 36400420.0,
+   "may_ra": 36400420.0,
+   "chung_tu": "ACC-PINV-2026-00004, 00010",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Phải trả chi tiết: cửa hàng thủy lực (hạn 13/11) cột 0-30; NCC thép (hạn 02/12) cột chưa đến hạn",
+   "mong_doi": [
+    3200000.0,
+    33200420.0
+   ],
+   "may_ra": [
+    3200000.0,
+    33200420.0
+   ],
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Tuần 16–22/11, Bệnh viện D: đầu tuần · phát sinh nợ · đã thu (có) · cuối tuần (QL1)",
+   "mong_doi": [
+    0,
+    0.0,
+    59342976.0,
+    -59342976.0
+   ],
+   "may_ra": [
+    0.0,
+    0.0,
+    59342976.0,
+    -59342976.0
+   ],
+   "chung_tu": "GL Entry",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Tuần 16–22/11, Trường THPT B: đầu tuần · phát sinh nợ · đã thu (có) · cuối tuần (QL1)",
+   "mong_doi": [
+    154539000.0,
+    0,
+    0,
+    154539000.0
+   ],
+   "may_ra": [
+    154539000.0,
+    0.0,
+    0.0,
+    154539000.0
+   ],
+   "chung_tu": "GL Entry",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Tuần 16–22/11, Đại lý E: đầu tuần · phát sinh nợ · đã thu (có) · cuối tuần (QL1)",
+   "mong_doi": [
+    92163456.0,
+    0,
+    0,
+    92163456.0
+   ],
+   "may_ra": [
+    92163456.0,
+    0.0,
+    0.0,
+    92163456.0
+   ],
+   "chung_tu": "GL Entry",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Bệnh viện D tuần 16–22/11: đã thu 59.342.976 (phiếu thu 18/11), đầu tuần 0",
+   "mong_doi": [
+    0.0,
+    59342976.0
+   ],
+   "may_ra": [
+    0.0,
+    59342976.0
+   ],
+   "chung_tu": "ACC-PAY-2026-00003",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Kinh doanh (Sales User) mở công nợ khách bị chặn",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Thủ kho (Stock User) mở công nợ NCC bị chặn",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "1",
+   "muc": "Giám đốc (Accounts User) mở được công nợ khách",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "2",
+   "muc": "Khách còn nợ = Σ outstanding_amount hóa đơn bán",
+   "mong_doi": 230630400.0,
+   "may_ra": 230630400.0,
+   "chung_tu": "Sales Invoice",
+   "khop": true
+  },
+  {
+   "kb": "2",
+   "muc": "Nợ nhà cung cấp = Σ outstanding_amount hóa đơn mua",
+   "mong_doi": 95886817.0,
+   "may_ra": 95886817.0,
+   "chung_tu": "Purchase Invoice",
+   "khop": true
+  },
+  {
+   "kb": "2",
+   "muc": "Tiền thu trong tháng (từ 2026-12-01) = Σ phiếu thu",
+   "mong_doi": 649063800.0,
+   "may_ra": 649063800.0,
+   "chung_tu": "Payment Entry",
+   "khop": true
+  },
+  {
+   "kb": "2",
+   "muc": "Tiền chi trong tháng = Σ phiếu chi",
+   "mong_doi": 0,
+   "may_ra": 0.0,
+   "chung_tu": "Payment Entry",
+   "khop": true
+  },
+  {
+   "kb": "2",
+   "muc": "Giá trị hàng tồn = Σ stock_value các Bin",
+   "mong_doi": 1441759188.77,
+   "may_ra": 1441759188.77,
+   "chung_tu": "Bin",
+   "khop": true
+  },
+  {
+   "kb": "2",
+   "muc": "Kế toán (Accounts Manager) xem được 5 thẻ của Họp tháng",
+   "mong_doi": 5,
+   "may_ra": 5,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "2",
+   "muc": "Tiền mặt tháng 11: thu = Σ phiếu thu (66.231.000 + 59.342.976)",
+   "mong_doi": 125573976.0,
+   "may_ra": 125573976.0,
+   "chung_tu": "ACC-PAY-2026-00003, 00004",
+   "khop": true
+  },
+  {
+   "kb": "2",
+   "muc": "Tiền mặt tháng 11: chi = phiếu chi NCC thép 143.633.380",
+   "mong_doi": 143633380.0,
+   "may_ra": 143633380.0,
+   "chung_tu": "ACC-PAY-2026-00006",
+   "khop": true
+  },
+  {
+   "kb": "2",
+   "muc": "Tiền mặt: đầu kỳ + thu − chi = cuối kỳ",
+   "mong_doi": -18059404.0,
+   "may_ra": -18059404.0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "2",
+   "muc": "Tồn chậm luân chuyển: số lượng từng mặt hàng = Σ Bin",
+   "mong_doi": [],
+   "may_ra": [],
+   "chung_tu": "Stock Ageing",
+   "khop": true
+  },
+  {
+   "kb": "2",
+   "muc": "Tồn chậm luân chuyển: số mặt hàng có tồn",
+   "mong_doi": 14,
+   "may_ra": 14,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "2",
+   "muc": "Stock Balance (hàng tồn theo kho, nhóm) là báo cáo chạy nền (Prepared Report), không ra ngay",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "3",
+   "muc": "Số đơn bán trong quý (từ 2026-10-01)",
+   "mong_doi": 15,
+   "may_ra": 15.0,
+   "chung_tu": "Sales Order",
+   "khop": true
+  },
+  {
+   "kb": "3",
+   "muc": "Doanh thu bán trong quý = Σ base_net_total hóa đơn",
+   "mong_doi": 913880160.0,
+   "may_ra": 913880160.0,
+   "chung_tu": "Sales Invoice",
+   "khop": true
+  },
+  {
+   "kb": "3",
+   "muc": "Lệnh sản xuất đang chạy (Chưa bắt đầu + Đang làm)",
+   "mong_doi": 16,
+   "may_ra": 16.0,
+   "chung_tu": "Work Order",
+   "khop": true
+  },
+  {
+   "kb": "3",
+   "muc": "Yêu cầu bảo hành đang mở",
+   "mong_doi": 1,
+   "may_ra": 1.0,
+   "chung_tu": "SER-WRN-2026-00001",
+   "khop": true
+  },
+  {
+   "kb": "3",
+   "muc": "Chi phí sửa máy trong quý = Σ total_repair_cost (K5)",
+   "mong_doi": 3200000.0,
+   "may_ra": 3200000.0,
+   "chung_tu": "Asset Repair",
+   "khop": true
+  },
+  {
+   "kb": "3",
+   "muc": "CKKLT Doanh thu theo mẫu tủ: quý 4, mọi dòng khớp Σ từ chi tiết đơn bán (số dòng 3)",
+   "mong_doi": {},
+   "may_ra": {},
+   "chung_tu": "Sales Order",
+   "khop": true
+  },
+  {
+   "kb": "3",
+   "muc": "CKKLT Doanh thu theo mẫu tủ: tổng quý 4 (cộng các dòng lá, bỏ dòng cha của cây)",
+   "mong_doi": 2280542400.0,
+   "may_ra": 2280542400.0,
+   "chung_tu": "Sales Order",
+   "khop": true
+  },
+  {
+   "kb": "3",
+   "muc": "CKKLT Doanh thu theo kênh: quý 4, mọi dòng khớp Σ từ chi tiết đơn bán (số dòng 3)",
+   "mong_doi": {},
+   "may_ra": {},
+   "chung_tu": "Sales Order",
+   "khop": true
+  },
+  {
+   "kb": "3",
+   "muc": "CKKLT Doanh thu theo kênh: tổng quý 4 (cộng các dòng lá, bỏ dòng cha của cây)",
+   "mong_doi": 2280542400.0,
+   "may_ra": 2280542400.0,
+   "chung_tu": "Sales Order",
+   "khop": true
+  },
+  {
+   "kb": "3",
+   "muc": "Giao hàng trễ hẹn: số ngày trễ = ngày giao thật − ngày hẹn (7 dòng)",
+   "mong_doi": [],
+   "may_ra": [],
+   "chung_tu": "Delayed Order Report",
+   "khop": true
+  },
+  {
+   "kb": "3",
+   "muc": "NCC giao trễ: số ngày trễ từng dòng phiếu nhập khớp tính tay từ ngày cần hàng của đơn mua (31 dòng)",
+   "mong_doi": {
+    "MAT-PRE-2026-00005/NVL-BANLE": 0,
+    "MAT-PRE-2026-00005/NVL-DINHRUT": 0,
+    "MAT-PRE-2026-00005/NVL-KHOA": 0,
+    "MAT-PRE-2026-00005/NVL-NHAN": 0,
+    "MAT-PRE-2026-00005/NVL-TAIKHOA": 0,
+    "MAT-PRE-2026-00005/NVL-CHANDE": 0,
+    "MAT-PRE-2026-00006/NVL-THEP-06": 0,
+    "MAT-PRE-2026-00007/NVL-BOTSON": 0,
+    "MAT-PRE-2026-00007/NVL-TIEUHAO": 0,
+    "MAT-PRE-2026-00007/NVL-DAYHAN": 0,
+    "MAT-PRE-2026-00008/NVL-TEM": 0,
+    "MAT-PRE-2026-00008/NVL-THUNG": 0,
+    "MAT-PRE-2026-00008/NVL-XOP": 0,
+    "MAT-PRE-2026-00009/NVL-THEP-06": 0,
+    "MAT-PRE-2026-00010/NVL-THEP-06": 0,
+    "MAT-PRE-2026-00011/NVL-THEP-06": 0,
+    "MAT-PRE-2026-00012/NVL-KHOA": 0,
+    "MAT-PRE-2026-00013/NVL-KHOA": 16,
+    "MAT-PRE-2026-00014/NVL-KHOA": 16,
+    "MAT-PRE-2026-00015/NVL-DAYHAN": 0,
+    "MAT-PRE-2026-00015/NVL-KHOA": 0,
+    "MAT-PRE-2026-00015/NVL-BANLE": 0,
+    "MAT-PRE-2026-00015/NVL-TAIKHOA": 0,
+    "MAT-PRE-2026-00015/NVL-DINHRUT": 0,
+    "MAT-PRE-2026-00015/NVL-NHAN": 0,
+    "MAT-PRE-2026-00015/NVL-CHANDE": 0,
+    "MAT-PRE-2026-00015/NVL-BOTSON": 0,
+    "MAT-PRE-2026-00015/NVL-THUNG": 0,
+    "MAT-PRE-2026-00015/NVL-XOP": 0,
+    "MAT-PRE-2026-00015/NVL-TEM": 0,
+    "MAT-PRE-2026-00015/NVL-TIEUHAO": 0
+   },
+   "may_ra": {
+    "MAT-PRE-2026-00013/NVL-KHOA": 16,
+    "MAT-PRE-2026-00014/NVL-KHOA": 16,
+    "MAT-PRE-2026-00009/NVL-THEP-06": 0,
+    "MAT-PRE-2026-00011/NVL-THEP-06": 0,
+    "MAT-PRE-2026-00012/NVL-KHOA": 0,
+    "MAT-PRE-2026-00010/NVL-THEP-06": 0,
+    "MAT-PRE-2026-00005/NVL-BANLE": 0,
+    "MAT-PRE-2026-00005/NVL-CHANDE": 0,
+    "MAT-PRE-2026-00005/NVL-TAIKHOA": 0,
+    "MAT-PRE-2026-00005/NVL-NHAN": 0,
+    "MAT-PRE-2026-00005/NVL-DINHRUT": 0,
+    "MAT-PRE-2026-00005/NVL-KHOA": 0,
+    "MAT-PRE-2026-00006/NVL-THEP-06": 0,
+    "MAT-PRE-2026-00007/NVL-BOTSON": 0,
+    "MAT-PRE-2026-00007/NVL-DAYHAN": 0,
+    "MAT-PRE-2026-00007/NVL-TIEUHAO": 0,
+    "MAT-PRE-2026-00008/NVL-TEM": 0,
+    "MAT-PRE-2026-00008/NVL-THUNG": 0,
+    "MAT-PRE-2026-00008/NVL-XOP": 0,
+    "MAT-PRE-2026-00015/NVL-TIEUHAO": 0,
+    "MAT-PRE-2026-00015/NVL-BANLE": 0,
+    "MAT-PRE-2026-00015/NVL-NHAN": 0,
+    "MAT-PRE-2026-00015/NVL-THUNG": 0,
+    "MAT-PRE-2026-00015/NVL-TAIKHOA": 0,
+    "MAT-PRE-2026-00015/NVL-KHOA": 0,
+    "MAT-PRE-2026-00015/NVL-CHANDE": 0,
+    "MAT-PRE-2026-00015/NVL-XOP": 0,
+    "MAT-PRE-2026-00015/NVL-DINHRUT": 0,
+    "MAT-PRE-2026-00015/NVL-DAYHAN": 0,
+    "MAT-PRE-2026-00015/NVL-BOTSON": 0,
+    "MAT-PRE-2026-00015/NVL-TEM": 0
+   },
+   "chung_tu": "Purchase Receipt",
+   "khop": true
+  },
+  {
+   "kb": "3",
+   "muc": "Báo cáo bảo hành: giám đốc xem được, số yêu cầu = số trong sổ",
+   "mong_doi": 1,
+   "may_ra": 1,
+   "chung_tu": "SER-WRN-2026-00001",
+   "khop": true
+  },
+  {
+   "kb": "3",
+   "muc": "Downtime Analysis: số phiếu và tổng giờ dừng = Σ Downtime Entry ÷ 60 (K5, phiếu lưu phút, báo cáo đổi ra giờ)",
+   "mong_doi": [
+    2,
+    11.33
+   ],
+   "may_ra": [
+    2,
+    11.33
+   ],
+   "chung_tu": "Downtime Entry (phút ÷ 60 = giờ)",
+   "khop": true
+  },
+  {
+   "kb": "3",
+   "muc": "Job Card Summary: có dữ liệu (K2 chạy)",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "872 phiếu công đoạn",
+   "khop": true
+  },
+  {
+   "kb": "3",
+   "muc": "Production Analytics: có dữ liệu",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "3",
+   "muc": "Process Loss Report chạy được (0 dòng: chưa lệnh nào khai hao hụt)",
+   "mong_doi": 0,
+   "may_ra": 0,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "3",
+   "muc": "Lãi đơn (K7): giám đốc xem được, có dòng PROJ-0002",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "3",
+   "muc": "Giám đốc chạy Giá thành 7 mẫu (K7)",
+   "mong_doi": 7,
+   "may_ra": 7,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "4",
+   "muc": "Kế hoạch năm: sản lượng (giá trị) theo mẫu cả năm = Σ đơn bán năm 2026",
+   "mong_doi": 2280542400.0,
+   "may_ra": 2280542400.0,
+   "chung_tu": "Sales Order",
+   "khop": true
+  },
+  {
+   "kb": "4",
+   "muc": "ketoan@ thấy workspace 'CKKLT Họp tuần' trên thanh bên (vai trò khớp danh sách)",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "Workspace",
+   "khop": true
+  },
+  {
+   "kb": "4",
+   "muc": "giamdoc@ thấy workspace 'CKKLT Họp tuần' trên thanh bên (vai trò khớp danh sách)",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "Workspace",
+   "khop": true
+  },
+  {
+   "kb": "4",
+   "muc": "kinhdoanh@ thấy workspace 'CKKLT Họp tuần' trên thanh bên (vai trò khớp danh sách)",
+   "mong_doi": false,
+   "may_ra": false,
+   "chung_tu": "Workspace",
+   "khop": true
+  },
+  {
+   "kb": "4",
+   "muc": "quandoc@ thấy workspace 'CKKLT Họp tuần' trên thanh bên (vai trò khớp danh sách)",
+   "mong_doi": false,
+   "may_ra": false,
+   "chung_tu": "Workspace",
+   "khop": true
+  },
+  {
+   "kb": "4",
+   "muc": "quandoc@ thấy workspace 'CKKLT Tổng kết quý' trên thanh bên (vai trò khớp danh sách)",
+   "mong_doi": true,
+   "may_ra": true,
+   "chung_tu": "Workspace",
+   "khop": true
+  },
+  {
+   "kb": "4",
+   "muc": "kinhdoanh@ thấy workspace 'CKKLT Tổng kết quý' trên thanh bên (vai trò khớp danh sách)",
+   "mong_doi": false,
+   "may_ra": false,
+   "chung_tu": "Workspace",
+   "khop": true
+  },
+  {
+   "kb": "4",
+   "muc": "kho@ thấy workspace 'CKKLT Họp tháng' trên thanh bên (vai trò khớp danh sách)",
+   "mong_doi": false,
+   "may_ra": false,
+   "chung_tu": "Workspace",
+   "khop": true
+  },
+  {
+   "kb": "4",
+   "muc": "giamdoc@ mở 'Họp tuần': đủ 7 liên kết báo cáo",
+   "mong_doi": 7,
+   "may_ra": 7,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "4",
+   "muc": "ketoan@ mở 'Họp tháng': đủ 5 thẻ số",
+   "mong_doi": 5,
+   "may_ra": 5,
+   "chung_tu": "",
+   "khop": true
+  },
+  {
+   "kb": "4",
+   "muc": "Dashboard 'CKKLT Tháng' có 5 thẻ số và 'CKKLT Tổng kết quý' có 5 thẻ",
+   "mong_doi": [
+    5,
+    5
+   ],
+   "may_ra": [
+    5,
+    5
+   ],
+   "chung_tu": "",
+   "khop": true
+  }
+ ],
+ "ghi_chu": [
+  "Bản tóm tắt theo khách ('Accounts Receivable Summary') không điền cột '<0' (chưa đến hạn); phần chưa đến hạn = còn nợ − 'Total Amount Due'. Muốn thấy cột chưa đến hạn từng khách: dùng bản chi tiết.",
+  "'Phải trả khớp sổ MISA (V6)' không đo được: sổ MISA nằm ngoài ERPNext; chỉ đối chiếu được với sổ cái ERPNext (GL Entry).",
+  "M1: 'accounts_receivable' không có cột số dư đầu tuần / phát sinh; cột đó có ở báo cáo 'Trial Balance for Party' (đầu kỳ nợ/có, phát sinh nợ/có, cuối kỳ nợ/có) — dùng báo cáo này cho QL1.",
+  "Tiền mặt cuối 30/11 = -18,059,404 (âm): đầu kỳ 0 vì ERPNext chưa có số dư tiền đầu kỳ (khởi tạo từ MISA, M2) — báo cáo chỉ đúng phần phát sinh.",
+  "Báo cáo có sẵn 'Cash Flow' tháng 11 ra 'Net Change in Cash' = -166,125,084, trong khi phát sinh tiền mặt thật = -18,059,404 (cùng tháng): lệch vì báo cáo này tính gián tiếp từ lãi lỗ + biến động tồn kho/công nợ, mà lãi lỗ chứa các phiếu nhập tồn đầu. Không dùng cho họp tháng; dùng 'Tiền mặt thu chi theo kỳ'.",
+  "'sales_analytics' nhóm theo MỘT chiều mỗi lần (mẫu tủ hoặc kênh), không ra bảng chéo mẫu × kênh: làm thành hai báo cáo lưu sẵn; bảng chéo cần xuất hai báo cáo hoặc dùng 'Sales Order Analysis' lọc từng kênh.",
+  "M3: 'purchase_order_analysis' không có cột trễ theo NCC (chỉ có 'Required By', 'Pending Qty'); dựng Query Report 'CKKLT NCC giao trễ' (ngày nhận so ngày cần hàng của dòng đơn mua).",
+  "ketoan@ mở 'CKKLT Họp tuần': 7 liên kết báo cáo, 0 thẻ số hiện ra (đã lọc theo quyền của người đó)",
+  "giamdoc@ mở 'CKKLT Họp tuần': 7 liên kết báo cáo, 0 thẻ số hiện ra (đã lọc theo quyền của người đó)",
+  "ketoan@ mở 'CKKLT Họp tháng': 5 liên kết báo cáo, 5 thẻ số hiện ra (đã lọc theo quyền của người đó)",
+  "giamdoc@ mở 'CKKLT Tổng kết quý': 24 liên kết báo cáo, 5 thẻ số hiện ra (đã lọc theo quyền của người đó)",
+  "quandoc@ mở 'CKKLT Tổng kết quý': 14 liên kết báo cáo, 3 thẻ số hiện ra (đã lọc theo quyền của người đó)"
+ ]
+}

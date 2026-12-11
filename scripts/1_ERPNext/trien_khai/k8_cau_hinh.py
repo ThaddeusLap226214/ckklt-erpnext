@@ -180,8 +180,10 @@ def workspace(erp, ten, khoi, vai_tro, bieu_tuong):
         if k[0] == "h":
             noi_dung.append({"id": id_, "type": "header", "data": {"text": f'<span class="h4"><b>{k[1]}</b></span>', "col": 12}})
         elif k[0] == "c":
-            noi_dung.append({"id": id_, "type": "number_card", "data": {"number_card_name": k[1], "col": 4}})
-            the.append({"number_card_name": k[1], "label": k[1].replace("CKKLT ", "")})
+            nhan = k[1].replace("CKKLT ", "")
+            # Frappe dò khối thẻ số theo nhãn (label), không theo tên thẻ
+            noi_dung.append({"id": id_, "type": "number_card", "data": {"number_card_name": nhan, "col": 4}})
+            the.append({"number_card_name": k[1], "label": nhan})
         else:
             r = erp.lay("Report", k[2])
             noi_dung.append({"id": id_, "type": "shortcut", "data": {"shortcut_name": k[1], "col": 3}})

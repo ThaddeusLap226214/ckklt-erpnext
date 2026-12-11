@@ -400,3 +400,10 @@ Nhánh `feat/trien-khai-k4-k3-k7`. Không đụng `rag/`, DocType K10. Chi tiế
 | 3 | — | 3 tài liệu thiếu 43 vector (khóa bộ đệm đổi): SH-12010 3 (trang_nap đổi khi nghiệm thu), TT 25/2022 2, NĐ 44 VBHN 38 (tiêu đề rút ngắn → văn bản đem embedding đổi) | — | Để nguyên trạng thái Lỗi; nạp khi có hạn mức Gemini: `python -X utf8 nap_vao_erpnext.py --cho` trong `rag/` |
 
 Gỡ: hủy được bằng cách xóa `Doan Tai Lieu` của tài liệu đó (hoặc bấm Nạp lại). Không xóa dữ liệu nào khác.
+
+## 11/12/2026 — Kiểm thử giao diện tự động, sửa thẻ số K8
+
+| # | Loại | Việc | Lệnh | Thay đổi |
+|---|---|---|---|---|
+| 1 | `[Giao diện]` | Bấm tự động Phần A + mở chứng từ Phần B trên Chrome (`_luu-tru/kiem-giao-dien/demo_phan_a.py`, ngoài repo) | `python -X utf8 demo_phan_a.py` | Không để lại dữ liệu: báo giá thử `SAL-QTN-2026-00013` đã xóa, hai ô MISA của `ACC-SINV-2026-00008` trả về trống |
+| 2 | `[API]` | Ba trang "CKKLT Họp tuần", "Họp tháng", "Tổng kết quý": thẻ số không hiện vì khối thẻ trỏ theo tên, Frappe dò theo nhãn | gọi `workspace()` trong `k8_cau_hinh.py` | `Workspace.content` của 3 trang; khôi phục: chạy lại bản cũ của `k8_cau_hinh.py` |

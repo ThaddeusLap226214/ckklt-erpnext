@@ -51,9 +51,10 @@ def _cho_theo_loi(phan_hoi: requests.Response, lan: int) -> float:
     return min(15 * (2**lan), 90)
 
 
-def _goi(duong: str, noi_dung: dict, khoa: str) -> dict:
+def _goi(duong: str, noi_dung: dict, khoa: str, so_lan_thu: int | None = None) -> dict:
     global so_lan_429
-    for lan in range(SO_LAN_THU_LAI):
+    so_lan_thu = so_lan_thu or SO_LAN_THU_LAI
+    for lan in range(so_lan_thu):
         try:
             r = requests.post(
                 f"{GOC_API}/{duong}",
@@ -62,13 +63,13 @@ def _goi(duong: str, noi_dung: dict, khoa: str) -> dict:
                 timeout=120,
             )
         except requests.RequestException as e:
-            if lan < SO_LAN_THU_LAI - 1:
+            if lan < so_lan_thu - 1:
                 time.sleep(5 * (lan + 1))
                 continue
             raise LoiGemini(f"Lỗi mạng khi gọi Gemini: {type(e).__name__}") from None
         if r.status_code == 200:
             return r.json()
-        if r.status_code in (429, 500, 503) and lan < SO_LAN_THU_LAI - 1:
+        if r.status_code in (429, 500, 503) and lan < so_lan_thu - 1:
             if r.status_code == 429:
                 so_lan_429 += 1
             cho = _cho_theo_loi(r, lan)
@@ -86,9 +87,13 @@ def _goi(duong: str, noi_dung: dict, khoa: str) -> dict:
 
 
 def tao_embedding(
-    cac_van_ban: List[str], khoa: str | None = None, loai: str = "RETRIEVAL_DOCUMENT", tien_do=None
+    cac_van_ban: List[str], khoa: str | None = None, loai: str = "RETRIEVAL_DOCUMENT", tien_do=None, khi_xong_lo=None
 ) -> List[List[float]]:
-    """Embedding cho nhiều văn bản. loai: RETRIEVAL_DOCUMENT khi nạp, RETRIEVAL_QUERY khi hỏi."""
+    """Embedding cho nhiều văn bản. loai: RETRIEVAL_DOCUMENT khi nạp, RETRIEVAL_QUERY khi hỏi.
+
+    khi_xong_lo(vi_tri_dau, cac_vector): gọi ngay sau mỗi lô thành công, để người gọi lưu phần đã có
+    trước khi lô sau có thể lỗi (429 / mạng).
+    """
     khoa = lay_khoa(khoa)
     model = cau_hinh.MODEL_EMBEDDING
     ket_qua: List[List[float]] = []
@@ -107,7 +112,10 @@ def tao_embedding(
             ]
         }
         du_lieu = _goi(f"models/{model}:batchEmbedContents", body, khoa)
-        ket_qua.extend(e["values"] for e in du_lieu["embeddings"])
+        vector_lo = [e["values"] for e in du_lieu["embeddings"]]
+        ket_qua.extend(vector_lo)
+        if khi_xong_lo:
+            khi_xong_lo(i, vector_lo)
         if tien_do:
             tien_do(len(ket_qua), len(cac_van_ban))
         if i + lo < len(cac_van_ban):
@@ -115,14 +123,18 @@ def tao_embedding(
     return ket_qua
 
 
-def sinh_van_ban(chi_dan_he_thong: str, noi_dung: str, khoa: str | None = None) -> str:
+def sinh_van_ban(chi_dan_he_thong: str, noi_dung: str, khoa: str | None = None, dang_json: bool = False,
+                so_lan_thu: int | None = None) -> str:
     khoa = lay_khoa(khoa)
+    cau_hinh_sinh = {"temperature": 0.1}
+    if dang_json:
+        cau_hinh_sinh["responseMimeType"] = "application/json"
     body = {
         "systemInstruction": {"parts": [{"text": chi_dan_he_thong}]},
         "contents": [{"role": "user", "parts": [{"text": noi_dung}]}],
-        "generationConfig": {"temperature": 0.1},
+        "generationConfig": cau_hinh_sinh,
     }
-    du_lieu = _goi(f"models/{cau_hinh.MODEL_LLM}:generateContent", body, khoa)
+    du_lieu = _goi(f"models/{cau_hinh.MODEL_LLM}:generateContent", body, khoa, so_lan_thu)
     ung_vien = (du_lieu.get("candidates") or [{}])[0]
     cac_phan = (ung_vien.get("content") or {}).get("parts") or []
     return "".join(p.get("text", "") for p in cac_phan).strip()

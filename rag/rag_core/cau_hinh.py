@@ -18,6 +18,12 @@ SO_TU_TOI_THIEU_MUC = _so("RAG_SO_TU_TOI_THIEU_MUC", 80)
 
 K_MAC_DINH = _so("RAG_K", 6)
 
+# Xếp hạng lại (reranking): truy hồi K_UNG_VIEN đoạn theo cosine, nhờ LLM chấm lại, giữ K_MAC_DINH đoạn,
+# mỗi tài liệu tối đa TOI_DA_MOI_TAI_LIEU đoạn. RAG_RERANK=0 để tắt (đo "trước").
+K_UNG_VIEN = _so("RAG_K_UNG_VIEN", 20)
+TOI_DA_MOI_TAI_LIEU = _so("RAG_TOI_DA_MOI_TAI_LIEU", 3)
+DUNG_RERANK = os.getenv("RAG_RERANK", "1") != "0"
+
 MODEL_EMBEDDING = os.getenv("RAG_MODEL_EMBEDDING", "gemini-embedding-001")
 SO_CHIEU_VECTOR = _so("RAG_SO_CHIEU_VECTOR", 768)
 MODEL_LLM = os.getenv("RAG_MODEL_LLM", "gemini-3.5-flash-lite")
@@ -25,6 +31,10 @@ MODEL_LLM = os.getenv("RAG_MODEL_LLM", "gemini-3.5-flash-lite")
 # Gói miễn phí Gemini giới hạn số yêu cầu mỗi phút: nạp theo lô nhỏ, nghỉ giữa các lô
 KICH_THUOC_LO_EMBEDDING = _so("RAG_LO_EMBEDDING", 20)
 NGHI_GIUA_LO_GIAY = float(os.getenv("RAG_NGHI_GIUA_LO", "4"))
+
+# Bộ đệm vector câu hỏi: chỉ bật khi chấm hàng loạt (danh_gia/cham.py), để chấm lại không tốn lượt embedding
+FILE_CACHE_CAU_HOI = THU_MUC_RAG / "du_lieu" / "cache_vector_cau_hoi.json"
+DUNG_CACHE_CAU_HOI = False
 
 FILE_DANH_MUC = THU_MUC_RAG / "danh_muc_tai_lieu.csv"
 FILE_KHO_DOAN = THU_MUC_RAG / "du_lieu" / "kho_doan.json"

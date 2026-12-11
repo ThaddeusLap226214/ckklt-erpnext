@@ -18,7 +18,14 @@ Quy tắc bắt buộc:
 4. Chỉ khi KHÔNG đoạn nào chứa thông tin trả lời câu hỏi, hãy bắt đầu câu trả lời bằng cụm từ "KHÔNG TÌM THẤY:" rồi giải thích ngắn gọn là tài liệu được phép xem không có thông tin này. Không đoán thay.
 5. Trả lời ngắn gọn, rõ ràng bằng tiếng Việt (tài liệu tiếng Anh hoặc tiếng Pháp thì dịch ý sang tiếng Việt), kèm trích dẫn nguồn theo đúng dạng [Tên file, trang X] ngay sau thông tin tương ứng."""
 
-MAU_TRICH_DAN = re.compile(r"([\w.\-]+\.(?:pdf|docx))\s*[,;]?\s*trang\s*(\d+)", re.IGNORECASE)
+# Một tên file có thể kèm nhiều trang: "[a.pdf, trang 9]", "[a.pdf tr.9, tr.27, tr.28]"
+MAU_TRICH_DAN = re.compile(r"([\w.\-]+\.(?:pdf|docx))((?:\s*[,;]?\s*(?:và\s*)?(?:trang|tr\.?)\s*\d+)+)", re.IGNORECASE)
+MAU_SO_TRANG = re.compile(r"(?:trang|tr\.?)\s*(\d+)", re.IGNORECASE)
+
+
+def tach_trich_dan(noi_dung: str) -> set:
+    """Các cặp (tên file viết thường, số trang) mà câu trả lời đã trích dẫn."""
+    return {(f.lower(), int(n)) for f, phan in MAU_TRICH_DAN.findall(noi_dung) for n in MAU_SO_TRANG.findall(phan)}
 
 
 def _la_khong_tim_thay(noi_dung: str) -> bool:
@@ -45,6 +52,7 @@ def tra_loi(
             "khong_tim_thay": True,
             "nguon": [],
             "da_truy_hoi": [],
+            "rerank": False,
         }
 
     ngu_canh = "\n\n".join(
@@ -56,7 +64,7 @@ def tra_loi(
 
     nguon = []
     if not khong_tim_thay:
-        da_trich = {(f.lower(), int(t)) for f, t in MAU_TRICH_DAN.findall(noi_dung_tra_loi)}
+        da_trich = tach_trich_dan(noi_dung_tra_loi)
         chon = [d for d in cac_doan if (d["tai_lieu"].lower(), int(d["trang"])) in da_trich] or cac_doan
         thay = set()
         for d in chon:
@@ -76,7 +84,11 @@ def tra_loi(
         "tra_loi": noi_dung_tra_loi,
         "khong_tim_thay": khong_tim_thay,
         "nguon": nguon,
-        "da_truy_hoi": [{"tai_lieu": d["tai_lieu"], "trang": d["trang"], "diem": d["diem_cosine"]} for d in cac_doan],
+        "da_truy_hoi": [
+            {"tai_lieu": d["tai_lieu"], "trang": d["trang"], "diem": d["diem_cosine"], "diem_rerank": d.get("diem_rerank")}
+            for d in cac_doan
+        ],
+        "rerank": all(d.get("rerank") for d in cac_doan),
     }
 
 

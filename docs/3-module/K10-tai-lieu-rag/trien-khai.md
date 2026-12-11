@@ -150,12 +150,12 @@ MariaDB **11.8.10**; trong CSDL tạm (root container, đã DROP): `VECTOR(3)`, 
 
 | Việc | Làm gì | Bằng chứng (kiểm cái gì, số thật) | Trạng thái |
 |---|---|---|---|
-| ① Xếp hạng lại | `rag_core/truy_hoi.py`: lọc vai trò → 20 đoạn theo cosine → 1 lượt Gemini chấm 0–10 (JSON) → tối đa 3 đoạn mỗi tài liệu → 6 đoạn. Lỗi / hết hạn mức / JSON sai → lùi về cosine như cũ. `hoi.tra_loi` dùng chung nên ERPNext (`rag_api.py`) không cần sửa | Chạy thật câu 22: SOP_TayDauPhosphat_XuLyBeMat (đúng nguồn) vào top 6 với điểm 5, trước đó không có. 3 kiểm thử máy (cap mỗi tài liệu; lỗi → cosine; đoạn ngoài quyền không vào ứng viên) | **Mã xong. Điểm 122 câu chưa đo được** (mục 8.3) |
+| ① Xếp hạng lại | `rag_core/truy_hoi.py`: lọc vai trò → 20 đoạn theo cosine → 1 lượt Gemini chấm 0–10 (JSON) → tối đa 4 đoạn mỗi tài liệu, 2 đoạn mỗi trang → 6 đoạn. Lỗi / hết hạn mức / JSON sai → lùi về cosine như cũ. `hoi.tra_loi` dùng chung nên ERPNext (`rag_api.py`) không cần sửa | Chạy thật câu 22: SOP_TayDauPhosphat_XuLyBeMat (đúng nguồn) vào top 6 với điểm 5, trước đó không có. 3 kiểm thử máy (cap mỗi tài liệu; lỗi → cosine; đoạn ngoài quyền không vào ứng viên) | Xong; tổng điểm không tăng (mục 8.3) |
 | ② Câu 22, 30, 107 | Mục 8.2 | Trích nguyên văn từng trang | Xong; 107 sửa từ khóa + đáp án mẫu, 30 sửa mã nhận trích dẫn |
-| ③ Chấm lại 122 câu + nghiệm thu ERPNext | Mốc "trước" đã chấm; "sau" bị chặn | Mục 8.3 | **Chưa xong** |
+| ③ Chấm lại 122 câu + nghiệm thu ERPNext | Chấm trước / sau, nghiệm thu 23/23 | Mục 8.3 | Xong; bản cuối còn 8 câu chờ hạn mức |
 | ④ Query Augmentation | Không làm | Ghi ở `thiet-ke.md` mục 8, kèm lý do | Xong |
 | ⑤ Thiết kế K10 | Bảng khối RAG chuẩn → có / không + ghi nhận lệch chuẩn | `thiet-ke.md` mục 7, 8; nguồn giáo trình 10.4.2–10.4.3 trang 63–64 đã mở đọc cả chữ lẫn Hình 10.3, 10.4 | Xong |
-| ⑥ Nạp ghi bộ đệm theo lô | `rag_core/bo_dem_vector.py` + `nap.tao_vector_con_thieu` (callback sau từng lô 20 đoạn); `rag_nap.py` ghi `private/k10_bo_dem_vector.jsonl` của site; `nap.py` máy cũng lưu sau từng lô | `rag/kiem_thu/test_nap_theo_lo.py` 6/6 đạt: giả lập 429 ngày ở lô 3 → 40 vector còn trong file, lần sau chỉ gửi 10 văn bản; lỗi tạm thời → thử lại không gửi lại lô đã xong; dòng cuối bị cắt khi tắt giữa chừng thì bỏ qua. **Chưa chạy trong ERPNext** (cần worker nạp lại mã) | Mã + kiểm thử xong |
+| ⑥ Nạp ghi bộ đệm theo lô | `rag_core/bo_dem_vector.py` + `nap.tao_vector_con_thieu` (callback sau từng lô 20 đoạn); `rag_nap.py` ghi `private/k10_bo_dem_vector.jsonl` của site; `nap.py` máy cũng lưu sau từng lô | `rag/kiem_thu/test_nap_theo_lo.py` đạt: giả lập 429 ngày ở lô 3 → 40 vector còn trong file, lần sau chỉ gửi 10 văn bản; lỗi tạm thời → thử lại không gửi lại lô đã xong; dòng cuối bị cắt khi tắt giữa chừng thì bỏ qua. Chạy trong ERPNext: nghiệm thu 11/12, nạp lại SH-12010 chỉ gọi Gemini cho 3 đoạn mới | Xong |
 
 ### 8.2. Câu 22, 30, 107 — mở đúng trang, trích nguyên văn
 
@@ -172,15 +172,28 @@ MariaDB **11.8.10**; trong CSDL tạm (root container, đã DROP): `VECTOR(3)`, 
 | Lần | Truy hồi đúng | Có căn cứ | Chính xác | Từ chối | Chặn ngoài quyền | Giây / câu |
 |---|---|---|---|---|---|---|
 | 10/12 `sau` (mã cũ) | 104/106 | 105/106 | 104/106 | 12/12 | 4/4 | không đo |
-| 11/12 `truoc-rerank` (tắt rerank, đã sửa trích dẫn + từ khóa 107) | 104/106 | 106/106 | 105/106 | 12/12 | 4/4 | **3,4** |
-| 11/12 `rerank` | **chưa có** | | | | | |
+| 11/12 `truoc-rerank` (tắt rerank, đã sửa trích dẫn + từ khóa 107) | 104/106 | 106/106 | 105/106 | 12/12 | 4/4 | **3,4** (trung vị 2,0) |
+| 11/12 `rerank` (tối đa 3 đoạn mỗi tài liệu) | 105/106 | 105/106 | 105/106 | 12/12 | 4/4 | **9,1** (trung vị 4,2) |
+| 11/12 `rerank-trang` (4 đoạn mỗi tài liệu, 2 đoạn mỗi trang; **bản đang dùng**) | chấm dở 114/122: 99/99 | 97/99 | 98/99 | chưa tách | chưa tách | 9,3 (trung vị 3,9) |
 
-Câu sai ở `truoc-rerank`: 22 (truy hồi) và 117 (truy hồi + chính xác). Không câu nào đổi đúng → sai vì sửa mã.
+Đạt trọn câu: `truoc-rerank` 120/122 · `rerank` 120/122 · `rerank-trang` 112/114 (dừng ở câu 115 vì hết hạn mức ngày của khóa 3).
 
-**Vì sao chưa có lần `rerank`:** lượt chạy đầu dừng ở câu 110/122 (không ghi file nên mất kết quả của 110 câu: `cham.py` cũ chỉ ghi cuối). Lượt chạy lại báo `429 … generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite … per day … retry in 4h44m` (lúc 10:25). Nguyên nhân là **hết hạn mức ngày sinh văn bản (500 yêu cầu)**: hôm nay đã dùng 122 câu chấm mốc + khoảng 110 câu × 2 lượt gọi (rerank + trả lời) + thử nghiệm. Đã sửa `cham.py` để ghi từng câu và chạy tiếp. **Nghiệm thu ERPNext (23/23) chưa chạy lại**: cần hạn mức và cần phiên chính cho khởi động lại web để nạp mã mới. Tác động tới hạn mức: rerank thêm 1 lượt sinh văn bản cho mỗi câu hỏi, nên mỗi câu tốn 2 trong 500 yêu cầu/ngày (gói miễn phí); thời gian trả lời sẽ cao hơn 3,4 giây (chưa đo).
+**Đọc điểm cho đúng:** xếp hạng lại **không làm tổng điểm tăng**. Nó cứu câu 22 và 117 nhưng các lượt có xếp hạng lại hỏng 2 câu khác, và mỗi lượt hỏng câu khác nhau:
 
-### 8.4. Việc còn lại sau 15:00 11/12
+| Câu | Lượt hỏng | Vì sao |
+|---|---|---|
+| 115 "báo cáo tình hình tai nạn lao động gửi trước ngày nào" | `rerank` | **Lỗi do luật chọn đoạn mới thêm.** Trả lời mốc của Sở (15/7, 25/01) thay vì của người sử dụng lao động (05/7, 10/01). Gemini cho 9 đoạn cùng 10 điểm; ba đoạn chồng lấn của trang 19 chiếm hết 3 chỗ của Nghị định 39, trang 18 bị loại. Sửa: giới hạn theo trang (`TOI_DA_MOI_TRANG` = 2), tài liệu 4. **Chưa chấm lại được câu này** |
+| 55 "hóa chất dính lên quần áo và da" | `rerank` | Nội dung đúng, dẫn thêm một trang (Microlok trang 1) không nằm trong đoạn truy hồi. Lượt sau đạt |
+| 21 "nhiệt độ sấy sơn tủ LOCKER-6N" | `rerank-trang` | Truy hồi đúng SOP sấy nhưng mô hình trả "KHÔNG TÌM THẤY"; hai lượt trước đạt |
+| 87 "bảo trì tuần máy chấn" | `rerank-trang` | Nội dung đúng, có trích dẫn không hợp lệ; hai lượt trước đạt |
 
-1. `cd rag; python -X utf8 -m danh_gia.cham --nhan rerank` (chạy tiếp được), rồi `--bao-cao`, ghi vào bảng 8.3.
-2. Phiên chính cho phép khởi động lại web và worker, rồi `python -X utf8 nghiem_thu_erpnext.py` (cần mật khẩu trong `dev/.env`).
-3. Chưa có phép đo rerank cho 117: nếu vẫn sai thì xem điểm rerank của đoạn Thông tư 36 trang 3 trong `ket_qua_rerank.json` (`da_truy_hoi` ở bản chạy lẻ).
+Chênh 1–2 câu giữa các lượt nằm trong dao động của mô hình, nên **không được nói xếp hạng lại làm hệ thống chính xác hơn**; chỉ nói được: sửa đúng hai câu truy hồi sai đã biết, đổi lại mỗi câu tốn 2 lượt gọi và chậm hơn khoảng 2 giây (trung vị 2,0 → 4,2 giây). Câu 117 đạt theo từ khóa, nhưng câu trả lời nói về "chai" chứa khí nhiều hơn "bình chịu áp lực".
+
+**Nghiệm thu ERPNext 11/12 (trước khi đổi luật theo trang): 23/23 đạt**, gồm nạp lại chỉ gọi Gemini cho 3 đoạn mới (việc ⑥).
+
+Hạn mức: gói miễn phí 500 lượt sinh/ngày; một lượt chấm 122 câu tốn khoảng 244. Hết hạn mức thì trang Tra cứu báo "Dịch vụ AI đang bận hoặc hết hạn mức" → **không chấm lại trong 24 giờ trước demo**.
+
+### 8.4. Việc còn lại
+
+1. Sau 15:00 ngày 11/12: `cd rag; python -X utf8 -m danh_gia.cham --nhan rerank-trang` (chạy tiếp 8 câu 115–122, khoảng 16 lượt), rồi `--bao-cao`.
+2. Câu 21: xem lại chỉ dẫn "KHÔNG TÌM THẤY" có quá chặt không (Hướng phát triển, cần đo nhiều lượt).

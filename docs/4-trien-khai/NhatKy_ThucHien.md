@@ -414,3 +414,5 @@ Gỡ: hủy được bằng cách xóa `Doan Tai Lieu` của tài liệu đó (h
 |---|---|---|---|---|
 | 1 | — | Mã mới `rag_core/truy_hoi.py` (xếp hạng lại), `rag_nap.py` (ghi bộ đệm theo lô) | sửa file, commit | **Không thao tác nào trên site**: không migrate, restart, ghi DB. Mã mới chỉ chạy khi web / worker nạp lại (chưa) |
 | 2 | `[Gemini]` | Chấm mốc 122 câu (tắt rerank); chấm có rerank dừng vì 429 hạn mức ngày | `python -X utf8 -m danh_gia.cham …` | Ghi `rag/danh_gia/ket_qua_truoc-rerank.json`; bộ đệm vector câu hỏi `rag/du_lieu/cache_vector_cau_hoi.json` (không commit). Khôi phục: xóa file |
+| 3 | `[Docker]` | Đổi ERPNext sang khóa Gemini 3 (`rag/doi_khoa.ps1 3`), khởi động lại container `frappe` để nạp mã K10 mới | `docker compose restart frappe` | `site_config.json` khóa `gemini_api_key`; đổi lại: `doi_khoa.ps1 2` |
+| 4 | `[API]` | Nghiệm thu K10 | `python -X utf8 rag/nghiem_thu_erpnext.py` | 23/23; tài liệu SH-12010 nạp lại rồi khôi phục như cũ (19 đoạn) |

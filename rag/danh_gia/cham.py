@@ -100,7 +100,7 @@ def cham(nhan: str, dung_rerank: bool = True) -> None:
            "tham_so": {"so_tu_toi_da": cau_hinh.SO_TU_TOI_DA, "chong_lan": cau_hinh.SO_TU_CHONG_LAN,
                        "k": cau_hinh.K_MAC_DINH, "model_llm": cau_hinh.MODEL_LLM,
                        "model_embedding": cau_hinh.MODEL_EMBEDDING, "chieu": cau_hinh.SO_CHIEU_VECTOR,
-                       "rerank": dung_rerank, "k_ung_vien": cau_hinh.K_UNG_VIEN, "toi_da_moi_tai_lieu": cau_hinh.TOI_DA_MOI_TAI_LIEU},
+                       "rerank": dung_rerank, "k_ung_vien": cau_hinh.K_UNG_VIEN, "toi_da_moi_tai_lieu": cau_hinh.TOI_DA_MOI_TAI_LIEU, "toi_da_moi_trang": cau_hinh.TOI_DA_MOI_TRANG},
            "so_lan_429": gemini.so_lan_429, "ket_qua": ket_qua}
     (THU_MUC / f"ket_qua_{nhan}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     file_dang_cham.unlink(missing_ok=True)
@@ -137,9 +137,8 @@ def tom_tat(ds: list) -> dict:
 GHI_CHU_11_12 = [
     "**Ghi chú 11/12/2026.** Các lần chấm: `sau` (10/12, bản gốc, trước khi sửa cách nhận trích dẫn) · `truoc-rerank` (11/12, tắt xếp hạng lại, "
     "đã sửa cách nhận trích dẫn dạng `tr.9, tr.27` và từ khóa câu 107; là **mốc so sánh**) · `rerank` (bật xếp hạng lại).",
-    "Lần `rerank` **chưa có kết quả**: lượt chạy đầu chết ở câu 110/122 và lượt chạy lại bị Gemini báo 429 hạn mức NGÀY "
-    "(`gemini-3.5-flash-lite`, 500 yêu cầu sinh văn bản/ngày, gói miễn phí; chờ khoảng 4 giờ 44 phút từ 10:25). Khi có hạn mức chạy lại đúng lệnh "
-    "`python -X utf8 -m danh_gia.cham --nhan rerank` (từ thư mục `rag/`): câu đã chấm được ghi từng câu vào `dang_cham_rerank.jsonl` và chạy tiếp từ chỗ dừng; xong thì `--bao-cao`.",
+    "Xếp hạng lại không làm tổng điểm tăng (120/122 cả hai lần): cứu câu 22, 117 nhưng hỏng câu 55, 115. Đọc phân tích ở "
+    "`docs/3-module/K10-tai-lieu-rag/trien-khai.md` mục 8.3. Lần `rerank-trang` (sửa luật chọn đoạn theo trang) là bản đang dùng, chấm dở 114/122 vì hết hạn mức ngày Gemini.",
 ]
 
 
@@ -149,7 +148,8 @@ def thong_tin_rerank(lan: dict) -> list:
     dong = []
     if "rerank" in t:
         dong.append(f"Xếp hạng lại: {'bật' if t['rerank'] else 'tắt'}"
-                    + (f" (truy hồi {t['k_ung_vien']} đoạn, tối đa {t['toi_da_moi_tai_lieu']} đoạn mỗi tài liệu, lấy {t['k']}); "
+                    + (f" (truy hồi {t['k_ung_vien']} đoạn, tối đa {t['toi_da_moi_tai_lieu']} đoạn mỗi tài liệu"
+                       + (f", {t['toi_da_moi_trang']} đoạn mỗi trang" if t.get("toi_da_moi_trang") else "") + f", lấy {t['k']}); "
                        f"{sum(1 for x in kq if x.get('rerank'))}/{len(kq)} câu đã rerank, còn lại lùi về cosine" if t["rerank"] else ""))
     else:
         dong.append("Xếp hạng lại: chưa có (lần chấm trước khi thêm tính năng)")

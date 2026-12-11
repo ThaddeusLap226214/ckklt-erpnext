@@ -300,4 +300,5 @@ Hai báo cáo cùng kiểu (mở nếu còn giờ, cùng kỳ 07–10/12): **CKK
 
 | Ngày | Kịch bản · bước | Thấy gì khác tài liệu | Đã xử lý |
 |---|---|---|---|
-| | | | |
+| 10/12 | Phần A bước 1 (giá) | Trước khi lưu, Rate hiện 2.230.000; lưu xong thành 2.007.000 | Đã ghi vào bước 1.3 |
+| 10/12 | Làm quen giao diện (chuông thông báo) | `kinhdoanh@` nhận thông báo "Kế hoạch sản xuất MFG-PP-2026-00047 đã nộp" nhưng bấm vào báo "Not permitted" — kinh doanh **không có quyền đọc `Production Plan`** (REST 403) | **Chưa sửa.** Hai cách: cho Sales User quyền đọc `Production Plan` (Custom DocPerm, chỉ read) hoặc bỏ kinh doanh khỏi người nhận / ghi đủ thông tin trong nội dung thông báo. Khi demo: không bấm thông báo này bằng `kinhdoanh@` |

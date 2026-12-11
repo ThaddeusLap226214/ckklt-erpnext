@@ -107,15 +107,20 @@ def xep_hang_lai(cau_hoi: str, ung_vien: List[Dict], khoa: str | None) -> List[f
         return None
 
 
-def chon_sau_xep_hang(ung_vien: List[Dict], diem_rerank: List[float], k: int, toi_da_moi_tai_lieu: int) -> List[Dict]:
-    """Sắp theo điểm rerank (hòa thì theo cosine), mỗi tài liệu giữ tối đa N đoạn, lấy k đoạn."""
+def chon_sau_xep_hang(ung_vien: List[Dict], diem_rerank: List[float], k: int, toi_da_moi_tai_lieu: int, toi_da_moi_trang: int | None = None) -> List[Dict]:
+    """Sắp theo điểm rerank (hòa thì theo cosine), giới hạn số đoạn mỗi tài liệu và mỗi trang, lấy k đoạn."""
     thu_tu = sorted(range(len(ung_vien)), key=lambda i: (-diem_rerank[i], -ung_vien[i]["diem_cosine"]))
     dem: Dict[str, int] = {}
+    dem_trang: Dict[tuple, int] = {}
     chon: List[Dict] = []
     for i in thu_tu:
         d = ung_vien[i]
         if dem.get(d["tai_lieu"], 0) >= toi_da_moi_tai_lieu:
             continue
+        trang = (d["tai_lieu"], d["trang"])
+        if toi_da_moi_trang and dem_trang.get(trang, 0) >= toi_da_moi_trang:
+            continue
+        dem_trang[trang] = dem_trang.get(trang, 0) + 1
         dem[d["tai_lieu"]] = dem.get(d["tai_lieu"], 0) + 1
         d["diem_rerank"] = diem_rerank[i]
         chon.append(d)
@@ -166,7 +171,7 @@ def truy_hoi(
     if dung_rerank and len(ung_vien) > 1:
         diem_rerank = xep_hang_lai(cau_hoi, ung_vien, khoa)
         if diem_rerank is not None:
-            ket_qua = chon_sau_xep_hang(ung_vien, diem_rerank, k, cau_hinh.TOI_DA_MOI_TAI_LIEU)
+            ket_qua = chon_sau_xep_hang(ung_vien, diem_rerank, k, cau_hinh.TOI_DA_MOI_TAI_LIEU, cau_hinh.TOI_DA_MOI_TRANG)
     da_rerank = ket_qua is not None
     if ket_qua is None:
         ket_qua = ung_vien[:k]

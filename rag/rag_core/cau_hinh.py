@@ -19,9 +19,11 @@ SO_TU_TOI_THIEU_MUC = _so("RAG_SO_TU_TOI_THIEU_MUC", 80)
 K_MAC_DINH = _so("RAG_K", 6)
 
 # Xếp hạng lại (reranking): truy hồi K_UNG_VIEN đoạn theo cosine, nhờ LLM chấm lại, giữ K_MAC_DINH đoạn,
-# mỗi tài liệu tối đa TOI_DA_MOI_TAI_LIEU đoạn. RAG_RERANK=0 để tắt (đo "trước").
+# mỗi tài liệu tối đa TOI_DA_MOI_TAI_LIEU đoạn, mỗi trang tối đa TOI_DA_MOI_TRANG đoạn (đoạn chồng lấn cùng trang
+# không được chiếm hết chỗ của trang khác, câu 115). RAG_RERANK=0 để tắt (đo "trước").
 K_UNG_VIEN = _so("RAG_K_UNG_VIEN", 20)
-TOI_DA_MOI_TAI_LIEU = _so("RAG_TOI_DA_MOI_TAI_LIEU", 3)
+TOI_DA_MOI_TAI_LIEU = _so("RAG_TOI_DA_MOI_TAI_LIEU", 4)
+TOI_DA_MOI_TRANG = _so("RAG_TOI_DA_MOI_TRANG", 2)
 DUNG_RERANK = os.getenv("RAG_RERANK", "1") != "0"
 
 MODEL_EMBEDDING = os.getenv("RAG_MODEL_EMBEDDING", "gemini-embedding-001")

@@ -95,6 +95,11 @@ class TestXepHangLai(unittest.TestCase):
         chon = truy_hoi.chon_sau_xep_hang(uv, diem, k=4, toi_da_moi_tai_lieu=2)
         self.assertEqual([(d["tai_lieu"], d["trang"]) for d in chon], [("A", 0), ("A", 1), ("B", 1), ("C", 1)])
 
+    def test_doan_chong_lan_cung_trang_khong_chiem_het_cho(self):
+        uv = [self.doan("ND39", 19, 0.9 - i * 0.01) for i in range(4)] + [self.doan("ND39", 18, 0.7), self.doan("Luat", 27, 0.6)]
+        chon = truy_hoi.chon_sau_xep_hang(uv, [10] * 5 + [5], k=4, toi_da_moi_tai_lieu=4, toi_da_moi_trang=2)
+        self.assertEqual([(d["tai_lieu"], d["trang"]) for d in chon], [("ND39", 19), ("ND39", 19), ("ND39", 18), ("Luat", 27)])
+
     def test_rerank_loi_thi_lui_ve_cosine_va_khong_vo(self):
         vec = lambda x: [x, 0.0]  # noqa: E731
         kho = [{"id": str(i), "tai_lieu": f"T{i}.pdf", "trang": 1, "van_ban": f"v{i}", "vector": vec(1.0 - i * 0.1),

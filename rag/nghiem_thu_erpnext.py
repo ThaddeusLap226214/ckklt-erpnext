@@ -95,7 +95,9 @@ def nghiem_thu_nap(tt) -> None:
         ghi("Khôi phục trang_nap → số đoạn về như cũ", None, "chưa kiểm: cần embedding 3 đoạn, hạn mức ngày Gemini đã cạn")
     else:
         ghi("Khôi phục trang_nap → số đoạn về như cũ", d2["trang_thai_nap"] == "Xong" and d2["so_doan"] == n0, f"{d2['so_doan']} đoạn; {d2['thong_bao_nap']}")
-        ghi("Chỉ đoạn của trang vừa thêm lại phải gọi Gemini", 0 < (so_goi(d2) or 0) <= n0 - d1["so_doan"], d2["thong_bao_nap"])
+        # 0 lượt gọi cũng đúng: vector của trang này có thể còn trong bộ đệm ghi theo lô của lần nạp trước
+        g = so_goi(d2)
+        ghi("Thêm lại trang: chỉ đoạn của trang đó được gọi Gemini", g is not None and g <= n0 - d1["so_doan"], d2["thong_bao_nap"])
 
     r = erp.s.post(f"{erp.goc}/api/method/ckklt.rag_nap.nap_lai", json={"tai_lieu": ten}, timeout=60)
     d3 = doi_nap_xong(erp, ten)

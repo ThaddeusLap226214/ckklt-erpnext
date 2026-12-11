@@ -174,26 +174,27 @@ MariaDB **11.8.10**; trong CSDL tạm (root container, đã DROP): `VECTOR(3)`, 
 | 10/12 `sau` (mã cũ) | 104/106 | 105/106 | 104/106 | 12/12 | 4/4 | không đo |
 | 11/12 `truoc-rerank` (tắt rerank, đã sửa trích dẫn + từ khóa 107) | 104/106 | 106/106 | 105/106 | 12/12 | 4/4 | **3,4** (trung vị 2,0) |
 | 11/12 `rerank` (tối đa 3 đoạn mỗi tài liệu) | 105/106 | 105/106 | 105/106 | 12/12 | 4/4 | **9,1** (trung vị 4,2) |
-| 11/12 `rerank-trang` (4 đoạn mỗi tài liệu, 2 đoạn mỗi trang; **bản đang dùng**) | chấm dở 114/122: 99/99 | 97/99 | 98/99 | chưa tách | chưa tách | 9,3 (trung vị 3,9) |
+| 11/12 `rerank-trang` (4 đoạn mỗi tài liệu, 2 đoạn mỗi trang; **bản đang dùng**) | **106/106** | 103/106 | 105/106 | 12/12 | 4/4 | 9,7 (trung vị 3,9) |
 
-Đạt trọn câu: `truoc-rerank` 120/122 · `rerank` 120/122 · `rerank-trang` 112/114 (dừng ở câu 115 vì hết hạn mức ngày của khóa 3).
+Đạt trọn câu: `truoc-rerank` 120/122 · `rerank` 120/122 · `rerank-trang` 119/122 (121/122 câu có xếp hạng lại, 1 câu lùi về cosine vì Gemini báo quá tải 503).
 
 **Đọc điểm cho đúng:** xếp hạng lại **không làm tổng điểm tăng**. Nó cứu câu 22 và 117 nhưng các lượt có xếp hạng lại hỏng 2 câu khác, và mỗi lượt hỏng câu khác nhau:
 
 | Câu | Lượt hỏng | Vì sao |
 |---|---|---|
-| 115 "báo cáo tình hình tai nạn lao động gửi trước ngày nào" | `rerank` | **Lỗi do luật chọn đoạn mới thêm.** Trả lời mốc của Sở (15/7, 25/01) thay vì của người sử dụng lao động (05/7, 10/01). Gemini cho 9 đoạn cùng 10 điểm; ba đoạn chồng lấn của trang 19 chiếm hết 3 chỗ của Nghị định 39, trang 18 bị loại. Sửa: giới hạn theo trang (`TOI_DA_MOI_TRANG` = 2), tài liệu 4. **Chưa chấm lại được câu này** |
+| 115 "báo cáo tình hình tai nạn lao động gửi trước ngày nào" | `rerank` | **Lỗi do luật chọn đoạn mới thêm.** Trả lời mốc của Sở (15/7, 25/01) thay vì của người sử dụng lao động (05/7, 10/01). Gemini cho 9 đoạn cùng 10 điểm; ba đoạn chồng lấn của trang 19 chiếm hết 3 chỗ của Nghị định 39, trang 18 bị loại. Sửa: giới hạn theo trang (`TOI_DA_MOI_TRANG` = 2), tài liệu 4. Chấm lại: **đạt**, trả lời đúng mốc của người sử dụng lao động |
 | 55 "hóa chất dính lên quần áo và da" | `rerank` | Nội dung đúng, dẫn thêm một trang (Microlok trang 1) không nằm trong đoạn truy hồi. Lượt sau đạt |
-| 21 "nhiệt độ sấy sơn tủ LOCKER-6N" | `rerank-trang` | Truy hồi đúng SOP sấy nhưng mô hình trả "KHÔNG TÌM THẤY"; hai lượt trước đạt |
+| 21 "nhiệt độ sấy sơn tủ LOCKER-6N" | `rerank-trang` | Truy hồi đúng SOP sấy nhưng mô hình trả "KHÔNG TÌM THẤY"; hai lượt trước đạt, hỏi lại 3 lần tối 11/12 đều ra 190°C → dao động của mô hình |
 | 87 "bảo trì tuần máy chấn" | `rerank-trang` | Nội dung đúng, có trích dẫn không hợp lệ; hai lượt trước đạt |
+| 119 "đồ bảo hộ thợ hàn điện" | `rerank-trang` | Nội dung đúng, mô hình ghi nguồn sai khuôn (gõ nhầm tên file); hai lượt trước đạt |
 
 Chênh 1–2 câu giữa các lượt nằm trong dao động của mô hình, nên **không được nói xếp hạng lại làm hệ thống chính xác hơn**; chỉ nói được: sửa đúng hai câu truy hồi sai đã biết, đổi lại mỗi câu tốn 2 lượt gọi và chậm hơn khoảng 2 giây (trung vị 2,0 → 4,2 giây). Câu 117 đạt theo từ khóa, nhưng câu trả lời nói về "chai" chứa khí nhiều hơn "bình chịu áp lực".
 
-**Nghiệm thu ERPNext 11/12 (trước khi đổi luật theo trang): 23/23 đạt**, gồm nạp lại chỉ gọi Gemini cho 3 đoạn mới (việc ⑥).
+**Nghiệm thu ERPNext 11/12: 23/23 đạt** (tối 11/12 chạy lại trên bản cuối), gồm nạp lại chỉ gọi Gemini cho 3 đoạn mới (việc ⑥).
 
 Hạn mức: gói miễn phí 500 lượt sinh/ngày; một lượt chấm 122 câu tốn khoảng 244. Hết hạn mức thì trang Tra cứu báo "Dịch vụ AI đang bận hoặc hết hạn mức" → **không chấm lại trong 24 giờ trước demo**.
 
-### 8.4. Việc còn lại
+### 8.4. Việc còn lại (Hướng phát triển)
 
-1. Sau 15:00 ngày 11/12: `cd rag; python -X utf8 -m danh_gia.cham --nhan rerank-trang` (chạy tiếp 8 câu 115–122, khoảng 16 lượt), rồi `--bao-cao`.
-2. Câu 21: xem lại chỉ dẫn "KHÔNG TÌM THẤY" có quá chặt không (Hướng phát triển, cần đo nhiều lượt).
+- Ép khuôn trích dẫn nguồn (3 câu nội dung đúng hoặc gần đúng bị trừ điểm vì ghi nguồn sai khuôn hay từ chối nhầm: 21, 87, 119).
+- Chấm nhiều lượt để tách dao động của mô hình khỏi tác dụng thật của từng thay đổi.

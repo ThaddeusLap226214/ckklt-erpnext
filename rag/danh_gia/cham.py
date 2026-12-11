@@ -138,7 +138,7 @@ GHI_CHU_11_12 = [
     "**Ghi chú 11/12/2026.** Các lần chấm: `sau` (10/12, bản gốc, trước khi sửa cách nhận trích dẫn) · `truoc-rerank` (11/12, tắt xếp hạng lại, "
     "đã sửa cách nhận trích dẫn dạng `tr.9, tr.27` và từ khóa câu 107; là **mốc so sánh**) · `rerank` (bật xếp hạng lại).",
     "Xếp hạng lại không làm tổng điểm tăng (120/122 cả hai lần): cứu câu 22, 117 nhưng hỏng câu 55, 115. Đọc phân tích ở "
-    "`docs/3-module/K10-tai-lieu-rag/trien-khai.md` mục 8.3. Lần `rerank-trang` (sửa luật chọn đoạn theo trang) là bản đang dùng, chấm dở 114/122 vì hết hạn mức ngày Gemini.",
+    "`docs/3-module/K10-tai-lieu-rag/trien-khai.md` mục 8.3. Lần `rerank-trang` (sửa luật chọn đoạn theo trang) là bản đang dùng: 119/122, truy hồi 106/106.",
 ]
 
 

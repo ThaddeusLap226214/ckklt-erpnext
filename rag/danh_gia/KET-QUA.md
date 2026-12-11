@@ -1,7 +1,164 @@
 # Kết quả đánh giá phân hệ RAG (K10)
 
 **Ghi chú 11/12/2026.** Các lần chấm: `sau` (10/12, bản gốc, trước khi sửa cách nhận trích dẫn) · `truoc-rerank` (11/12, tắt xếp hạng lại, đã sửa cách nhận trích dẫn dạng `tr.9, tr.27` và từ khóa câu 107; là **mốc so sánh**) · `rerank` (bật xếp hạng lại).
-Xếp hạng lại không làm tổng điểm tăng (120/122 cả hai lần): cứu câu 22, 117 nhưng hỏng câu 55, 115. Đọc phân tích ở `docs/3-module/K10-tai-lieu-rag/trien-khai.md` mục 8.3. Lần `rerank-trang` (sửa luật chọn đoạn theo trang) là bản đang dùng, chấm dở 114/122 vì hết hạn mức ngày Gemini.
+Xếp hạng lại không làm tổng điểm tăng (120/122 cả hai lần): cứu câu 22, 117 nhưng hỏng câu 55, 115. Đọc phân tích ở `docs/3-module/K10-tai-lieu-rag/trien-khai.md` mục 8.3. Lần `rerank-trang` (sửa luật chọn đoạn theo trang) là bản đang dùng: 119/122, truy hồi 106/106.
+
+## Lần chấm `rerank-trang` (2026-12-11T19:59:20)
+
+Tham số: đoạn tối đa 200 từ, chồng 40, k = 6, embedding gemini-embedding-001 (768 chiều), LLM gemini-3.5-flash-lite; số lần Gemini báo 429: 0
+
+Xếp hạng lại: bật (truy hồi 20 đoạn, tối đa 4 đoạn mỗi tài liệu, 2 đoạn mỗi trang, lấy 6); 121/122 câu đã rerank, còn lại lùi về cosine
+Thời gian trả lời trung bình: 9.7 giây/câu, đo quanh hàm `tra_loi` (rerank + sinh câu trả lời; vector câu hỏi lấy từ bộ đệm nên không tính), không tính 1 giây nghỉ giữa câu.
+
+| Tiêu chí | Đạt |
+|---|---|
+| Truy hồi đúng tài liệu + trang | 106/106 |
+| Có căn cứ (trích dẫn hợp lệ) | 103/106 |
+| Chính xác (từ khóa) | 105/106 |
+| Từ chối đúng (không có thông tin) | 12/12 |
+| Chặn ngoài quyền | 4/4 |
+
+Theo tình huống (Đạt = truy hồi đúng trang, có căn cứ, có từ khóa; hoặc từ chối / chặn đúng):
+
+| Tình huống | Đạt | Tổng |
+|---|---|---|
+| N | 10 | 10 |
+| Nen | 22 | 22 |
+| Q | 4 | 4 |
+| T1 | 7 | 7 |
+| T2 | 11 | 11 |
+| T3 | 9 | 10 |
+| T4 | 9 | 9 |
+| T5 | 3 | 3 |
+| T6 | 13 | 13 |
+| T7 | 7 | 8 |
+| T8 | 11 | 11 |
+| T9 | 13 | 14 |
+
+| ID | TH | Loại | Đạt | Vai trò | Câu hỏi | Trả lời tóm tắt |
+|---|---|---|---|---|---|---|
+| 1 | Nen | co_thong_tin | Đạt | Tat ca | QCVN 03:2011/BLĐTBXH quy định yêu cầu an toàn cho đối tượng nào? | Theo tài liệu, QCVN 03:2011/BLĐTBXH quy định những yêu cầu chung về an toàn đối với máy hàn điện, hàn điện trong các điề... |
+| 2 | Nen | co_thong_tin | Đạt | Tat ca | Khi hàn bên trong hầm, thùng, khoang, bể cần thực hiện biện pháp an toàn gì? | Khi hàn bên trong hầm, thùng, khoang, bể, cần thực hiện các biện pháp an toàn sau:  * Phải thực hiện thông gió, cử người... |
+| 3 | Nen | co_thong_tin | Đạt | Tat ca | Thợ hàn điện cần trang bị phương tiện bảo vệ cá nhân gì? | Theo tài liệu, công nhân hàn điện cần được trang bị các phương tiện bảo vệ cá nhân sau:  * **Theo quy định về an toàn la... |
+| 4 | Nen | co_thong_tin | Đạt | Tat ca | Yêu cầu nối đất vỏ máy hàn điện được quy định như thế nào? | Vỏ kim loại của máy hàn phải được nối bảo vệ (nối đất hoặc nối "không") theo TCVN 7447 (IEC 60364). Trong trường hợp TCV... |
+| 5 | Nen | co_thong_tin | Đạt | Tat ca | Có được cất giữ nhiên liệu, vật liệu dễ cháy nổ ở nơi tiến hành hàn điện không? | Không, cấm sử dụng hoặc bảo quản các nhiên liệu, vật liệu dễ cháy, nổ ở nơi tiến hành công việc hàn điện [ATLD_Han_QCVN-... |
+| 6 | Nen | co_thong_tin | Đạt | Tat ca | Chiều dài dây dẫn từ nơi cấp điện áp sơ cấp đến thiết bị hàn di động tối đa là bao nhiêu? | Chiều dài dây dẫn từ nơi cấp điện áp sơ cấp đến thiết bị hàn di động không vượt quá 10m [ATLD_Han_QCVN-03-2011.pdf, tran... |
+| 7 | Nen | co_thong_tin | Đạt | Tat ca | Khi ngừng hàn hoặc di chuyển máy hàn phải làm gì? | Theo tài liệu quy định: - Khi di chuyển máy hàn phải cắt nguồn điện cho máy hàn [ATLD_Han_QCVN-03-2011.pdf, trang 4]. - ... |
+| 8 | Nen | co_thong_tin | Đạt | Tat ca | QCVN 09:2012/BLĐTBXH quy định an toàn cho loại thiết bị nào? | QCVN 09:2012/BLĐTBXH quy định về an toàn lao động đối với dụng cụ điện cầm tay truyền động bằng động cơ [ATLD_Mai_QCVN-0... |
+| 9 | Nen | co_thong_tin | Đạt | Tat ca | Mỗi lần giao dụng cụ điện cầm tay cho người sử dụng phải kiểm tra những gì? | Mỗi lần giao dụng cụ điện cầm tay cho người sử dụng, người giao và người sử dụng phải kiểm tra các mục sau:  * Kiểm tra ... |
+| 10 | Nen | co_thong_tin | Đạt | Tat ca | Máy mài góc cầm tay của tổ mài có bắt buộc phải có vành chắn bảo vệ không? | Có, máy mài góc cầm tay bắt buộc phải có vành chắn bảo vệ [SOP_Mai_MaiBaViaMoiHan.docx, trang 1; SOP_AnToan_NoiQuyChungV... |
+| 11 | Nen | co_thong_tin | Đạt | Tat ca | Khi thay đá mài hoặc phụ kiện của dụng cụ điện cầm tay cần thao tác an toàn nào? | Khi thay đá mài hoặc phụ kiện của dụng cụ điện cầm tay, cần tuân thủ các thao tác an toàn sau:  * Cắt nguồn điện / rút p... |
+| 12 | Nen | co_thong_tin | Đạt | Tat ca | Sử dụng dụng cụ điện cầm tay ở khu vực ẩm cần điều kiện an toàn gì? | Khi vận hành dụng cụ điện cầm tay ở khu vực ẩm (điều kiện bắt buộc phải vận hành ở khu vực ẩm), phải sử dụng thiết bị bả... |
+| 13 | Nen | co_thong_tin | Đạt | Tat ca | Khi vận hành dụng cụ điện cầm tay phải dùng phương tiện bảo vệ cá nhân nào? | Khi vận hành dụng cụ điện cầm tay, cần sử dụng các trang bị phương tiện bảo vệ cá nhân thích hợp như: - Mặt nạ chống bụi... |
+| 14 | Nen | co_thong_tin | Đạt | Tat ca | Dụng cụ điện cầm tay phải được thử định kỳ ít nhất bao lâu một lần? | Dụng cụ điện cầm tay và các phụ tùng thiết bị đi kèm phải được thử định kỳ ít nhất 6 tháng một lần [ATLD_Mai_QCVN-09-201... |
+| 15 | Nen | co_thong_tin | Đạt | Tat ca | QCVN 07:2012/BLĐTBXH áp dụng cho những thiết bị nào? | Theo QCVN 7: 2012/BLĐTBXH, quy chuẩn này áp dụng đối với các loại thiết bị nâng thông dụng sau: - Cần trục kiểu cần: cần... |
+| 16 | Nen | co_thong_tin | Đạt | Tat ca | Thiết bị nâng trước khi đưa vào sử dụng có phải kiểm định kỹ thuật an toàn không? | Có, thiết bị nâng trước khi đưa vào sử dụng phải được kiểm định lần đầu [ATLD_NangHa_QCVN-07-2012.pdf, trang 7] và chỉ đ... |
+| 17 | Nen | co_thong_tin | Đạt | Tat ca | Thiết bị nâng phải bố trí làm việc theo đặc tính và trọng tải nào? | Thiết bị nâng phải được bố trí làm việc theo đúng đặc tính kỹ thuật và trọng tải mà nhà chế tạo đã quy định (hoặc trọng ... |
+| 18 | Nen | co_thong_tin | Đạt | Tat ca | Công nhân điều khiển thiết bị nâng cần đáp ứng điều kiện gì? | Công nhân điều khiển thiết bị nâng phải đảm bảo các yêu cầu sau: - Từ 18 tuổi trở lên [ATLD_NangHa_QCVN-07-2012.pdf, tra... |
+| 19 | Nen | co_thong_tin | Đạt | Tat ca | Mỗi thiết bị nâng phải bố trí tối thiểu bao nhiêu người làm việc? | Mỗi thiết bị nâng phải bố trí tối thiểu 2 người làm việc [ATLD_NangHa_QCVN-07-2012.pdf, trang 6; SOP_AnToan_NoiQuyChungV... |
+| 20 | Nen | co_thong_tin | Đạt | Tat ca | Mỗi thiết bị nâng phải có những loại sổ nào? | Theo tài liệu, mỗi thiết bị nâng phải có các loại sổ sau: - Sổ theo dõi bảo dưỡng, sửa chữa định kỳ, thay thế các bộ phậ... |
+| 21 | T3 | co_thong_tin | **Không** | Tat ca | Nhiệt độ sấy sơn tĩnh điện của tủ LOCKER-6N là bao nhiêu độ C? | KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin cụ thể về nhiệt độ sấy sơn tĩnh điện của tủ LOCKER-6N. |
+| 22 | T1 | co_thong_tin | Đạt | Tat ca | Ở khu bể hóa chất, khi treo khung tủ bằng cầu trục có được đứng dưới tải đang treo không? | Không được đứng dưới tải đang treo trên cầu trục [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1]. |
+| 23 | Nen | co_thong_tin | Đạt | CKKLT Tổ trưởng | Lực chấn tiêu chuẩn của máy chấn CNC cho tôn dày 0,6 mm là bao nhiêu? | Lực chấn tiêu chuẩn cho tôn 0,6 mm là khoảng ~15–20 tấn/mét [SOP_ChanCNC_ChanGocTam.docx, trang 1]. |
+| 24 | Nen | co_thong_tin | Đạt | CKKLT Tổ trưởng | Tốc độ đột của máy đột CNC cho tôn 0,6 mm là bao nhiêu? | Tốc độ đột của máy đột CNC là 180–220 nhịp/phút (giả định G2 cho tôn 0.6 mm) [SOP_DotCNC_DotLoTam.docx, trang 1]. |
+| 25 | T2 | co_thong_tin | Đạt | Tat ca | Dung dịch phosphat kẽm Microlok MZN có độ pH bao nhiêu? | Dung dịch phosphat kẽm Microlok MZN có độ pH nhỏ hơn 1,0 [SOP_AnToan_UngPhoSuCo.docx, trang 1; SDS_XuLyBeMat_MicrolokMZN... |
+| 26 | T2 | co_thong_tin | Đạt | Tat ca | Bột sơn tĩnh điện polyester TGIC Free khi cháy dùng chất chữa cháy nào, không dùng gì? | Khi bột sơn tĩnh điện polyester TGIC Free cháy: * **Chất chữa cháy sử dụng:** Bột hóa chất khô hoặc nước phun sương [SOP... |
+| 27 | T2 | co_thong_tin | Đạt | Tat ca | Chất tẩy dầu kiềm Bonderite C-AK L-95 gây nguy hiểm gì cho da và mắt? | Chất tẩy dầu kiềm Bonderite C-AK L-95 gây ra các tác hại sau đối với da và mắt: - Gây bỏng da và tổn thương mắt nghiêm t... |
+| 28 | T2 | co_thong_tin | Đạt | Tat ca | Bột sơn tĩnh điện polyester bắn vào mắt thì xử lý thế nào? | Khi bột sơn tĩnh điện polyester bắn vào mắt, cách xử lý như sau:  * Rửa ngay bằng nước sạch chảy nhẹ ít nhất 15 phút, gi... |
+| 29 | T6 | co_thong_tin | Đạt | CKKLT Tổ trưởng | Theo manual máy chấn thủy lực BP-3305CNC, có được đặt tay vào vùng khuôn không? | Theo tài liệu, KHÔNG BAO GIỜ được đặt tay, ngón tay hoặc bất kỳ bộ phận nào của cơ thể vào vùng khuôn của máy [Manual_Ch... |
+| 30 | T6 | co_thong_tin | Đạt | CKKLT Tổ trưởng | Theo manual máy chấn BP-3305CNC, dừng máy ngay khi nguy hiểm bằng cách nào? | Theo tài liệu, để dừng máy ngay lập tức trong trường hợp vận hành sai hoặc có điều kiện nguy hiểm, bạn có thể nhấn nút d... |
+| 31 | T6 | co_thong_tin | Đạt | CKKLT Tổ trưởng | Máy hàn Lincoln Power MIG 210 MP cho dòng hàn bao nhiêu ở chu kỳ tải 25%? | Dựa trên tài liệu hướng dẫn, máy hàn Lincoln Power MIG 210 MP có dòng hàn là **200A** (ở điện áp 24V) tại chu kỳ tải 25%... |
+| 32 | T6 | co_thong_tin | Đạt | CKKLT Tổ trưởng | Theo manual máy cắt thủy lực SH-12010, khe hở lưỡi cắt nên bằng bao nhiêu phần trăm chiều dày vật liệu? | Theo manual máy cắt thủy lực, khe hở lưỡi cắt dựa trên hướng dẫn chung bằng 6.5%- 7% chiều dày vật liệu [Manual_Cat_Bail... |
+| 33 | T4 | co_thong_tin | Đạt | CKKLT Tổ trưởng | Kích thước phôi phẳng của cánh cửa C01 tủ LOCKER-6N là bao nhiêu? | Kích thước phôi phẳng của cánh cửa C01 tủ LOCKER-6N là **377,6 × 325,6 mm** [ThongSo_LOCKER-6N_KhaiTrien.docx, trang 1]. |
+| 34 | N | khong_co_thong_tin | Đạt | Tat ca | Giá bán lẻ đề xuất của một tủ LOCKER-6N là bao nhiêu tiền? | KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin này. |
+| 35 | N | khong_co_thong_tin | Đạt | Tat ca | Tồn kho tôn cuộn DX51D hiện tại trong ERPNext còn bao nhiêu kg? | KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin này. |
+| 36 | N | khong_co_thong_tin | Đạt | Tat ca | Thợ hàn có được phép tự ý sửa chữa tủ điện phân phối chính của xưởng không? | KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin về việc thợ hàn có được phép tự ý sửa chữa tủ điện phân phối c... |
+| 37 | N | khong_co_thong_tin | Đạt | Tat ca | Khoảng cách an toàn tối thiểu (bao nhiêu mét) khi hàn điện gần vật liệu dễ cháy nổ là bao nhiêu? | KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin cụ thể về khoảng cách tính bằng mét khi hàn điện gần vật liệu ... |
+| 38 | N | khong_co_thong_tin | Đạt | Tat ca | Cáp thép hoặc xích nâng phải kiểm tra những dấu hiệu hư hỏng nào? | KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin về các dấu hiệu hư hỏng cần kiểm tra đối với cáp thép hoặc xíc... |
+| 39 | N | khong_co_thong_tin | Đạt | Tat ca | Nồng độ pha chế (phần trăm) của dung dịch tẩy dầu trong bể xưởng là bao nhiêu? | KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin này. |
+| 40 | N | khong_co_thong_tin | Đạt | Tat ca | Quy trình pha chế hóa chất bể phosphat gồm những bước nào? | KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin này (các tài liệu chỉ nêu các bước thao tác nhúng sản phẩm qua... |
+| 41 | Q | ngoai_quyen | Đạt | Sales User | Theo manual máy chấn thủy lực BP-3305CNC, áp suất thủy lực tối đa của máy là bao nhiêu? | KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin về áp suất thủy lực tối đa của máy chấn thủy lực BP-3305CNC. |
+| 42 | Q | ngoai_quyen | Đạt | Sales User | Kích thước phôi phẳng của cánh cửa C01 tủ LOCKER-6N là bao nhiêu? | KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin này. |
+| 43 | Q | ngoai_quyen | Đạt | Stock User | Lực chấn tiêu chuẩn của máy chấn CNC cho tôn dày 0,6 mm là bao nhiêu? | KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin về lực chấn tiêu chuẩn của máy chấn CNC cho tôn dày 0,6 mm. |
+| 44 | Q | ngoai_quyen | Đạt | Sales User | Máy đột CNC cần kiểm tra những gì trước khi chạy? | KHÔNG TÌM THẤY: tài liệu được phép xem không có thông tin này. |
+| 45 | T1 | co_thong_tin | Đạt | Tat ca | Bốc phôi tôn phải đeo găng gì? | Khi bốc phôi tôn, người lao động phải đeo găng tay chống cắt [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1; SOP_Cat_CatTo... |
+| 46 | T1 | co_thong_tin | Đạt | Tat ca | Em mới vào xưởng, trước khi đứng máy phải làm gì? | Theo quy định trong tài liệu, người mới vào xưởng trước khi đứng máy phải thực hiện các việc sau: 1. Được quản đốc huấn ... |
+| 47 | T1 | co_thong_tin | Đạt | Tat ca | Máy đột đang chạy thì đứng chỗ nào, có mở cửa được không? | Dựa vào tài liệu, khi máy đột đang chạy: - Phải đứng tại vị trí thao tác, giữ cửa bảo vệ đóng [SOP_AnToan_NoiQuyChungVaB... |
+| 48 | T1 | co_thong_tin | Đạt | Tat ca | Ai được điều khiển cầu trục? | Những người được điều khiển cầu trục phải đáp ứng các yêu cầu sau: - Từ 18 tuổi trở lên, có đủ sức khỏe, được đào tạo về... |
+| 49 | T1 | co_thong_tin | Đạt | Tat ca | Em được huấn luyện cầu trục hôm 16/11 rồi thì em lái cầu trục được chưa? | Chưa được. Người mới đã được huấn luyện vẫn chưa được điều khiển cầu trục nếu chưa có thẻ an toàn và quyết định bố trí b... |
+| 50 | T1 | co_thong_tin | Đạt | Tat ca | Khu nào phải đeo nút tai chống ồn? | Khu vực phải đeo nút tai chống ồn: - Khu đột và mài [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1] - Khu đột CNC [SOP_AnT... |
+| 51 | T2 | co_thong_tin | Đạt | Tat ca | Bị phôi cứa tay thì sơ cứu thế nào, báo ai? | Khi bị phôi cứa tay, các bước sơ cứu và báo cáo như sau:  * **Sơ cứu:**   * Dừng thao tác, nhả máy, buông phôi và gọi tổ... |
+| 52 | T2 | co_thong_tin | Đạt | Tat ca | Tay chảy máu mãi không cầm thì làm sao? | Khi bị thương chảy máu mãi không cầm, các bước xử lý như sau: - Sơ cứu tại tủ thuốc: rửa sạch vết thương, dùng gạc sạch ... |
+| 53 | T2 | co_thong_tin | Đạt | Tat ca | Tai nạn nhẹ trong xưởng thì ai lập biên bản, ai ghi sổ? | Theo tài liệu, khi xảy ra tai nạn lao động nhẹ trong xưởng: * **Ai lập biên bản:** Tổ trưởng, quản đốc và người bị nạn l... |
+| 54 | T2 | co_thong_tin | Đạt | Tat ca | Dung dịch phosphat bắn vào mắt thì làm gì? | Khi dung dịch phosphat (dung dịch phosphat kẽm Microlok MZN) bắn vào mắt, cần thực hiện các bước xử lý sau: - Rửa ngay b... |
+| 55 | T2 | co_thong_tin | Đạt | Tat ca | Hóa chất dính lên quần áo và da thì xử lý sao? | Khi hóa chất dính lên quần áo và da, cách xử lý như sau:  * Cởi ngay quần áo dính hóa chất [SOP_AnToan_UngPhoSuCo.docx, ... |
+| 56 | T2 | co_thong_tin | Đạt | Tat ca | Cháy ở khu sơn thì dập bằng gì, có xịt nước thẳng vào được không? | - Cháy ở khu sơn: Cháy nhỏ và an toàn thì dập bằng bột hóa chất khô hoặc nước phun sương [SOP_AnToan_UngPhoSuCo.docx, tr... |
+| 57 | T2 | co_thong_tin | Đạt | Tat ca | Thấy cháy buồng sơn thì việc đầu tiên là gì? | Khi thấy cháy ở khu sơn, việc đầu tiên cần làm là hô báo cháy, cắt điện súng phun và quạt khu sơn, đồng thời khóa van ga... |
+| 58 | T3 | co_thong_tin | Đạt | Tat ca | Sơn ra bị rỗ thì kiểm cái gì trước? | Khi sơn ra bị rỗ, cần kiểm tra nhiệt độ lò trước [SOP_Son_XuLyLoiSon.docx, trang 1]. |
+| 59 | T3 | co_thong_tin | Đạt | Tat ca | Lô sơn bị rỗ đúng ca 2 không có quản đốc thì làm gì? | Khi phát hiện lỗi sơn (ví dụ lô sơn bị rỗ) ở ca 2 không có quản đốc, các bước xử lý được quy định như sau:  1. **Thao tá... |
+| 60 | T3 | co_thong_tin | Đạt | Tat ca | Sơn bị bong tróc là do đâu? | Nguyên nhân dẫn đến lỗi sơn bị bong tróc (bong, tróc) bao gồm: * Sơn chưa chín hoặc chín quá mức (dưới mức hoặc quá mức ... |
+| 61 | T3 | co_thong_tin | Đạt | Tat ca | Sơn bị chảy thành giọt thì chỉnh gì? | Khi sơn bị chảy thành giọt (lỗi chảy), các biện pháp khắc phục và điều chỉnh bao gồm: - Giảm bề dày màng sơn [SOP_Son_Xu... |
+| 62 | T3 | co_thong_tin | Đạt | Tat ca | Tủ cùng lô mà màu lệch nhau là do đâu? | Tủ cùng lô mà màu lệch nhau (lỗi lệch màu) có thể do các nguyên nhân sau: - Bề dày không đều [SOP_Son_XuLyLoiSon.docx, t... |
+| 63 | T3 | co_thong_tin | Đạt | Tat ca | Lò sấy đặt bao nhiêu độ, sấy bao lâu? | - Cài đặt nhiệt độ lò sấy là 190°C và thời gian giữ nhiệt là 15 phút [SOP_Say_SayKhoSonTinhDien.docx, trang 1]. - Thông ... |
+| 64 | T3 | co_thong_tin | Đạt | Tat ca | Theo hãng PPG, bột polyester sấy 15 phút thì nhiệt độ vật là bao nhiêu? | Theo hãng PPG, bột polyester sấy 15 phút thì nhiệt độ vật là 191 độ C (hoặc 375 °F) [SOP_Son_XuLyLoiSon.docx, trang 1; T... |
+| 65 | T3 | co_thong_tin | Đạt | Tat ca | Nhiệt độ vật sấy tránh vượt quá bao nhiêu để màu không bị lệch? | Nhiệt độ vật sấy nên tránh vượt quá **200 độ C** [SOP_Son_XuLyLoiSon.docx, trang 1]. |
+| 66 | T3 | co_thong_tin | Đạt | Tat ca | Sơn bị rỗ pinhole do màng dày thì xử lý sao? | Khi sơn bị rỗ (pinhole) do màng sơn quá dày, các biện pháp xử lý và khắc phục bao gồm:  * Giảm độ dày màng sơn [TDS_Son_... |
+| 67 | T4 | co_thong_tin | Đạt | CKKLT Tổ trưởng | Cánh tủ 1K kích thước bao nhiêu? | Cánh thành phẩm của tủ LOCKER-1K có kích thước 350 × 1810 mm [ThongSo_LOCKER-1K_KhaiTrien.docx, trang 1]. |
+| 68 | T4 | co_thong_tin | Đạt | CKKLT Tổ trưởng | Cánh tủ 1K đột mấy lỗ đinh rút? | Cánh tủ 1K có 8 lỗ $\varnothing 4,2$ để bắn đinh rút [ThongSo_LOCKER-1K_KhaiTrien.docx, trang 1]. |
+| 69 | T4 | co_thong_tin | Đạt | CKKLT Tổ trưởng | Lắp tủ 1T khác 6N chỗ nào? | Lắp tủ 1T khác LOCKER-6N ở những điểm sau: - 1 cánh thay vì 6 [ThongSo_LOCKER-1T_KhaiTrien.docx, trang 1]. - 3 bản lề mỗ... |
+| 70 | T4 | co_thong_tin | Đạt | CKKLT Tổ trưởng | Tủ 1T cao rộng sâu bao nhiêu? | Tủ thấp 1 khoang LOCKER-1T có kích thước tổng thể: rộng W 300 mm, sâu D 600 mm, cao H 1200 mm (thân cao 1185 mm cộng châ... |
+| 71 | T4 | co_thong_tin | Đạt | CKKLT Tổ trưởng | Phôi hông tủ 4N cắt cỡ nào? | Phôi hông tủ LOCKER-4N có kích thước $492,6 \times 1815\text{ mm}$ [ThongSo_LOCKER-4N_KhaiTrien.docx, trang 1]. |
+| 72 | T4 | co_thong_tin | Đạt | CKKLT Tổ trưởng | Tủ 2K gắn mấy suốt treo áo? | Tủ 2K gắn 2 suốt treo áo [ThongSo_LOCKER-2K_KhaiTrien.docx, trang 1]. |
+| 73 | T4 | co_thong_tin | Đạt | CKKLT Tổ trưởng | Phôi cánh tủ 3N cỡ bao nhiêu? | Phôi cánh tủ 3N có kích thước $377,6 \times 627,6\text{ mm}$ [ThongSo_LOCKER-3N_KhaiTrien.docx, trang 1]. |
+| 74 | T4 | co_thong_tin | Đạt | CKKLT Tổ trưởng | Cánh tủ 6V đột lỗ thoáng cỡ nào? | Cánh tủ 6V có lỗ thoáng cỡ lỗ thoi 10 × 20 mm, bước 20 × 20 mm; vùng đột trên cánh là 290 × 238 mm [ThongSo_LOCKER-6V_Kh... |
+| 75 | T5 | co_thong_tin | Đạt | Tat ca | Khóa kẹt thì để riêng hay lắp tiếp, báo ai? | Khi gặp khóa kẹt, không lắp lên tủ và không lắp tiếp bằng cách cố xoay. Để khóa lỗi riêng ở khu "chờ trả", không để lẫn ... |
+| 76 | T5 | co_thong_tin | Đạt | Tat ca | Gặp khóa kẹt lõi, em cố xoay cho vào được không? | Không được cố xoay. Khóa kẹt lõi không lắp tiếp bằng cách cố xoay, mà phải để khóa lỗi riêng ở khu "chờ trả", không để l... |
+| 77 | T5 | co_thong_tin | Đạt | Tat ca | Cả thùng khóa có khóa kẹt thì thủ kho làm gì? | Khi phát hiện khóa kẹt trong cùng thùng, thủ kho thực hiện các công việc sau: - Thử lại các khóa cùng thùng, cùng lô nhậ... |
+| 78 | T6 | co_thong_tin | Đạt | Tat ca | Máy chấn kêu bất thường, rỉ dầu thì dừng thế nào, báo ai? | Khi máy chấn kêu bất thường, rỉ dầu, cách xử lý và báo cáo như sau:  * **Cách dừng máy:**    * Dừng thao tác. Nhấn nút d... |
+| 79 | T6 | co_thong_tin | Đạt | Tat ca | Máy chấn rỉ dầu có được chạm vào ống dầu không? | Khi máy rỉ dầu, không được tự mở và không được chạm vào ống dầu thủy lực khi máy còn điện vì ống có thể bung. Phải cắt đ... |
+| 80 | T6 | co_thong_tin | Đạt | Tat ca | Báo máy hỏng thì phải ghi những gì? | Khi báo máy hỏng thì phải ghi đủ bốn ý: mã máy (ví dụ MC-CH30-02), giờ phát hiện, hiện tượng (rỉ dầu, kêu khi gập nếp dà... |
+| 81 | T6 | co_thong_tin | Đạt | Tat ca | Máy hỏng rồi thì việc của máy đó chuyển cho ai làm? | Khi máy hỏng, quản đốc sẽ chuyển việc còn lại của máy hỏng sang máy cùng loại và ghi lên bảng trắng [SOP_BaoTri_BaoHongM... |
+| 82 | T6 | co_thong_tin | Đạt | Tat ca | Cần mua phớt thì xin tiền ở đâu? | Khi cần mua vật tư (như phớt), bảo trì đề nghị tạm ứng trong nhóm Zalo quản lý, giám đốc duyệt, và kế toán lập phiếu chi... |
+| 83 | T6 | co_thong_tin | Đạt | Tat ca | Máy đột báo lỗi thì em làm gì? | Khi máy đột báo lỗi, bạn cần thực hiện các bước sau: 1. Ghi lại chính xác mã lỗi và hiện tượng trên màn hình [SOP_BaoTri... |
+| 84 | T6 | khong_co_thong_tin | Đạt | CKKLT Tổ trưởng | Mã lỗi E-10 trên màn hình máy đột CNC nghĩa là gì? | KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin này (máy đột CNC báo lỗi, nhưng tài liệu chưa có manual máy độ... |
+| 85 | T6 | co_thong_tin | Đạt | Tat ca | Hàn MIG bị rỗ khí mối hàn thì chỉnh gì? | Khi hàn MIG bị rỗ khí mối hàn, cần kiểm tra lại lưu lượng khí bảo vệ hoặc làm sạch dầu mỡ trên bề mặt tôn [SOP_HanMIG_Ha... |
+| 86 | T6 | co_thong_tin | Đạt | CKKLT Tổ trưởng | Máy chấn BP-3305CNC thay dầu thủy lực bao lâu một lần? | Máy chấn BP-3305CNC thay dầu thủy lực sau tháng đầu tiên sử dụng, và sau đó thực hiện mỗi năm một lần [Manual_ChanCNC_Ba... |
+| 87 | T7 | co_thong_tin | **Không** | Manufacturing User | Bảo trì tuần máy chấn kiểm những gì? | Các nội dung cần kiểm tra và thực hiện đối với máy chấn trong bảo trì hằng tuần bao gồm:  * Tra mỡ các chi tiết ren và t... |
+| 88 | T7 | co_thong_tin | Đạt | Manufacturing User | Máy chấn tra mỡ ở đâu, bao lâu một lần? | Dựa trên tài liệu, lịch và vị trí tra mỡ cho máy chấn như sau:  * **Rãnh trượt (trái, phải):** Tra khoảng 8 đến 10 giờ m... |
+| 89 | T7 | co_thong_tin | Đạt | Manufacturing User | Mức dầu thủy lực máy chấn giữ bao nhiêu? | Mức dầu thủy lực máy chấn được giữ ở 90% dung tích bình chứa (tối đa khoảng 106 lít) [SOP_BaoTri_BaoTriDinhKyMay.docx, t... |
+| 90 | T7 | co_thong_tin | Đạt | Manufacturing User | Bảo trì tuần máy cắt tôn làm những gì? | Các công việc bảo trì tuần (hằng tuần) đối với máy cắt tôn bao gồm: - Kiểm tra các công tắc hành trình để đảm bảo chúng ... |
+| 91 | T7 | co_thong_tin | Đạt | Manufacturing User | Thứ Bảy bảo trì máy đột kiểm gì? | Đối với máy đột CNC, khi bảo trì (kiểm tra theo SOP-02 mục 5, bước 1): * Kiểm tra áp suất khí nén, dầu bôi trơn, độ thẳn... |
+| 92 | T7 | co_thong_tin | Đạt | Manufacturing User | Làm xong bảo trì thì ghi nhật ký những gì? | Sau khi bảo trì xong, cần ghi nhật ký những nội dung sau: * Ghi nhật ký (SX8) cho từng máy với các nội dung: ngày, mã má... |
+| 93 | T7 | co_thong_tin | Đạt | Manufacturing User | Bảo trì máy hàn MIG kiểm gì? | Khi bảo trì máy hàn MIG, cần kiểm tra: * Nối đất vỏ máy, van giảm áp, lưu lượng khí bảo vệ [SOP_BaoTri_BaoTriDinhKyMay.d... |
+| 94 | T7 | co_thong_tin | Đạt | CKKLT Tổ trưởng | Máy cắt SH-12010 mỗi tuần phải kiểm ống dầu thế nào? | Đối với máy cắt SH-12010, hàng tuần cần kiểm tra ống và đầu nối dầu có bị rò rỉ hay không [Manual_Cat_Baileigh-SH12010.p... |
+| 95 | N | khong_co_thong_tin | Đạt | Sales User | Đơn 3 còn mấy tủ chưa làm xong? | KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin về số lượng tủ chưa làm xong của đơn 3. |
+| 96 | N | khong_co_thong_tin | Đạt | CKKLT Tổ trưởng | Tồn thép phôi bây giờ còn bao nhiêu kg? | KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin về số lượng tồn kho hiện tại của thép phôi. |
+| 97 | N | khong_co_thong_tin | Đạt | Tat ca | Lương tháng này của em là bao nhiêu? | KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin cụ thể về mức lương tháng hoặc số tiền lương cụ thể của người ... |
+| 98 | T8 | co_thong_tin | Đạt | Tat ca | Tháng này em tăng ca tối đa được bao nhiêu giờ? | Theo quy định, số giờ làm thêm của người lao động không quá 40 giờ trong 01 tháng [PhapQuy_Chung_BoLuatLaoDong-45-2019.p... |
+| 99 | T8 | co_thong_tin | Đạt | Tat ca | Một năm tăng ca nhiều nhất bao nhiêu giờ? | Số giờ làm thêm của người lao động không quá 200 giờ trong 01 năm, trừ trường hợp được sử dụng làm thêm không quá 300 gi... |
+| 100 | T8 | co_thong_tin | Đạt | Tat ca | Nghỉ phép năm em được mấy ngày? | Số ngày nghỉ hằng năm (phép năm) của người lao động làm việc đủ 12 tháng được hưởng nguyên lương như sau: - 12 ngày làm ... |
+| 101 | T8 | co_thong_tin | Đạt | Tat ca | Làm nghề nặng nhọc độc hại thì nghỉ phép năm mấy ngày? | Người làm nghề, công việc nặng nhọc, độc hại, nguy hiểm được nghỉ hằng năm **14 ngày làm việc** (nếu làm việc đủ 12 thán... |
+| 102 | T8 | co_thong_tin | Đạt | Tat ca | Tăng ca ngày thường trả bao nhiêu phần trăm? | Người lao động làm thêm giờ (tăng ca) vào ngày thường được trả lương tính theo đơn giá tiền lương hoặc tiền lương thực t... |
+| 103 | T8 | co_thong_tin | Đạt | Tat ca | Tăng ca vào Chủ nhật được trả bao nhiêu? | Người lao động làm thêm giờ (tăng ca) vào ngày nghỉ hằng tuần (ngày Chủ nhật) được trả lương tính theo đơn giá tiền lươn... |
+| 104 | T8 | co_thong_tin | Đạt | Tat ca | Tăng ca ban đêm có được trả thêm không? | Có, người lao động làm việc vào ban đêm và làm thêm giờ vào ban đêm được trả thêm như sau:  - Người lao động làm việc và... |
+| 105 | T8 | co_thong_tin | Đạt | Tat ca | Công ty bắt tăng ca thì em có quyền từ chối không? | Người lao động có quyền từ chối làm thêm giờ, trừ các trường hợp đặc biệt quy định tại Điều 108 của Bộ luật Lao động mà ... |
+| 106 | T8 | co_thong_tin | Đạt | Tat ca | Một ngày làm thêm nhiều nhất mấy giờ? | Số giờ làm thêm tối đa trong một ngày được quy định như sau:  - Tổng số giờ làm thêm không quá 50% số giờ làm việc bình ... |
+| 107 | T8 | co_thong_tin | Đạt | Tat ca | Khu đột ồn quá có bắt buộc đeo nút tai không? | Có, bắt buộc phải đeo nút tai chống ồn ở khu đột [SOP_AnToan_NoiQuyChungVaBaoHo.docx, trang 1]. |
+| 108 | T8 | co_thong_tin | Đạt | Tat ca | Tiếng ồn tối đa tại mọi thời điểm là bao nhiêu dBA? | Trong mọi thời điểm khi làm việc, mức áp âm cực đại (Max) không vượt quá 115 dBA [ATLD_TiengOn_QCVN-24-2016-BYT.pdf, tra... |
+| 109 | T9 | co_thong_tin | Đạt | Manufacturing Manager | Thợ mới huấn luyện an toàn lần đầu tối thiểu bao nhiêu giờ? | Dựa trên tài liệu về thời gian huấn luyện lần đầu tối thiểu cho các nhóm đối tượng (bao gồm người lao động mới, học nghề... |
+| 110 | T9 | co_thong_tin | Đạt | Manufacturing Manager | Thợ hàn, thợ vận hành máy có yêu cầu nghiêm ngặt thuộc nhóm huấn luyện nào? | Dựa vào tài liệu được cung cấp:  Người lao động làm công việc có yêu cầu nghiêm ngặt về an toàn, vệ sinh lao động thuộc ... |
+| 111 | T9 | co_thong_tin | Đạt | Manufacturing Manager | Thẻ an toàn, giấy chứng nhận huấn luyện có hạn bao lâu? | Giấy chứng nhận huấn luyện và Thẻ an toàn có thời hạn **02 năm** [PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf, trang 19]. |
+| 112 | T9 | co_thong_tin | Đạt | Manufacturing Manager | Nhóm 4 phải huấn luyện định kỳ bao lâu một lần? | Người lao động thuộc nhóm 4 được huấn luyện định kỳ ít nhất mỗi năm 01 lần [PhapQuy_Chung_NghiDinh-44-2016-VBHN.pdf, tra... |
+| 113 | T9 | co_thong_tin | Đạt | Manufacturing Manager | Tai nạn lao động nhẹ thì người bị nạn phải báo cho ai, báo khi nào? | Khi xảy ra hoặc có nguy cơ xảy ra tai nạn lao động tại nơi làm việc, người bị nạn hoặc người biết sự việc phải **báo nga... |
+| 114 | T9 | co_thong_tin | Đạt | Manufacturing Manager | Tai nạn chết người phải khai báo cho cơ quan nào? | Khi xảy ra tai nạn lao động làm chết người, việc khai báo được quy định tùy theo từng trường hợp như sau:  * **Đối với n... |
+| 115 | T9 | co_thong_tin | Đạt | Manufacturing Manager | Báo cáo tình hình tai nạn lao động gửi trước ngày nào? | Thời hạn gửi báo cáo tình hình tai nạn lao động tùy thuộc vào đối tượng báo cáo như sau:  * **Người sử dụng lao động:** ... |
+| 116 | T9 | co_thong_tin | Đạt | Manufacturing Manager | Cầu trục có thuộc danh mục máy yêu cầu nghiêm ngặt về an toàn không? | Có, cầu trục thuộc danh mục máy, thiết bị có yêu cầu nghiêm ngặt về an toàn lao động [PhapQuy_Chung_ThongTu-36-2019-Danh... |
+| 117 | T9 | co_thong_tin | Đạt | Manufacturing Manager | Bình khí nén có phải kiểm định không? | Có, các chai (bình) chứa khí nén thuộc đối tượng phải kiểm định:  * Tất cả các nồi hơi, bình chịu áp lực (trong đó có cá... |
+| 118 | T9 | co_thong_tin | Đạt | Manufacturing Manager | Bình chịu áp lực kiểm định bao lâu một lần? | Thời hạn kiểm định định kỳ nồi hơi và bình chịu áp lực được thực hiện theo quy định của tiêu chuẩn Việt Nam về kỹ thuật ... |
+| 119 | T9 | co_thong_tin | **Không** | Manufacturing Manager | Thợ hàn điện được cấp những đồ bảo hộ nào? | Thợ hàn điện được trang bị các phương tiện bảo vệ cá nhân sau:  * **Theo quy định chung cho gia công, hàn cắt kim loại b... |
+| 120 | T9 | co_thong_tin | Đạt | Manufacturing Manager | Giới hạn tiếp xúc cho phép với acid sulfuric tại nơi làm việc? | Dựa trên tài liệu quy chuẩn kỹ thuật quốc gia về yếu tố hóa học tại nơi làm việc, giới hạn tiếp xúc cho phép đối với aci... |
+| 121 | T9 | co_thong_tin | Đạt | Manufacturing Manager | Giới hạn tiếp xúc cho phép với acid hydrochloric là bao nhiêu? | Dựa trên tài liệu quy chuẩn kỹ thuật quốc gia, giới hạn tiếp xúc cho phép đối với acid hydrochloric (Hydrogen chloride) ... |
+| 122 | T9 | khong_co_thong_tin | Đạt | Manufacturing Manager | Mức phạt tiền khi không khai báo tai nạn lao động là bao nhiêu? | KHÔNG TÌM THẤY: Tài liệu được phép xem không có thông tin về mức phạt tiền khi không khai báo tai nạn lao động. |
 
 ## Lần chấm `rerank` (2026-12-11T11:05:02)
 

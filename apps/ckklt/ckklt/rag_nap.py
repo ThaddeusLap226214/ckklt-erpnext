@@ -7,7 +7,6 @@ Luồng: lưu / sửa `Tai Lieu Xuong` (đổi tệp, trang_nap, doan_nap, vai t
 
 import hashlib
 import json
-import time
 from pathlib import Path
 
 import frappe
@@ -19,7 +18,14 @@ from ckklt.rag_api import _khoa_gemini, _them_duong_dan_rag, xoa_cache_kho
 TRUONG_DAU_VAO = ("tep_tai_lieu", "trang_nap", "doan_nap", "vai_tro_duoc_xem", "khau", "tieu_de", "ten_file")
 SO_LAN_THU_LAI = 3
 NGHI_GIUA_LAN_THU_GIAY = 60
-KHUC_EMBEDDING = 60
+TEN_FILE_BO_DEM = "k10_bo_dem_vector.jsonl"
+
+
+def _bo_dem_file():
+    _them_duong_dan_rag()
+    from rag_core.bo_dem_vector import BoDemVector
+
+    return BoDemVector(frappe.get_site_path("private", TEN_FILE_BO_DEM))
 
 
 def _dau_vao(ten: str) -> str:
@@ -70,18 +76,6 @@ def chay_nap(tai_lieu: str) -> None:
         frappe.db.rollback()
         frappe.log_error(title=f"K10 RAG: nạp {tai_lieu} lỗi", message=frappe.get_traceback())
         _ghi_trang_thai(tai_lieu, "Lỗi", f"{type(e).__name__}: {e}")
-
-
-def _embedding_co_thu_lai(van_ban: list[str], khoa: str) -> list[list[float]]:
-    from rag_core import gemini
-
-    for lan in range(SO_LAN_THU_LAI):
-        try:
-            return gemini.tao_embedding(van_ban, khoa=khoa, loai="RETRIEVAL_DOCUMENT")
-        except gemini.LoiGemini as e:
-            if lan == SO_LAN_THU_LAI - 1 or "hết hạn mức" in str(e):  # hết hạn mức ngày: thử lại cũng vô ích
-                raise
-            time.sleep(NGHI_GIUA_LAN_THU_GIAY)
 
 
 def _vector_da_co(cac_khoa: list[str]) -> dict[str, list[float]]:
@@ -153,11 +147,15 @@ def _nap_mot_tai_lieu(ten: str, bo_dem_ngoai: dict | None = None) -> tuple[int, 
             return len(doan), len(thieu)
         can_tao = []
     if can_tao:
-        khoa = _khoa_gemini()
-        for bat_dau in range(0, len(can_tao), KHUC_EMBEDDING):
-            khuc = can_tao[bat_dau : bat_dau + KHUC_EMBEDDING]
-            for i, vec in zip(khuc, _embedding_co_thu_lai([van_ban_nhung[i] for i in khuc], khoa)):
-                vector[doan[i]["khoa_cache"]] = vec
+        bo_dem = _bo_dem_file()
+        da_luu = bo_dem.doc()
+        for i in can_tao:
+            if doan[i]["khoa_cache"] in da_luu:
+                vector[doan[i]["khoa_cache"]] = da_luu[doan[i]["khoa_cache"]]
+        con_thieu = {doan[i]["khoa_cache"]: van_ban_nhung[i] for i in can_tao if doan[i]["khoa_cache"] not in vector}
+        if con_thieu:
+            vector.update(nap.tao_vector_con_thieu(con_thieu, _khoa_gemini(), bo_dem.ghi, SO_LAN_THU_LAI, NGHI_GIUA_LAN_THU_GIAY))
+        can_tao = [i for i in can_tao if doan[i]["khoa_cache"] in con_thieu]  # số đoạn thật sự gọi Gemini
     # chỉ ghi sau khi đã có đủ vector: lỗi giữa chừng thì đoạn cũ còn nguyên
 
     vai_tro_chuoi = ";".join(vai_tro)

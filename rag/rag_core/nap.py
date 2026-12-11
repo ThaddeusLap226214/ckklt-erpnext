@@ -88,6 +88,32 @@ def gan_khoa_cache(cac_doan: List[Dict]) -> List[str]:
     return van_ban_nhung
 
 
+def tao_vector_con_thieu(can_tao: Dict[str, str], khoa: str, luu, so_lan_thu: int = 1, nghi_giua_lan: float = 0) -> Dict[str, List[float]]:
+    """Tạo embedding cho {khoa_cache: văn bản}, theo lô; mỗi lô xong gọi luu({khoa_cache: vector}) NGAY.
+
+    Lỗi giữa chừng (429, mạng) thì các lô trước đã được lưu; thử lại chỉ gọi phần chưa có. Hết hạn mức ngày thì không thử lại.
+    """
+    da_co: Dict[str, List[float]] = {}
+    for lan in range(max(1, so_lan_thu)):
+        con = [k for k in can_tao if k not in da_co]
+        if not con:
+            break
+
+        def khi_xong_lo(vi_tri: int, vectors: List[List[float]], con=con) -> None:
+            moi = dict(zip(con[vi_tri : vi_tri + len(vectors)], vectors))
+            luu(moi)
+            da_co.update(moi)
+
+        try:
+            gemini.tao_embedding([can_tao[k] for k in con], khoa=khoa, loai="RETRIEVAL_DOCUMENT", khi_xong_lo=khi_xong_lo)
+            break
+        except gemini.LoiGemini as e:
+            if lan == so_lan_thu - 1 or "hết hạn mức" in str(e):
+                raise
+            time.sleep(nghi_giua_lan)
+    return da_co
+
+
 def doc_va_chia_doan() -> List[Dict]:
     tat_ca_doan: List[Dict] = []
     for row in doc_danh_muc():
@@ -134,15 +160,13 @@ def nap_tat_ca(chi_doc: bool = False) -> None:
     if can_tao:
         khoa = gemini.lay_khoa()
         cau_hinh.FILE_KHO_DOAN.parent.mkdir(parents=True, exist_ok=True)
-        # nạp theo khúc 60 đoạn và lưu cache sau mỗi khúc: bị 429 / lỗi mạng giữa chừng thì chạy lại là tiếp tục
-        for bat_dau in range(0, len(can_tao), 60):
-            khuc = can_tao[bat_dau : bat_dau + 60]
-            vectors = gemini.tao_embedding([van_ban_nhung[i] for i in khuc], khoa=khoa, loai="RETRIEVAL_DOCUMENT")
-            for i, vec in zip(khuc, vectors):
-                cu[tat_ca_doan[i]["khoa_cache"]] = vec
+        # lưu cache sau mỗi lô embedding (20 đoạn): bị 429 / lỗi mạng giữa chừng thì chạy lại là tiếp tục từ chỗ dừng
+        def luu(moi: Dict[str, List[float]]) -> None:
+            cu.update(moi)
             file_cache.write_text(json.dumps(cu), encoding="utf-8")
-            print(f"  embedding {min(bat_dau + 60, len(can_tao))}/{len(can_tao)} (429: {gemini.so_lan_429} lần)", flush=True)
-            time.sleep(cau_hinh.NGHI_GIUA_LO_GIAY)
+            print(f"  đã lưu {len(moi)} vector (429: {gemini.so_lan_429} lần)", flush=True)
+
+        tao_vector_con_thieu({tat_ca_doan[i]["khoa_cache"]: van_ban_nhung[i] for i in can_tao}, khoa, luu)
     for d in tat_ca_doan:
         d["vector"] = cu[d["khoa_cache"]]
 

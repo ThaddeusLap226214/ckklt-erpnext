@@ -54,7 +54,7 @@ Thời lượng ước: trang chính khoảng 40–45 phút nếu nói đủ, ch
 
 ### Slide 20 — Cách đọc · Lập
 
-**Mỗi việc trọng tâm được mô tả hai lần.** Quy trình nghiệp vụ trả lời ai làm, làm gì, dùng giấy gì; phần này không phụ thuộc có máy tính hay không. Quy trình trên hệ thống trả lời bước đó lên ERPNext thì ai bấm gì, chứng từ nào, thuộc mức xây nào. Ví dụ lập báo giá: về nghiệp vụ, kinh doanh lập báo giá trên Excel rồi gửi qua Zalo; trên hệ thống, tài khoản kinh doanh mở chứng từ báo giá, chọn khách, thêm mẫu tủ, giá tự hiện theo kênh. Phần này trình bày ba việc đại diện; chín việc còn lại nằm ở phụ lục.
+**Mỗi việc trọng tâm được mô tả hai lần.** Quy trình nghiệp vụ trả lời ai làm, làm gì, dùng giấy gì; phần này không phụ thuộc có máy tính hay không. Quy trình trên hệ thống trả lời bước đó lên ERPNext thì ai bấm gì, chứng từ nào, thuộc mức xây nào. Ví dụ lập báo giá: về nghiệp vụ, kinh doanh lập báo giá trên Excel rồi gửi qua Zalo; trên hệ thống, tài khoản kinh doanh mở chứng từ báo giá, chọn khách, thêm mẫu tủ, giá tự hiện theo kênh. Phần này trình bày ba cặp đại diện, phủ bốn việc trọng tâm; tám việc còn lại nằm ở phụ lục.
 
 ### Slide 21 — Báo giá đơn gấp, hôm nay · Lập
 

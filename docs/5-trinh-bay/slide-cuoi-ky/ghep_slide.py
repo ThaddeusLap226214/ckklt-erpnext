@@ -44,7 +44,7 @@ GIU_LAI = {(1, 2): (0.812, 0.685, 0.962, 0.93)}
 # nhãn "Kim" gắn nhầm ở slide 59–62
 CHE = {(3, 13): (0.93, 0.0, 1.0, 0.085), (3, 14): (0.93, 0.0, 1.0, 0.085),
        (3, 15): (0.93, 0.0, 1.0, 0.085), (3, 16): (0.93, 0.0, 1.0, 0.085)}
-PHAN_LUOT1 = [(10, 19, "⑤ Phân rã và chọn trọng tâm"), (20, 26, "⑥ Quy trình nghiệp vụ và tin học hóa")]
+PHAN_LUOT1 = [(10, 19, "5. Phân rã và chọn trọng tâm"), (20, 26, "6. Quy trình nghiệp vụ và tin học hóa")]
 
 
 def doc_loi_noi():
@@ -152,11 +152,14 @@ def main():
             them(b.getvalue(), loi_noi.get(so, ""))
     moi.save(DICH)
     if all((RA_NB / f"luot-{n}.pptx").exists() for n in (4, 5, 6)):
+        ghi_pl = json.loads((RA_NB / "ghi_chu_phu_luc.json").read_text(encoding="utf-8"))
+        so_pl = 0
         for n in (4, 5, 6):
             for _, nen in xu_ly_luot(n):
+                so_pl += 1
                 b = io.BytesIO()
                 nen.save(b, "JPEG", quality=92)
-                them(b.getvalue(), "")
+                them(b.getvalue(), ghi_pl.get(f"PL-{so_pl:02d}", ""))
         moi.save(DAY_DU)
         print("Đã ghép bản có phụ lục:", len(moi.slides), "slide →", DAY_DU.name)
     print("Đã ghép", len(moi.slides), "slide →", DICH.name, "· thiếu lời nói:",

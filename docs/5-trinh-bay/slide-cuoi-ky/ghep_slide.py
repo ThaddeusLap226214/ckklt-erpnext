@@ -47,6 +47,43 @@ CHE = {(3, 13): (0.93, 0.0, 1.0, 0.085), (3, 14): (0.93, 0.0, 1.0, 0.085),
 PHAN_LUOT1 = [(10, 19, "5. Phân rã và chọn trọng tâm"), (20, 26, "6. Quy trình nghiệp vụ và tin học hóa")]
 
 
+SO_DO = GOC.parents[1] / "tham-khao" / "frappe" / "hinh"
+CHEN = {
+    27: [("27a", SO_DO / "Frappe_1_TongThe_2x.png",
+          "[Lập] Sơ đồ 1 là bản đầy đủ của slide trước: tổng thể Frappe. Khối giữa \"Nhiều khách thuê\" là bench, tức một bộ cài. "
+          "Trong bench, thư mục apps là mã dùng chung: frappe màu đỏ, erpnext màu tím, app tự viết màu xanh; thư mục sites là dữ liệu riêng "
+          "của từng site, màu cam. Hàng dưới là dịch vụ nền: MariaDB, Redis, nginx. Ở CKKLT chỉ có một site ckklt.localhost với bốn app "
+          "frappe, erpnext, hrms và ckklt. Nhóm không sửa mã gốc, vì bản cập nhật ERPNext sẽ ghi đè; mọi phần thêm nằm trong app ckklt."),
+         ("27b", SO_DO / "Frappe_2_Framework_2x.png",
+          "[Lập] Sơ đồ 2 là Frappe khi vận hành, đọc theo đường đi của một yêu cầu từ trái sang phải. Trình duyệt gửi yêu cầu tới nginx, "
+          "cổng vào trả thẳng tệp tĩnh và chuyển phần còn lại cho máy chủ ứng dụng Gunicorn. Gunicorn chạy mã Python của mọi app; lõi của nó "
+          "là bộ máy DocType, đọc định nghĩa DocType, kiểm tra rồi ghi vào MariaDB, mỗi site một cơ sở dữ liệu. Redis là bộ đệm và hàng đợi, "
+          "dữ liệu tạm, mất không ảnh hưởng dữ liệu nghiệp vụ. Worker và scheduler chạy việc nặng và việc định kỳ, ví dụ nạp tài liệu cho "
+          "trợ lý tra cứu chạy nền. Tệp đính kèm như bản vẽ nằm trong kho tệp của site.")],
+    29: [("29a", SO_DO / "Frappe_3_DocType_2x.png",
+          "[Lập] Sơ đồ 3 là chi tiết của một DocType. Ô tím trên cùng là định nghĩa, gồm 8 thẻ: trường, quyền, cách đặt tên, thiết lập, "
+          "hành động, liên kết, trạng thái và trang web. Từ định nghĩa, Frappe ghép thành bản mô tả hoàn chỉnh gọi là Meta, rồi từ Meta sinh "
+          "ra biểu mẫu và danh sách, REST API và báo cáo. Ô cam ở giữa là lớp Document, chỗ đọc ghi dữ liệu và chạy các hàm kiểm tra khi lưu; "
+          "ô bên phải là bảng thật trong cơ sở dữ liệu. Ví dụ trên hình là đơn mua: bảng tabPurchase Order và bảng con tabPurchase Order Item. "
+          "Vì vậy khi nghiệp vụ đổi, chỉ cần sửa định nghĩa DocType; bảng, biểu mẫu, API được cập nhật theo.")],
+}
+
+
+def slide_so_do(anh_p, ma):
+    nen = Image.new("RGB", (2752, 1548), "white")
+    a = Image.open(anh_p).convert("RGB")
+    bw, bh = 2752 - 120, 1548 - 150
+    r = min(bw / a.width, bh / a.height)
+    a = a.resize((int(a.width * r), int(a.height * r)), Image.LANCZOS)
+    nen.paste(a, ((2752 - a.width) // 2, 40 + (bh - a.height) // 2))
+    ve = ImageDraw.Draw(nen)
+    ve.text((int(0.025 * 2752), int(0.952 * 1548)), "7. Dữ liệu tập trung", font=font(int(0.015 * 1548)), fill="#5b6472", anchor="lm")
+    ve.text((int(0.955 * 2752), int(0.952 * 1548)), ma, font=font(int(0.016 * 1548)), fill="#5b6472", anchor="mm")
+    b = io.BytesIO()
+    nen.save(b, "JPEG", quality=92)
+    return b.getvalue()
+
+
 def doc_loi_noi():
     t = (GOC / "LoiNoi_Slide_CuoiKy.md").read_text(encoding="utf-8")
     out = {}
@@ -150,6 +187,10 @@ def main():
             nen.save(b, "JPEG", quality=92)
             nen.resize((nen.width // 4, nen.height // 4)).save(TAM / f"{so:02d}.png")
             them(b.getvalue(), loi_noi.get(so, ""))
+            for ma, anh_p, ghi in CHEN.get(so, []):
+                slide_moi = slide_so_do(anh_p, ma)
+                Image.open(io.BytesIO(slide_moi)).resize((688, 387)).save(TAM / f"{ma}.png")
+                them(slide_moi, ghi)
     moi.save(DICH)
     if all((RA_NB / f"luot-{n}.pptx").exists() for n in (4, 5, 6)):
         ghi_pl = json.loads((RA_NB / "ghi_chu_phu_luc.json").read_text(encoding="utf-8"))

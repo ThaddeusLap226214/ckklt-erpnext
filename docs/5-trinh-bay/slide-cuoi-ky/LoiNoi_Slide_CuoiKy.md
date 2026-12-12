@@ -88,6 +88,14 @@ Thời lượng ước: trang chính khoảng 40–45 phút nếu nói đủ, ch
 
 **Phần này trả lời câu hỏi: dữ liệu của doanh nghiệp nằm ở đâu và nối nhau thế nào.** ERPNext chạy trên khung Frappe, tổ chức theo các tầng. Ngoài cùng là bench, tức một bộ cài Frappe. Trong bench có site, mỗi site là một đơn vị dùng với một cơ sở dữ liệu riêng; CKKLT là một doanh nghiệp nên có một site. Site cài các app: frappe là khung, erpnext là nghiệp vụ doanh nghiệp, hrms là nhân sự và lương, ckklt là app nhóm tự viết. Mỗi app chia thành module, mỗi module chứa nhiều DocType. Mọi phần nhóm thêm đều nằm trong app ckklt; ERPNext và Frappe giữ nguyên.
 
+### Slide 27a — Sơ đồ Frappe (chèn 12/12) · Lập
+
+Sơ đồ 1 là bản đầy đủ của slide trước: tổng thể Frappe. Khối giữa "Nhiều khách thuê" là bench, tức một bộ cài. Trong bench, thư mục apps là mã dùng chung: frappe màu đỏ, erpnext màu tím, app tự viết màu xanh; thư mục sites là dữ liệu riêng của từng site, màu cam. Hàng dưới là dịch vụ nền: MariaDB, Redis, nginx. Ở CKKLT chỉ có một site ckklt.localhost với bốn app frappe, erpnext, hrms và ckklt. Nhóm không sửa mã gốc, vì bản cập nhật ERPNext sẽ ghi đè; mọi phần thêm nằm trong app ckklt.
+
+### Slide 27b — Sơ đồ Frappe (chèn 12/12) · Lập
+
+Sơ đồ 2 là Frappe khi vận hành, đọc theo đường đi của một yêu cầu từ trái sang phải. Trình duyệt gửi yêu cầu tới nginx, cổng vào trả thẳng tệp tĩnh và chuyển phần còn lại cho máy chủ ứng dụng Gunicorn. Gunicorn chạy mã Python của mọi app; lõi của nó là bộ máy DocType, đọc định nghĩa DocType, kiểm tra rồi ghi vào MariaDB, mỗi site một cơ sở dữ liệu. Redis là bộ đệm và hàng đợi, dữ liệu tạm, mất không ảnh hưởng dữ liệu nghiệp vụ. Worker và scheduler chạy việc nặng và việc định kỳ, ví dụ nạp tài liệu cho trợ lý tra cứu chạy nền. Tệp đính kèm như bản vẽ nằm trong kho tệp của site.
+
 ### Slide 28 — Cách truyền thống · Lập
 
 **Để thấy DocType khác gì, trước hết nhắc lại cách làm truyền thống.** Với mỗi loại dữ liệu, ví dụ tài liệu kỹ thuật của xưởng, người lập trình phải tự viết năm thứ: câu lệnh tạo bảng trong cơ sở dữ liệu; lớp chứa dữ liệu; lớp truy cập dữ liệu, thường gọi là DAO, chứa các câu SQL thêm, đọc, sửa, xóa; lớp xử lý nghiệp vụ; và giao diện nhập kèm phần kiểm quyền. Khi nghiệp vụ thêm một ô, phải sửa cả năm chỗ.
@@ -95,6 +103,10 @@ Thời lượng ước: trang chính khoảng 40–45 phút nếu nói đủ, ch
 ### Slide 29 — DocType là viên gạch · Lập
 
 **Trên Frappe, người làm chỉ khai báo một DocType, tức khuôn của một loại dữ liệu, và khung tự sinh phần còn lại.** Ví dụ DocType "Tài liệu xưởng" do nhóm tự tạo cho trợ lý tra cứu. Nhóm khai báo các trường: tiêu đề, loại tài liệu, tệp đính kèm, và ba ô liên kết tới mẫu tủ, trạm máy, công đoạn. Khi chạy lệnh đồng bộ, Frappe tự tạo bảng trong cơ sở dữ liệu, tự sinh biểu mẫu nhập, trang danh sách, cửa giao tiếp cho chương trình khác, và kiểm quyền theo khai báo: quản đốc được thêm, sửa nhưng không được xóa. Trong mã của DocType này không có dòng SQL nào; phần mã chỉ chứa nghiệp vụ riêng, ví dụ khi lưu tài liệu mới thì tự gửi đi nạp vào kho tra cứu.
+
+### Slide 29a — Sơ đồ Frappe (chèn 12/12) · Lập
+
+Sơ đồ 3 là chi tiết của một DocType. Ô tím trên cùng là định nghĩa, gồm 8 thẻ: trường, quyền, cách đặt tên, thiết lập, hành động, liên kết, trạng thái và trang web. Từ định nghĩa, Frappe ghép thành bản mô tả hoàn chỉnh gọi là Meta, rồi từ Meta sinh ra biểu mẫu và danh sách, REST API và báo cáo. Ô cam ở giữa là lớp Document, chỗ đọc ghi dữ liệu và chạy các hàm kiểm tra khi lưu; ô bên phải là bảng thật trong cơ sở dữ liệu. Ví dụ trên hình là đơn mua: bảng tabPurchase Order và bảng con tabPurchase Order Item. Vì vậy khi nghiệp vụ đổi, chỉ cần sửa định nghĩa DocType; bảng, biểu mẫu, API được cập nhật theo.
 
 ### Slide 30 — Ba cửa thêm, đọc, sửa, xóa · Lập
 

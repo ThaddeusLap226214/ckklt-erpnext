@@ -416,3 +416,10 @@ Gỡ: hủy được bằng cách xóa `Doan Tai Lieu` của tài liệu đó (h
 | 2 | `[Gemini]` | Chấm mốc 122 câu (tắt rerank); chấm có rerank dừng vì 429 hạn mức ngày | `python -X utf8 -m danh_gia.cham …` | Ghi `rag/danh_gia/ket_qua_truoc-rerank.json`; bộ đệm vector câu hỏi `rag/du_lieu/cache_vector_cau_hoi.json` (không commit). Khôi phục: xóa file |
 | 3 | `[Docker]` | Đổi ERPNext sang khóa Gemini 3 (`rag/doi_khoa.ps1 3`), khởi động lại container `frappe` để nạp mã K10 mới | `docker compose restart frappe` | `site_config.json` khóa `gemini_api_key`; đổi lại: `doi_khoa.ps1 2` |
 | 4 | `[API]` | Nghiệm thu K10 | `python -X utf8 rag/nghiem_thu_erpnext.py` | 23/23; tài liệu SH-12010 nạp lại rồi khôi phục như cũ (19 đoạn) |
+
+## 12/12/2026 — K6 file chấm công mẫu để demo
+
+- `bench backup` → bản sao `_luu-tru/saoluu-site-2026-12-12-truoc-cham-cong-demo/database.sql.gz`.
+- `k6_demo_cham_cong.py csv` → `docs/3-module/K6-nhan-su/mau/cham-cong-mau-01-11-12.csv` (55 lượt quét giả lập, 3 người, 01–11/12).
+- `k6_demo_cham_cong.py thu`: Data Import (Administrator; hanhchinh@ bị 403 vì Data Import chỉ System Manager) → Success; hanhchinh@ đặt Last Sync Ca 1 = 11/12 23:59, Mark Attendance → 28 Attendance (27 Present, 1 Absent NV-031 03/12).
+- `k6_demo_cham_cong.py don` + xóa Data Import: site về như trước (Dec: 20 Employee Checkin, 10 Attendance; Last Sync Ca 1 = 2026-11-30 23:59). Hướng dẫn bấm: `docs/3-module/K6-nhan-su/mau/HUONG-DAN-DEMO-CHAM-CONG.md`.

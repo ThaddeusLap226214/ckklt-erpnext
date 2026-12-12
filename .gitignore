@@ -55,3 +55,9 @@ scripts/1_ERPNext/trien_khai/k9_nghiem_thu_trang_thai.json
 scripts/1_ERPNext/trien_khai/k8_nghiem_thu_trang_thai.json
 scripts/1_ERPNext/trien_khai/k5_nghiem_thu_trang_thai.json
 rag/danh_gia/dang_cham_*.jsonl
+
+# Slide cuối kỳ: bản pptx nặng (nộp qua Canva) và ảnh trung gian NotebookLM, chỉ giữ ở máy Lập
+docs/5-trinh-bay/slide-cuoi-ky/*.pptx
+docs/5-trinh-bay/slide-cuoi-ky/notebooklm-ra/
+docs/5-trinh-bay/slide-cuoi-ky/hinh/_html/
+docs/5-trinh-bay/slide-cuoi-ky/hinh/_xem*.png

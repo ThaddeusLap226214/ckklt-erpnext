@@ -106,8 +106,8 @@ Chuyển ý: *"Đơn này em đã cho chạy hết các bước sản xuất, mu
 
 | # | Mở (gõ vào thanh địa chỉ `localhost:8100/desk/…`) | Chỉ vào | Nói |
 |---|---|---|---|
-| 3.1 | `sales-order/SAL-ORD-2026-00027` | Ô **Project** = `PROJ-0016`, mẫu thanh toán Cọc 30% – 70%, trạng thái Completed | Duyệt đơn bán là hệ thống **tự mở một hồ sơ** gom mọi chi phí của đơn |
-| 3.2 | Cùng đơn bán, mục **Connections** cuối form | Production Plan, Work Order, Delivery Note, Sales Invoice, Payment Entry | Một đơn kéo theo cả chuỗi chứng từ: kế hoạch → lệnh sản xuất → giao hàng → hóa đơn → thu tiền |
+| 3.1 | `sales-order/SAL-ORD-2026-00027` | Trạng thái Completed; tab **Terms**: mẫu thanh toán Cọc 30% – 70%; tab **Connections** → **Projects → Project 1** = `PROJ-0016` (ô Project trên form bị ẩn, chỉ thấy qua Connections) | Duyệt đơn bán là hệ thống **tự mở một hồ sơ** gom mọi chi phí của đơn |
+| 3.2 | Cùng đơn bán, tab **Connections** | Sales Invoice 1, Delivery Note 4, Project 1, Work Order 3, BOM 1, Quotation 1 (Production Plan và Payment Entry **không hiện số** ở đây — kiểm 12/12) | Một đơn kéo theo cả chuỗi chứng từ: kế hoạch → lệnh sản xuất → giao hàng → hóa đơn → thu tiền |
 | 3.3 | Từ Connections mở 1 Work Order (lệnh sản xuất) cánh `MFG-WO-2026-00047` | Số lượng **600** | 100 tủ × 6 cánh — hệ thống tự bung định mức 3 cấp |
 | 3.4 | `sales-invoice/ACC-SINV-2026-00008` | 247.262.400, cọc đã tự trừ 74.178.720, **Paid** | Thu đủ |
 | 3.5 | Ô tìm kiếm gõ **Lãi đơn** → bộ lọc Dự án = `PROJ-0016` | Doanh thu 224.784.000 · giá vốn 148.754.396 · xe 6.000.000 · tăng ca 3.040.000 · 2 phụ phí chung · **Lãi thực 21.791.003,99 (9,69%)** · **Lãi dự kiến 21.790.950,50** · Chênh +53,49 | ★ **Câu chốt:** lãi thật lấy từ chứng từ thật — tiền xe từ hóa đơn xe, tăng ca từ máy chấm công. Đơn chạy đúng kế hoạch nên khớp dự kiến; xe hay tăng ca vượt thì cột Chênh hiện ngay phần vượt |
@@ -182,7 +182,7 @@ Báo giá thử này **dừng ở đây**, không tạo đơn bán (nên không 
 | Bước | User | Mở | Thấy / nói |
 |---|---|---|---|
 | 2.1 | `kinhdoanh@` | Báo giá `SAL-QTN-2026-00011` | Báo giá gốc của đơn, "CKKLT Đã duyệt", phụ phí 12% |
-| 2.2 | `kinhdoanh@` | Đơn bán `SAL-ORD-2026-00027` | Mẫu thanh toán **Cọc 30% – 70%**, số hợp đồng `HĐ-26/140/BVD`, ô **Project** = `PROJ-0016`, trạng thái Completed. Nói: *"bấm Submit đơn bán là hệ thống tự mở một hồ sơ để gom mọi chi phí của đơn này"* |
+| 2.2 | `kinhdoanh@` | Đơn bán `SAL-ORD-2026-00027` | Mẫu thanh toán **Cọc 30% – 70%**, số hợp đồng `HĐ-26/140/BVD` (tab More Info → Additional Info), trạng thái Completed. **Kinh doanh không thấy `PROJ-0016`** (không có quyền Project; ô Project trên form bị ẩn) — muốn chỉ hồ sơ lãi đơn thì dùng `giamdoc@`, tab Connections → Project 1. Nói: *"bấm Submit đơn bán là hệ thống tự mở một hồ sơ để gom mọi chi phí của đơn này"* |
 | 2.3 | `ketoan@` | Phiếu thu `ACC-PAY-2026-00007` | Cọc **74.178.720** (30% × 247.262.400 có VAT) |
 
 ### Kịch bản 3 — Kế hoạch, lệnh sản xuất, phiếu công đoạn [Xem] (K2, K5)
@@ -302,3 +302,4 @@ Hai báo cáo cùng kiểu (mở nếu còn giờ, cùng kỳ 07–10/12): **CKK
 |---|---|---|---|
 | 10/12 | Phần A bước 1 (giá) | Trước khi lưu, Rate hiện 2.230.000; lưu xong thành 2.007.000 | Đã ghi vào bước 1.3 |
 | 10/12 | Làm quen giao diện (chuông thông báo) | `kinhdoanh@` nhận thông báo "Kế hoạch sản xuất MFG-PP-2026-00047 đã nộp" nhưng bấm vào báo "Not permitted" — kinh doanh **không có quyền đọc `Production Plan`** (REST 403) | **Chưa sửa.** Hai cách: cho Sales User quyền đọc `Production Plan` (Custom DocPerm, chỉ read) hoặc bỏ kinh doanh khỏi người nhận / ghi đủ thông tin trong nội dung thông báo. Khi demo: không bấm thông báo này bằng `kinhdoanh@` |
+| 12/12 | Phần A bước 3.1–3.2, kịch bản 2.2 | Ô **Project** không hiện trên form đơn bán đã nộp (mục Accounting Dimensions bị ẩn); Connections không có Production Plan, Payment Entry; `kinhdoanh@` chỉ thấy Delivery Note, Quotation, Stock Reservation Entry | Đã sửa 3 dòng: chỉ Project qua Connections bằng `giamdoc@` |

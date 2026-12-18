@@ -122,4 +122,9 @@ TEN_CUSTOM_DOCPERM = [
 	"j21kiuvs9s",
 	"j21g49bejj",
 	"j21pko1sim",
+	# 18/12: kho đọc BOM (mở phiếu kho sản xuất), mua/kế toán/kho đọc tầng 1 Supplier (chọn nhà cung cấp)
+	"sinja89562",
+	"siocmrq130",
+	"sio3d89qfa",
+	"sip5l8v8am",
 ]
